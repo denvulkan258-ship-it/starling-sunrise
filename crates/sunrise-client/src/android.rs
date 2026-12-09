@@ -251,6 +251,28 @@ fn asset(name: &str) -> Option<Vec<u8>> {
     Some(bytes)
 }
 
+/// Stream a file of the APK's assets/ directly to `dest` without buffering it in RAM.
+fn asset_to_file(name: &str, dest: &Path) -> bool {
+    let Some(name) = std::ffi::CString::new(name).ok() else {
+        return false;
+    };
+    let Some(app) = APP.get() else {
+        return false;
+    };
+    let Some(mut asset) = app.asset_manager().open(&name) else {
+        return false;
+    };
+    if let Some(parent) = dest.parent() {
+        if std::fs::create_dir_all(parent).is_err() {
+            return false;
+        }
+    }
+    let Ok(mut file) = std::fs::File::create(dest) else {
+        return false;
+    };
+    std::io::copy(&mut asset, &mut file).is_ok()
+}
+
 /// The device's Android API level (`android.os.Build.VERSION.SDK_INT`), for a custom GPU
 /// driver's `minApi`.
 fn device_api() -> Option<i32> {
@@ -1749,6 +1771,7 @@ pub fn main(app: AndroidApp, hooks: Start) {
         open: open_secret,
         library_dir,
         asset,
+        asset_to_file,
         keep_working,
     });
     sunrise_protocol::set_name_servers(dns_servers);

@@ -271,58 +271,16 @@ fn step(setup: &Setup, failure: &str, resources: bool) -> Step {
         Files::Failed(e) => return Step::Failed(e),
         // Ready: the preparing starts by itself (poll_setup).
         Files::Ready => return Step::Java(0, 0, None),
-        Files::Missing => {}
-    }
-    if setup.form.is_some() {
-        return Step::AccountForm;
+        Files::Missing => {
+            if accounts::retry_files() == Files::Ready {
+                return Step::Java(0, 0, None);
+            }
+        }
     }
     account_step(setup, accounts::state())
 }
-fn account_step(setup: &Setup, state: State) -> Step {
-    if setup.offline_asked {
-        return Step::Offline;
-    }
-    if setup.cancelled
-        && matches!(
-            state,
-            State::Offline | State::OfflineProfile(_) | State::SignedIn(_)
-        )
-    {
-        return Step::Start;
-    }
-    match state {
-        State::Failed(_) if setup.dismiss_signin_error => Step::Start,
-        // Play offline tapped, at the start or after a failed sign-in: the question.
-        State::Offline | State::OfflineProfile(_) | State::Failed(_) if setup.offline_asked => {
-            Step::Offline
-        }
-        State::Offline | State::OfflineProfile(_) => {
-            #[cfg(target_os = "android")]
-            if let Some(stage) = folder_offer(setup) {
-                return Step::Folder(stage);
-            }
-            // After the folder: what comes over lands in the game folder that stays.
-            #[cfg(target_os = "android")]
-            if sunrise_offer(setup) {
-                return Step::Sunrise(setup.sunrise_picked);
-            }
-            Step::Start
-        }
-        State::Resuming => Step::Talking(tr("restoring")),
-        State::Starting => Step::Talking(tr(if setup.provider == Some(Kind::Ely) {
-            "ely_working"
-        } else {
-            "requesting_code"
-        })),
-        State::Progress(stage) => Step::Talking(sunrise_client::lang::get(stage.key())),
-        State::SignedIn(_) => Step::Talking(tr("setup.preparing")),
-        State::Code { code, link } => Step::Code { code, link },
-        State::Failed(e) => Step::SignInFailed(if e.starts_with("starling.account.") {
-            sunrise_client::lang::get(&e)
-        } else {
-            e
-        }),
-    }
+fn account_step(_setup: &Setup, _state: State) -> Step {
+    Step::Start
 }
 
 /// The Starling folder's offer where it stands, while the game folder is still the app's own
@@ -426,7 +384,14 @@ fn texts(step: &Step) -> (&'static str, String, Option<String>) {
                 .into(),
             None,
         ),
-        Step::Start => ("Set up Starling", tr("setup.intro"), None),
+        Step::Start => (
+            "Game files not found",
+            format!(
+                "Could not extract game-files.zip. Place the extracted folders (versions/26.3/26.3.jar, versions/26.3/26.3-server.jar, assets/, libraries/) manually into:\n{}",
+                accounts::files_root().display()
+            ),
+            None,
+        ),
         Step::Offline => (
             "Are you sure?",
             "You will not be able to play on most servers! We highly recommend signing in with \
@@ -571,9 +536,7 @@ fn buttons(step: &Step) -> Vec<(String, Action)> {
             (tr("setup.import"), Action::Pick),
         ],
         Step::Start => vec![
-            (tr("setup.microsoft"), Action::SignIn),
-            (tr("setup.ely_title"), Action::Ely),
-            (tr("setup.offline_title"), Action::Offline),
+            literal("Try again", Action::Retry),
             (tr("setup.import"), Action::Pick),
         ],
         Step::Offline => vec![
@@ -737,11 +700,6 @@ impl Loading {
         match (accounts::files(), accounts::state()) {
             (Files::Ready, _) if preparer::stage() == Stage::Idle && !self.setup.prepared => {
                 preparer::start(self.vanilla_root.clone());
-            }
-            (Files::Missing, State::SignedIn(_))
-                if !self.setup.cancelled && self.setup.form.is_none() =>
-            {
-                accounts::download_files()
             }
             _ => {}
         }
@@ -1251,11 +1209,12 @@ impl Loading {
                     preparer::start(self.vanilla_root.clone())
                 }
                 (_, Files::Failed(_)) => accounts::download_files(),
-                _ if self.setup.provider == Some(Kind::Ely) => self.setup_action(Action::Ely),
-                _ if self.setup.provider == Some(Kind::Offline) => {
-                    self.setup.form = Some(Form::new(Kind::Offline));
+                (_, Files::Missing) => {
+                    if accounts::retry_files() == Files::Ready {
+                        preparer::start(self.vanilla_root.clone());
+                    }
                 }
-                _ => self.setup_action(Action::SignIn),
+                _ => {}
             },
         }
     }
@@ -1265,13 +1224,11 @@ impl Loading {
 mod account_tests {
     use super::*;
     #[test]
-    fn first_start_offers_both_providers_offline_and_import_without_losing_diagnostics_slot() {
+    fn first_start_offers_retry_and_import_without_losing_diagnostics_slot() {
         let actions: Vec<_> = buttons(&Step::Start).into_iter().map(|(_, a)| a).collect();
-        assert!(actions.contains(&Action::SignIn));
-        assert!(actions.contains(&Action::Ely));
-        assert!(actions.contains(&Action::Offline));
+        assert!(actions.contains(&Action::Retry));
         assert!(actions.contains(&Action::Pick));
-        assert_eq!(actions.len(), 4);
+        assert_eq!(actions.len(), 2);
     }
     #[test]
     fn cancelled_setup_does_not_trap_a_saved_profile_in_talking() {
@@ -1293,26 +1250,20 @@ mod account_tests {
         assert_eq!(account_step(&setup, State::SignedIn(a)), Step::Start);
     }
     #[test]
-    fn setup_keeps_the_actual_provider_progress_and_error() {
+    fn account_step_always_returns_start() {
         let setup = Setup {
             provider: Some(Kind::Ely),
             ..Default::default()
         };
+        assert_eq!(account_step(&setup, State::Starting), Step::Start);
         assert_eq!(
-            account_step(&setup, State::Starting),
-            Step::Talking(tr("ely_working"))
+            account_step(&setup, State::Failed("any error".into())),
+            Step::Start
         );
-        let error = account_step(
-            &setup,
-            State::Failed("starling.account.error.ely_otp_needed".into()),
-        );
-        assert!(matches!(error, Step::SignInFailed(_)));
-        let actions = buttons(&error);
-        assert!(actions.iter().any(|(_, a)| *a == Action::AccountBack));
         let stage = accounts::SignInStage::Ownership;
         assert_eq!(
             account_step(&Setup::default(), State::Progress(stage)),
-            Step::Talking(sunrise_client::lang::get(stage.key()))
+            Step::Start
         );
     }
 }

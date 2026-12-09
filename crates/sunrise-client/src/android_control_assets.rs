@@ -1,22 +1,18 @@
 // Adapted from Horizon Android (MIT). Copyright (c) 2026 Ludovic Marie and the Horizon contributors.
 // See THIRD_PARTY_NOTICES.md and LICENSE.
 use crate::Result;
-use std::{fs, path::Path};
+use std::{fs, io::Read, path::Path};
 pub fn fetch(root: &Path, progress: impl Fn(u64, u64)) -> Result<()> {
     use sha2::{Digest, Sha256};
-    use std::io::Read;
     let manifest: serde_json::Value = serde_json::from_str(include_str!(
         "../../../packaging/android/bedrock-controls.json"
     ))?;
-    let revision = manifest["revision"]
-        .as_str()
-        .ok_or("Missing control revision")?;
     let target = root.join("assets/minecraft/textures/gui/bedrock");
-    let agent = ureq::AgentBuilder::new()
-        .redirects(0)
-        .timeout_connect(std::time::Duration::from_secs(30))
-        .timeout_read(std::time::Duration::from_secs(60))
-        .build();
+    // The APK ships bedrock-assets.zip: unpack the control textures from it, no internet needed.
+    let zip_bytes = crate::platform::asset("bedrock-assets.zip")
+        .ok_or("The APK carries no bedrock-assets.zip: install the current APK again.")?;
+    let mut zip = zip::ZipArchive::new(std::io::Cursor::new(&zip_bytes))
+        .map_err(|e| format!("bedrock-assets.zip: {e}"))?;
     let entries = manifest["files"]
         .as_array()
         .ok_or("Missing control files")?;
@@ -42,28 +38,20 @@ pub fn fetch(root: &Path, progress: impl Fn(u64, u64)) -> Result<()> {
             progress(index as u64 + 1, entries.len() as u64);
             continue;
         }
-        let source = if name == "LICENSE.md" {
-            "LICENSE.md".into()
-        } else {
-            format!(
-                "resource_pack/textures/{}",
-                entry["source"].as_str().ok_or("Missing control source")?
-            )
-        };
-        let url =
-            format!("https://raw.githubusercontent.com/Mojang/bedrock-samples/{revision}/{source}");
+        // Read from the bundled zip: ctrl/<path>
+        let zip_name = format!("ctrl/{name}");
+        let mut entry_file = zip
+            .by_name(&zip_name)
+            .map_err(|e| format!("bedrock-assets.zip has no {zip_name}: {e}"))?;
         let mut bytes = Vec::new();
-        agent
-            .get(&url)
-            .call()?
-            .into_reader()
-            .take(size + 1)
-            .read_to_end(&mut bytes)?;
+        entry_file
+            .read_to_end(&mut bytes)
+            .map_err(|e| format!("{name}: {e}"))?;
         if bytes.len() as u64 != size || format!("{:x}", Sha256::digest(&bytes)) != hash {
             return Err(format!("Control texture checksum mismatch: {name}").into());
         }
         fs::create_dir_all(file.parent().ok_or("Missing texture parent")?)?;
-        fs::write(file, bytes)?;
+        fs::write(file, &bytes)?;
         progress(index as u64 + 1, entries.len() as u64);
     }
     Ok(())

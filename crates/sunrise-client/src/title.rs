@@ -2532,10 +2532,7 @@ Would you like to enable the Narrator or visit the Accessibility Settings?",
                 );
                 Action::None
             }
-            (Mode::Main, Some(80)) => {
-                self.mode = Mode::Account(account::Screen::default());
-                Action::None
-            }
+            (Mode::Main, Some(80)) => Action::None,
             (Mode::Main, Some(81)) => Action::Launcher,
             (Mode::Account(screen), Some(id)) => {
                 if screen.click(id, h) {

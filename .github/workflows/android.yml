@@ -1,3 +1,4 @@
+# starplatinum-the-world: android workflow
 name: android
 # All four Starling APKs, on GitHub's runners: branch pushes and pull requests build each ABI and keep it
 # as an artifact, signed with the debug key in STARLING_DEBUG_KEYSTORE_BASE64 so one installs over another (a
@@ -56,6 +57,10 @@ permissions:
 env:
   RELEASE_BUILD: ${{ (github.repository == 'starling-client/starling' && (startsWith(github.ref, 'refs/tags/v') || inputs.release_key)) && 'true' || 'false' }}
   PREVIEW: ${{ !(github.repository == 'starling-client/starling' && (startsWith(github.ref, 'refs/tags/v') || inputs.release_key)) && 'true' || 'false' }}
+  # starplatinum-the-world: the mod store's build identity (store-builds.json has this commit;
+  # the offline patch rides on the same v0.9.1 source), so store native libraries link and open.
+  SUNRISE_ANDROID_BUILD_COMMIT: 8eb271b31629aa7941618596b70ca93fc576fcb5
+  SUNRISE_GAME_BUILD_ID: 8eb271b31629aa7941618596b70ca93fc576fcb5
 concurrency:
   # The online-only build (Split system) runs beside the other: one waiting run per group would drop it.
   group: android-${{ github.event.pull_request.number || github.ref }}${{ inputs.online && '-online' || '' }}

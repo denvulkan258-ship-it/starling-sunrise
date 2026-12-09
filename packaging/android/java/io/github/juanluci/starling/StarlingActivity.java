@@ -205,6 +205,12 @@ public class StarlingActivity extends NativeActivity {
         // Before super.onCreate starts the game's thread, which reads it first thing.
         onStorage(sharedFolder(this));
         super.onCreate(savedInstanceState);
+        // Permissão de acesso a arquivos: pede uma única vez, só se ainda não concedida.
+        // Se o usuário conceder e voltar, o onCreate volta a rodar mas fileAccessAllowed()
+        // retorna true, então não abre a tela de novo.
+        if (!fileAccessAllowed()) {
+            openFileAccessSettings();
+        }
         displayPreferences = new DisplayPreferences(this);
         // Made here, on the UI thread: the game reads and writes it from its own.
         clipboard = (ClipboardManager) getSystemService(Context.CLIPBOARD_SERVICE);

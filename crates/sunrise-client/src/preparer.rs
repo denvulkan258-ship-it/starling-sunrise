@@ -8,7 +8,6 @@ mod install;
 use std::path::{Path, PathBuf};
 use std::sync::{Mutex, MutexGuard, OnceLock, PoisonError};
 use std::time::Instant;
-
 /// Where the preparing is.
 #[derive(Clone, Debug, Default, PartialEq)]
 pub enum Stage {
@@ -124,6 +123,26 @@ pub fn start(resources: PathBuf) {
     }
 }
 
+/// Unpack the JRE 25 the app carries in its assets (`jre25.tar.xz`) into `jre_dir`, without
+/// touching the network: the APK ships it, so preparing works offline.
+fn install_from_asset(jre_dir: &Path) -> Result<(), String> {
+    let bytes = crate::platform::asset("jre25.tar.xz")
+        .ok_or("The APK carries no jre25.tar.xz: install the current APK again.")?;
+    let _ = std::fs::remove_dir_all(jre_dir);
+    std::fs::create_dir_all(jre_dir).map_err(|e| format!("{}: {e}", jre_dir.display()))?;
+    let xz = xz2::read::XzDecoder::new(std::io::Cursor::new(&bytes));
+    let mut archive = tar::Archive::new(xz);
+    archive
+        .unpack(jre_dir)
+        .map_err(|e| format!("failed to unpack jre25.tar.xz: {e}"))?;
+    // Mark it installed so later checks (starling_account::java::installed) recognise it.
+    let runtime = starling_account::java::android_runtime(std::env::consts::ARCH)
+        .ok_or("No Java runtime is available for this architecture.")?;
+    let marker = jre_dir.join(".starling-runtime");
+    std::fs::write(&marker, runtime.sha256).map_err(|e| format!("{e}"))?;
+    Ok(())
+}
+
 fn run(resources: &Path, started: Instant) -> Result<(), String> {
     let runtime = starling_account::java::android_runtime(std::env::consts::ARCH)
         .ok_or("No Java runtime is available for this architecture.")?;
@@ -137,18 +156,26 @@ fn run(resources: &Path, started: Instant) -> Result<(), String> {
         return Err("The app's exporter bundle is missing, outdated or damaged. Install the current APK again.".into());
     }
     let jre = home.join("jre25");
-    starling_account::java::install(
-        runtime,
-        &jre,
-        &|done, total| {
-            *shared() = if done >= total {
-                Stage::Unpacking
-            } else {
-                Stage::Java(done, total, started)
-            };
-        },
-        &|| false,
-    )?;
+    // The APK ships jre25.tar.xz: unpack it locally, no internet needed. If the asset is absent
+    // (desktop builds), fall back to downloading it from the pinned URL.
+    if !starling_account::java::installed(runtime, &jre) {
+        if crate::platform::asset("jre25.tar.xz").is_some() {
+            install_from_asset(&jre)?;
+        } else {
+            starling_account::java::install(
+                runtime,
+                &jre,
+                &|done, total| {
+                    *shared() = if done >= total {
+                        Stage::Unpacking
+                    } else {
+                        Stage::Java(done, total, started)
+                    };
+                },
+                &|| false,
+            )?;
+        }
+    }
     let temp = home.join("tmp");
     std::fs::create_dir_all(&temp).map_err(|e| format!("{}: {e}", temp.display()))?;
     let env = |path: &Path| path.display().to_string();
@@ -375,8 +402,16 @@ fn unpack_kit(dir: &Path) -> Result<(), String> {
 }
 
 /// A zip the app carries over `dir`, its entries kept inside it.
-fn unpack(bytes: &[u8], dir: &Path) -> Result<(), String> {
-    let mut zip = zip::ZipArchive::new(std::io::Cursor::new(bytes)).map_err(|e| e.to_string())?;
+pub(crate) fn unpack(bytes: &[u8], dir: &Path) -> Result<(), String> {
+    unpack_reader(std::io::Cursor::new(bytes), dir)
+}
+
+/// Unpack a zip from any seekable reader over `dir`, keeping entries inside `dir`.
+pub(crate) fn unpack_reader<R: std::io::Read + std::io::Seek>(
+    reader: R,
+    dir: &Path,
+) -> Result<(), String> {
+    let mut zip = zip::ZipArchive::new(reader).map_err(|e| e.to_string())?;
     for i in 0..zip.len() {
         let mut entry = zip.by_index(i).map_err(|e| e.to_string())?;
         let Some(name) = entry.enclosed_name() else {
