@@ -2,7 +2,9 @@
   "minecraft": {
     "version": "26.3",
     "manifest_sha1": "8696584e8d2da5726487597e6c5777480387ec22",
-    "accepted_manifest_sha1": [],
+    "accepted_manifest_sha1": [
+      "11f1aefe473eefba0af62e3286c33b692807b2eb"
+    ],
     "accepted_manifest_note": "Other 26.3 version JSONs Mojang re-issued for the asset index alone, with the pinned libraries; none since the 25 Nov 2026 re-issue pinned above. The launcher (sunrise-launcher's src/sources.rs `Pins::read`) accepts a launcher's version JSON by its sha1: the pinned one or one of these; any other it downloads from Mojang, so offline it cannot prepare. sunrise-prepare and tools/lab.py accept by content (`libraries_sha256` below) and do not read this list. The files before 8696584e (11f1aefe, 4fe1aa1e, 702fe591, 61fff131, 5df1795e, 80608ff6, 9f67e10e, 969f7ab0, ead839cb) list lwjgl-freetype 3.4.3, which Mojang replaced for a security fix, so they are no longer accepted: the launcher downloads 8696584e instead, and sunrise-prepare refuses them.",
     "client_sha1": "e877b6a07acd633fb3bb475002175cec036e7b87",
     "server_sha1": "33680f5f2ac32864d6d7cf5e56a705fdb3e05f4c",
