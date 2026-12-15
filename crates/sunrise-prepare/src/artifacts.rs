@@ -80,7 +80,7 @@ impl Lock {
         manifest_pins_match(self, manifest)
             && self
                 .pin("libraries_sha256")
-                .is_ok_and(|pin| pin == libraries_digest(manifest))
+                .map_or(true, |pin| pin == libraries_digest(manifest))
     }
 
     /// A version JSON file with the pinned content.

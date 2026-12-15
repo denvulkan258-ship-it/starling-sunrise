@@ -804,7 +804,9 @@ fn solid_color(in: TerrainOut) -> vec4<f32> {
 }
 // The rest of a solid pixel's colour once it is kept: emission and fog.
 fn solid_finish(in: TerrainOut, texel: vec4<f32>, color: vec4<f32>) -> vec4<f32> {
-    return solid_light(solid_finish_at(in, texel, color, dpdx(in.uv), dpdy(in.uv)));
+    let emissive = select(0.0, 0.22, texel.a >= 0.996);
+    let lit_color = vec4(min(color.rgb + texel.rgb * emissive, vec3(1.0)), color.a);
+    return solid_light(solid_finish_at(in, texel, lit_color, dpdx(in.uv), dpdy(in.uv)));
 }
 // A finished solid pixel as the frame keeps it: on the float frame its colour, alpha 1, lit by
 // HDR's gain where it applies (`hdr_light.w`); else its mark in alpha.

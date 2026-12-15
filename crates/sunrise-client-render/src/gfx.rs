@@ -39,7 +39,9 @@ fn light_marks(format: wgpu::TextureFormat, hdr: bool) -> bool {
 }
 
 fn terrain_shader() -> String {
-    include_str!("hdr_light.wgsl").to_owned() + include_str!("terrain.wgsl")
+    include_str!("hdr_light.wgsl").to_owned()
+        + include_str!("terrain_colored_lighting.wgsl")
+        + include_str!("terrain.wgsl")
 }
 
 pub(super) use border::border_shader;
@@ -253,6 +255,7 @@ pub use hdr::{Calibration as HdrCalibration, Output as HdrOutput};
 pub use output::{DisplayReading, EffectiveOutput, FrameConfiguration, FrameRequest};
 
 pub mod block_light;
+pub mod colored_light_table;
 mod custom_sky;
 mod displace;
 mod frame_policy;
