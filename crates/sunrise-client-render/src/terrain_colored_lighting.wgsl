@@ -30,3 +30,4 @@ fn apply_colored_lighting(
 
     color = color / (color + vec3<f32>(1.0));
     return vec4<f32>(pow(color, vec3<f32>(1.0 / 2.2)), albedo_srgb.a);
+}

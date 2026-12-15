@@ -707,7 +707,7 @@ fn terrain_vertex(position: vec3<f32>, uv: vec2<f32>, layer: u32, color: vec4<f3
     let block = max(f32(light.y), dynamic_block_light(pos));
     out.color = vec4(color.rgb, 1.0) * sample_lightmap(f32(light.x) / 16.0, block / 16.0);
     out.scene = vec2(block / 16.0, f32(light.x) / 16.0);
-    if globals.colored_count.x > 0u {
+    if (ENABLE_COLORED_LIGHTING && globals.colored_count.x > 0u) {
         out.color = vec4(min(out.color.rgb + color.rgb * native_colored_light(pos), vec3(1.0)), out.color.a);
     }
     out.emission = 15u - (u32(round(color.a * 255.0)) & 15u);
@@ -804,7 +804,7 @@ fn solid_color(in: TerrainOut) -> vec4<f32> {
 }
 // The rest of a solid pixel's colour once it is kept: emission and fog.
 fn solid_finish(in: TerrainOut, texel: vec4<f32>, color: vec4<f32>) -> vec4<f32> {
-    let emissive = select(0.0, 0.22, texel.a >= 0.996);
+    let emissive = select(0.0, 0.22, ENABLE_ALPHA255_EMISSION && texel.a >= 0.996);
     let lit_color = vec4(min(color.rgb + texel.rgb * emissive, vec3(1.0)), color.a);
     return solid_light(solid_finish_at(in, texel, lit_color, dpdx(in.uv), dpdy(in.uv)));
 }
@@ -894,7 +894,7 @@ struct NativeFluidOut {
     @location(6) sprite: vec2<f32>) -> NativeFluidOut {
     let block = max(f32(light.y), dynamic_block_light(position));
     var lit = color * sample_lightmap(f32(light.x) / 16.0, block / 16.0);
-    if globals.colored_count.x > 0u {
+    if (ENABLE_COLORED_LIGHTING && globals.colored_count.x > 0u) {
         lit = vec4(min(lit.rgb + color.rgb * native_colored_light(position), vec3(1.0)), lit.a);
     }
     return NativeFluidOut(globals.view_proj * vec4(position, 1.0), uv, lit, u32(sprite.x),
@@ -925,7 +925,7 @@ struct NativeModelOut {
     @location(5) normal_z: u32, @location(6) normal_xy: vec2<f32>) -> NativeModelOut {
     let block = max(f32(light.y), dynamic_block_light(position));
     var lit = color * sample_lightmap(f32(light.x) / 16.0, block / 16.0);
-    if globals.colored_count.x > 0u {
+    if (ENABLE_COLORED_LIGHTING && globals.colored_count.x > 0u) {
         lit = vec4(min(lit.rgb + color.rgb * native_colored_light(position), vec3(1.0)), lit.a);
     }
     return NativeModelOut(globals.view_proj * vec4(position, 1.0), uv, lit, layer >> 16u,

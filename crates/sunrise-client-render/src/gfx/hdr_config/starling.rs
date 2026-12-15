@@ -17,7 +17,9 @@ impl Renderer {
     pub fn save_pipeline_cache(&self) {
         #[cfg(target_os = "android")]
         if self.info.backend == wgpu::Backend::Vulkan {
-            wgpu::hal::vulkan::disk_cache::save();
+            crate::shader_pipeline_cache::flush_driver_cache(
+                crate::shader_pipeline_cache::GpuBackendKind::Vulkan,
+            );
         }
     }
 }

@@ -30,6 +30,9 @@ impl Renderer {
         request: output::FrameRequest,
         display: output::DisplayReading,
     ) -> Result<Self> {
+        crate::shader_feature_toggles::configure_from_env();
+        let feature_toggles = crate::shader_feature_toggles::ShaderFeatureToggles::current();
+        log::info!("Sunrise feature toggles: {feature_toggles:?}");
         let previous = match &render_device {
             RendererDevice::Reuse(renderer) => Some(*renderer),
             _ => None,
@@ -1046,6 +1049,42 @@ impl Renderer {
             )
             .into());
         }
+        let astc_format = wgpu::TextureFormat::Astc {
+            block: wgpu::AstcBlock::B4x4,
+            channel: wgpu::AstcChannel::Unorm,
+        };
+        let astc_usage = wgpu::TextureUsages::TEXTURE_BINDING
+            | wgpu::TextureUsages::COPY_DST
+            | wgpu::TextureUsages::COPY_SRC;
+        let astc_format_features = adapter.get_texture_format_features(astc_format);
+        let astc_gpu_supports = device
+            .features()
+            .contains(wgpu::Features::TEXTURE_COMPRESSION_ASTC)
+            && astc_format_features.allowed_usages.contains(astc_usage)
+            && astc_format_features
+                .flags
+                .contains(wgpu::TextureFormatFeatureFlags::FILTERABLE);
+        let astc_encoded =
+            crate::astc_atlas::should_use_astc(astc_gpu_supports, atlas_width, atlas_height, 0)
+                .then(|| {
+                    crate::astc_atlas::encode_astc_4x4_rgba8(
+                        atlas_pixels,
+                        atlas_width,
+                        atlas_height,
+                    )
+                })
+                .flatten();
+        let (atlas_format, atlas_data): (wgpu::TextureFormat, &[u8]) = match &astc_encoded {
+            Some(bytes) => {
+                log::info!(
+                    "Sunrise: HUD atlas {atlas_width}x{atlas_height} uploaded as ASTC 4x4 ({} bytes vs {} RGBA8)",
+                    bytes.len(),
+                    atlas_pixels.len()
+                );
+                (astc_format, bytes.as_slice())
+            }
+            None => (wgpu::TextureFormat::Rgba8Unorm, atlas_pixels),
+        };
         let atlas = device.create_texture_with_data(
             &queue,
             &wgpu::TextureDescriptor {
@@ -1058,15 +1097,13 @@ impl Renderer {
                 mip_level_count: 1,
                 sample_count: 1,
                 dimension: wgpu::TextureDimension::D2,
-                format: wgpu::TextureFormat::Rgba8Unorm,
+                format: atlas_format,
                 // COPY_SRC: a shader pack's weather copies the rain and snow sprites out.
-                usage: wgpu::TextureUsages::TEXTURE_BINDING
-                    | wgpu::TextureUsages::COPY_DST
-                    | wgpu::TextureUsages::COPY_SRC,
+                usage: astc_usage,
                 view_formats: &[],
             },
             wgpu::util::TextureDataOrder::LayerMajor,
-            atlas_pixels,
+            atlas_data,
         );
         let atlas_view = atlas.create_view(&Default::default());
         // vanilla's `GlintSampler`: enchanted_glint_item as its own texture,

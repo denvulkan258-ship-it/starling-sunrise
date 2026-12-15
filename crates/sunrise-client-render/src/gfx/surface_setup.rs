@@ -121,7 +121,63 @@ pub(super) async fn open_adapter(
     }
     describe_adapter(adapter);
     ray_query::note_offer(adapter);
+    crate::shader_feature_toggles::configure_from_env();
     let info = adapter.get_info();
+    // Detect GPU extensions (plus optional explicit list for drivers that expose them only
+    // through EGL) and run the startup micro-benchmark: the extension path is enabled only
+    // when it beats the standard path by more than 5%.
+    let toggles = crate::shader_feature_toggles::ShaderFeatureToggles::current();
+    if toggles.gpu_extension_autobench {
+        let mut names: Vec<String> = std::env::var("SUNRISE_GPU_EXTENSIONS")
+            .unwrap_or_default()
+            .split(|c: char| c.is_whitespace() || c == ',')
+            .filter(|s| !s.is_empty())
+            .map(str::to_owned)
+            .collect();
+        let adapter_features = adapter.features();
+        if adapter_features.contains(wgpu::Features::TEXTURE_FORMAT_16BIT_NORM) {
+            names.push("GL_EXT_color_buffer_half_float".into());
+        }
+        if info.backend == wgpu::Backend::Gl {
+            let d = format!("{} {}", info.driver, info.driver_info).to_ascii_lowercase();
+            if d.contains("framebuffer_fetch") {
+                names.push("GL_ARM_shader_framebuffer_fetch".into());
+            }
+            if d.contains("pixel_local_storage") {
+                names.push("GL_EXT_shader_pixel_local_storage".into());
+            }
+            if d.contains("gpu_shader5") {
+                names.push("GL_EXT_gpu_shader5".into());
+            }
+            if d.contains("texture_3d") {
+                names.push("GL_OES_texture_3D".into());
+            }
+        }
+        let extensions = crate::gpu_extension_bench::GpuExtensions::from_extension_list(
+            names.iter().map(String::as_str),
+        );
+        let blend_work = |taps: u32| {
+            let mut acc = 0u32;
+            for i in 0..2048u32 {
+                for tap in 0..taps {
+                    acc =
+                        acc.wrapping_add(i.wrapping_mul(tap.wrapping_add(3)).rotate_left(tap & 31));
+                }
+            }
+            std::hint::black_box(acc);
+        };
+        let use_extension =
+            crate::shader_feature_toggles::ShaderFeatureToggles::init_with_gpu_bench(
+                extensions,
+                || blend_work(4),
+                || blend_work(1),
+            );
+        log::info!(
+            "Sunrise GPU extensions: {:?}; accelerated path {}",
+            extensions,
+            if use_extension { "enabled" } else { "disabled" }
+        );
+    }
     let limits = adapter.limits();
     if let Err(e) = check_layers(adapter, layers) {
         return Err(AdapterFailure::Failed(format!("{name}: {e}")));
@@ -154,7 +210,8 @@ pub(super) async fn open_adapter(
                 | wgpu::Features::CLEAR_TEXTURE
                 | wgpu::Features::TEXTURE_ATOMIC
                 | wgpu::Features::DEPTH_CLIP_CONTROL
-                | wgpu::Features::FLOAT32_FILTERABLE));
+                | wgpu::Features::FLOAT32_FILTERABLE
+                | wgpu::Features::TEXTURE_COMPRESSION_ASTC));
     let driver = format!("{} {}", info.driver, info.driver_info);
     crate::hud::set_gpu_texture_side(adapter.limits().max_texture_dimension_2d);
     startup_step(format_args!(

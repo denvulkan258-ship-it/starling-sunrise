@@ -8,7 +8,10 @@ use super::*;
 /// Where Vulkan keeps the pipelines the driver compiled, inside the game's private folder
 /// (`logging::private_home`).
 pub fn vulkan_pipeline_cache(home: &std::path::Path) -> std::path::PathBuf {
-    home.join("cache").join("vulkan-pipelines.bin")
+    crate::shader_pipeline_cache::cache_path(
+        &home.join("cache"),
+        crate::shader_pipeline_cache::GpuBackendKind::Vulkan,
+    )
 }
 
 /// One black frame on a surface just configured.

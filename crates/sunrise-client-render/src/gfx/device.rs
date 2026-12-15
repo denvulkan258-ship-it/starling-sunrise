@@ -47,9 +47,10 @@ pub(crate) fn instance_descriptor(
     // Vulkan on Android keeps no compiled pipelines between runs either: building them is
     // about 3.5 s of a start on an Adreno 740. The driver's own cache data is kept in the app's
     // files and handed back when the device opens (third_party/wgpu-hal/src/vulkan/disk_cache.rs).
+    crate::shader_feature_toggles::configure_from_env();
     #[cfg(target_os = "android")]
     if descriptor.backends.contains(wgpu::Backends::VULKAN) {
-        wgpu::hal::vulkan::disk_cache::set_file(vulkan_pipeline_cache(
+        crate::shader_pipeline_cache::configure_driver_cache(&vulkan_pipeline_cache(
             &crate::logging::private_home(),
         ));
     }

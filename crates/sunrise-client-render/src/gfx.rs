@@ -39,7 +39,13 @@ fn light_marks(format: wgpu::TextureFormat, hdr: bool) -> bool {
 }
 
 fn terrain_shader() -> String {
-    include_str!("hdr_light.wgsl").to_owned()
+    let toggles = crate::shader_feature_toggles::ShaderFeatureToggles::current();
+    let prelude = format!(
+        "const ENABLE_COLORED_LIGHTING: bool = {};\nconst ENABLE_ALPHA255_EMISSION: bool = {};\n",
+        toggles.colored_lighting, toggles.alpha255_emission
+    );
+    prelude
+        + include_str!("hdr_light.wgsl")
         + include_str!("terrain_colored_lighting.wgsl")
         + include_str!("terrain.wgsl")
 }

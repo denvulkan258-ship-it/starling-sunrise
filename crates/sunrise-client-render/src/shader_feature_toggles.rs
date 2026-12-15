@@ -2,8 +2,9 @@
 //! pré-configurados com os vencedores dos benchmarks na Mali-G52 MC2 e integrados
 //! ao micro-benchmark de extensões de GPU na inicialização.
 
+use crate::gpu_extension_bench::{GpuExtensions, benchmark_extension_vs_standard};
+use std::sync::OnceLock;
 use std::sync::atomic::{AtomicBool, Ordering};
-use crate::gpu_extension_bench::{benchmark_extension_vs_standard, GpuExtensions};
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub struct ShaderFeatureToggles {
@@ -50,8 +51,105 @@ pub static SSAO_4TAP: AtomicBool = AtomicBool::new(true);
 pub static ATMOSPHERE_FAST_RAYLEIGH_MIE: AtomicBool = AtomicBool::new(true);
 pub static MATERIALS_FAST_PBR_SSS_RIM: AtomicBool = AtomicBool::new(true);
 pub static BINARY_SHADER_CACHE: AtomicBool = AtomicBool::new(true);
+pub static GPU_EXTENSION_AUTOBENCH: AtomicBool = AtomicBool::new(true);
 pub static USE_GPU_EXTENSION_PATH: AtomicBool = AtomicBool::new(false);
 pub static ASTC_ATLAS_COMPRESSION: AtomicBool = AtomicBool::new(false);
+
+fn env_bool(name: &str, default: bool) -> bool {
+    match std::env::var(name) {
+        Ok(v) => match v.trim().to_ascii_lowercase().as_str() {
+            "1" | "true" | "yes" | "on" => true,
+            "0" | "false" | "no" | "off" => false,
+            _ => default,
+        },
+        Err(_) => default,
+    }
+}
+
+static CONFIGURED: OnceLock<()> = OnceLock::new();
+
+/// Reads the optional `SUNRISE_*` environment overrides once per process. The defaults
+/// stay the values from the original fork; the renderer calls this before building shaders
+/// and devices so every toggle below is live runtime configuration, not dead code.
+pub fn configure_from_env() {
+    CONFIGURED.get_or_init(|| {
+        let current = ShaderFeatureToggles::current();
+        COLORED_LIGHTING.store(
+            env_bool("SUNRISE_COLORED_LIGHTING", current.colored_lighting),
+            Ordering::Relaxed,
+        );
+        ALPHA255_EMISSION.store(
+            env_bool("SUNRISE_ALPHA255_EMISSION", current.alpha255_emission),
+            Ordering::Relaxed,
+        );
+        BITGRID_DYNAMIC_LIGHTS.store(
+            env_bool(
+                "SUNRISE_BITGRID_DYNAMIC_LIGHTS",
+                current.bitgrid_dynamic_lights,
+            ),
+            Ordering::Relaxed,
+        );
+        DIRECTIONAL_SHADOW_DOT_AO.store(
+            env_bool(
+                "SUNRISE_DIRECTIONAL_SHADOW_DOT_AO",
+                current.directional_shadow_dot_ao,
+            ),
+            Ordering::Relaxed,
+        );
+        WATER_FRESNEL_GERSTNER.store(
+            env_bool(
+                "SUNRISE_WATER_FRESNEL_GERSTNER",
+                current.water_fresnel_gerstner,
+            ),
+            Ordering::Relaxed,
+        );
+        POST_ACES_KAWASE_SHARPEN_VIG.store(
+            env_bool(
+                "SUNRISE_POST_ACES_KAWASE_SHARPEN_VIG",
+                current.post_aces_kawase_sharpen_vig,
+            ),
+            Ordering::Relaxed,
+        );
+        SSAO_4TAP.store(
+            env_bool("SUNRISE_SSAO_4TAP", current.ssao_4tap),
+            Ordering::Relaxed,
+        );
+        ATMOSPHERE_FAST_RAYLEIGH_MIE.store(
+            env_bool(
+                "SUNRISE_ATMOSPHERE_FAST_RAYLEIGH_MIE",
+                current.atmosphere_fast_rayleigh_mie,
+            ),
+            Ordering::Relaxed,
+        );
+        MATERIALS_FAST_PBR_SSS_RIM.store(
+            env_bool(
+                "SUNRISE_MATERIALS_FAST_PBR_SSS_RIM",
+                current.materials_fast_pbr_sss_rim,
+            ),
+            Ordering::Relaxed,
+        );
+        BINARY_SHADER_CACHE.store(
+            env_bool("SUNRISE_BINARY_SHADER_CACHE", current.binary_shader_cache),
+            Ordering::Relaxed,
+        );
+        USE_GPU_EXTENSION_PATH.store(
+            env_bool(
+                "SUNRISE_GPU_EXTENSION_AUTOBENCH",
+                current.gpu_extension_autobench,
+            ),
+            Ordering::Relaxed,
+        );
+        ASTC_ATLAS_COMPRESSION.store(
+            env_bool("SUNRISE_ASTC_ATLAS", current.astc_atlas_compression),
+            Ordering::Relaxed,
+        );
+    });
+}
+
+/// Whether the startup benchmark chose the extension path over the standard path.
+pub fn gpu_extension_path_enabled() -> bool {
+    USE_GPU_EXTENSION_PATH.load(Ordering::Relaxed)
+}
 
 impl ShaderFeatureToggles {
     /// Lê o estado atual dos toggles em runtime.
@@ -67,7 +165,7 @@ impl ShaderFeatureToggles {
             atmosphere_fast_rayleigh_mie: ATMOSPHERE_FAST_RAYLEIGH_MIE.load(Ordering::Relaxed),
             materials_fast_pbr_sss_rim: MATERIALS_FAST_PBR_SSS_RIM.load(Ordering::Relaxed),
             binary_shader_cache: BINARY_SHADER_CACHE.load(Ordering::Relaxed),
-            gpu_extension_autobench: USE_GPU_EXTENSION_PATH.load(Ordering::Relaxed),
+            gpu_extension_autobench: GPU_EXTENSION_AUTOBENCH.load(Ordering::Relaxed),
             astc_atlas_compression: ASTC_ATLAS_COMPRESSION.load(Ordering::Relaxed),
         }
     }

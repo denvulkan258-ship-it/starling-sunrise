@@ -31,11 +31,19 @@ pub fn color_for_block(block_id: &str, light_level: u8) -> LightColor {
     }
     let lvl = light_level.min(15);
     match block_id {
-        id if id.contains("soul_fire") || id.contains("soul_torch") || id.contains("soul_lantern") || id.contains("soul_campfire") => {
+        id if id.contains("soul_fire")
+            || id.contains("soul_torch")
+            || id.contains("soul_lantern")
+            || id.contains("soul_campfire") =>
+        {
             LightColor::new(2, 13, 13)
         }
         id if id.contains("lava") || id.contains("magma") => LightColor::new(15, 5, 1),
-        id if id.contains("fire") || id.contains("campfire") || id.contains("torch") || id.contains("lantern") => {
+        id if id.contains("fire")
+            || id.contains("campfire")
+            || id.contains("torch")
+            || id.contains("lantern") =>
+        {
             LightColor::new(15, 9, 2)
         }
         id if id.contains("redstone") => LightColor::new(15, 1, 1),
