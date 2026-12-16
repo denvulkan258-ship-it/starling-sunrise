@@ -1176,7 +1176,7 @@ fn import_compiled_mods() -> Result<String, String> {
 
     let next = folder.with_extension("next");
     let _ = std::fs::remove_dir_all(&next);
-    std::fs::create_dir_all(next.join(PACKAGES)).map_err(|e| format!("{next}: {e}"))?;
+    std::fs::create_dir_all(next.join(PACKAGES)).map_err(|e| format!("{}: {e}", next.display()))?;
 
     for row in &imported {
         let id = row["mod"].as_str().unwrap();
@@ -1184,11 +1184,11 @@ fn import_compiled_mods() -> Result<String, String> {
         let to = next.join(file);
         let from = import.join(file);
         if std::fs::hard_link(&from, &to).is_err() {
-            std::fs::copy(&from, &to).map_err(|e| format!("{to}: {e}"))?;
+            std::fs::copy(&from, &to).map_err(|e| format!("{}: {e}", to.display()))?;
         }
         // Copy the package too (whole, plain names only).
         let to_package = next.join(PACKAGES).join(id);
-        std::fs::create_dir_all(&to_package).map_err(|e| format!("{to_package}: {e}"))?;
+        std::fs::create_dir_all(&to_package).map_err(|e| format!("{}: {e}", to_package.display()))?;
         for entry in std::fs::read_dir(&import.join(PACKAGES).join(id))
             .map_err(|e| format!("{}/sunrise-native-mods/{id}: {e}", import.display()))?
         {
@@ -1208,7 +1208,7 @@ fn import_compiled_mods() -> Result<String, String> {
         serde_json::to_string(&serde_json::json!({"libraries": mods_out}))
             .map_err(|e| e.to_string())?,
     )
-    .map_err(|e| format!("{next}: {e}"))?;
+    .map_err(|e| format!("{}: {e}", next.display()))?;
     let about_out = serde_json::json!({
         "mods": mods_out
             .iter()
@@ -1220,16 +1220,16 @@ fn import_compiled_mods() -> Result<String, String> {
         next.join("build.json"),
         serde_json::to_string(&about_out).map_err(|e| e.to_string())?,
     )
-    .map_err(|e| format!("{next}: {e}"))?;
+    .map_err(|e| format!("{}: {e}", next.display()))?;
     // A replaced library under the same id makes it out of date anyway; drop the old digest.
     let _ = std::fs::remove_file(next.join(SENT));
 
     let old = folder.with_extension("old");
     let _ = std::fs::remove_dir_all(&old);
     if folder.exists() {
-        std::fs::rename(&folder, &old).map_err(|e| format!("{folder}: {e}"))?;
+        std::fs::rename(&folder, &old).map_err(|e| format!("{}: {e}", folder.display()))?;
     }
-    std::fs::rename(&next, &folder).map_err(|e| format!("{next}: {e}"))?;
+    std::fs::rename(&next, &folder).map_err(|e| format!("{}: {e}", next.display()))?;
     let _ = std::fs::remove_dir_all(&old);
 
     let count = imported.len();
