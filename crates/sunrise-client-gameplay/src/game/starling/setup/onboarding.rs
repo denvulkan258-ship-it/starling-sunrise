@@ -1,10 +1,10 @@
 //! One-time preferences after the Android installer has prepared the game files.
-use std::path::Path;
 use super::{Action, Loading, Setup};
 use crate::ha_launcher::{
     backend,
     catalog::{Config, OnboardingState},
 };
+use std::path::Path;
 use winit::{
     dpi::PhysicalPosition,
     event::{ElementState, MouseButton, WindowEvent},

@@ -1,4 +1,4 @@
-use starling_account::files::{download, Pins, Sources, Wanted};
+use starling_account::files::{Pins, Sources, Wanted, download};
 use std::path::PathBuf;
 
 fn main() {
@@ -37,6 +37,7 @@ fn main() {
         "client": installed.client_jar,
         "server": installed.server_jar,
     });
-    std::fs::write(out.join("starling-files.json"), done.to_string()).expect("write starling-files.json");
+    std::fs::write(out.join("starling-files.json"), done.to_string())
+        .expect("write starling-files.json");
     eprintln!("Done! Saved to {}", out.display());
 }

@@ -80,6 +80,11 @@ override HDR_LIGHTING: bool = true;
 // Solid terrain in a frame whose instances are all whole sections, without RGSS
 // (gfx/solid_paths.rs): the same pixels from less work. Off, it takes nothing away.
 override SETTLED_TERRAIN: bool = false;
+// Feature gates the renderer may turn off (gfx.rs's `terrain_shader`): they stay inside this
+// section so every source that carries the terrain (a pack's material and shadow stages, the
+// GLES lowering) has them too.
+const ENABLE_COLORED_LIGHTING: bool = true;
+const ENABLE_ALPHA255_EMISSION: bool = true;
 // A sprite sampled with the given gradients, from whichever array holds its layer.
 fn sprite_grad(uv: vec2<f32>, layer: u32, dx: vec2<f32>, dy: vec2<f32>) -> vec4<f32> {
     let l = i32(layer % SPRITE_SPLIT);

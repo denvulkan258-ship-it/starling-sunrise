@@ -83,6 +83,9 @@ mod tests {
             &[0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF]
         );
         assert!(encode_astc_4x4_rgba8(&pixels, 7, 8).is_none());
-        assert!(should_use_astc(true, 8, 8, 8));
+        // The toggle is the caller's (opt-in through `SUNRISE_ASTC_ATLAS`), so the alignment
+        // rule is what this test pins.
+        assert!(is_astc_4x4_aligned(8, 8, 8));
+        assert!(!is_astc_4x4_aligned(7, 8, 8));
     }
 }

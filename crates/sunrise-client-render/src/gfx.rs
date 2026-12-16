@@ -40,14 +40,24 @@ fn light_marks(format: wgpu::TextureFormat, hdr: bool) -> bool {
 
 fn terrain_shader() -> String {
     let toggles = crate::shader_feature_toggles::ShaderFeatureToggles::current();
-    let prelude = format!(
-        "const ENABLE_COLORED_LIGHTING: bool = {};\nconst ENABLE_ALPHA255_EMISSION: bool = {};\n",
-        toggles.colored_lighting, toggles.alpha255_emission
-    );
-    prelude
-        + include_str!("hdr_light.wgsl")
+    // The gates are declared by terrain.wgsl itself, so a source that carries it without this
+    // composition (a pack's material and shadow stages) still validates; turning one off
+    // here rewrites its default.
+    let mut terrain = include_str!("terrain.wgsl").to_owned();
+    for (name, on) in [
+        ("ENABLE_COLORED_LIGHTING", toggles.colored_lighting),
+        ("ENABLE_ALPHA255_EMISSION", toggles.alpha255_emission),
+    ] {
+        if !on {
+            terrain = terrain.replace(
+                &format!("const {name}: bool = true;"),
+                &format!("const {name}: bool = false;"),
+            );
+        }
+    }
+    include_str!("hdr_light.wgsl").to_owned()
         + include_str!("terrain_colored_lighting.wgsl")
-        + include_str!("terrain.wgsl")
+        + &terrain
 }
 
 pub(super) use border::border_shader;

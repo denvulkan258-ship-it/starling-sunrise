@@ -52,8 +52,16 @@ pub fn has_owner_in(dir: &std::path::Path) -> bool {
 /// `assets/`, `libraries/`); else the app's private folder.
 pub fn files_root() -> PathBuf {
     let shared = PathBuf::from("/storage/emulated/0/Star");
-    if shared.join("versions").join("26.3").join("26.3.jar").is_file()
-        && shared.join("versions").join("26.3").join("26.3-server.jar").is_file()
+    if shared
+        .join("versions")
+        .join("26.3")
+        .join("26.3.jar")
+        .is_file()
+        && shared
+            .join("versions")
+            .join("26.3")
+            .join("26.3-server.jar")
+            .is_file()
     {
         return shared;
     }
@@ -233,7 +241,10 @@ pub fn files() -> Files {
         } else if s.files == Files::Missing {
             let ver = "26.3";
             let client_jar = root.join("versions").join(ver).join(format!("{ver}.jar"));
-            let server_jar = root.join("versions").join(ver).join(format!("{ver}-server.jar"));
+            let server_jar = root
+                .join("versions")
+                .join(ver)
+                .join(format!("{ver}-server.jar"));
             if client_jar.exists() && server_jar.exists() {
                 let done = serde_json::json!({
                     "version": ver,
