@@ -2,6 +2,7 @@
 //! com validação estrita de alinhamento 4x4 para evitar qualquer sangramento de UV ou troca de faces.
 
 use crate::shader_feature_toggles::ShaderFeatureToggles;
+use std::path::Path;
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum AstcBlockSize {
@@ -65,6 +66,42 @@ pub fn encode_astc_4x4_rgba8(pixels: &[u8], width: u32, height: u32) -> Option<V
     Some(out)
 }
 
+/// A content key for the atlas bytes (FNV-1a 64): an unchanged atlas reads the same file back,
+/// a changed one re-encodes.
+fn content_key(pixels: &[u8]) -> u64 {
+    let mut hash = 0xcbf2_9ce4_8422_2325u64;
+    for &byte in pixels {
+        hash ^= u64::from(byte);
+        hash = hash.wrapping_mul(0x0000_0100_0000_01b3);
+    }
+    hash
+}
+
+/// The atlas encoded as ASTC 4x4, from `<home>/cache/hud-atlas-<w>x<h>-<key>.astc` when that file
+/// holds a complete stream, else encoded now and kept there for the next start. A cache that
+/// cannot be read or written costs nothing: the bytes still ship for this launch.
+pub fn cached_astc_atlas(home: &Path, pixels: &[u8], width: u32, height: u32) -> Option<Vec<u8>> {
+    if !is_astc_4x4_aligned(width, height, 4) {
+        return None;
+    }
+    let expected = (width as usize / 4) * (height as usize / 4) * 16;
+    let path = home.join("cache").join(format!(
+        "hud-atlas-{width}x{height}-{:016x}.astc",
+        content_key(pixels)
+    ));
+    if let Ok(bytes) = std::fs::read(&path) {
+        if bytes.len() == expected {
+            return Some(bytes);
+        }
+    }
+    let bytes = encode_astc_4x4_rgba8(pixels, width, height)?;
+    if let Some(dir) = path.parent() {
+        let _ = std::fs::create_dir_all(dir);
+    }
+    let _ = std::fs::write(&path, &bytes);
+    Some(bytes)
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -87,5 +124,26 @@ mod tests {
         // rule is what this test pins.
         assert!(is_astc_4x4_aligned(8, 8, 8));
         assert!(!is_astc_4x4_aligned(7, 8, 8));
+    }
+
+    #[test]
+    fn the_atlas_is_encoded_once_and_read_back_from_the_cache() {
+        let dir = std::env::temp_dir().join(format!(
+            "sunrise-astc-{}-{}",
+            std::process::id(),
+            std::time::SystemTime::now()
+                .duration_since(std::time::UNIX_EPOCH)
+                .unwrap()
+                .as_nanos()
+        ));
+        let pixels = vec![128u8; 8 * 8 * 4];
+        let first = cached_astc_atlas(&dir, &pixels, 8, 8).unwrap();
+        let second = cached_astc_atlas(&dir, &pixels, 8, 8).unwrap();
+        assert_eq!(first, second, "the same atlas reads the same stream back");
+        // A different atlas is a different file, not a stale read.
+        let other = cached_astc_atlas(&dir, &[0u8; 8 * 8 * 4], 8, 8).unwrap();
+        assert_ne!(first, other);
+        assert_eq!(std::fs::read_dir(dir.join("cache")).unwrap().count(), 2);
+        let _ = std::fs::remove_dir_all(&dir);
     }
 }

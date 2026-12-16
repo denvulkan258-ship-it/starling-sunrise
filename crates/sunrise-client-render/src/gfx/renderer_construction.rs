@@ -1067,7 +1067,8 @@ impl Renderer {
         let astc_encoded =
             crate::astc_atlas::should_use_astc(astc_gpu_supports, atlas_width, atlas_height, 0)
                 .then(|| {
-                    crate::astc_atlas::encode_astc_4x4_rgba8(
+                    crate::astc_atlas::cached_astc_atlas(
+                        &crate::logging::private_home(),
                         atlas_pixels,
                         atlas_width,
                         atlas_height,

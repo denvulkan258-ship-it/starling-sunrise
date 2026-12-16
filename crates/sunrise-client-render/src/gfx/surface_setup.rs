@@ -169,6 +169,10 @@ pub(super) async fn open_adapter(
         let use_extension =
             crate::shader_feature_toggles::ShaderFeatureToggles::init_with_gpu_bench(
                 extensions,
+                &format!(
+                    "{} {} {} {:?}",
+                    info.name, info.driver, info.driver_info, info.backend
+                ),
                 || blend_work(4),
                 || blend_work(1),
             );

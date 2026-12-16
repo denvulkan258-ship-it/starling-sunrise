@@ -151,6 +151,33 @@ pub fn gpu_extension_path_enabled() -> bool {
     USE_GPU_EXTENSION_PATH.load(Ordering::Relaxed)
 }
 
+/// Where the benchmark's decision for this GPU is kept, beside the pipeline cache: a start
+/// after the first reads it back instead of measuring again.
+fn bench_cache_file() -> std::path::PathBuf {
+    crate::logging::private_home()
+        .join("cache")
+        .join("gpu-extension-bench.txt")
+}
+
+/// The decision `text` (a saved file) holds for `key`, if it is that GPU's.
+fn parse_saved_bench(text: &str, key: &str) -> Option<bool> {
+    let (saved_key, value) = text.trim_end().rsplit_once('\t')?;
+    (saved_key == key).then(|| value == "1")
+}
+
+/// The decision an earlier start saved for `key`, if any.
+fn saved_bench(key: &str) -> Option<bool> {
+    parse_saved_bench(&std::fs::read_to_string(bench_cache_file()).ok()?, key)
+}
+
+fn save_bench(key: &str, use_extension: bool) {
+    let path = bench_cache_file();
+    if let Some(dir) = path.parent() {
+        let _ = std::fs::create_dir_all(dir);
+    }
+    let _ = std::fs::write(path, format!("{key}\t{}\n", u8::from(use_extension)));
+}
+
 impl ShaderFeatureToggles {
     /// Lê o estado atual dos toggles em runtime.
     pub fn current() -> Self {
@@ -170,10 +197,12 @@ impl ShaderFeatureToggles {
         }
     }
 
-    /// Executa a detecção + micro-benchmark na inicialização e ativa o caminho
-    /// por extensão apenas se for mensuravelmente mais rápido que o padrão.
+    /// Runs the detection + micro-benchmark at startup and enables the extension path only when
+    /// it is measurably faster. `adapter_key` names the GPU (name, driver, backend): a start after
+    /// the first reads the saved decision back and does not measure again.
     pub fn init_with_gpu_bench<FStd, FExt>(
         exts: GpuExtensions,
+        adapter_key: &str,
         run_standard: FStd,
         run_extension: FExt,
     ) -> bool
@@ -181,9 +210,42 @@ impl ShaderFeatureToggles {
         FStd: FnMut(),
         FExt: FnMut(),
     {
+        let adapter_key = adapter_key.replace('\t', " ");
+        if let Some(saved) = saved_bench(&adapter_key) {
+            USE_GPU_EXTENSION_PATH.store(saved, Ordering::Relaxed);
+            return saved;
+        }
         let has_ext = exts.framebuffer_fetch || exts.pixel_local_storage || exts.gpu_shader5;
         let res = benchmark_extension_vs_standard(has_ext, 16, run_standard, run_extension);
         USE_GPU_EXTENSION_PATH.store(res.use_extension, Ordering::Relaxed);
+        save_bench(&adapter_key, res.use_extension);
         res.use_extension
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn a_saved_decision_is_read_back_only_for_its_own_gpu() {
+        let text = "Mali-G52 r32p1 v1.2 Vulkan\t1\n";
+        assert_eq!(
+            parse_saved_bench(text, "Mali-G52 r32p1 v1.2 Vulkan"),
+            Some(true)
+        );
+        assert_eq!(
+            parse_saved_bench(text, "Adreno 740 v1.3 Vulkan"),
+            None,
+            "another GPU measures on its own"
+        );
+        assert_eq!(parse_saved_bench("", "x"), None);
+        assert_eq!(
+            parse_saved_bench(
+                "Mali-G52 r32p1 v1.2 Vulkan\t0\n",
+                "Mali-G52 r32p1 v1.2 Vulkan"
+            ),
+            Some(false)
+        );
     }
 }
