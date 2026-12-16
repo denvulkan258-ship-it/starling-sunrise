@@ -644,6 +644,10 @@ const NATIVE_LIBS: &str = "native-libs";
 const STORE_LIBS: &str = "store-libs";
 /// Each mod's package beside the libraries (sunrise-mod-host's `packages_beside`).
 const PACKAGES: &str = "sunrise-native-mods";
+/// In the shared Starling folder: where the CLI and the player drop compiled mods
+/// (`native-mods.json`, `build.json`, `lib<id>.so`, `sunrise-native-mods/<id>/`), before the
+/// game's "Import compiled mods" button merges them into `native-libs/`.
+const IMPORT_DIR: &str = "native-import";
 /// What the store says of a mod the per-mod route can't build (scripts/mod_lib.py).
 const WHOLE_GAME: &str = "whole-game Compile";
 
@@ -1027,6 +1031,213 @@ fn native_libs_mods() -> Option<BTreeSet<String>> {
     )
 }
 
+/// Imports compiled mods from the shared `native-import/` folder into the app's private
+/// `native-libs/`, merging by id. Every library must pass sha256 + identity + package checks,
+/// and its `.smod` must be present in the game's `sunrise-native-mods/` (turned on), or the
+/// start's `follow_native_libs` would wipe it. Writes beside `native-libs/` as
+/// `native-libs.next` and swaps atomically, like `put_native_libs`. Removes `sent.sha256`
+/// so the Mods page does not keep saying "Compile".
+fn import_compiled_mods() -> Result<String, String> {
+    use std::collections::BTreeMap;
+
+    let shared = sunrise_client::android::shared_folder()
+        .ok_or_else(|| "shared storage not allowed".to_owned())?;
+    let import = shared.join(IMPORT_DIR);
+    if !import.is_dir() {
+        return Err(format!("{}: nothing to import", import.display()));
+    }
+
+    let record: serde_json::Value = serde_json::from_str(
+        &std::fs::read_to_string(import.join(store::RECORD))
+            .map_err(|e| format!("native-mods.json: {e}"))?,
+    )
+    .map_err(|e| format!("native-mods.json: {e}"))?;
+    let libraries = record["libraries"]
+        .as_array()
+        .ok_or_else(|| "native-mods.json: no libraries".to_owned())?;
+
+    let about: serde_json::Value = serde_json::from_str(
+        &std::fs::read_to_string(import.join("build.json"))
+            .map_err(|e| format!("build.json: {e}"))?,
+    )
+    .map_err(|e| format!("build.json: {e}"))?;
+    let import_build = about["build"]
+        .as_str()
+        .ok_or_else(|| "build.json: no build".to_owned())?;
+    let own = own_build().ok_or_else(|| "this APK has no build id".to_owned())?;
+    if import_build != own {
+        return Err(format!("imported for build {import_build}, this game is {own}"));
+    }
+    let rust = option_env!("SUNRISE_RUSTC_VERSION").unwrap_or("?");
+
+    // Current native-libs, to merge by id (never drop what is not in the import).
+    let folder = native_libs();
+    let mut current_mods: BTreeMap<String, serde_json::Value> = BTreeMap::new();
+    if let Ok(text) = std::fs::read_to_string(folder.join(store::RECORD)) {
+        if let Ok(value) = serde_json::from_str::<serde_json::Value>(&text) {
+            if let Some(arr) = value["libraries"].as_array() {
+                for row in arr {
+                    if let Some(id) = row["mod"].as_str() {
+                        current_mods.insert(id.to_owned(), row.clone());
+                    }
+                }
+            }
+        }
+    }
+    let mut current_about: serde_json::Value = serde_json::from_str(
+        &std::fs::read_to_string(folder.join("build.json")).unwrap_or_default(),
+    )
+    .unwrap_or(serde_json::json!({"mods": [], "build": own}));
+    let current_mods_list: Vec<serde_json::Value> = current_about["mods"]
+        .as_array()
+        .cloned()
+        .unwrap_or_default();
+
+    let game_dir = ClientGame::game_dir();
+    let native_dir = game_dir.join(sunrise_client::mod_list::NATIVE_DIR);
+
+    let mut imported: Vec<serde_json::Value> = Vec::new();
+    for row in libraries {
+        let id = row["mod"]
+            .as_str()
+            .ok_or_else(|| "library without mod id".to_owned())?;
+        let file = row["file"]
+            .as_str()
+            .ok_or_else(|| format!("{id}: no file").to_owned())?;
+        let sha256 = row["sha256"]
+            .as_str()
+            .ok_or_else(|| format!("{id}: no sha256").to_owned())?;
+        let identity = row["identity"]
+            .as_str()
+            .ok_or_else(|| format!("{id}: no identity").to_owned())?;
+
+        // Identity: exact build and rust, no fake stamp. `<build> <id> <version> <rust>
+        // <source> <deps> <panic>`.
+        let parts: Vec<&str> = identity.split(' ').collect();
+        if parts.len() != 7 {
+            return Err(format!("{id}: bad identity {identity:?}"));
+        }
+        let (build, _id, _version, lib_rust, _source, _deps, panic) =
+            (parts[0], parts[1], parts[2], parts[3], parts[4], parts[5], parts[6]);
+        if build != own {
+            return Err(format!("{id}: build {build} ≠ {own}"));
+        }
+        if lib_rust != rust {
+            return Err(format!("{id}: rust {lib_rust} ≠ {rust}"));
+        }
+        if panic != "unwind" {
+            return Err(format!("{id}: panic {panic} (need unwind)"));
+        }
+
+        // The .so, checked by sha256.
+        let so = import.join(file);
+        let digest = file_sha256(&so).ok_or_else(|| format!("{id}: {file} missing"))?;
+        if digest != sha256 {
+            return Err(format!("{id}: sha256 mismatch"));
+        }
+
+        // The package beside the libraries.
+        let package = import.join(PACKAGES).join(id);
+        if !package.is_dir() {
+            return Err(format!("{id}: no package in sunrise-native-mods/"));
+        }
+
+        // The .smod must be present in the game folder (turned on), or follow wipes it.
+        let smod = native_dir.join(format!("{id}.smod"));
+        if !smod.is_file() {
+            return Err(format!(
+                "{id}: {id}.smod not in the game folder (turn it on in Mods)"
+            ));
+        }
+
+        imported.push(row.clone());
+    }
+
+    // Merge by id: replace or add each imported id, keep everything else.
+    for row in &imported {
+        let id = row["mod"].as_str().unwrap().to_owned();
+        current_mods.insert(id, row.clone());
+    }
+    let mut mods_out: Vec<serde_json::Value> = Vec::new();
+    for row in &current_mods_list {
+        let id = row["id"].as_str().unwrap_or("");
+        if let Some(replacement) = current_mods.get(id) {
+            mods_out.push(replacement.clone());
+        } else {
+            mods_out.push(row.clone());
+        }
+    }
+    for row in &imported {
+        let id = row["mod"].as_str().unwrap();
+        if !current_mods_list.iter().any(|m| m["id"].as_str() == Some(id)) {
+            mods_out.push(row.clone());
+        }
+    }
+
+    let next = folder.with_extension("next");
+    let _ = std::fs::remove_dir_all(&next);
+    std::fs::create_dir_all(next.join(PACKAGES)).map_err(|e| format!("{next}: {e}"))?;
+
+    for row in &imported {
+        let id = row["mod"].as_str().unwrap();
+        let file = row["file"].as_str().unwrap();
+        let to = next.join(file);
+        let from = import.join(file);
+        if std::fs::hard_link(&from, &to).is_err() {
+            std::fs::copy(&from, &to).map_err(|e| format!("{to}: {e}"))?;
+        }
+        // Copy the package too (whole, plain names only).
+        let to_package = next.join(PACKAGES).join(id);
+        std::fs::create_dir_all(&to_package).map_err(|e| format!("{to_package}: {e}"))?;
+        for entry in std::fs::read_dir(&import.join(PACKAGES).join(id))
+            .map_err(|e| format!("{}/sunrise-native-mods/{id}: {e}", import.display()))?
+        {
+            let entry = entry.map_err(|e| format!("package entry: {e}"))?;
+            let name = entry.file_name();
+            let name_str = name.to_string_lossy();
+            if name_str.contains('\\') || name_str.contains("..") {
+                return Err(format!("{id}: {name_str} outside the package"));
+            }
+            std::fs::copy(entry.path(), to_package.join(&name))
+                .map_err(|e| format!("{}: {e}", to_package.join(&name).display()))?;
+        }
+    }
+
+    std::fs::write(
+        next.join(store::RECORD),
+        serde_json::to_string(&serde_json::json!({"libraries": mods_out}))
+            .map_err(|e| e.to_string())?,
+    )
+    .map_err(|e| format!("{next}: {e}"))?;
+    let about_out = serde_json::json!({
+        "mods": mods_out
+            .iter()
+            .map(|m| serde_json::json!({"id": m["id"], "version": m["version"]}))
+            .collect::<Vec<_>>(),
+        "build": own,
+    });
+    std::fs::write(
+        next.join("build.json"),
+        serde_json::to_string(&about_out).map_err(|e| e.to_string())?,
+    )
+    .map_err(|e| format!("{next}: {e}"))?;
+    // A replaced library under the same id makes it out of date anyway; drop the old digest.
+    let _ = std::fs::remove_file(next.join(SENT));
+
+    let old = folder.with_extension("old");
+    let _ = std::fs::remove_dir_all(&old);
+    if folder.exists() {
+        std::fs::rename(&folder, &old).map_err(|e| format!("{folder}: {e}"))?;
+    }
+    std::fs::rename(&next, &folder).map_err(|e| format!("{next}: {e}"))?;
+    let _ = std::fs::remove_dir_all(&old);
+
+    let count = imported.len();
+    Ok(format!(
+        "{count} mod(s) imported — restart the game to play with them"
+    ))
+}
+
 /// Whether the Mods page lists a native mod.
 fn native_rows(mods: &sunrise_client::mod_list::ModList) -> bool {
     mods.installed
@@ -1128,6 +1339,12 @@ fn native_game_for(
         game.buttons.push((
             tr("starling.mods.native.compile", &[]),
             NativeGameAct::Compile,
+        ));
+        // Import compiled mods the player already prepared in the shared `native-import/`,
+        // merging by id into the app's private `native-libs/`, then restart.
+        game.buttons.push((
+            tr("starling.mods.native.import_compiled", &[]),
+            NativeGameAct::ImportCompiled,
         ));
     }
     if next_loads != now {
@@ -2133,6 +2350,14 @@ impl crate::game::ClientGame<'_> {
             NativeGameAct::BuildServer => {
                 crate::android::ask_build_server(custom_server().as_deref().unwrap_or(""));
             }
+            NativeGameAct::ImportCompiled => match import_compiled_mods() {
+                Ok(msg) => {
+                    log::info!("Sunrise: {msg}");
+                }
+                Err(e) => {
+                    log::warn!("Sunrise: import compiled mods failed: {e}");
+                }
+            },
         }
         self.refresh_native_game();
     }

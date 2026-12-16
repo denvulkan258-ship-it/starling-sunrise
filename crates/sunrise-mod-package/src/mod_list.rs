@@ -56,6 +56,9 @@ pub enum NativeGameAct {
     PlayWithout,
     /// Another build server.
     BuildServer,
+    /// Import compiled mods from the shared `native-import/` folder into the app's private
+    /// `native-libs/`, merging by id, then ask to restart.
+    ImportCompiled,
 }
 
 /// What the Mods screen shows of a mod besides its row: the manifest's descriptive fields and

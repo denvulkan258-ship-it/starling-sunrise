@@ -26,6 +26,11 @@ pub fn set_shared_folder(folder: PathBuf) {
     let _ = SHARED_FOLDER.set(folder);
 }
 
+/// Shared storage's Starling folder, when the player allowed the app to use it (else `None`).
+pub fn shared_folder() -> Option<PathBuf> {
+    SHARED_FOLDER.get().cloned()
+}
+
 /// The native mods this start opened from their own libraries (Compile v2's folder, android_lib.rs),
 /// by id: the Mods page's top says them.
 static NATIVE_LIBS_OPENED: OnceLock<Vec<&'static str>> = OnceLock::new();

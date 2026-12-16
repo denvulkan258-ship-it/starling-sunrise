@@ -257,6 +257,7 @@
   "starling.mods.native.next_start_tip": "Ready: it plays from the next start. Restart the game to use it.",
   "starling.mods.details": "Mod details...",
   "starling.mods.native.compile": "Compile",
+  "starling.mods.native.import_compiled": "Import compiled mods",
   "starling.mods.native.differs": "The native mods turned on are not the ones in that build: compile again to apply.",
   "starling.mods.native.next_apk": "Next start: without native mods.",
   "starling.mods.native.play_without": "Play without native mods",

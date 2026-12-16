@@ -159,6 +159,7 @@
   "starling.mods.native.compiling": "Compilando seus mods nativos...",
   "starling.mods.native.show_compile": "Ver a compilação",
   "starling.mods.native.compile": "Compilar",
+  "starling.mods.native.import_compiled": "Importar mods compilados",
   "starling.mods.native.not_compiled": "Não compilado",
   "starling.mods.details": "Detalhes dos mods...",
   "starling.mods.native.use_github": "Usar GitHub (mais lento)",
