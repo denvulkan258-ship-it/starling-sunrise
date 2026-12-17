@@ -68,6 +68,12 @@ pub struct ModGpuResources {
     pub(super) warned_frame_graph: Arc<Mutex<HashSet<FrameGraphWarning>>>,
     render_capabilities: RenderCapabilities,
     max_buffer_size: u64,
+    /// Shared with the renderer's lost-device flag so capability reads see live loss.
+    device_lost: Arc<std::sync::atomic::AtomicBool>,
+    /// Frame-to-frame native section draw controls/snapshot shared across renderer swaps.
+    section_draws: Arc<Mutex<SectionDrawShared>>,
+    /// Whether a mod asked for the native section draw list snapshot.
+    section_draws_wanted: Arc<std::sync::atomic::AtomicBool>,
     /// Retained GPU vertex/index buffers backing [`mod_api::MeshRef`].
     pub(crate) meshes: Arc<Mutex<ModMeshes>>,
     /// Retained GPU uniform buffers backing [`mod_api::UniformBufferRef`] and cached mod textures.
@@ -86,6 +92,17 @@ pub struct ModGpuResources {
     world_depth: Arc<Mutex<(u64, wgpu::TextureView)>>,
 }
 
+/// Shared native section draw state published by the renderer and read by host calls.
+#[derive(Default)]
+pub(crate) struct SectionDrawShared {
+    /// Controls queued while the renderer was out for a frame hook.
+    pub(crate) pending: Option<mod_api::SectionDrawControls>,
+    /// Last published effective state.
+    pub(crate) state: mod_api::SectionDrawState,
+    /// Last captured visible native section draw list.
+    pub(crate) draws: Vec<mod_api::NativeSectionDraw>,
+}
+
 impl ModGpuResources {
     pub(crate) fn new(
         adapter: wgpu::Adapter,
@@ -94,6 +111,7 @@ impl ModGpuResources {
         dynamic_textures: crate::hud::dynamic_textures::Store,
         frame_views: ModFrameState,
         world_depth: wgpu::TextureView,
+        device_lost: Arc<std::sync::atomic::AtomicBool>,
         previous: Option<&Self>,
     ) -> Self {
         let uniforms: Arc<Mutex<ModUniformBuffers>> = Arc::default();
@@ -101,9 +119,21 @@ impl ModGpuResources {
             .lock()
             .unwrap_or_else(|e| e.into_inner())
             .alloc_view_id();
+        let (section_draws, section_draws_wanted) = previous.map_or_else(
+            || {
+                (
+                    Arc::new(Mutex::new(SectionDrawShared::default())),
+                    Arc::new(std::sync::atomic::AtomicBool::new(false)),
+                )
+            },
+            |old| (old.section_draws.clone(), old.section_draws_wanted.clone()),
+        );
         Self {
-            render_capabilities: probe_render_capabilities(&adapter, &device),
+            render_capabilities: probe_render_capabilities(&adapter, &device, device_lost.clone()),
             max_buffer_size: device.limits().max_buffer_size,
+            device_lost,
+            section_draws,
+            section_draws_wanted,
             adapter,
             device,
             queue,
@@ -117,6 +147,102 @@ impl ModGpuResources {
             frame_views: Arc::new(Mutex::new(frame_views)),
             world_depth: Arc::new(Mutex::new((world_depth_id, world_depth))),
         }
+    }
+
+    /// Whether the active renderer device was lost.
+    pub(crate) fn device_lost(&self) -> bool {
+        self.device_lost.load(std::sync::atomic::Ordering::Relaxed)
+    }
+
+    /// Marks native section draw snapshots as wanted by a mod.
+    pub fn request_native_section_draws(&self) {
+        self.section_draws_wanted
+            .store(true, std::sync::atomic::Ordering::Relaxed);
+    }
+
+    /// Whether the renderer should capture the visible native section draw list.
+    pub(crate) fn native_section_draws_wanted(&self) -> bool {
+        self.section_draws_wanted
+            .load(std::sync::atomic::Ordering::Relaxed)
+    }
+
+    /// Publishes the effective section draw state, keeping the last draw list.
+    pub(crate) fn publish_section_draw_state(&self, state: mod_api::SectionDrawState) {
+        self.section_draws
+            .lock()
+            .unwrap_or_else(|e| e.into_inner())
+            .state = state;
+    }
+
+    /// Publishes the effective state and rebuilds the captured draw list in place.
+    pub(crate) fn publish_section_draw_frame(
+        &self,
+        state: mod_api::SectionDrawState,
+        build: impl FnOnce(&mut Vec<mod_api::NativeSectionDraw>),
+    ) {
+        let mut shared = self.section_draws.lock().unwrap_or_else(|e| e.into_inner());
+        shared.state = state;
+        shared.draws.clear();
+        build(&mut shared.draws);
+    }
+
+    /// Rebuilds the captured native section draw list in place, keeping the state.
+    pub(crate) fn publish_section_draws(
+        &self,
+        build: impl FnOnce(&mut Vec<mod_api::NativeSectionDraw>),
+    ) {
+        let mut shared = self.section_draws.lock().unwrap_or_else(|e| e.into_inner());
+        shared.draws.clear();
+        build(&mut shared.draws);
+    }
+
+    /// Last published effective section draw state.
+    pub fn cached_section_draw_state(&self) -> mod_api::SectionDrawState {
+        self.section_draws
+            .lock()
+            .unwrap_or_else(|e| e.into_inner())
+            .state
+    }
+
+    /// Last captured visible native section draw list.
+    pub fn cached_native_section_draws(&self) -> Vec<mod_api::NativeSectionDraw> {
+        self.section_draws
+            .lock()
+            .unwrap_or_else(|e| e.into_inner())
+            .draws
+            .clone()
+    }
+
+    /// Queues a control patch for the next frame (renderer out for a hook).
+    pub fn queue_section_draw_controls(&self, change: &mod_api::SectionDrawControls) {
+        let mut shared = self.section_draws.lock().unwrap_or_else(|e| e.into_inner());
+        match &mut shared.pending {
+            Some(pending) => pending.merge(change),
+            None => shared.pending = Some(*change),
+        }
+    }
+
+    /// Validates a control patch against the last published state, for a queued patch.
+    pub fn validate_section_draw_controls(
+        &self,
+        change: &mod_api::SectionDrawControls,
+    ) -> Result<(), mod_api::SectionDrawError> {
+        let state = self.cached_section_draw_state();
+        match unsupported_section_draw_feature(&state, change) {
+            Some(feature) => Err(mod_api::SectionDrawError::Unsupported(feature)),
+            None => Ok(()),
+        }
+    }
+
+    /// Takes the queued control patch, if any.
+    pub(crate) fn take_pending_section_draw_controls(
+        &self,
+    ) -> Option<mod_api::SectionDrawControls> {
+        self.section_draws
+            .lock()
+            .unwrap_or_else(|e| e.into_inner())
+            .pending
+            .take()
     }
 
     /// Before publishing a replacement renderer, continue the old handle ID sequences in
@@ -200,7 +326,9 @@ impl ModGpuResources {
 
     /// The optional device features mods can ask about, read once when the renderer was made.
     pub fn render_capabilities(&self) -> RenderCapabilities {
-        self.render_capabilities.clone()
+        let mut caps = self.render_capabilities.clone();
+        caps.device_lost = self.device_lost();
+        caps
     }
 
     /// `RenderCapabilities::float32_filterable`, without copying the rest.
@@ -226,6 +354,31 @@ impl ModGpuResources {
                 .max_storage_buffer_binding_size
                 .min(limits.max_buffer_size),
         )
+    }
+}
+
+/// The first feature requested enabled by `change` that `state` reports unavailable.
+pub(crate) fn unsupported_section_draw_feature(
+    state: &mod_api::SectionDrawState,
+    change: &mod_api::SectionDrawControls,
+) -> Option<mod_api::SectionDrawFeature> {
+    use mod_api::SectionDrawFeature as F;
+    if change.flat_draws == Some(true) && !state.flat_available {
+        Some(F::FlatDraws)
+    } else if change.indirect_multi_draw == Some(true) && !state.indirect_available {
+        Some(F::IndirectMultiDraw)
+    } else if change.gpu_culling == Some(true) && !state.gpu_culling_available {
+        Some(F::GpuCulling)
+    } else if change.occlusion_culling == Some(true) && !state.occlusion_available {
+        Some(F::OcclusionCulling)
+    } else if change.late_sky == Some(true) && !state.late_sky_available {
+        Some(F::LateSky)
+    } else if change.static_cutout == Some(true) && !state.static_cutout_available {
+        Some(F::StaticCutout)
+    } else if change.settled_terrain == Some(true) && !state.settled_terrain_available {
+        Some(F::SettledTerrain)
+    } else {
+        None
     }
 }
 

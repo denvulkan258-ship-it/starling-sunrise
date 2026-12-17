@@ -2527,6 +2527,7 @@ impl Renderer {
                 pack_iris: false,
             },
             depth.clone(),
+            device_lost.clone(),
             previous.map(|renderer| renderer.mod_gpu()),
         );
         Ok(Self {

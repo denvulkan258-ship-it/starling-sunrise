@@ -15,6 +15,11 @@ pub use client::render_pipeline::{
     MeshIndexInit, MeshRef, OutlineProperty, PackBinding, PackDepthTarget, PackGlslInput,
 };
 pub use client::render_pipeline::{
+    NativeSectionDraw, RenderBackend, RenderCapabilities, RenderLimits, SectionDrawControls,
+    SectionDrawError, SectionDrawFeature, SectionDrawState, StorageImageAccess,
+    StorageImageBinding,
+};
+pub use client::render_pipeline::{
     OffscreenPass, RenderTargetBackendRef, RenderTargetContext, RenderTargetDepth,
     RenderTargetDescriptor, RenderTargetError, RenderTargetFormat, RenderTargetMipView,
     RenderTargetRef,
@@ -28,9 +33,6 @@ pub use client::render_pipeline::{
     PipelineTexture, PipelineTextureError, PolygonMode, PrimitiveTopology, RenderPipeline,
     RenderPipelineError, RenderPipelineRef, RenderSetup, RenderTypeError, RenderTypeRef,
     RenderTypeTexture,
-};
-pub use client::render_pipeline::{
-    RenderCapabilities, RenderLimits, StorageImageAccess, StorageImageBinding,
 };
 pub use client::render_pipeline::{
     RenderTypeTextureSource, SamplerAddress, SamplerFilter, TexelBufferFormat, TextureSource,

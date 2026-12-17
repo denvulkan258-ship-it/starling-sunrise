@@ -641,10 +641,24 @@ impl ModRenderTargets {
     }
 }
 
+/// Maps wgpu's backend to the API's backend identifier.
+pub(super) fn render_backend(backend: wgpu::Backend) -> mod_api::RenderBackend {
+    match backend {
+        wgpu::Backend::Noop => mod_api::RenderBackend::None,
+        wgpu::Backend::Gl => mod_api::RenderBackend::Gl,
+        wgpu::Backend::Vulkan => mod_api::RenderBackend::Vulkan,
+        wgpu::Backend::Metal => mod_api::RenderBackend::Metal,
+        wgpu::Backend::Dx12 => mod_api::RenderBackend::Dx12,
+        wgpu::Backend::BrowserWebGpu => mod_api::RenderBackend::BrowserWebGpu,
+        _ => mod_api::RenderBackend::Other,
+    }
+}
+
 /// The optional device features mods can ask about: one read of the adapter.
 pub(super) fn probe_render_capabilities(
     adapter: &wgpu::Adapter,
     device: &wgpu::Device,
+    device_lost: std::sync::Arc<std::sync::atomic::AtomicBool>,
 ) -> RenderCapabilities {
     let read_write_storage = [
         RenderTargetFormat::Rgba8Unorm,
@@ -659,16 +673,22 @@ pub(super) fn probe_render_capabilities(
             .contains(wgpu::TextureFormatFeatureFlags::STORAGE_READ_WRITE)
     })
     .collect();
+    let features = device.features();
+    let info = adapter.get_info();
     mod_api::__private::built::render_capabilities(
-        device
-            .features()
-            .contains(wgpu::Features::FLOAT32_FILTERABLE),
+        render_backend(info.backend),
+        features.contains(wgpu::Features::FLOAT32_FILTERABLE),
         read_write_storage,
-        device.features().contains(wgpu::Features::SUBGROUP),
-        device
-            .features()
-            .contains(wgpu::Features::INDIRECT_FIRST_INSTANCE),
-        multi_draw_indirect_count(&adapter.get_info(), device.features()),
+        features.contains(wgpu::Features::SUBGROUP),
+        features.contains(wgpu::Features::INDIRECT_FIRST_INSTANCE),
+        features.contains(wgpu::Features::MULTI_DRAW_INDIRECT),
+        multi_draw_indirect_count(&info, features),
+        features.contains(wgpu::Features::VERTEX_WRITABLE_STORAGE),
+        features.contains(wgpu::Features::TIMESTAMP_QUERY),
+        features.contains(wgpu::Features::TIMESTAMP_QUERY_INSIDE_PASSES),
+        features.contains(wgpu::Features::PIPELINE_STATISTICS_QUERY),
+        features.contains(wgpu::Features::OCCLUSION_QUERY),
+        device_lost.load(std::sync::atomic::Ordering::Relaxed),
         render_limits(&device.limits()),
     )
 }
@@ -686,6 +706,24 @@ pub(super) fn render_limits(limits: &wgpu::Limits) -> mod_api::RenderLimits {
             .min(limits.max_buffer_size),
         limits.max_compute_workgroups_per_dimension,
         limits.max_texture_dimension_2d,
+        limits.max_texture_dimension_1d,
+        limits.max_texture_dimension_3d,
+        limits.max_texture_array_layers,
+        limits.max_bind_groups,
+        limits.max_vertex_buffers,
+        limits.max_vertex_attributes,
+        limits.max_color_attachments,
+        [
+            limits.max_compute_workgroup_size_x,
+            limits.max_compute_workgroup_size_y,
+            limits.max_compute_workgroup_size_z,
+        ],
+        limits.max_compute_invocations_per_workgroup,
+        limits.max_sampled_textures_per_shader_stage,
+        limits.max_samplers_per_shader_stage,
+        limits.max_storage_buffers_per_shader_stage,
+        limits.max_storage_textures_per_shader_stage,
+        limits.max_uniform_buffers_per_shader_stage,
     )
 }
 

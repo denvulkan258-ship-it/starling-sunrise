@@ -625,8 +625,16 @@ impl ClientGame<'_> {
         self.mod_gpu().map_or_else(
             || {
                 mod_api::__private::built::render_capabilities(
+                    mod_api::RenderBackend::None,
                     false,
                     Vec::new(),
+                    false,
+                    false,
+                    false,
+                    false,
+                    false,
+                    false,
+                    false,
                     false,
                     false,
                     false,
@@ -635,6 +643,42 @@ impl ClientGame<'_> {
             },
             |gpu| gpu.render_capabilities(),
         )
+    }
+    /// Effective state of the native section drawing controls and what the active device
+    /// offers; default (unavailable) without a renderer.
+    pub(in crate::game) fn section_draw_state(&self) -> mod_api::SectionDrawState {
+        if let Some(renderer) = &self.client.renderer.0 {
+            return renderer.section_draw_state();
+        }
+        self.mod_gpu()
+            .map_or_else(mod_api::SectionDrawState::default, |gpu| {
+                gpu.cached_section_draw_state()
+            })
+    }
+    /// Applies a sparse patch to the native section drawing controls, or queues it while the
+    /// renderer is out for a frame hook (validated against the last published state).
+    pub(in crate::game) fn set_section_draw_controls(
+        &mut self,
+        change: &mod_api::SectionDrawControls,
+    ) -> Result<(), mod_api::SectionDrawError> {
+        let Some(gpu) = self.mod_gpu().cloned() else {
+            return Err(mod_api::SectionDrawError::Unavailable);
+        };
+        if let Some(renderer) = self.client.renderer.0.as_mut() {
+            return renderer.apply_section_draw_controls(change);
+        }
+        gpu.validate_section_draw_controls(change)?;
+        gpu.queue_section_draw_controls(change);
+        Ok(())
+    }
+    /// Lists the native chunk-section meshes/draws visible in the last rendered world frame,
+    /// requesting capture from the next frame on.
+    pub(in crate::game) fn native_section_draws(&self) -> Vec<mod_api::NativeSectionDraw> {
+        let Some(gpu) = self.mod_gpu() else {
+            return Vec::new();
+        };
+        gpu.request_native_section_draws();
+        gpu.cached_native_section_draws()
     }
     /// Free mod-owned offscreen `target` and retire the handle.
     pub(in crate::game) fn render_target_release(

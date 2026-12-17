@@ -429,30 +429,62 @@ pub mod built {
         crate::MeshRef::from_parts(generation, slot).expect("published mesh generation")
     }
     /// The renderer's [`crate::RenderCapabilities`].
+    #[allow(clippy::too_many_arguments)]
     pub fn render_capabilities(
+        backend: crate::RenderBackend,
         float32_filterable: bool,
         read_write_storage: Vec<crate::RenderTargetFormat>,
         subgroup: bool,
         indirect_first_instance: bool,
+        multi_draw_indirect: bool,
         multi_draw_indirect_count: bool,
+        vertex_storage_buffers: bool,
+        timestamp_queries: bool,
+        timestamp_queries_inside_passes: bool,
+        pipeline_statistics_queries: bool,
+        occlusion_queries: bool,
+        device_lost: bool,
         limits: crate::RenderLimits,
     ) -> crate::RenderCapabilities {
         crate::RenderCapabilities {
+            backend,
             float32_filterable,
             read_write_storage,
             subgroup,
             indirect_first_instance,
+            multi_draw_indirect,
             multi_draw_indirect_count,
+            vertex_storage_buffers,
+            timestamp_queries,
+            timestamp_queries_inside_passes,
+            pipeline_statistics_queries,
+            occlusion_queries,
+            device_lost,
             limits,
         }
     }
     /// The renderer's [`crate::RenderLimits`].
+    #[allow(clippy::too_many_arguments)]
     pub fn render_limits(
         max_buffer_size: u64,
         max_storage_buffer_binding_size: u64,
         max_uniform_buffer_binding_size: u64,
         max_compute_workgroups_per_dimension: u32,
         max_texture_dimension_2d: u32,
+        max_texture_dimension_1d: u32,
+        max_texture_dimension_3d: u32,
+        max_texture_array_layers: u32,
+        max_bind_groups: u32,
+        max_vertex_buffers: u32,
+        max_vertex_attributes: u32,
+        max_color_attachments: u32,
+        max_compute_workgroup_size: [u32; 3],
+        max_compute_invocations_per_workgroup: u32,
+        max_sampled_textures_per_shader_stage: u32,
+        max_samplers_per_shader_stage: u32,
+        max_storage_buffers_per_shader_stage: u32,
+        max_storage_textures_per_shader_stage: u32,
+        max_uniform_buffers_per_shader_stage: u32,
     ) -> crate::RenderLimits {
         crate::RenderLimits {
             max_buffer_size,
@@ -460,6 +492,20 @@ pub mod built {
             max_uniform_buffer_binding_size,
             max_compute_workgroups_per_dimension,
             max_texture_dimension_2d,
+            max_texture_dimension_1d,
+            max_texture_dimension_3d,
+            max_texture_array_layers,
+            max_bind_groups,
+            max_vertex_buffers,
+            max_vertex_attributes,
+            max_color_attachments,
+            max_compute_workgroup_size,
+            max_compute_invocations_per_workgroup,
+            max_sampled_textures_per_shader_stage,
+            max_samplers_per_shader_stage,
+            max_storage_buffers_per_shader_stage,
+            max_storage_textures_per_shader_stage,
+            max_uniform_buffers_per_shader_stage,
         }
     }
     /// Wrap a slot in the retained GPU storage buffer store.

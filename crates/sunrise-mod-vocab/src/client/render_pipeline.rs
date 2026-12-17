@@ -2793,6 +2793,27 @@ pub enum RenderTargetDepth {
     Depth24PlusStencil8,
 }
 
+/// Graphics backend the client renderer runs on.
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Hash)]
+// no wire: local client renderer backend identifier.
+pub enum RenderBackend {
+    /// No GPU renderer is available.
+    #[default]
+    None,
+    /// OpenGL ES or OpenGL.
+    Gl,
+    /// Vulkan.
+    Vulkan,
+    /// Metal.
+    Metal,
+    /// Direct3D 12.
+    Dx12,
+    /// Browser WebGPU.
+    BrowserWebGpu,
+    /// Any other backend.
+    Other,
+}
+
 /// The optional device features mod render code can ask about
 /// ([`crate::prelude::ClientRenderClientHost::render_capabilities`]): one read, answered from
 /// the adapter the game runs on.
@@ -2800,6 +2821,8 @@ pub enum RenderTargetDepth {
 #[non_exhaustive]
 // no wire: local client render capabilities.
 pub struct RenderCapabilities {
+    /// Which graphics backend the active renderer runs on.
+    pub backend: RenderBackend,
     /// Whether `R32Float` textures can be sampled with a linear filter. Without it an
     /// `R32Float` render target is read with nearest filtering whatever its sampler says.
     pub float32_filterable: bool,
@@ -2818,12 +2841,29 @@ pub struct RenderCapabilities {
     /// Whether an indirect draw's `first_instance` may be non-zero on this adapter
     /// (`INDIRECT_FIRST_INSTANCE`).
     pub indirect_first_instance: bool,
+    /// Whether indirect multi-draw commands may be submitted on this adapter
+    /// (`MULTI_DRAW_INDIRECT`).
+    pub multi_draw_indirect: bool,
     /// Whether an [`IndirectDraw`](crate::IndirectDraw) may read its command count from a GPU
     /// buffer ([`IndirectDraw::with_count_buffer`](crate::IndirectDraw::with_count_buffer);
     /// `multi_draw_indirect_count`, Vulkan's `vkCmdDrawIndexedIndirectCount`). False where the
     /// adapter lacks `MULTI_DRAW_INDIRECT_COUNT`, and on DirectX 12, whose count draws leave an
     /// indexed command's `base_vertex` out of the vertex fetch.
     pub multi_draw_indirect_count: bool,
+    /// Whether storage buffers may be read and written from vertex shaders
+    /// (`VERTEX_WRITABLE_STORAGE`), as flat GPU-driven terrain reads require.
+    pub vertex_storage_buffers: bool,
+    /// Whether timestamp queries are supported (`TIMESTAMP_QUERY`).
+    pub timestamp_queries: bool,
+    /// Whether timestamp queries may be written inside render and compute passes
+    /// (`TIMESTAMP_QUERY_INSIDE_PASSES`).
+    pub timestamp_queries_inside_passes: bool,
+    /// Whether pipeline statistics queries are supported (`PIPELINE_STATISTICS_QUERY`).
+    pub pipeline_statistics_queries: bool,
+    /// Whether occlusion queries are supported (`OCCLUSION_QUERY`).
+    pub occlusion_queries: bool,
+    /// Whether the active renderer device was lost and must be recreated.
+    pub device_lost: bool,
     /// The device's own size limits, the numbers the buffer, binding, dispatch and render target
     /// refusals are checked against.
     pub limits: RenderLimits,
@@ -2854,6 +2894,354 @@ pub struct RenderLimits {
     /// The longest side of a 2D texture in pixels (`max_texture_dimension_2d`): render targets
     /// and dynamic textures.
     pub max_texture_dimension_2d: u32,
+    /// The longest side of a 1D texture in pixels (`max_texture_dimension_1d`).
+    pub max_texture_dimension_1d: u32,
+    /// The longest side of a 3D texture in pixels (`max_texture_dimension_3d`).
+    pub max_texture_dimension_3d: u32,
+    /// The most layers a texture array may have (`max_texture_array_layers`).
+    pub max_texture_array_layers: u32,
+    /// The most bind groups one pipeline layout may use (`max_bind_groups`).
+    pub max_bind_groups: u32,
+    /// The most vertex buffers one render pipeline may bind (`max_vertex_buffers`).
+    pub max_vertex_buffers: u32,
+    /// The most vertex attributes one render pipeline may declare (`max_vertex_attributes`).
+    pub max_vertex_attributes: u32,
+    /// The most colour attachments one render pass may use (`max_color_attachments`).
+    pub max_color_attachments: u32,
+    /// The largest compute workgroup along X, Y and Z in invocations
+    /// (`max_compute_workgroup_size_x`, `max_compute_workgroup_size_y`,
+    /// `max_compute_workgroup_size_z`).
+    pub max_compute_workgroup_size: [u32; 3],
+    /// The most invocations one compute workgroup may hold
+    /// (`max_compute_invocations_per_workgroup`).
+    pub max_compute_invocations_per_workgroup: u32,
+    /// The most sampled textures one shader stage may bind
+    /// (`max_sampled_textures_per_shader_stage`).
+    pub max_sampled_textures_per_shader_stage: u32,
+    /// The most samplers one shader stage may bind (`max_samplers_per_shader_stage`).
+    pub max_samplers_per_shader_stage: u32,
+    /// The most storage buffers one shader stage may bind
+    /// (`max_storage_buffers_per_shader_stage`).
+    pub max_storage_buffers_per_shader_stage: u32,
+    /// The most storage textures one shader stage may bind
+    /// (`max_storage_textures_per_shader_stage`).
+    pub max_storage_textures_per_shader_stage: u32,
+    /// The most uniform buffers one shader stage may bind
+    /// (`max_uniform_buffers_per_shader_stage`).
+    pub max_uniform_buffers_per_shader_stage: u32,
+}
+
+/// One native chunk-section mesh/draw listed for the last rendered world frame
+/// ([`crate::prelude::ClientRenderClientHost::native_section_draws`]).
+#[derive(Clone, Copy, Debug, Default, PartialEq)]
+#[non_exhaustive]
+// no wire: local client renderer section draw description.
+pub struct NativeSectionDraw {
+    /// Vanilla section coordinates (`origin >> 4`), absolute section Y included.
+    pub section: [i32; 3],
+    /// World-space block coordinates of the minimum corner.
+    pub origin: [i32; 3],
+    /// World-space `[min, max]` box of the section in blocks.
+    pub bounds: [[f64; 3]; 2],
+    /// Solid quads the section's resident mesh holds.
+    pub solid_quads: u32,
+    /// Translucent quads the section's resident mesh holds.
+    pub translucent_quads: u32,
+    /// Whether the solid quads use the compact (`packed`) GPU layout.
+    pub packed: bool,
+    /// Whether GPU culling keeps a record for this section's solid quads.
+    pub gpu_recorded: bool,
+    /// Whether GPU culling leaves the solid quads to the CPU while the section fades.
+    pub gpu_fading: bool,
+    /// Whether the section came in over far terrain and is still fading in.
+    pub fading_in: bool,
+    /// Whether the section holds no rendered quads.
+    pub empty: bool,
+}
+
+impl NativeSectionDraw {
+    /// Describe a visible native section mesh.
+    #[allow(clippy::too_many_arguments)]
+    pub const fn new(
+        section: [i32; 3],
+        origin: [i32; 3],
+        bounds: [[f64; 3]; 2],
+        solid_quads: u32,
+        translucent_quads: u32,
+        packed: bool,
+        gpu_recorded: bool,
+        gpu_fading: bool,
+        fading_in: bool,
+    ) -> Self {
+        Self {
+            section,
+            origin,
+            bounds,
+            solid_quads,
+            translucent_quads,
+            packed,
+            gpu_recorded,
+            gpu_fading,
+            fading_in,
+            empty: solid_quads == 0 && translucent_quads == 0,
+        }
+    }
+
+    /// Index count of the solid quads (six 32-bit indices per quad).
+    pub const fn solid_indices(&self) -> u32 {
+        self.solid_quads.saturating_mul(6)
+    }
+
+    /// Index count of the translucent quads (six 32-bit indices per quad).
+    pub const fn translucent_indices(&self) -> u32 {
+        self.translucent_quads.saturating_mul(6)
+    }
+
+    /// Total quads held by the section.
+    pub const fn total_quads(&self) -> u32 {
+        self.solid_quads.saturating_add(self.translucent_quads)
+    }
+}
+
+/// A native section drawing feature controlled by [`SectionDrawControls`].
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]
+// no wire: local client renderer section draw feature.
+pub enum SectionDrawFeature {
+    /// Flat per-frame terrain draws instead of per-section draws.
+    FlatDraws,
+    /// Indirect multi-draws instead of one draw call per section.
+    IndirectMultiDraw,
+    /// GPU-driven culling of near solid sections.
+    GpuCulling,
+    /// CPU occlusion culling of solid sections.
+    OcclusionCulling,
+    /// Dropping solid quads facing away from the view.
+    SectionSides,
+    /// Drawing the sky after solid terrain.
+    LateSky,
+    /// Drawing cutouts without their fade.
+    StaticCutout,
+    /// Drawing whole sections through the cheaper terrain shaders.
+    SettledTerrain,
+}
+
+impl std::fmt::Display for SectionDrawFeature {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str(match self {
+            Self::FlatDraws => "flat terrain draws",
+            Self::IndirectMultiDraw => "indirect multi-draw terrain",
+            Self::GpuCulling => "GPU terrain culling",
+            Self::OcclusionCulling => "terrain occlusion culling",
+            Self::SectionSides => "section side culling",
+            Self::LateSky => "late sky",
+            Self::StaticCutout => "static cutout terrain",
+            Self::SettledTerrain => "settled terrain",
+        })
+    }
+}
+
+/// Sparse control patch for the renderer's native section drawing, passed to
+/// [`crate::prelude::ClientRenderClientHost::set_section_draw_controls`]. `None` leaves the
+/// current setting unchanged; unsupported requested features are refused cleanly and the
+/// renderer keeps its CPU fallback.
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
+#[non_exhaustive]
+// no wire: local client renderer section draw controls.
+pub struct SectionDrawControls {
+    /// Flat per-frame terrain draws (`flat_draws`).
+    pub flat_draws: Option<bool>,
+    /// Indirect multi-draws instead of per-section draws (`indirect_multi_draw`).
+    pub indirect_multi_draw: Option<bool>,
+    /// GPU-driven culling of near solid sections (`gpu_culling`).
+    pub gpu_culling: Option<bool>,
+    /// CPU occlusion culling of solid sections (`occlusion_culling`).
+    pub occlusion_culling: Option<bool>,
+    /// Dropping solid quads facing away from the view (`section_sides`).
+    pub section_sides: Option<bool>,
+    /// Drawing the sky after solid terrain (`late_sky`).
+    pub late_sky: Option<bool>,
+    /// Drawing cutouts without their fade (`static_cutout`).
+    pub static_cutout: Option<bool>,
+    /// Drawing whole sections through the cheaper terrain shaders (`settled_terrain`).
+    pub settled_terrain: Option<bool>,
+}
+
+impl SectionDrawControls {
+    /// A patch that changes nothing.
+    pub const fn new() -> Self {
+        Self {
+            flat_draws: None,
+            indirect_multi_draw: None,
+            gpu_culling: None,
+            occlusion_culling: None,
+            section_sides: None,
+            late_sky: None,
+            static_cutout: None,
+            settled_terrain: None,
+        }
+    }
+
+    /// Override flat terrain draws.
+    pub fn flat_draws(mut self, on: bool) -> Self {
+        self.flat_draws = Some(on);
+        self
+    }
+
+    /// Override indirect multi-draw terrain.
+    pub fn indirect_multi_draw(mut self, on: bool) -> Self {
+        self.indirect_multi_draw = Some(on);
+        self
+    }
+
+    /// Override GPU terrain culling.
+    pub fn gpu_culling(mut self, on: bool) -> Self {
+        self.gpu_culling = Some(on);
+        self
+    }
+
+    /// Override CPU occlusion culling of solid sections.
+    pub fn occlusion_culling(mut self, on: bool) -> Self {
+        self.occlusion_culling = Some(on);
+        self
+    }
+
+    /// Override section side culling.
+    pub fn section_sides(mut self, on: bool) -> Self {
+        self.section_sides = Some(on);
+        self
+    }
+
+    /// Override the late sky.
+    pub fn late_sky(mut self, on: bool) -> Self {
+        self.late_sky = Some(on);
+        self
+    }
+
+    /// Override static cutout terrain.
+    pub fn static_cutout(mut self, on: bool) -> Self {
+        self.static_cutout = Some(on);
+        self
+    }
+
+    /// Override settled terrain.
+    pub fn settled_terrain(mut self, on: bool) -> Self {
+        self.settled_terrain = Some(on);
+        self
+    }
+
+    /// Whether this patch changes nothing.
+    pub const fn is_empty(&self) -> bool {
+        self.flat_draws.is_none()
+            && self.indirect_multi_draw.is_none()
+            && self.gpu_culling.is_none()
+            && self.occlusion_culling.is_none()
+            && self.section_sides.is_none()
+            && self.late_sky.is_none()
+            && self.static_cutout.is_none()
+            && self.settled_terrain.is_none()
+    }
+
+    /// Merge `newer` into `self`, newer `Some` values winning.
+    pub fn merge(&mut self, newer: &Self) {
+        if newer.flat_draws.is_some() {
+            self.flat_draws = newer.flat_draws;
+        }
+        if newer.indirect_multi_draw.is_some() {
+            self.indirect_multi_draw = newer.indirect_multi_draw;
+        }
+        if newer.gpu_culling.is_some() {
+            self.gpu_culling = newer.gpu_culling;
+        }
+        if newer.occlusion_culling.is_some() {
+            self.occlusion_culling = newer.occlusion_culling;
+        }
+        if newer.section_sides.is_some() {
+            self.section_sides = newer.section_sides;
+        }
+        if newer.late_sky.is_some() {
+            self.late_sky = newer.late_sky;
+        }
+        if newer.static_cutout.is_some() {
+            self.static_cutout = newer.static_cutout;
+        }
+        if newer.settled_terrain.is_some() {
+            self.settled_terrain = newer.settled_terrain;
+        }
+    }
+}
+
+/// Why a native section drawing control change was refused.
+#[derive(Clone, Debug, PartialEq, Eq)]
+#[non_exhaustive]
+// no wire: refusal of a local client renderer control operation.
+pub enum SectionDrawError {
+    /// No GPU renderer is available in this context.
+    Unavailable,
+    /// The active device does not support the requested feature; the renderer keeps its
+    /// fallback path.
+    Unsupported(SectionDrawFeature),
+    /// The renderer refused the switch for another reason.
+    Refused(String),
+}
+
+impl std::fmt::Display for SectionDrawError {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        match self {
+            Self::Unavailable => f.write_str("GPU renderer is unavailable"),
+            Self::Unsupported(feature) => {
+                write!(f, "{feature} is not supported on this device")
+            }
+            Self::Refused(reason) => f.write_str(reason),
+        }
+    }
+}
+
+impl std::error::Error for SectionDrawError {}
+
+/// Effective state of the native section drawing controls and what the active device offers.
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
+#[non_exhaustive]
+// no wire: local client renderer section draw state snapshot.
+pub struct SectionDrawState {
+    /// Whether a GPU renderer is active.
+    pub available: bool,
+    /// Graphics backend of the active renderer.
+    pub backend: RenderBackend,
+    /// Whether flat per-frame terrain draws are active.
+    pub flat_draws: bool,
+    /// Whether this device offers flat terrain draws.
+    pub flat_available: bool,
+    /// Whether indirect multi-draw terrain is active.
+    pub indirect_multi_draw: bool,
+    /// Whether this device offers indirect multi-draw terrain (false falls back to one draw
+    /// call per section).
+    pub indirect_available: bool,
+    /// Whether GPU-written indirect draw counts are supported (`multi_draw_indirect_count`).
+    pub multi_draw_count: bool,
+    /// Whether GPU terrain culling is active.
+    pub gpu_culling: bool,
+    /// Whether GPU terrain culling is offered on this device.
+    pub gpu_culling_available: bool,
+    /// Whether CPU occlusion culling is active.
+    pub occlusion_culling: bool,
+    /// Whether CPU occlusion culling is available.
+    pub occlusion_available: bool,
+    /// Whether solid quads facing away from the view are left out.
+    pub section_sides: bool,
+    /// Whether the sky is drawn after solid terrain.
+    pub late_sky: bool,
+    /// Whether late sky is available on this device.
+    pub late_sky_available: bool,
+    /// Whether cutouts are drawn without their fade.
+    pub static_cutout: bool,
+    /// Whether static cutout terrain is available.
+    pub static_cutout_available: bool,
+    /// Whether settled terrain is active.
+    pub settled_terrain: bool,
+    /// Whether settled terrain is available.
+    pub settled_terrain_available: bool,
+    /// Whether the last frame ran GPU-driven culling.
+    pub gpu_frame: bool,
 }
 
 /// Why a mod-owned offscreen [`RenderTargetRef`] operation was refused.

@@ -286,6 +286,33 @@ pub trait ClientRenderClientHost {
     /// The optional device features render code can use, read from the adapter the game runs on
     /// ([`RenderCapabilities`]).
     fn render_capabilities(&self) -> RenderCapabilities;
+    /// Side: client.
+    /// Effective state of the native section drawing controls and what the active device
+    /// offers ([`SectionDrawState`]). Reflects the last rendered frame's renderer; while
+    /// [`Renderer::render`] has the renderer out for a frame hook, this is the snapshot
+    /// published at the start of that frame.
+    fn section_draw_state(&self) -> SectionDrawState;
+    /// Side: client.
+    /// Applies a sparse patch ([`SectionDrawControls`]) to the native section drawing
+    /// controls: flat draws, indirect multi-draws, GPU terrain culling, CPU occlusion culling,
+    /// section side culling, the late sky, static cutout terrain and settled terrain.
+    ///
+    /// The patch is validated atomically against the active device. Requesting a feature the
+    /// device does not offer returns [`SectionDrawError::Unsupported`] with nothing changed;
+    /// the renderer keeps its CPU fallback. While a frame hook runs with the renderer out, the
+    /// patch is queued and applied at the start of the next frame (validated against the last
+    /// published state). A pending patch is merged with later patches in call order.
+    fn set_section_draw_controls(
+        &mut self,
+        change: &SectionDrawControls,
+    ) -> Result<(), SectionDrawError>;
+    /// Side: client.
+    /// Lists the native chunk-section meshes/draws visible in the last rendered world frame,
+    /// with each section's coordinates, world-space box, quad/index counts, packed layout and
+    /// GPU culling/fading state ([`NativeSectionDraw`]). Empty before the first world frame
+    /// after this method has first been called (the renderer captures the list for frames
+    /// after the first request). The returned vector is a snapshot and may be kept.
+    fn native_section_draws(&self) -> Vec<NativeSectionDraw>;
 }
 
 /// The retained instance-group and mesh operations behind [`InstanceGroupRef`] and [`MeshRef`].

@@ -384,6 +384,82 @@ impl Renderer {
     ) -> Option<bool> {
         self.occlusion.visible_for_camera(key, camera_section)
     }
+
+    /// Effective state of the native section drawing controls and what this renderer offers.
+    pub fn section_draw_state(&self) -> mod_api::SectionDrawState {
+        let caps = self.mod_gpu.render_capabilities();
+        let mut state = mod_api::SectionDrawState::default();
+        state.available = true;
+        state.backend = caps.backend;
+        state.flat_draws = self.flat_draws();
+        state.flat_available = self.flat.is_some();
+        state.indirect_multi_draw = self.indirect_draws();
+        state.indirect_available = self.indirect_capable;
+        state.multi_draw_count = caps.multi_draw_indirect_count;
+        state.gpu_culling = self.gpu_culling.is_some();
+        state.gpu_culling_available =
+            self.gpu_culling.is_some() || self.gpu_culling_offer.reason().is_none();
+        state.occlusion_culling = self.section_cull();
+        state.occlusion_available = self.cull.is_some();
+        state.section_sides = self.section_sides();
+        state.late_sky = self.late_sky_on();
+        state.late_sky_available = self.late_sky.is_some();
+        state.static_cutout = self.static_cutout_on();
+        state.static_cutout_available = self.solid_paths.is_some();
+        state.settled_terrain = self.settled_terrain_on();
+        state.settled_terrain_available = self.solid_settled_single.is_some()
+            || self.solid_paths.is_some()
+            || self.solid_paths_sdr.is_some();
+        state.gpu_frame = self.gpu_frame();
+        state
+    }
+
+    /// Publishes [`Self::section_draw_state`] to the shared mod GPU resources.
+    pub(crate) fn publish_section_draw_state(&self) {
+        self.mod_gpu
+            .publish_section_draw_state(self.section_draw_state());
+    }
+
+    /// Applies a sparse patch to the native section drawing controls atomically against
+    /// this renderer's offered features; unsupported requested features change nothing.
+    pub fn apply_section_draw_controls(
+        &mut self,
+        change: &mod_api::SectionDrawControls,
+    ) -> Result<(), mod_api::SectionDrawError> {
+        let state = self.section_draw_state();
+        if let Some(feature) = crate::gfx::mod_gpu::unsupported_section_draw_feature(&state, change)
+        {
+            return Err(mod_api::SectionDrawError::Unsupported(feature));
+        }
+        let refused =
+            |e: Box<dyn std::error::Error>| mod_api::SectionDrawError::Refused(e.to_string());
+        if let Some(on) = change.flat_draws {
+            self.set_flat_draws(on).map_err(refused)?;
+        }
+        if let Some(on) = change.indirect_multi_draw {
+            self.set_indirect_draws(on);
+        }
+        if let Some(on) = change.gpu_culling {
+            self.set_gpu_culling(on).map_err(refused)?;
+        }
+        if let Some(on) = change.occlusion_culling {
+            self.set_section_cull(on).map_err(refused)?;
+        }
+        if let Some(on) = change.section_sides {
+            self.set_section_sides(on);
+        }
+        if let Some(on) = change.late_sky {
+            self.set_late_sky(on).map_err(refused)?;
+        }
+        if let Some(on) = change.static_cutout {
+            self.set_static_cutout(on).map_err(refused)?;
+        }
+        if let Some(on) = change.settled_terrain {
+            self.set_settled_terrain(on).map_err(refused)?;
+        }
+        self.publish_section_draw_state();
+        Ok(())
+    }
 }
 
 #[cfg(test)]

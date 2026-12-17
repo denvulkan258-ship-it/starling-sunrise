@@ -51,6 +51,12 @@ impl Renderer {
         if self.device_lost() {
             return Err(super::in_flight::LOST.into());
         }
+        if let Some(pending) = self.mod_gpu.take_pending_section_draw_controls()
+            && let Err(err) = self.apply_section_draw_controls(&pending)
+        {
+            log::warn!("Sunrise renderer: queued section draw controls refused: {err}");
+            self.publish_section_draw_state();
+        }
         let bindings_changed = if frame.title {
             self.map_pages.clear()
         } else {
@@ -558,6 +564,7 @@ impl Renderer {
         );
         self.gpu_frame = gpu_frame;
         self.gpu_sourced_frame = sourced_frame;
+        self.publish_section_draw_state();
         let reachable = &self.occlusion;
         let cutout = &self.lod_cutout;
         // Sections fading out (`leave_section`) are past the render distance:
@@ -599,6 +606,30 @@ impl Renderer {
         );
         // Lend the primary selection made by the resident walk; submit before the world passes.
         let hook_oit = !frame.title && self.oit_active_for(self.improved_transparency);
+        if !frame.title && self.mod_gpu.native_section_draws_wanted() {
+            let sections = &self.sections;
+            let min_y = sections.min_y();
+            self.mod_gpu.publish_section_draws(|draws| {
+                draws.reserve(visible.len());
+                for v in &visible {
+                    let s = sections.get(v.slot);
+                    let origin = [v.key.0 * 16, min_y + v.key.1 * 16, v.key.2 * 16];
+                    let section = [v.key.0, origin[1] >> 4, v.key.2];
+                    let [x, y, z] = origin.map(f64::from);
+                    draws.push(mod_api::NativeSectionDraw::new(
+                        section,
+                        origin,
+                        [[x, y, z], [x + 16.0, y + 16.0, z + 16.0]],
+                        s.solid,
+                        s.translucent,
+                        s.packed,
+                        s.gpu_id.is_some(),
+                        s.gpu_fading,
+                        s.fading.is_some(),
+                    ));
+                }
+            });
+        }
         if !frame.title
             && let Some(hooks) = hooks.as_deref_mut()
         {
