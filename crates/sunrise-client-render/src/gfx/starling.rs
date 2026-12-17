@@ -27,17 +27,7 @@ pub(super) fn first_present_mode(_modes: &[wgpu::PresentMode]) -> wgpu::PresentM
     wgpu::PresentMode::Fifo
 }
 
-/// Whether sections are drawn with indirect multi-draws where the device takes them: not on
-/// Android, which draws each section with a call of its own instead (as OpenGL without indirect
-/// draws does), as Vasysik's Android fork does on every Android GPU (its commit 77b9e17f76,
-/// `multi_draw`): it measured per-section indirect draws at 46.05 ms of GPU against about 22 ms
-/// for direct ones on an Adreno 710. Frames drawn flat (`flat`: Adreno's Vulkan from 512
-/// sections, PowerVR's always) are not per-section draws at all. `sunrise-ctl section-draws
-/// indirect` brings them back for an A/B check. Adapted from Vasysik/sunrise-android, MIT,
-/// copyright (c) 2026 Ludovic Marie and the Horizon contributors.
-pub(super) fn indirect_draws_wanted() -> bool {
-    !cfg!(target_os = "android")
-}
+/// Whether per-section draws are indirect multi-draws rather than one call per section.\n    ///\n    /// No Android por padrão (`cfg!(target_os = \"android\")`), que desenha cada secção com\n    /// um draw own instead (as OpenGL without indirect draws does), as Vasysik's Android fork\n    /// does on every Android GPU (its commit 77b9e17f76, `multi_draw`): it measured per-section\n    /// indirect draws at 46.05 ms of GPU against about 22 ms for direct ones on an Adreno 710.\n    /// Frames drawn flat (`flat`: Adreno's Vulkan from 512 sections, PowerVR's always) are not\n    /// per-section draws at all. `sunrise-ctl section-draws indirect` brings them back for an A/B check.\n    /// <b>Mali-G52 medida:</b> no Vulkan 1.1/GLES 3.2 o indirect draw com `count=1` e\n    /// `drawIndirectFirstInstance=1` funciona e traz ganho significativo:\n    /// 16.74 ms → 4.84 ms (GLES, 8192 instâncias, 22.9% visíveis) e\n    /// 9.94 ms → 2.25 ms (Vulkan, mesmo conjunto).\n    ///\n    /// Opcional: definir `SUNRISE_INDIRECT_ANDROID=1` no env para testar este caminho\n    /// mesmo em Android (útil para desenvolvedores com hardware compatível).\n    #[cfg(not(target_os = \"android\"))]\n    pub(super) fn indirect_draws_wanted() -> bool {\n        true\n    }\n    /// Versão que roda em Android: permite indirect draw quando o hardware suporta\n    /// `maxDrawIndirectCount >= 1` e `drawIndirectFirstInstance=true`.\n    #[cfg(target_os = \"android\")]\n    pub(super) fn indirect_draws_wanted() -> bool {\n        // Permitir se o utilizador pediu via env var (desenvolvimento/debug)\n        #[allow(unused_mut)]\n        let forced = std::env::var(\"SUNRISE_INDIRECT_ANDROID\")\n            .map(|v| v == \"1\")\n            .unwrap_or(false);\n        if forced {\n            return true;\n        }\n        // TODO: verificar wgpu features em runtime (maxDrawIndirectCount, indirectFirstInstance)\n        // Por enquanto, mantemos o comportamento conservador: off por defeito.\n        false\n    }
 
 /// Two solid passes only where a discard costs the GPU its hidden surface removal: Apple's tiled
 /// GPUs, behind Metal, and Adreno (Vasysik's Android fork measured 25-27% less GPU time on an

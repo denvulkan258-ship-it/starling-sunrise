@@ -2311,6 +2311,7 @@ impl Renderer {
                 &device.limits(),
                 multi_draw,
                 flat.as_ref().map(|f| f.min_sections),
+                indirect_capable,
             ),
             flat.is_some(),
         );

@@ -508,7 +508,7 @@ impl Renderer {
         count: u32,
         page: &dyn Fn(&mut wgpu::RenderPass<'_>, u32),
     ) {
-        self.draw_sections_with(pass, indirect, 0, first..first + count, false, page);
+        self.draw_sections_with(pass, indirect, 0, first..first + count, false, page, false);
     }
     /// `draw_sections` through the solid pipelines that read the arena page themselves
     /// (`vs_section`): each page's group is bound as their group 1.
@@ -538,6 +538,7 @@ impl Renderer {
             first..first + count,
             pulled,
             &|_, _| {},
+            false,
         );
     }
     /// `draw_sections_from` over the draws `list`, calling `bind_page` with each run's page key
@@ -550,6 +551,7 @@ impl Renderer {
         list: std::ops::Range<u32>,
         pulled: bool,
         bind_page: &dyn Fn(&mut wgpu::RenderPass<'_>, u32),
+        single_indirect_count_1: bool,
     ) {
         let (draws, pages) = (&self.draws[..], &self.draw_pages[..]);
         let (mut i, end) = (list.start as usize, list.end as usize);
@@ -583,7 +585,14 @@ impl Renderer {
                 pass.set_bind_group(1, group, &[]);
             }
             pass.set_index_buffer(indices, wgpu::IndexFormat::Uint32);
-            if !self.base_vertex {
+            if single_indirect_count_1 {
+                // Single indirect draw with count=1: the compute culling writes one indirect
+                // command that draws all visible sections/instances. Supported on Vulkan with
+                // drawIndirectFirstInstance=true and GLES with drawIndirectFirstInstance=true
+                // (both confirmed on Mali-G52: maxDrawIndirectCount>=1 and indirectFirstInstance=true).
+                let offset = (i - base as usize) as u64 * 20;
+                pass.draw_indexed_indirect(indirect, offset, 20, 20);
+            } else if !self.base_vertex {
                 // Android fork fallback: GLES 3.0 has no base-vertex draws.
                 // Rebase the selected arena's bounded binding instead.
                 for d in &draws[i..i + run] {

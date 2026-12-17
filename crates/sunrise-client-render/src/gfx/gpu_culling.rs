@@ -746,7 +746,24 @@ pub(super) fn supported(
     limits: &wgpu::Limits,
     multi_draw: bool,
     flat_min_sections: Option<usize>,
+    indirect_first_instance: bool,
 ) -> bool {
+    // Se o dispositivo tem INDIRECT_FIRST_INSTANCE mas NÃO tem MULTI_DRAW_INDIRECT_COUNT
+    // (como no Mali-G52 Vulkan 1.1 / GLES 3.2), ainda assim permitimos quando o utilizador
+    // optou por indirect draws e os outros requisitos mínimos são atendidos.
+    let has_multi_draw_count = features.contains(wgpu::Features::MULTI_DRAW_INDIRECT_COUNT);
+    let has_indirect_first = indirect_first_instance;
+    if has_indirect_first && !has_multi_draw_count {
+        // Caminho "count=1 indirect draw" sem multiDrawIndirect.
+        // Verificamos os mesmos limites mínimos (compute + storage buffers).
+        return super::translucent_batchable(info, multi_draw)
+            && flat_min_sections.is_none_or(|min| min == usize::MAX)
+            && downlevel.contains(wgpu::DownlevelFlags::COMPUTE_SHADERS)
+            && limits.max_storage_buffers_per_shader_stage >= 8
+            && !super::flat::is_broken_intel_vulkan(info)
+            && !loses_base_vertex(info, flat_min_sections.is_some());
+    }
+    // Caminho original: exige MULTI_DRAW_INDIRECT_COUNT
     super::translucent_batchable(info, multi_draw)
         && flat_min_sections.is_none_or(|min| min == usize::MAX)
         && features.contains(wgpu::Features::MULTI_DRAW_INDIRECT_COUNT)
