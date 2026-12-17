@@ -313,6 +313,49 @@ pub trait ClientRenderClientHost {
     /// after this method has first been called (the renderer captures the list for frames
     /// after the first request). The returned vector is a snapshot and may be kept.
     fn native_section_draws(&self) -> Vec<NativeSectionDraw>;
+    /// Side: client.
+    /// Sets up the mod's frame graph passes during `Hooks::frame_graph_setup`.
+    ///
+    /// Returns `Ok(())` if the pass was accepted, or `Err(FrameGraphError)` if there is a
+    /// cycle, undeclared read, or invalid target. The renderer keeps its existing frame graph
+    /// if setup fails.
+    fn frame_graph_setup(
+        &mut self,
+        passes: &[FramePassDescriptor],
+    ) -> Result<(), mod_api::FrameGraphError>;
+    /// Side: client.
+    /// Submits a blit pass to copy between render targets or resolve multisampled attachments.
+    ///
+    /// `source` and `dest` must have compatible formats. Returns `Ok(())` if the blit was
+    /// recorded, or `Err(BlitError)` if the blit cannot be performed (e.g. format mismatch).
+    fn blit(
+        &mut self,
+        source: RenderTargetRef,
+        dest: RenderTargetRef,
+        formats: Option<[RenderTargetFormat; 2]>,
+    ) -> Result<(), mod_api::BlitError>;
+    /// Side: client.
+    /// Begins a render pass with the given pipeline state and framebuffer attachments.
+    ///
+    /// `state` is the full pipeline state (blend, depth-stencil, multisample, viewport, scissor).
+    /// `color_attachments` describes the colour targets with clear values.
+    /// `depth_stencil_attachment` is the depth/stencil target.
+    /// Returns a pass token that must be ended with `end_pass`.
+    fn begin_render_pass(
+        &mut self,
+        state: PipelineState,
+        color_attachments: Vec<ColorTargetState>,
+        depth_stencil_attachment: Option<DepthStencilTarget>,
+    ) -> Result<PassToken, mod_api::RenderPipelineError>;
+    /// Side: client.
+    /// Ends the current render pass begun with `begin_render_pass`.
+    fn end_pass(&mut self, token: PassToken) -> Result<(), mod_api::RenderPipelineError>;
+    /// Side: client.
+    /// Sets the scissor rectangle for the current render pass.
+    fn set_scissor(&mut self, rect: Rect) -> Result<(), mod_api::RenderPipelineError>;
+    /// Side: client.
+    /// Sets the viewport for the current render pass.
+    fn set_viewport(&mut self, viewport: Viewport) -> Result<(), mod_api::RenderPipelineError>;
 }
 
 /// The retained instance-group and mesh operations behind [`InstanceGroupRef`] and [`MeshRef`].

@@ -692,6 +692,7 @@ void main() {
             },
             // Depth 0.25 is 63.75 of 255, which the frame stores as 64.
             depth_of(4, 0.25),
+            Default::default(),
             None,
         );
 

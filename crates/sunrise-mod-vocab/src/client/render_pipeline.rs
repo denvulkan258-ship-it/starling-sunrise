@@ -4275,6 +4275,97 @@ pub enum PolygonMode {
     Line,
 }
 
+/// Stencil test and write state. `None` means no stencil test.
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Hash)]
+#[non_exhaustive]
+// no wire: local client stencil state.
+pub struct StencilState {
+    /// Stencil comparison function.
+    pub compare: Compare,
+    /// Write mask: `0` means no bits written, `0xFF` means all bits.
+    pub write_mask: u32,
+    /// Reference value kept in stencil buffer for comparison.
+    pub reference: u32,
+    /// Operation to perform when the stencil test passes.
+    pub fail_op: StencilOp,
+    /// Operation to perform when the stencil test passes but the depth test fails.
+    pub depth_fail_op: StencilOp,
+    /// Operation to perform when both the stencil test and depth test pass.
+    pub pass_op: StencilOp,
+}
+
+/// Multisample state: sample count, sample mask, alpha-to-coverage, dither.
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Hash)]
+#[non_exhaustive]
+// no wire: local client multisample state.
+pub struct MultisampleState {
+    /// Number of samples per pixel. Default: 1 (no MSAA).
+    pub count: u32,
+    /// Sample mask (coverage). Default: all samples enabled.
+    pub sample_mask: u32,
+    /// Alpha-to-coverage control.
+    pub alpha_to_coverage: bool,
+    /// Dither control.
+    pub dither: bool,
+}
+
+/// Comparison function for stencil and depth.
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Hash)]
+#[non_exhaustive]
+// no wire: local client comparison function.
+pub enum Compare {
+    /// Always pass.
+    Always,
+    /// Never pass.
+    Never,
+    /// Less: passes if `ref < compare_reference`.
+    Less,
+    /// Less or equal: passes if `ref <= compare_reference`.
+    LessEqual,
+    /// Greater: passes if `ref > compare_reference`.
+    Greater,
+    /// Greater or equal: passes if `ref >= compare_reference`.
+    GreaterEqual,
+    /// Equal: passes if `ref == compare_reference`.
+    Equal,
+    /// Not equal: passes if `ref != compare_reference`.
+    NotEqual,
+}
+
+/// Viewport axis-aligned rectangle in pixels.
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Hash)]
+#[non_exhaustive]
+// no wire: local client viewport rect.
+pub struct Rect {
+    /// X coordinate of the lower-left corner.
+    pub x: i32,
+    /// Y coordinate of the lower-left corner.
+    pub y: i32,
+    /// Width of the rectangle.
+    pub width: u32,
+    /// Height of the rectangle.
+    pub height: u32,
+}
+
+/// Viewport state for a render pass.
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Hash)]
+#[non_exhaustive]
+// no wire: local client viewport state.
+pub struct Viewport {
+    /// X coordinate of the lower-left corner (default: 0).
+    pub x: i32,
+    /// Y coordinate of the lower-left corner (default: 0).
+    pub y: i32,
+    /// Viewport width (default: full draw frame width).
+    pub width: u32,
+    /// Viewport height (default: full draw frame height).
+    pub height: u32,
+    /// Minimum depth value (default: 0.0).
+    pub min_depth: f32,
+    /// Maximum depth value (default: 1.0).
+    pub max_depth: f32,
+}
+
 /// Fixed-function rasterization, depth, blend, colour-write, and topology state of a
 /// [`RenderPipeline`] (vanilla's `RenderPipeline` state).
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]
@@ -4285,7 +4376,16 @@ pub struct PipelineState {
     pub blend: PipelineBlend,
     /// Depth test, depth write, and depth bias state (vanilla's `DepthStencilState` contract). `None`
     /// indicates a depthless pass (`RenderPipeline.wantsDepthTexture() == false`).
+    /// Also contains stencil test/write settings.
     pub depth_stencil: Option<DepthState>,
+    /// Stencil test and write state. `None` means no stencil test.
+    pub stencil: Option<StencilState>,
+    /// Multisample state: sample count, sample mask, alpha-to-coverage, dither.
+    pub multisample: Option<MultisampleState>,
+    /// Viewport state (x, y, width, height). `None` uses the default viewport.
+    pub viewport: Option<Viewport>,
+    /// Scissor rect state. `None` uses the full viewport rect.
+    pub scissor: Option<Rect>,
     /// Whether back faces are culled (`withCull`). Default: `false` (two-sided).
     pub cull: bool,
     /// Which colour channels fragments write (`ColorTargetState` write mask). Default:
