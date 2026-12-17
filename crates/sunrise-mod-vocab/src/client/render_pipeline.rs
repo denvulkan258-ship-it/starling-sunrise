@@ -4396,12 +4396,20 @@ pub struct PipelineState {
     /// How vertices are assembled into primitives (vanilla's `PrimitiveTopology` contract). Default:
     /// [`PrimitiveTopology::Quads`].
     pub topology: PrimitiveTopology,
+    /// Stencil test and write state. `None` means no stencil test.
+    pub stencil: Option<StencilState>,
+    /// Multisample state: sample count, sample mask, alpha-to-coverage, dither.
+    pub multisample: Option<MultisampleState>,
+    /// Viewport state (x, y, width, height). `None` uses the default viewport.
+    pub viewport: Option<Viewport>,
+    /// Scissor rect state. `None` uses the full viewport rect.
+    pub scissor: Option<Rect>,
 }
 
 impl PipelineState {
     /// Default state for `blend` and `depth` (`depth_stencil: Some(DepthState::new(compare,
     /// false))`, `cull: false`, `color_write: ColorWrite::ALL`, `polygon: PolygonMode::Fill`,
-    /// `topology: PrimitiveTopology::Quads`).
+    /// `topology: PrimitiveTopology::Quads`, no stencil/no multisample, default viewport/scissor).
     pub const fn new(blend: PipelineBlend, depth: WorldDepth) -> Self {
         Self {
             blend,
@@ -4413,6 +4421,10 @@ impl PipelineState {
             color_write: ColorWrite::ALL,
             polygon: PolygonMode::Fill,
             topology: PrimitiveTopology::Quads,
+            stencil: None,
+            multisample: None,
+            viewport: None,
+            scissor: None,
         }
     }
 }
