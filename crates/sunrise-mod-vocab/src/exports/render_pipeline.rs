@@ -43,3 +43,6 @@ pub use client::render_pipeline::{
     ShaderPackShadowView, ShaderPackState, VertexAttribute, VertexAttributeFormat, VertexFormat,
     VertexFormatBuilder, VertexFormatError, VertexStepMode,
 };
+pub use client::render_pipeline::{
+    Compare, MultisampleState, Rect, StencilOp, StencilState, Viewport,
+};

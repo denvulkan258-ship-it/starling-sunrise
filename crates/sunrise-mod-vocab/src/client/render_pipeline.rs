@@ -4275,6 +4275,30 @@ pub enum PolygonMode {
     Line,
 }
 
+/// Stencil buffer operation applied when a stencil/depth test resolves.
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Hash)]
+#[non_exhaustive]
+// no wire: local client stencil operation.
+pub enum StencilOp {
+    /// Keep the current stencil value.
+    #[default]
+    Keep,
+    /// Write zero.
+    Zero,
+    /// Write the reference value.
+    Replace,
+    /// Increment the value, saturating at the maximum.
+    Increment,
+    /// Decrement the value, saturating at zero.
+    Decrement,
+    /// Bitwise-invert the value.
+    Invert,
+    /// Increment the value, wrapping at the maximum.
+    IncrementWrap,
+    /// Decrement the value, wrapping at zero.
+    DecrementWrap,
+}
+
 /// Stencil test and write state. `None` means no stencil test.
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Hash)]
 #[non_exhaustive]
@@ -4315,6 +4339,7 @@ pub struct MultisampleState {
 // no wire: local client comparison function.
 pub enum Compare {
     /// Always pass.
+    #[default]
     Always,
     /// Never pass.
     Never,
@@ -4348,7 +4373,7 @@ pub struct Rect {
 }
 
 /// Viewport state for a render pass.
-#[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Hash)]
+#[derive(Clone, Copy, Debug, Default)]
 #[non_exhaustive]
 // no wire: local client viewport state.
 pub struct Viewport {
@@ -4364,6 +4389,30 @@ pub struct Viewport {
     pub min_depth: f32,
     /// Maximum depth value (default: 1.0).
     pub max_depth: f32,
+}
+
+impl PartialEq for Viewport {
+    fn eq(&self, other: &Self) -> bool {
+        self.x == other.x
+            && self.y == other.y
+            && self.width == other.width
+            && self.height == other.height
+            && canonical_f32_bits(self.min_depth) == canonical_f32_bits(other.min_depth)
+            && canonical_f32_bits(self.max_depth) == canonical_f32_bits(other.max_depth)
+    }
+}
+
+impl Eq for Viewport {}
+
+impl std::hash::Hash for Viewport {
+    fn hash<H: std::hash::Hasher>(&self, state: &mut H) {
+        std::hash::Hash::hash(&self.x, state);
+        std::hash::Hash::hash(&self.y, state);
+        std::hash::Hash::hash(&self.width, state);
+        std::hash::Hash::hash(&self.height, state);
+        std::hash::Hash::hash(&canonical_f32_bits(self.min_depth), state);
+        std::hash::Hash::hash(&canonical_f32_bits(self.max_depth), state);
+    }
 }
 
 /// Fixed-function rasterization, depth, blend, colour-write, and topology state of a
@@ -4396,14 +4445,6 @@ pub struct PipelineState {
     /// How vertices are assembled into primitives (vanilla's `PrimitiveTopology` contract). Default:
     /// [`PrimitiveTopology::Quads`].
     pub topology: PrimitiveTopology,
-    /// Stencil test and write state. `None` means no stencil test.
-    pub stencil: Option<StencilState>,
-    /// Multisample state: sample count, sample mask, alpha-to-coverage, dither.
-    pub multisample: Option<MultisampleState>,
-    /// Viewport state (x, y, width, height). `None` uses the default viewport.
-    pub viewport: Option<Viewport>,
-    /// Scissor rect state. `None` uses the full viewport rect.
-    pub scissor: Option<Rect>,
 }
 
 impl PipelineState {

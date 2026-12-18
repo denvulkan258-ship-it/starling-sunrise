@@ -1,7 +1,9 @@
 //! Client frame-graph pass descriptors, targets, and errors (`#963`, NeoForge 26.3's
 //! `FrameGraphSetupEvent`, vanilla `FrameGraphBuilder` / `LevelTargetBundle`).
 
-use crate::{OffscreenPass, RenderLevelStage, RenderTargetError, RenderTargetRef};
+use crate::{
+    OffscreenPass, RenderLevelStage, RenderTargetError, RenderTargetFormat, RenderTargetRef,
+};
 
 /// Opaque per-frame handle for a transient offscreen render target allocated during
 /// [`crate::Hooks::frame_graph_setup`] (`FrameGraphBuilder.createInternal`).
@@ -359,6 +361,51 @@ impl std::fmt::Display for FrameGraphError {
 
 impl std::error::Error for FrameGraphError {}
 
+/// Why a blit between two render targets was refused.
+#[derive(Clone, Debug, PartialEq, Eq)]
+#[non_exhaustive]
+// no wire: local client blit error.
+pub enum BlitError {
+    /// The source and destination formats are not blit-compatible.
+    FormatMismatch,
+    /// A target handle was stale, not owned by this mod, or unavailable.
+    InvalidTarget(RenderTargetError),
+    /// The frame-graph context cannot record the blit right now.
+    Unavailable,
+}
+
+impl std::fmt::Display for BlitError {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        match self {
+            Self::FormatMismatch => write!(f, "blit source and destination formats differ"),
+            Self::InvalidTarget(err) => write!(f, "invalid blit render target: {err}"),
+            Self::Unavailable => write!(f, "frame-graph context is unavailable"),
+        }
+    }
+}
+
+impl std::error::Error for BlitError {}
+
+/// Opaque token for a currently-open render pass.
+///
+/// Returned by `ClientRenderClientHost::begin_render_pass` and consumed by `end_pass`. A token
+/// belongs to the frame that minted it; using it in another frame is refused.
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]
+// no wire: process-local token for an open render pass.
+// exhaustive: private field; only the engine mints tokens.
+pub struct PassToken(pub(crate) u64);
+
+/// Depth/stencil attachment for a render pass.
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]
+#[non_exhaustive]
+// no wire: local client depth-stencil attachment descriptor.
+pub struct DepthStencilTarget {
+    /// The offscreen render target holding the depth/stencil attachment.
+    pub target: RenderTargetRef,
+    /// Depth/stencil format of the attachment.
+    pub format: RenderTargetFormat,
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -377,6 +424,9 @@ mod tests {
         let _ = <FramePassRef as Local<_>>::assert_local;
         let _ = <FramePassDescriptor as Local<_>>::assert_local;
         let _ = <FrameGraphError as Local<_>>::assert_local;
+        let _ = <BlitError as Local<_>>::assert_local;
+        let _ = <PassToken as Local<_>>::assert_local;
+        let _ = <DepthStencilTarget as Local<_>>::assert_local;
     }
 
     #[test]
