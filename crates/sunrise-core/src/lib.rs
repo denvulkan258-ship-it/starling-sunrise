@@ -9,6 +9,10 @@ pub mod bounding_box;
 pub mod carving;
 pub mod character_names;
 pub use crate::noise::opensimplex2::{noise_2d as opensimplex2_noise_2d, noise_3d as opensimplex2_noise_3d, fbm_2d as opensimplex2_fbm_2d, ridged_multifractal_2d as opensimplex2_ridged_multifractal_2d, hybrid_multifractal_2d as opensimplex2_hybrid_multifractal_2d};
+pub use crate::noise::worldgen::{
+    AIR, BEACH, Chunk, DIRT, GRASS, MOUNTAIN, OCEAN, PLAINS, TerrainGenerator, WET, WorldGenConfig,
+    CHUNK_SIZE, COLUMN_COUNT, WORLD_HEIGHT,
+};
 pub mod color;
 pub mod connection_kind;
 pub mod crc32;

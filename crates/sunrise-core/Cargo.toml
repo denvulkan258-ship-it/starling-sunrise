@@ -14,6 +14,10 @@ test-support = []
 rng-count = []
 # Ativa otimizações NEON SIMD para ARM64 (20-30% mais rápido em cálculo de noise).
 sunrise-noise-neon = []
+# Ativa OpenSimplex2 como ruído padrão para world generation.
+sunrise-noise-opensimplex2 = []
+# Ativa automaticamente NEON + OpenSimplex2 em targets ARM64 (default).
+default = ["sunrise-noise-neon", "sunrise-noise-opensimplex2"]
 
 [dependencies]
 stacker = "0.1.25"

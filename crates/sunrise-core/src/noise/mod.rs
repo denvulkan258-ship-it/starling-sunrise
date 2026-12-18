@@ -5,6 +5,7 @@
 //! world generation. Complete density graphs and terrain generation remain absent.
 mod normal;
 pub mod opensimplex2;
+pub mod worldgen;
 mod perlin;
 mod simplex;
 mod stack;
@@ -15,6 +16,10 @@ pub use normal::{
 };
 pub use perlin::{PerlinNoise, SmearedPerlinNoise, neon_noise_2d, noise_2d, select_noise_2d};
 pub use self::opensimplex2::{noise_2d as os_noise_2d, noise_3d as os_noise_3d, fbm_2d as os_fbm_2d, ridged_multifractal_2d as os_ridged_multifractal_2d, hybrid_multifractal_2d as os_hybrid_multifractal_2d};
+pub use self::worldgen::{
+    AIR, BEACH, Chunk, DIRT, GRASS, MOUNTAIN, OCEAN, PLAINS, TerrainGenerator, WET, WorldGenConfig,
+    CHUNK_SIZE, COLUMN_COUNT, WORLD_HEIGHT,
+};
 pub use simplex::SimplexNoise;
 pub use stack::{Noise, NoiseLayer, NoiseStack, NoiseStackBuilder};
 pub use volume::{DensityError, DensityVolume};

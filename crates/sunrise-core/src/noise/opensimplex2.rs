@@ -44,7 +44,11 @@ const GRAD_2D: [[i8; 2]; 8] = [
 
 // OpenSimplex2 2D hash function
 fn hash2d(x: i32, z: i32, seed: i32) -> i32 {
-    let mut n = (x * 374761393 + z * 668265263 + seed * 1442695041).wrapping_abs() as u32;
+    let mut n = x
+        .wrapping_mul(374761393)
+        .wrapping_add(z.wrapping_mul(668265263))
+        .wrapping_add(seed.wrapping_mul(1442695041));
+    n = n.wrapping_abs();
     n = n ^ (n >> 13);
     n = n.wrapping_mul(1274126177);
     n ^= n >> 16;
