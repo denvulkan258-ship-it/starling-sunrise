@@ -12,7 +12,7 @@ mod volume;
 pub use normal::{
     NoiseBuildError, NormalNoise, NormalNoiseBuilder, Normalization, OctaveInfo, create_legacy_fbm,
 };
-pub use perlin::{PerlinNoise, SmearedPerlinNoise};
+pub use perlin::{PerlinNoise, SmearedPerlinNoise, neon_noise_2d, noise_2d, select_noise_2d};
 pub use simplex::SimplexNoise;
 pub use stack::{Noise, NoiseLayer, NoiseStack, NoiseStackBuilder};
 pub use volume::{DensityError, DensityVolume};

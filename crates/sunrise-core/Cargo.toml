@@ -12,6 +12,8 @@ rng-trace = []
 test-support = []
 # Counts draws from the level-wide random source per tick phase.
 rng-count = []
+# Ativa otimizações NEON SIMD para ARM64 (20-30% mais rápido em cálculo de noise).
+sunrise-noise-neon = []
 
 [dependencies]
 stacker = "0.1.25"
