@@ -425,7 +425,7 @@ impl Renderer {
     pub fn apply_section_draw_controls(
         &mut self,
         change: &mod_api::SectionDrawControls,
-    ) -> Result<(), mod_api::SectionDrawError> {
+    ) -> std::result::Result<(), mod_api::SectionDrawError> {
         let state = self.section_draw_state();
         if let Some(feature) = crate::gfx::mod_gpu::unsupported_section_draw_feature(&state, change)
         {

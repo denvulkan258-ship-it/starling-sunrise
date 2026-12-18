@@ -591,7 +591,7 @@ impl Renderer {
                 // drawIndirectFirstInstance=true and GLES with drawIndirectFirstInstance=true
                 // (both confirmed on Mali-G52: maxDrawIndirectCount>=1 and indirectFirstInstance=true).
                 let offset = (i - base as usize) as u64 * 20;
-                pass.draw_indexed_indirect(indirect, offset, 20, 20);
+                pass.draw_indexed_indirect(indirect, offset);
             } else if !self.base_vertex {
                 // Android fork fallback: GLES 3.0 has no base-vertex draws.
                 // Rebase the selected arena's bounded binding instead.

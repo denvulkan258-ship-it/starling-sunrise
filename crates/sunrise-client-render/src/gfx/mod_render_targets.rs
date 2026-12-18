@@ -681,13 +681,15 @@ pub(super) fn probe_render_capabilities(
         read_write_storage,
         features.contains(wgpu::Features::SUBGROUP),
         features.contains(wgpu::Features::INDIRECT_FIRST_INSTANCE),
-        features.contains(wgpu::Features::MULTI_DRAW_INDIRECT),
+        features.contains(wgpu::Features::MULTI_DRAW_INDIRECT_COUNT),
         multi_draw_indirect_count(&info, features),
         features.contains(wgpu::Features::VERTEX_WRITABLE_STORAGE),
         features.contains(wgpu::Features::TIMESTAMP_QUERY),
         features.contains(wgpu::Features::TIMESTAMP_QUERY_INSIDE_PASSES),
         features.contains(wgpu::Features::PIPELINE_STATISTICS_QUERY),
-        features.contains(wgpu::Features::OCCLUSION_QUERY),
+        // wgpu 30 has no OCCLUSION_QUERY feature flag (occlusion query sets are core);
+        // report conservatively until a hardware capability check is available.
+        false,
         device_lost.load(std::sync::atomic::Ordering::Relaxed),
         render_limits(&device.limits()),
     )
