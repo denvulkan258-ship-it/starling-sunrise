@@ -5,6 +5,7 @@
 //! world generation. Complete density graphs and terrain generation remain absent.
 mod normal;
 pub mod opensimplex2;
+pub mod colored_light;
 pub mod worldgen;
 mod perlin;
 mod simplex;
