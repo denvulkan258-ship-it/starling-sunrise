@@ -1516,10 +1516,13 @@ pub fn native_libs_at_start() {
         listed(&gone)
     );
     native_libs_follow();
-    // What the follow could not make again (old bundles alone play from a whole-game build): none
-    // opens, rather than a mod the player removed.
+    // Keep existing compiled libraries instead of wiping the whole folder if follow could not
+    // rebuild the set (avoids forcing the player to recompile everything after a restart).
     if native_libs_mods().is_some_and(|opens| !opens.is_subset(&on)) {
-        let _ = std::fs::remove_dir_all(native_libs());
+        log::warn!(
+            "Starling: native-libs kept on disk despite missing/disabled mods: {}",
+            listed(&gone)
+        );
     }
 }
 
