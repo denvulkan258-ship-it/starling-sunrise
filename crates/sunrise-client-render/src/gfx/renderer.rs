@@ -305,6 +305,12 @@ pub struct Renderer {
     pub(crate) max_anisotropy: u16,
     pub(crate) lightmap_view: wgpu::TextureView,
     pub(crate) lightmap_sampler: wgpu::Sampler,
+    /// Colored block-light grid (Rethinking Voxels style), uploaded as RGBA8.
+    pub(crate) colored_light_view: wgpu::TextureView,
+    pub(crate) colored_light_texture: wgpu::Texture,
+    pub(crate) colored_light_sampler: wgpu::Sampler,
+    /// Pending colored-light grid upload: `Some(bytes)` when the grid changed this frame.
+    pub(crate) colored_light_dirty: Option<Vec<u8>>,
     pub(crate) animations: animate::SpriteAnimator,
     /// The animations with LabPBR maps, and which of their frames `pbr_maps` holds.
     pub(crate) material_animations: material_animation::MaterialAnimations,

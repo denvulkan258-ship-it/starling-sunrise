@@ -5220,6 +5220,56 @@ impl crate::game::ClientGame<'_> {
                     sunrise_client::debug_overlay::GPU_TIMING_GAP
                 });
                 renderer.stage_prepared_draws(&prepared_draws);
+                if !title {
+                    let origin = (
+                        camera.x.floor() as i32
+                            - (sunrise_core::noise::colored_light::GRID_X / 2) as i32,
+                        camera.y.floor() as i32
+                            - (sunrise_core::noise::colored_light::GRID_Y / 2) as i32,
+                        camera.z.floor() as i32
+                            - (sunrise_core::noise::colored_light::GRID_Z / 2) as i32,
+                    );
+                    let facts = self.common.res.facts();
+                    let grid = sunrise_core::noise::colored_light::generate_grid(
+                        origin,
+                        |wx, wy, wz| {
+                            let state = self.common.world.block(wx, wy, wz);
+                            let name = facts.get(state).name.as_str();
+                            let lit = || {
+                                self.common
+                                    .pack
+                                    .assets
+                                    .registry
+                                    .state(state)
+                                    .and_then(|s| s.properties.get("lit").map(String::as_str))
+                                    == Some("true")
+                            };
+                            match name {
+                                "minecraft:air"
+                                | "minecraft:cave_air"
+                                | "minecraft:void_air" => Some((0, 0, false, 0)),
+                                "minecraft:lava" => Some((1, 0, true, 15)),
+                                "minecraft:fire" => Some((51, 0, true, 15)),
+                                "minecraft:soul_fire" => Some((52, 0, true, 10)),
+                                "minecraft:torch" => Some((54, 0, true, 14)),
+                                "minecraft:wall_torch" => Some((55, 0, true, 14)),
+                                "minecraft:end_rod" => Some((69, 0, true, 14)),
+                                "minecraft:glowstone" => Some((91, 0, true, 15)),
+                                "minecraft:sea_lantern" => Some((111, 0, true, 15)),
+                                "minecraft:redstone_lamp" if lit() => Some((113, 0, true, 15)),
+                                "minecraft:shroomlight" => Some((127, 0, true, 15)),
+                                "minecraft:glow_lichen" => Some((137, 0, true, 7)),
+                                "minecraft:water" => Some((8, 0, false, 0)),
+                                "minecraft:glass" | "minecraft:glass_pane" => {
+                                    Some((89, 0, false, 0))
+                                }
+                                "minecraft:tinted_glass" => Some((95, 0, false, 0)),
+                                _ => Some((1, 0, false, 0)), // solid opaque
+                            }
+                        },
+                    );
+                    renderer.set_colored_light_grid(&grid);
+                }
                 self.client.render_snapshot.set(Some(RenderSnapshot {
                     framebuffer: [renderer.config.width, renderer.config.height],
                     prepared_generation: renderer.prepared_generation(),

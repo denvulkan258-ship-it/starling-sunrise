@@ -535,6 +535,8 @@ fn terrain_group(
     lightmap_sampler: &wgpu::Sampler,
     emission_thresholds: &wgpu::TextureView,
     emissive_overlays: Option<&wgpu::TextureView>,
+    colored_light: &wgpu::TextureView,
+    colored_light_sampler: &wgpu::Sampler,
 ) -> wgpu::BindGroup {
     let view = |binding, view| wgpu::BindGroupEntry {
         binding,
@@ -563,6 +565,11 @@ fn terrain_group(
         view(10, &sprites[6]),
         view(11, &sprites[7]),
         view(12, emission_thresholds),
+        view(14, colored_light),
+        wgpu::BindGroupEntry {
+            binding: 15,
+            resource: wgpu::BindingResource::Sampler(colored_light_sampler),
+        },
     ];
     if let Some(overlays) = emissive_overlays {
         entries.push(view(13, overlays));
@@ -838,6 +845,8 @@ impl Renderer {
             &self.lightmap_sampler,
             &self.emission_stats.view,
             emissive_view,
+            &self.colored_light_view,
+            &self.colored_light_sampler,
         );
         self.fluid_group = terrain_group(
             &self.device,
@@ -850,6 +859,8 @@ impl Renderer {
             &self.lightmap_sampler,
             &self.emission_stats.view,
             emissive_view,
+            &self.colored_light_view,
+            &self.colored_light_sampler,
         );
         self.terrain_model_group = terrain_group(
             &self.device,
@@ -862,6 +873,8 @@ impl Renderer {
             &self.lightmap_sampler,
             &self.emission_stats.view,
             emissive_view,
+            &self.colored_light_view,
+            &self.colored_light_sampler,
         );
     }
     /// Block sprite layers per array on this device: a sprite's array is its layer over it, its

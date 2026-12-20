@@ -487,7 +487,7 @@ file = \"material.wgsl\"
         ]
         .into_iter()
         .chain((5..=11).map(|binding| (binding, array)))
-        .chain([(12, plain)])
+        .chain([(12, plain), (14, plain), (15, sampler)])
         .map(|(binding, ty)| entry(binding, ty))
         .collect::<Vec<_>>();
         let globals = device.create_bind_group_layout(&wgpu::BindGroupLayoutDescriptor {

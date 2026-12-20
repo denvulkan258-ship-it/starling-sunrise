@@ -56,6 +56,10 @@ struct Globals {
 @group(0) @binding(2) var sprite_sampler: sampler;
 @group(0) @binding(3) var lightmap: texture_2d<f32>;
 @group(0) @binding(4) var lightmap_sampler: sampler;
+// Colored block-light grid (Rethinking Voxels style): RGB intensities around the player,
+// sampled linearly from a 2D layout (x: 32, y: z*32 + y).
+@group(0) @binding(14) var colored_light_tex: texture_2d<f32>;
+@group(0) @binding(15) var colored_light_sampler: sampler;
 // Layers past the first array's SPRITE_SPLIT (2048, gfx.rs): mods' sprites.
 @group(0) @binding(5) var sprites_1: texture_2d_array<f32>;
 @group(0) @binding(6) var sprites_2: texture_2d_array<f32>;
@@ -824,6 +828,20 @@ fn solid_light(finished: vec4<f32>) -> vec4<f32> {
     }
     return finished;
 }
+// Colored block-light grid (Rethinking Voxels style): sample the RGB intensity at a world
+// position and blend it into the fragment's colour. The grid is laid out as a 2D texture
+// (width 32, height 32*32), sampled linearly so cells fade into each other.
+fn colored_light_grid(pos: vec3<f32>) -> vec3<f32> {
+    const GRID_X: f32 = 32.0;
+    const GRID_Y: f32 = 32.0;
+    const GRID_Z: f32 = 32.0;
+    // Anchor the grid on the player's view origin so the player is always at its centre.
+    let rel = pos - globals.view_origin.xyz;
+    let uvx = (rel.x + GRID_X * 0.5) / GRID_X;
+    let uvy = ((rel.z + GRID_Z * 0.5) * GRID_Y + rel.y + GRID_Y * 0.5) / (GRID_Y * GRID_Z);
+    return textureSample(colored_light_tex, colored_light_sampler, vec2(uvx, uvy)).rgb;
+}
+
 // `solid_finish` with the UV's screen gradients given (`sprite_at`).
 fn solid_finish_at(in: TerrainOut, texel: vec4<f32>, color: vec4<f32>, du: vec2<f32>,
                    dv: vec2<f32>) -> vec4<f32> {
@@ -856,7 +874,7 @@ fn solid_finish_at(in: TerrainOut, texel: vec4<f32>, color: vec4<f32>, du: vec2<
         }
         return apply_fog(vec4(mix(color.rgb, mask.rgb, mask.a), mix(emissive, hdr_mark(3u, 1.0), mask.a)), in.spherical, in.cylindrical);
     }
-    return apply_fog(vec4(color.rgb, emissive), in.spherical, in.cylindrical);
+    return apply_fog(vec4(color.rgb + colored_light_grid(in.local), emissive), in.spherical, in.cylindrical);
 }
 // What's mostly opaque among translucent faces (water), drawn again after them with only alpha
 // written: `fs_translucent` blends its alpha as coverage, which would leave a light source's mark

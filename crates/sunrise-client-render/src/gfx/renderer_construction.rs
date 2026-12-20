@@ -945,6 +945,30 @@ impl Renderer {
             min_filter: wgpu::FilterMode::Linear,
             ..Default::default()
         });
+        // Colored block-light grid (Rethinking Voxels style): 32×32×32 RGB stored as a 2D
+        // texture (width=GRID_X, height=GRID_Y*GRID_Z), sampled linearly.
+        let colored_light_texture = device.create_texture(&wgpu::TextureDescriptor {
+            label: Some("Colored light grid"),
+            size: wgpu::Extent3d {
+                width: sunrise_core::noise::colored_light::GRID_X as u32,
+                height: sunrise_core::noise::colored_light::GRID_Y as u32
+                    * sunrise_core::noise::colored_light::GRID_Z as u32,
+                depth_or_array_layers: 1,
+            },
+            mip_level_count: 1,
+            sample_count: 1,
+            dimension: wgpu::TextureDimension::D2,
+            format: wgpu::TextureFormat::Rgba8Unorm,
+            usage: wgpu::TextureUsages::TEXTURE_BINDING | wgpu::TextureUsages::COPY_DST,
+            view_formats: &[],
+        });
+        let colored_light_view = colored_light_texture.create_view(&Default::default());
+        let colored_light_sampler = device.create_sampler(&wgpu::SamplerDescriptor {
+            label: Some("Colored light grid"),
+            mag_filter: wgpu::FilterMode::Linear,
+            min_filter: wgpu::FilterMode::Linear,
+            ..Default::default()
+        });
         let emission_stats =
             hdr_stats::EmissionStats::new(&device, split, sprite_textures.len() as u32, gl);
         let emissive_lookup = gl.then(|| emissive_lookup::Lookup::new(&device));
@@ -960,6 +984,8 @@ impl Renderer {
             &lightmap_sampler,
             &emission_stats.view,
             emissive_view,
+            &colored_light_view,
+            &colored_light_sampler,
         );
         let fluid_sampler = device.create_sampler(&fluid::SAMPLER);
         let fluid_group = terrain_group(
@@ -973,6 +999,8 @@ impl Renderer {
             &lightmap_sampler,
             &emission_stats.view,
             emissive_view,
+            &colored_light_view,
+            &colored_light_sampler,
         );
         let terrain_model_sampler = device.create_sampler(&terrain_model::MOVING_BLOCK_SAMPLER);
         let terrain_model_group = terrain_group(
@@ -986,6 +1014,8 @@ impl Renderer {
             &lightmap_sampler,
             &emission_stats.view,
             emissive_view,
+            &colored_light_view,
+            &colored_light_sampler,
         );
         let crosshair_group = terrain_group(
             &device,
@@ -998,6 +1028,8 @@ impl Renderer {
             &lightmap_sampler,
             &emission_stats.view,
             emissive_view,
+            &colored_light_view,
+            &colored_light_sampler,
         );
         let mirror_group = terrain_group(
             &device,
@@ -1010,6 +1042,8 @@ impl Renderer {
             &lightmap_sampler,
             &emission_stats.view,
             emissive_view,
+            &colored_light_view,
+            &colored_light_sampler,
         );
         let index_quads = 1 << 16;
         let indices = Self::quad_indices(&device, index_quads);
@@ -2730,6 +2764,9 @@ impl Renderer {
             max_anisotropy: 1,
             lightmap_view,
             lightmap_sampler,
+            colored_light_view,
+            colored_light_texture,
+            colored_light_sampler,
             animations,
             material_animations,
             active_animated_layers: vec![0; active_layer_words],
@@ -2739,6 +2776,7 @@ impl Renderer {
             section_copy_bytes: 0,
             shrink_gate: ShrinkGate::default(),
             lightmap_uploaded: false,
+            colored_light_dirty: None,
             sprite_minimum_size,
             sprite_native: sprite_mips.iter().map(|s| s.native_size).collect(),
             mipmap_option: 4,

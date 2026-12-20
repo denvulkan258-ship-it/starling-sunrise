@@ -88,15 +88,6 @@ fn face_mask_cache() -> &'static HashMap<BlockKey, u8> {
         }
         m
     })
-    #[allow(dead_code)]
-    const _: () = {
-        let _plant = 0x3Fu8;
-        let _bottom_slab = 0x37u8;
-        let _top_slab = 0x2Fu8;
-        let _glass = 0x3Fu8;
-        let _water = 0x3Fu8;
-        let _leaves = 0x3Fu8;
-    };
 }
 
 /// Open-face mask for a block id/state. Full cube = 0x00.
@@ -190,6 +181,18 @@ impl ColoredLightGrid {
         }
         out
     }
+
+    /// Upload-ready bytes: interleaved RGBA8 (matches the renderer's RGBA8 texture).
+    pub fn upload_rgba_bytes(&self) -> Vec<u8> {
+        let mut out = Vec::with_capacity(CELLS * 4);
+        for cell in &self.data {
+            for c in cell.iter() {
+                out.push((c.clamp(0.0, 1.0) * 255.0) as u8);
+            }
+            out.push(255);
+        }
+        out
+    }
 }
 
 // ---------------------------------------------------------------------------
@@ -232,7 +235,7 @@ where
                             cell[0] = cell[0].max(block_colour(id, state)[0] * strength);
                             cell[1] = cell[1].max(block_colour(id, state)[1] * strength);
                             cell[2] = cell[2].max(block_colour(id, state)[2] * strength);
-                        } else if state == 0 || id == 0 {
+                        } else if id == 0 {
                             face_mask[idx] = 0x3F; // air
                         } else if tint_for(id, state).is_some() {
                             face_mask[idx] = 0x3F; // translucent: open but tinted
@@ -316,7 +319,6 @@ where
         }
 
         let ratio = attenuation_ratio(depth, depth + 1.0);
-        let tints = cell_tint[idx];
 
         // Faces: +X, -X, +Y, -Y, +Z, -Z
         let faces: [(i32, i32, i32, u8); 6] = [

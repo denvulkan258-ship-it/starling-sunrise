@@ -23,6 +23,38 @@ enum SkyStageOwner {
 }
 
 impl Renderer {
+    /// Queue a freshly generated colored-light grid to be uploaded on the next frame.
+    pub fn set_colored_light_grid(
+        &mut self,
+        grid: &sunrise_core::noise::colored_light::ColoredLightGrid,
+    ) {
+        self.colored_light_dirty = Some(grid.upload_rgba_bytes());
+    }
+
+    /// Upload the colored-light grid (Rethinking Voxels style) to the texture for this frame.
+    pub(super) fn update_colored_light(&mut self, bytes: &[u8]) {
+        self.queue.write_texture(
+            wgpu::ImageCopyTexture {
+                texture: &self.colored_light_texture,
+                mip_level: 0,
+                origin: wgpu::Origin3d::ZERO,
+                aspect: wgpu::TextureAspect::All,
+            },
+            bytes,
+            wgpu::ImageDataLayout {
+                offset: 0,
+                bytes_per_row: Some(sunrise_core::noise::colored_light::GRID_X as u32 * 4),
+                rows_per_image: Some(sunrise_core::noise::colored_light::GRID_Y as u32),
+            },
+            wgpu::Extent3d {
+                width: sunrise_core::noise::colored_light::GRID_X as u32,
+                height: sunrise_core::noise::colored_light::GRID_Y as u32
+                    * sunrise_core::noise::colored_light::GRID_Z as u32,
+                depth_or_array_layers: 1,
+            },
+        );
+    }
+
     /// `checks`: the error scopes of a scaled screenshot's frame, checked before its PNG is written.
     /// `output`: what this frame is drawn for, the window's output or a screenshot's.
     pub(super) fn draw_frame(
@@ -50,6 +82,10 @@ impl Renderer {
             super::in_flight::poll_live(&self.device, &self.device_lost, wgpu::PollType::Poll);
         if self.device_lost() {
             return Err(super::in_flight::LOST.into());
+        }
+        // Upload the colored-light grid (Rethinking Voxels style) if it changed this frame.
+        if let Some(bytes) = self.colored_light_dirty.take() {
+            self.update_colored_light(&bytes);
         }
         if let Some(pending) = self.mod_gpu.take_pending_section_draw_controls()
             && let Err(err) = self.apply_section_draw_controls(&pending)
