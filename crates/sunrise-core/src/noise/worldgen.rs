@@ -5,7 +5,7 @@
 //! realistic terrain with mountains, valleys, plains, biomes, and 3D caves.
 
 use crate::noise::opensimplex2::{
-    fbm_2d as os_fbm_2d, hybrid_multifractal_2d as os_hybrid_2d,
+    fbm_2d as os_fbm_2d,
     noise_2d as os_noise_2d, noise_3d as os_noise_3d,
     ridged_multifractal_2d as os_ridged_2d,
 };

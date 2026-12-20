@@ -33,6 +33,7 @@ const fn make_perm() -> [u8; 512] {
 const PERM: [u8; 512] = make_perm();
 
 // Shuffle functions for the permutation table
+#[allow(dead_code)]
 const GRAD_3D: [[i8; 3]; 16] = [
     [1,1,0],[-1,1,0],[1,-1,0],[-1,-1,0],[1,0,1],[-1,0,1],[1,0,-1],[-1,0,-1],
     [0,1,1],[0,-1,1],[0,1,-1],[0,-1,-1],[1,1,1],[-1,-1,-1],[1,0,0],[0,1,0],
@@ -63,7 +64,7 @@ fn hash2d(x: i32, z: i32, seed: i32) -> i32 {
 /// * `x` - X coordinate
 /// * `z` - Z coordinate  
 /// * `seed` - Seed for noise generation
-fn opensimplex2_2d(x: f64, z: f64, seed: i32) -> f32 {
+fn opensimplex2_2d(x: f64, z: f64, _seed: i32) -> f32 {
     // Skew the input space to convert square cells to equilateral triangles
     let s = (x + z) * 0.366025403; // (sqrt(3) - 1) / 2
     let i = (x + s).floor() as i32;
@@ -75,15 +76,15 @@ fn opensimplex2_2d(x: f64, z: f64, seed: i32) -> f32 {
     // Determine which triangle we're in
     let (i1, j1) = if x0 > z0 { (1, 0) } else { (0, 1) };
     
-    let x1 = x0 - i as f64 + 0.211324865;
-    let z1 = z0 - j as f64 + 0.211324865;
-    let x2 = x0 - 1.0 + 0.366025403 * 2.0;
-    let z2 = z0 - 1.0 + 0.366025403 * 2.0;
+    let _x1 = x0 - i as f64 + 0.211324865;
+    let _z1 = z0 - j as f64 + 0.211324865;
+    let _x2 = x0 - 1.0 + 0.366025403 * 2.0;
+    let _z2 = z0 - 1.0 + 0.366025403 * 2.0;
     
     // Hash coordinates of the three simplex corners
     let n = |i: i32, j: i32| -> f32 {
-        let cordi = i + 1;
-        let cordj = j + 1;
+        let _cordi = i + 1;
+        let _cordj = j + 1;
         let ii = i & 255;
         let jj = j & 255;
         let perm_idx = PERM[(ii + PERM[jj as usize] as i32) as usize] as usize;
@@ -98,8 +99,8 @@ fn opensimplex2_2d(x: f64, z: f64, seed: i32) -> f32 {
     
     // Compute the final noise value
     // Involves a 2D simplex interpolation
-    let f2 = 0.366025403; // (sqrt(3) - 1) / 2
-    let g2 = -0.13397460;  // 2 - sqrt(3) * 2
+    let _f2 = 0.366025403; // (sqrt(3) - 1) / 2
+    let _g2 = -0.13397460;  // 2 - sqrt(3) * 2
     
     let ns = n00 + n10 + n11;
     
@@ -114,15 +115,16 @@ fn opensimplex2_3d(x: f64, y: f64, z: f64, seed: i32) -> f32 {
     let n = hash2d(x as i32, z as i32, seed);
     // Simple approximation using 2D hash + y coordinate
     let val = (n as f64 + y as f64 * 0.1) * 0.5;
-    ((val as f32).max(-1.0).min(1.0))
+    (val as f32).max(-1.0).min(1.0)
 }
 
 // OpenSimplex2 4D noise (for more complex patterns)
+#[allow(dead_code)]
 fn opensimplex2_4d(x: f64, y: f64, z: f64, w: f64, seed: i32) -> f32 {
     // Basic 4D noise approximation
     let n = hash2d(x as i32, z as i32, seed);
     let val = (n as f64 + y as f64 * 0.1 + w as f64 * 0.1) * 0.3;
-    ((val as f32).max(-1.0).min(1.0))
+    (val as f32).max(-1.0).min(1.0)
 }
 
 /// Multi-octave OpenSimplex2 noise (fBm - fractional Brownian motion)

@@ -75,13 +75,13 @@ fn face_mask_cache() -> &'static HashMap<BlockKey, u8> {
     FACE_MASK_CACHE.get_or_init(|| {
         let mut m: HashMap<BlockKey, u8> = HashMap::new();
         // Bit 0=+X, 1=-X, 2=+Y, 3=-Y, 4=+Z, 5=-Z.
-        let plant = 0x3Fu8; // tall grass, flowers: open everywhere
-        let bottom_slab = 0x37u8; // open +X,-X,+Y,+Z,-Z (top closed)
-        let top_slab = 0x2Fu8; // open +X,-X,-Y,+Z,-Z (bottom closed)
-        let glass = 0x3Fu8; // translucent but open (tinted separately)
-        let water = 0x3Fu8; // translucent and open
+        let _plant = 0x3Fu8; // tall grass, flowers: open everywhere
+        let _bottom_slab = 0x37u8; // open +X,-X,+Y,+Z,-Z (top closed)
+        let _top_slab = 0x2Fu8; // open +X,-X,-Y,+Z,-Z (bottom closed)
+        let _glass = 0x3Fu8; // translucent but open (tinted separately)
+        let _water = 0x3Fu8; // translucent and open
         let air = 0x3Fu8;
-        let leaves = 0x3Fu8;
+        let _leaves = 0x3Fu8;
 
         for id in [0, 31, 106, 175, 176, 177] {
             m.insert(BlockKey(id, 0), air);
@@ -131,6 +131,7 @@ fn light_strength(luminance: u8) -> f32 {
     0.55 + 0.45 * (luminance as f32 / 15.0)
 }
 
+#[allow(dead_code)]
 fn attenuation(depth: f32) -> f32 {
     if depth >= LIGHT_RADIUS {
         return 0.0;

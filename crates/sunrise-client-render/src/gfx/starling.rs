@@ -23,8 +23,12 @@ pub(super) fn first_present_mode(modes: &[wgpu::PresentMode]) -> wgpu::PresentMo
 /// (`Renderer::new_with_context`), MIT, copyright (c) 2026 Ludovic Marie and the Horizon
 /// contributors.
 #[cfg(target_os = "android")]
-pub(super) fn first_present_mode(_modes: &[wgpu::PresentMode]) -> wgpu::PresentMode {
-    wgpu::PresentMode::Fifo
+pub(super) fn first_present_mode(modes: &[wgpu::PresentMode]) -> wgpu::PresentMode {
+    if modes.contains(&wgpu::PresentMode::Mailbox) {
+        wgpu::PresentMode::Mailbox
+    } else {
+        wgpu::PresentMode::Fifo
+    }
 }
 
 /// Whether per-section draws are indirect multi-draws rather than one call per section.

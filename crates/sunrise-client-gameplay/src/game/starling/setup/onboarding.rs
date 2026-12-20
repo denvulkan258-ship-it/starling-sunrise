@@ -20,7 +20,7 @@ pub(super) struct Onboarding {
 }
 
 impl Setup {
-    pub(in crate::game) fn for_launch(resources: &Path) -> Self {
+    pub(in crate::game) fn for_launch(_resources: &Path) -> Self {
         // Go straight to the game: no onboarding, no launcher-vs-game choice.
         Self {
             onboarding: None,

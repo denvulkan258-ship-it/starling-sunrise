@@ -1084,7 +1084,7 @@ fn import_compiled_mods() -> Result<String, String> {
             }
         }
     }
-    let mut current_about: serde_json::Value = serde_json::from_str(
+    let current_about: serde_json::Value = serde_json::from_str(
         &std::fs::read_to_string(folder.join("build.json")).unwrap_or_default(),
     )
     .unwrap_or(serde_json::json!({"mods": [], "build": own}));

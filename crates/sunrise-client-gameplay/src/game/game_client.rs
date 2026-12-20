@@ -5234,7 +5234,7 @@ impl crate::game::ClientGame<'_> {
                         origin,
                         |wx, wy, wz| {
                             let state = self.common.world.block(wx, wy, wz);
-                            let name = facts.get(state).name.as_str();
+                            let name = &facts.get(state).name;
                             let lit = || {
                                 self.common
                                     .pack
@@ -5244,7 +5244,7 @@ impl crate::game::ClientGame<'_> {
                                     .and_then(|s| s.properties.get("lit").map(String::as_str))
                                     == Some("true")
                             };
-                            match name {
+                            match name.as_ref() {
                                 "minecraft:air"
                                 | "minecraft:cave_air"
                                 | "minecraft:void_air" => Some((0, 0, false, 0)),

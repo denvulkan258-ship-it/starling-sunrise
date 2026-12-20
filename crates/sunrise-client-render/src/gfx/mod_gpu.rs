@@ -175,6 +175,7 @@ impl ModGpuResources {
     }
 
     /// Publishes the effective state and rebuilds the captured draw list in place.
+    #[allow(dead_code)]
     pub(crate) fn publish_section_draw_frame(
         &self,
         state: mod_api::SectionDrawState,

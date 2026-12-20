@@ -650,6 +650,7 @@ pub(super) fn render_backend(backend: wgpu::Backend) -> mod_api::RenderBackend {
         wgpu::Backend::Metal => mod_api::RenderBackend::Metal,
         wgpu::Backend::Dx12 => mod_api::RenderBackend::Dx12,
         wgpu::Backend::BrowserWebGpu => mod_api::RenderBackend::BrowserWebGpu,
+        #[allow(unreachable_patterns)]
         _ => mod_api::RenderBackend::Other,
     }
 }

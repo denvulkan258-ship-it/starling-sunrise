@@ -23,6 +23,7 @@ use winit::event::{Touch, TouchPhase};
 
 /// What the screen offers now.
 #[derive(Clone, Debug, PartialEq)]
+#[allow(dead_code)]
 enum Step {
     /// Before anything: the Starling folder the title screen offers too (files_offer.rs), so the
     /// game's files are where a player can reach them, and a bug report's log with them.
@@ -78,6 +79,7 @@ enum Step {
 }
 
 #[derive(Clone, Copy, PartialEq)]
+#[allow(dead_code)]
 enum Action {
     /// The Starling folder: Android's setting that allows it, or, allowed, the restart that moves
     /// the files.
@@ -141,6 +143,7 @@ pub struct Setup {
     folder_later: bool,
     /// Whether Horizon Android is installed, asked of Android once.
     #[cfg(target_os = "android")]
+    #[allow(dead_code)]
     sunrise_installed: Cell<Option<bool>>,
     /// Its folder asked for: its worlds and packs are on their way to the import inbox.
     #[cfg(target_os = "android")]
@@ -316,6 +319,7 @@ pub(super) static SUNRISE_LATER: std::sync::atomic::AtomicBool =
 
 /// Whether to offer Horizon Android's worlds and packs: it is installed, and not answered yet.
 #[cfg(target_os = "android")]
+#[allow(dead_code)]
 fn sunrise_offer(setup: &Setup) -> bool {
     if sunrise_answered().exists() || SUNRISE_LATER.load(std::sync::atomic::Ordering::Relaxed) {
         return false;
