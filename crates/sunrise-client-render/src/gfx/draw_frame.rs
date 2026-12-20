@@ -34,14 +34,14 @@ impl Renderer {
     /// Upload the colored-light grid (Rethinking Voxels style) to the texture for this frame.
     pub(super) fn update_colored_light(&mut self, bytes: &[u8]) {
         self.queue.write_texture(
-            wgpu::ImageCopyTexture {
+            wgpu::TexelCopyTextureInfo {
                 texture: &self.colored_light_texture,
                 mip_level: 0,
                 origin: wgpu::Origin3d::ZERO,
                 aspect: wgpu::TextureAspect::All,
             },
             bytes,
-            wgpu::ImageDataLayout {
+            wgpu::TexelCopyBufferLayout {
                 offset: 0,
                 bytes_per_row: Some(sunrise_core::noise::colored_light::GRID_X as u32 * 4),
                 rows_per_image: Some(sunrise_core::noise::colored_light::GRID_Y as u32),

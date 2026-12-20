@@ -1495,6 +1495,13 @@ fn folder_ids_on(off: &BTreeSet<String>) -> BTreeSet<String> {
 /// page's switch made it again before, so a player who deleted a native mod (the launcher's
 /// Installed page, a file manager) went on playing it until they cleared the app's data.
 pub fn native_libs_at_start() {
+    // Auto-scan the shared native-import/ folder on startup and merge any compiled mods
+    // into the app's private native-libs/ so they appear ready to toggle in game.
+    match import_compiled_mods() {
+        Ok(msg) => log::info!("Starling: auto-import from {IMPORT_DIR}: {msg}"),
+        Err(err) if err.ends_with("nothing to import") => {}
+        Err(err) => log::warn!("Starling: auto-import from {IMPORT_DIR} skipped: {err}"),
+    }
     let Some(opens) = native_libs_mods() else {
         return;
     };
