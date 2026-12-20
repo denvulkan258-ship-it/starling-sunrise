@@ -89,7 +89,7 @@ jobs:
         if: steps.rustup-cache.outputs.cache-hit != 'true'
         run: |
           bash tools/ci/rustup_install.sh --profile minimal --component rust-src --target ${{ env.TARGET }}
-          cargo install cargo-ndk --version 3.5.4 --locked
+          RUSTC_WRAPPER="" cargo install cargo-ndk --version 3.5.4 --locked
       - name: Put cargo on the PATH
         run: echo "$HOME/.cargo/bin" >> "$GITHUB_PATH"
 
