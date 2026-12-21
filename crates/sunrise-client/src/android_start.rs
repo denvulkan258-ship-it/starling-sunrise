@@ -9,6 +9,32 @@ use winit::platform::android::activity::AndroidApp;
 /// mods folder, so a mod deleted or turned off since they were made doesn't open.
 pub fn follow_native_libs() {
     crate::game::native_libs_at_start();
+    import_compiled_mods();
+}
+
+#[path = "compiled_import.rs"]
+mod compiled_import;
+
+/// Lays the player's `compiled-mods/` over `native-libs`; what is refused is said on the Mods page.
+fn import_compiled_mods() {
+    let build = option_env!("SUNRISE_ANDROID_BUILD_COMMIT").or(option_env!("SUNRISE_GAME_BUILD_ID"));
+    let (Ok(game), Some(private), Some(build)) =
+        (std::env::current_dir(), std::env::var_os("SUNRISE_PRIVATE"), build)
+    else {
+        return;
+    };
+    let private = std::path::PathBuf::from(private);
+    let off = sunrise_mod_package::mod_list::ModList::load(&game).disabled;
+    let shared = game.join(compiled_import::FOLDER);
+    let why = match compiled_import::import(&shared, &private, build, &off) {
+        Ok(refused) => refused.join("\n"),
+        Err(error) => error,
+    };
+    if !why.is_empty() {
+        warn(&format!("Starling: compiled mods refused: {why}"));
+        let _ = std::fs::create_dir_all(private.join("native"));
+        let _ = std::fs::write(private.join("native").join("notice"), why);
+    }
 }
 
 /// The game's start android_lib.rs gives `main`, with the code mods the phone loads.
