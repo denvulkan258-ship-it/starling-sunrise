@@ -1,10 +1,10 @@
 //! One-time preferences after the Android installer has prepared the game files.
+use std::path::Path;
 use super::{Action, Loading, Setup};
 use crate::ha_launcher::{
     backend,
     catalog::{Config, OnboardingState},
 };
-use std::path::Path;
 use winit::{
     dpi::PhysicalPosition,
     event::{ElementState, MouseButton, WindowEvent},
@@ -21,28 +21,9 @@ pub(super) struct Onboarding {
 
 impl Setup {
     pub(in crate::game) fn for_launch(resources: &Path) -> Self {
-        let home = backend::data_dir();
-        let mut config = Config::load(&home);
-        let pending = match config.onboarding {
-            OnboardingState::Complete => false,
-            OnboardingState::Pending | OnboardingState::Chosen => true,
-            OnboardingState::Unseen if !resources.join("sunrise-resources.json").is_file() => {
-                config.onboarding = OnboardingState::Pending;
-                if let Err(error) = config.save(&home) {
-                    log::warn!("Starling: could not save pending first-run setup: {error}");
-                }
-                true
-            }
-            OnboardingState::Unseen => false,
-        };
+        // Go straight to the game: no onboarding, no launcher-vs-game choice.
         Self {
-            onboarding: pending.then_some(Onboarding {
-                visible: resources.join("sunrise-resources.json").is_file(),
-                chosen: config.onboarding == OnboardingState::Chosen,
-                directly: config.open_directly,
-                error: None,
-                cursor: PhysicalPosition::new(-1.0, -1.0),
-            }),
+            onboarding: None,
             ..Self::default()
         }
     }

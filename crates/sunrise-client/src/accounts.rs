@@ -47,9 +47,16 @@ pub fn has_owner_in(dir: &std::path::Path) -> bool {
     starling_account::OFFLINE || starling_account::Accounts::load(dir).selected().is_some()
 }
 
-/// Where the official files go, in the official launcher's layout (`versions/`, `libraries/`,
-/// `assets/`): the private folder, never shared storage.
+/// Where the game files actually are: `/storage/emulated/0/Star` when the player placed the
+/// extracted Minecraft folders there (`versions/26.3/26.3.jar`, `versions/26.3/26.3-server.jar`,
+/// `assets/`, `libraries/`); else the app's private folder.
 pub fn files_root() -> PathBuf {
+    let shared = PathBuf::from("/storage/emulated/0/Star");
+    if shared.join("versions").join("26.3").join("26.3.jar").is_file()
+        && shared.join("versions").join("26.3").join("26.3-server.jar").is_file()
+    {
+        return shared;
+    }
     crate::logging::private_home().join("minecraft")
 }
 
@@ -217,14 +224,38 @@ pub fn files() -> Files {
         s.files_seen = true;
         // Done with the version file this Starling pins: an earlier version's download (another
         // 26.3.json) is fetched again, as the preparation refuses it.
+        let root = files_root();
         if s.files == Files::Missing
-            && files_root().join(FILES_DONE).exists()
-            && starling_account::files::version_file_pinned(&Pins::starling(), &files_root())
+            && root.join(FILES_DONE).exists()
+            && starling_account::files::version_file_pinned(&Pins::starling(), &root)
         {
             s.files = Files::Ready;
+        } else if s.files == Files::Missing {
+            let ver = "26.3";
+            let client_jar = root.join("versions").join(ver).join(format!("{ver}.jar"));
+            let server_jar = root.join("versions").join(ver).join(format!("{ver}-server.jar"));
+            if client_jar.exists() && server_jar.exists() {
+                let done = serde_json::json!({
+                    "version": ver,
+                    "client": client_jar,
+                    "server": server_jar,
+                });
+                let _ = std::fs::write(root.join(FILES_DONE), done.to_string());
+                s.files = Files::Ready;
+            }
         }
     }
     s.files.clone()
+}
+
+/// Re-check game files on disk (used by Retry).
+pub fn retry_files() -> Files {
+    {
+        let mut s = shared();
+        s.files_seen = false;
+        s.files = Files::Missing;
+    }
+    files()
 }
 
 /// Saved profiles, including offline names; metadata only, never credentials.
@@ -391,8 +422,22 @@ fn finish(generation: u64, result: Result<State, String>) {
     }
 }
 pub fn resume() {
-    if profiles().player().is_none() {
-        return;
+    match profiles().player() {
+        None => {
+            let account_dir = dir();
+            if starling_account::add_offline(&account_dir, "Deno").is_ok() {
+                let mut s = shared();
+                s.profiles = Some(starling_account::Accounts::load(&account_dir));
+                s.state = State::OfflineProfile("Deno".into());
+            }
+            return;
+        }
+        Some(starling_account::Player::Offline(name)) => {
+            let mut s = shared();
+            s.state = State::OfflineProfile(name);
+            return;
+        }
+        Some(_) => {}
     }
     let (generation, _) = begin(State::Resuming);
     std::thread::spawn(move || finish(generation, renew(generation)));

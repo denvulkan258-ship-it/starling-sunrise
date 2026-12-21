@@ -5986,43 +5986,18 @@ impl Launcher {
                 }
                 .into();
             }
-            Some(Action::Account) => {
-                self.catalog.editing = None;
-                crate::ha_launcher::platform::hide();
-                self.login.refresh_status();
-                self.login.visible = true;
-                self.login.offline = false;
-                self.login.ely = false;
-                if self.login.signed_in {
-                    // Already signed in: open the selector, with the current
-                    // Microsoft/Ely.by account called out, instead of asking
-                    // the player to choose a provider again.
-                    self.login.providers = false;
-                    self.login.choosing = true;
-                    self.login.account_offset = 0;
-                } else {
-                    self.login.providers = true;
-                    self.login.choosing = false;
-                }
-            }
-            Some(Action::AddAccount) => {
-                self.login.choosing = false;
-                self.login.providers = true;
-                self.login.offline = false;
-                self.login.ely = false;
-                self.login.visible = true;
-            }
-            Some(Action::OfflineAccount | Action::MicrosoftAccount) => {
+            Some(
+                Action::Account
+                | Action::AddAccount
+                | Action::OfflineAccount
+                | Action::MicrosoftAccount
+                | Action::SavedAccounts,
+            ) => {
+                // Embedded offline account "Deno": do not open account/provider selection UI.
+                self.login.visible = false;
                 self.login.providers = false;
-                self.login.offline = matches!(action, Some(Action::OfflineAccount));
-                self.login.ely = false;
                 self.login.choosing = false;
-                self.login.visible = true;
-            }
-            Some(Action::SavedAccounts) => {
-                self.login.providers = false;
-                self.login.refresh_status();
-                self.login.choosing = true;
+                self.login.offline = false;
                 self.login.ely = false;
             }
             Some(Action::SavedPage(next)) => {

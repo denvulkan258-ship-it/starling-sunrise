@@ -51,3 +51,6 @@
 # Visual Studio editor state.
 .vs/
 /.android-patch/
+
+# Game files kept on device (/storage/emulated/0/Star) - never commit.
+/game-files/

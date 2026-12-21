@@ -27,6 +27,8 @@ pub struct Hooks {
     pub library_dir: fn() -> Option<PathBuf>,
     /// A file the app carries (the APK's `assets/`), whole; None when it has none of the name.
     pub asset: fn(&str) -> Option<Vec<u8>>,
+    /// Stream a file the app carries (the APK's `assets/`) directly to `dest` on disk.
+    pub asset_to_file: fn(&str, &Path) -> bool,
     /// Keep the game running in the foreground while it waits for `reason` (`line` says so in
     /// the system's notification), or let that reason go: a phone may cut a background app's
     /// internet, or end it, while the player signs in in the browser.
@@ -101,4 +103,9 @@ pub fn library_dir() -> Option<PathBuf> {
 /// A file the app carries: None without a platform registered, or without the file.
 pub fn asset(name: &str) -> Option<Vec<u8>> {
     HOOKS.get().and_then(|h| (h.asset)(name))
+}
+
+/// Stream a file the app carries directly to `dest` on disk.
+pub fn asset_to_file(name: &str, dest: &Path) -> bool {
+    HOOKS.get().is_some_and(|h| (h.asset_to_file)(name, dest))
 }

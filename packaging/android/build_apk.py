@@ -172,7 +172,9 @@ def build_library(profile, ndk, sdk, abi=ABI, packages=("sunrise-android",), mes
     env = dict(os.environ, ANDROID_NDK_HOME=str(ndk), ANDROID_HOME=str(sdk))
     # Preserve source identity in local diagnostic reports, including source builds.
     try:
-        env["SUNRISE_ANDROID_BUILD_COMMIT"] = subprocess.check_output(
+        # The mod store's build identity: this fork pins it to the store's commit (the workflow's
+        # env), so the store's native libraries, built for that commit, link and open here.
+        env["SUNRISE_ANDROID_BUILD_COMMIT"] = os.environ.get("SUNRISE_ANDROID_BUILD_COMMIT") or subprocess.check_output(
             ["git", "rev-parse", "HEAD"], cwd=ROOT, text=True, stderr=subprocess.DEVNULL).strip()
         # The identity native mod libraries name (sunrise-mod-host's build.rs): the store builds them for this
         # commit (android_native_sdk.py), and without it the game is `local` and refuses every one.
@@ -335,6 +337,26 @@ def assets(out, abi=None):
     zip_folder(HERE.parent / "lowbudget" / "pack", folder / "lowbudget.zip")
     zip_folder(HERE.parent / "shaderpacks" / "starling-visuals", folder / "StarlingVisuals.zip")
     shutil.copyfile(folder / "StarlingVisuals.zip", out / "StarlingVisuals.zip")
+    # Ship the Java 25 runtime the preparer needs, so preparing the game files needs no
+    # internet: the app unpacks jre25.tar.xz from its own assets.
+    jre_src = Path(os.environ.get("STARLING_JRE", Path(__file__).resolve().parents[2] / "packaging" / "android" / "jre25.tar.xz"))
+    if jre_src.is_file():
+        shutil.copyfile(jre_src, folder / "jre25.tar.xz")
+    else:
+        log = out / "jre-missing"
+        log.write_text("jre25.tar.xz not found at " + str(jre_src))
+    # Ship the Bedrock touch/control textures the game draws its controls with, so the first
+    # launch needs no internet: the app unpacks bedrock-assets.zip from its own assets.
+    bedrock_src = Path(__file__).resolve().parents[2] / "packaging" / "android" / "bedrock-assets.zip"
+    if bedrock_src.is_file():
+        shutil.copyfile(bedrock_src, folder / "bedrock-assets.zip")
+    else:
+        log = out / "bedrock-assets-missing"
+        log.write_text("bedrock-assets.zip not found at " + str(bedrock_src))
+    game_files_raw = os.environ.get("STARLING_GAME_FILES", "").strip()
+    game_files = Path(game_files_raw) if game_files_raw else None
+    if game_files is not None and game_files.is_dir():
+        zip_folder(game_files, folder / "game-files.zip")
     return folder
 
 

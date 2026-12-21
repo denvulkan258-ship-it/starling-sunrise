@@ -5,8 +5,8 @@
 //! Starling's own, packaging/touch; a resource pack's win over both). The project carries their
 //! names and hashes only. Bedrock has no icon for some of Starling's buttons (pause, chat...):
 //! those are its plate with the icon taken off and a glyph of Starling's in its place.
+use std::io::Read;
 use std::path::{Path, PathBuf};
-use std::time::Duration;
 
 const MANIFEST: &str = include_str!("../assets/bedrock-touch.json");
 
@@ -219,33 +219,11 @@ pub fn fetch(resources: &Path) -> Result<usize, String> {
         return Err(format!("{} holds no resources", resources.display()));
     }
     let manifest: serde_json::Value = serde_json::from_str(MANIFEST).map_err(|e| e.to_string())?;
-    let (repository, revision) = (
-        manifest["repository"].as_str().unwrap_or_default(),
-        manifest["revision"].as_str().unwrap_or_default(),
-    );
-    let agent = ureq::AgentBuilder::new()
-        .timeout_connect(Duration::from_secs(15))
-        .timeout_read(Duration::from_secs(30))
-        .build();
-    let get = |entry: &serde_json::Value| -> Result<Vec<u8>, String> {
-        let source = entry["source"].as_str().unwrap_or_default();
-        let url = format!("https://raw.githubusercontent.com/{repository}/{revision}/{source}");
-        let mut bytes = Vec::new();
-        std::io::Read::read_to_end(
-            &mut agent
-                .get(&url)
-                .call()
-                .map_err(|e| format!("{source}: {e}"))?
-                .into_reader(),
-            &mut bytes,
-        )
-        .map_err(|e| format!("{source}: {e}"))?;
-        let sha1 = entry["sha1"].as_str().unwrap_or_default();
-        if blob_sha1(&bytes) != sha1 {
-            return Err(format!("{source}: not the file the manifest names"));
-        }
-        Ok(bytes)
-    };
+    // The APK ships bedrock-assets.zip: unpack the touch buttons from it, no internet needed.
+    let zip_bytes = crate::platform::asset("bedrock-assets.zip")
+        .ok_or("The APK carries no bedrock-assets.zip: install the current APK again.")?;
+    let mut zip = zip::ZipArchive::new(std::io::Cursor::new(&zip_bytes))
+        .map_err(|e| format!("bedrock-assets.zip: {e}"))?;
     let dir = folder(resources);
     std::fs::create_dir_all(&dir).map_err(|e| format!("{}: {e}", dir.display()))?;
     let write = |name: &str, bytes: &[u8]| {
@@ -256,7 +234,19 @@ pub fn fetch(resources: &Path) -> Result<usize, String> {
     let mut plates = [None, None];
     for entry in manifest["files"].as_array().into_iter().flatten() {
         let name = entry["name"].as_str().unwrap_or_default();
-        let bytes = get(entry)?;
+        let sha1 = entry["sha1"].as_str().unwrap_or_default();
+        // Read from the bundled zip: touch/<name>.png
+        let zip_name = format!("touch/{name}.png");
+        let mut entry_file = zip
+            .by_name(&zip_name)
+            .map_err(|e| format!("bedrock-assets.zip has no {zip_name}: {e}"))?;
+        let mut bytes = Vec::new();
+        entry_file
+            .read_to_end(&mut bytes)
+            .map_err(|e| format!("{name}: {e}"))?;
+        if blob_sha1(&bytes) != sha1 {
+            return Err(format!("{name}: not the file the manifest names"));
+        }
         match name {
             "plate" | "plate_pressed" => {
                 let (w, h, mut pixels) =
@@ -286,10 +276,20 @@ pub fn fetch(resources: &Path) -> Result<usize, String> {
     // The terms the textures come with, beside them (out of the sprites' folder).
     let license = &manifest["license"];
     if license.is_object() {
-        let text = get(license)?;
+        let zip_name = format!("ctrl/{}", license["path"].as_str().unwrap_or("LICENSE.md"));
+        let mut entry_file = zip
+            .by_name(&zip_name)
+            .map_err(|e| format!("bedrock-assets.zip has no {zip_name}: {e}"))?;
+        let mut text = Vec::new();
+        entry_file
+            .read_to_end(&mut text)
+            .map_err(|e| format!("LICENSE: {e}"))?;
         let path = resources.join("assets/starling/bedrock-touch-LICENSE.md");
         std::fs::write(&path, text).map_err(|e| format!("{}: {e}", path.display()))?;
     }
+    let revision = manifest["revision"]
+        .as_str()
+        .ok_or("Missing control revision")?;
     std::fs::write(marker(resources), stamp_key(revision)).map_err(|e| e.to_string())?;
     Ok(written)
 }

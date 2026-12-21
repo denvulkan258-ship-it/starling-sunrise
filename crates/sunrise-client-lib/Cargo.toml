@@ -87,6 +87,9 @@ sunrise-prepare = { path = "../sunrise-prepare" }
 # The carrier store's checksums (`carrier_store.rs`).
 crc32fast = "1"
 zip = { version = "9.1.3", default-features = false, features = ["deflate-flate2-zlib-rs"] }
+# Unpack bundled assets (jre25.tar.xz, bedrock-assets.zip) at runtime: no internet needed.
+tar = { version = "0.4", default-features = false }
+xz2 = "0.1"
 # HTTPS to the Minecraft services (online-mode session join).
 ureq = { version = "2", default-features = false, features = ["tls"] }
 # `LevelStorageAccess.estimateDiskSpace`: usable disk space, without unsafe code on Windows.

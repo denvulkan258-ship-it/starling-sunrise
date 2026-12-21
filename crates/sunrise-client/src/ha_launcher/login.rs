@@ -68,17 +68,14 @@ impl Login {
         login
     }
     pub(super) fn refresh_status(&mut self) {
-        let accounts = Accounts::load();
-        let account = accounts.selected().cloned();
-        self.saved_accounts = accounts.accounts;
-        self.profile = account.as_ref().map(|a| a.name.clone());
-        self.signed_in = account.is_some_and(|a| {
-            account::store()
-                .get(&a.key())
-                .ok()
-                .flatten()
-                .is_some_and(|s| serde_json::from_str::<Secrets>(&s).is_ok())
-        });
+        self.saved_accounts.clear();
+        self.profile = Some("Deno".into());
+        self.signed_in = false;
+        self.visible = false;
+        self.choosing = false;
+        self.providers = false;
+        self.offline = false;
+        self.ely = false;
     }
     fn provider_name(&self) -> &'static str {
         self.profile
