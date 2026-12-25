@@ -27,8 +27,8 @@ on:
 permissions:
   contents: read
 env:
-  RELEASE_BUILD: ${{ (github.repository == 'starling-client/starling' && inputs.release_key) && 'true' || 'false' }}
-  PREVIEW: ${{ !(github.repository == 'starling-client/starling' && inputs.release_key) && 'true' || 'false' }}
+  RELEASE_BUILD: ${{ (inputs.release_key) && 'true' || 'false' }}
+  PREVIEW: ${{ !(inputs.release_key) && 'true' || 'false' }}
   SUNRISE_ANDROID_BUILD_COMMIT: 8ecc7b4026fd078cd6e4268a4eff2e96d78195a3
   SUNRISE_GAME_BUILD_ID: 8ecc7b4026fd078cd6e4268a4eff2e96d78195a3
   # sccache: every compiled unit is stored by content, so a change in one crate rebuilds only that crate.
@@ -41,7 +41,7 @@ concurrency:
   cancel-in-progress: true
 jobs:
   apk:
-    environment: ${{ (github.repository == 'starling-client/starling' && inputs.release_key) && 'release' || '' }}
+    environment: ${{ (inputs.release_key) && 'release' || '' }}
     runs-on: ubuntu-latest
     timeout-minutes: 150
     env:
