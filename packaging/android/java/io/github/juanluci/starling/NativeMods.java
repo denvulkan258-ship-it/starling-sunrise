@@ -27,6 +27,12 @@ final class NativeMods {
     private NativeMods() {}
 
     static final String LIBRARY = "libsunrise_android.so";
+    static final String SHARED_IMPORT = "/storage/emulated/0/StarlingPreview/native-import";
+    static final String NATIVE_MODS_JSON = "native-mods.json";
+    /** Additional compiled-mod pins allowed alongside the APK's own build. */
+    static final String[] SUPPORTED_PINS = {
+        "8eb271b31629aa7941618596b70ca93fc576fcb5"
+    };
     /** Beside a build's library: the `stamp` of the install it was made under (native_builds.rs). */
     private static final String APK = "apk";
     /** Starts that ended before the first frame, after which the build is set aside. */
@@ -130,6 +136,76 @@ final class NativeMods {
 
     static void declinePermissions(File library) {
         write(new File(library.getParentFile(), "permissions-declined"), "");
+    }
+
+    /** Whether an identity string from native-mods.json matches a supported pin. */
+    static boolean isSupportedPin(String identity) {
+        if (identity == null || identity.isEmpty()) {
+            return false;
+        }
+        String trimmed = identity.trim();
+        for (String pin : SUPPORTED_PINS) {
+            if (trimmed.startsWith(pin + " ") || trimmed.equals(pin)) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    /**
+     * Individual precompiled mod libraries described by native-mods.json in files/native/
+     * (or fallback to /storage/emulated/0/StarlingPreview/native-import/).
+     */
+    static List<File> individualModLibraries(Context context) {
+        List<File> result = new ArrayList<>();
+        File[] roots = { dir(context), new File(SHARED_IMPORT) };
+        for (File root : roots) {
+            File manifest = new File(root, NATIVE_MODS_JSON);
+            String text = read(manifest);
+            if (text == null) {
+                continue;
+            }
+            try {
+                JSONArray libraries = new JSONObject(text).optJSONArray("libraries");
+                for (int i = 0; libraries != null && i < libraries.length(); i++) {
+                    JSONObject entry = libraries.optJSONObject(i);
+                    if (entry == null) {
+                        continue;
+                    }
+                    String fileName = entry.optString("file");
+                    String identity = entry.optString("identity");
+                    if (fileName.isEmpty() || fileName.contains("/") || fileName.startsWith(".")) {
+                        continue;
+                    }
+                    if (!identity.isEmpty() && !isSupportedPin(identity)) {
+                        continue;
+                    }
+                    File so = new File(root, fileName);
+                    if (so.isFile()) {
+                        result.add(so);
+                    }
+                }
+            } catch (JSONException e) {
+                // Unreadable manifest: skip safely.
+            }
+            if (!result.isEmpty()) {
+                return result;
+            }
+        }
+        return result;
+    }
+
+    /** Load one individual mod library safely; returns false instead of crashing on error. */
+    static boolean loadIndividualMod(File library) {
+        if (library == null || !library.isFile()) {
+            return false;
+        }
+        try {
+            System.load(library.getAbsolutePath());
+            return true;
+        } catch (UnsatisfiedLinkError | SecurityException e) {
+            return false;
+        }
     }
 
     /** The build could not be loaded: set aside, saying why. */
