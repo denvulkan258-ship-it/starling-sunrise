@@ -127,6 +127,8 @@
         <activity android:name="io.github.juanluci.starling.DiagnosticsActivity"
             android:exported="true" android:process=":diagnostics"
             android:theme="@style/Starling.Game" android:hardwareAccelerated="false" />
+        <activity android:name="io.github.juanluci.starling.NativeModsActivity"
+            android:exported="true" android:label="Native Mods" />
         <service
             android:name="io.github.juanluci.starling.WorkService"
             android:exported="false"
