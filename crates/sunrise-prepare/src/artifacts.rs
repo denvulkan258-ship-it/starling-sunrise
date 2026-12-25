@@ -85,7 +85,11 @@ impl Lock {
 
     /// A version JSON file with the pinned content.
     fn manifest_file_trusted(&self, path: &Path) -> bool {
-        read_json(path).is_ok_and(|manifest| self.manifest_content_accepted(&manifest))
+        let pinned = digest(path, "sha1").ok().as_deref() == self.pin("manifest_sha1").ok();
+        read_json(path).is_ok_and(|manifest| {
+            (pinned && manifest_pins_match(self, &manifest))
+                || self.manifest_content_accepted(&manifest)
+        })
     }
 }
 
@@ -757,7 +761,9 @@ pub(crate) fn import_manifest(lock: &Lock, files: &GameFiles) -> Result<Value, S
             ));
         }
         let checksum = digest(source, "sha1")?;
-        if !lock.manifest_content_accepted(&manifest) {
+        if !lock.manifest_content_accepted(&manifest)
+            && checksum != lock.pin("manifest_sha1")?
+        {
             // A file for the pinned jars whose Java version or libraries differ, as another
             // launcher's rewrite can (#1772): Mojang's own copy saved as the imported one is used
             // instead.
