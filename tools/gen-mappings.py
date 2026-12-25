@@ -30,6 +30,7 @@ PIN = os.environ.get("SUNRISE_PIN", "8eb271b31629aa7941618596b70ca93fc576fcb5")
 RUSTC = os.environ.get("SUNRISE_RUSTC", "1.96.0")
 FORMAT_VERSION = 2
 OUT = Path(os.environ.get("SUNRISE_MAPPINGS_OUT", OUT_DIR / f"sunrise-{PIN[:8]}.map.jsonl"))
+CACHE = Path(os.environ.get("SUNRISE_CACHE", "."))
 
 
 # ---------------------------------------------------------------- utilitarios

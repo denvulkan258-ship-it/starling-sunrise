@@ -1,0 +1,75 @@
+# gen-mappings.yml: gera os .map.jsonl do gen-mappings.py para um ou mais pins,
+# via workflow_dispatch. Os fontes do pin sao um worktree separado; o script roda
+# da perf.new (ele pode nao existir no commit do pin).
+name: gen-mappings
+on:
+  workflow_dispatch:
+    inputs:
+      pins:
+        description: Pins para gerar (JSON array de commits de 40 hex)
+        type: string
+        required: true
+        default: '["8ecc7b4026fd078cd6e4268a4eff2e96d78195a3","8eb271b31629aa7941618596b70ca93fc576fcb5"]'
+permissions:
+  contents: read
+jobs:
+  mappings:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        pin: ${{ fromJson(inputs.pins) }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install Rust (the pin tools/ci/rust-version)
+        run: |
+          tc="$(cat tools/ci/rust-version)"
+          rustup toolchain install "$tc" --profile minimal --component rust-src
+          rustup default "$tc"
+
+      - name: The sources at the pin
+        env:
+          PIN: ${{ matrix.pin }}
+        run: |
+          [[ "$PIN" =~ ^[0-9a-f]{40}$ ]] || { echo "not a full commit: $PIN"; exit 1; }
+          git cat-file -e "$PIN^{commit}" || { echo "no such commit: $PIN"; exit 1; }
+          git worktree add "$RUNNER_TEMP/sdk" "$PIN"
+
+      - name: Build the vocab crate (its build.rs writes the generated sources)
+        working-directory: ${{ runner.temp }}/sdk
+        run: CARGO_TARGET_DIR=local-build/target cargo build --release -p sunrise-mod-vocab
+
+      - name: Generate the mappings
+        env:
+          PIN: ${{ matrix.pin }}
+        run: |
+          short="${PIN:0:8}"
+          mkdir -p "$RUNNER_TEMP/out"
+          set +e
+          SUNRISE_SDK="$RUNNER_TEMP/sdk" \
+          SUNRISE_CACHE="$RUNNER_TEMP/sdk" \
+          SUNRISE_PIN="$PIN" \
+          SUNRISE_MAPPINGS_OUT_DIR="$RUNNER_TEMP/out" \
+            python3 tools/gen-mappings.py 2>&1 | tee "$RUNNER_TEMP/gen-$short.log"
+          rc=${PIPESTATUS[0]}
+          set -e
+          echo "gen-mappings exit: $rc (non-zero usually means --check found refs quebradas, sem o SUNRISE-DEV-MAPPINGS.json)"
+          test -f "$RUNNER_TEMP/out/sunrise-$short.map.jsonl" || { echo "no output file"; exit 1; }
+
+      - name: Upload the mappings
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: mappings-${{ matrix.pin }}
+          path: |
+            ${{ runner.temp }}/out/*.map.jsonl
+            ${{ runner.temp }}/gen-*.log
+          if-no-files-found: error
