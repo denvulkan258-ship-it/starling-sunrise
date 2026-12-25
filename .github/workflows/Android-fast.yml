@@ -171,7 +171,7 @@ jobs:
       - uses: actions/upload-artifact@v4
         with:
           name: starling-fast-apk-${{ env.ABI }}
-          path: target/android/starling-*.apk
+          path: target/android/STAINEDUST-*.apk
           if-no-files-found: error
           retention-days: ${{ inputs.release_key && 1 || 30 }}
 
