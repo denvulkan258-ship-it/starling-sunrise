@@ -92,6 +92,11 @@ jobs:
           RUSTC_WRAPPER="" cargo install cargo-ndk --version 3.5.4 --locked
       - name: Put cargo on the PATH
         run: echo "$HOME/.cargo/bin" >> "$GITHUB_PATH"
+      - name: Ensure cargo-ndk is installed
+        run: |
+          if ! command -v cargo-ndk >/dev/null 2>&1; then
+            RUSTC_WRAPPER="" cargo install cargo-ndk --version 3.5.4 --locked
+          fi
 
       # ---- Cache 3: cargo registry/git plus target/. Saved on every push, so the next run finds fingerprints
       # fresh and cargo skips rustc altogether for what did not change.
