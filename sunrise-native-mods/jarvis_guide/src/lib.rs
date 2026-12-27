@@ -1,12 +1,16 @@
 //! Jarvis Guide: um guia estilo Jarvis para o Sunrise, com frases ao entrar
 //! no mundo e ao agir, e um mundo cinematografico (vales, cavernas, montanhas,
-//! florestas densas) acessivel na dimensao `jarvis_guide:aurora`.
+//! florestas densas) acessivel na dimensao `jarvis_guide:aurora`. O portal abre
+//! com um isqueiro num bloco de ametista do overworld; em aurora, o isqueiro em
+//! qualquer bloco traz de volta ao spawn do mundo. As features do vanilla
+//! (minérios, geodos, vegetação) correm por cima do terreno proprio.
 
 use mod_api::{
     BlockKey, BiomeSourceKind, ChunkAccess, ChunkGenerator, DimensionSettings,
-    EntityJoinLevelEvent, Flow, HostSide, Hooks, PlayerAdvancementDoneEvent,
+    EntityJoinLevelEvent, Flow, Hand, HostSide, Hooks, PlayerAdvancementDoneEvent,
     PlayerDestroyedBlockEvent, PlayerLoggedInEvent, PlayerMoveEvent, PlayerRespawnedEvent,
     Registrar, RegistrationContext, RightClickBlockEvent, ServerChatEvent, ServerHost, Text,
+    VanillaStages,
 };
 use std::sync::Mutex;
 use std::sync::atomic::{AtomicU64, Ordering};
@@ -64,31 +68,17 @@ impl Hooks for Mod {
         let Some(player) = host.player(event.player) else {
             return;
         };
-        // Leva o jogador para o mundo cinematografico, sem comando e em sobrevivencia.
-        let seed = player.level(host).and_then(|level| level.seed(host));
-        let in_aurora = player
-            .level(host)
-            .and_then(|level| level.dimension().id(host).map(str::to_owned))
-            .as_deref()
-            == Some("jarvis_guide:aurora");
-        if !in_aurora
-            && let Some(seed) = seed
-        {
-            let h = terrain_height(seed, 0, 0);
-            let _ = player.entity().teleport_to_level(
-                host,
-                "jarvis_guide:aurora",
-                [0.5, f64::from(h) + 1.0, 0.5],
-                None,
-            );
-        }
+        // Nao teleporta: o jogador fica onde esta e escolhe entrar em aurora
+        // pelo portal (isqueiro na ametista), como qualquer outro lugar do jogo.
         let lines = [
             format!(
                 "Jarvis: Bem-vindo, {}. Estou aqui para caminhar contigo.",
                 event.name
             ),
             "Jarvis: O mundo e grande. Observa os vales, as montanhas e as cavernas.".to_string(),
-            "Jarvis: Esta e a tua nova terra. Avanca e explora em sobrevivencia.".to_string(),
+            "Jarvis: Para entrar em aurora, acende um bloco de ametista com um isqueiro."
+                .to_string(),
+            "Jarvis: Em aurora, o isqueiro em qualquer bloco te traz de volta.".to_string(),
             "Jarvis: Pergunta-me algo no chat ou parte blocos; eu respondo.".to_string(),
         ];
         for line in lines {
@@ -128,11 +118,82 @@ impl Hooks for Mod {
     fn right_click_block(
         &self,
         host: HostSide<'_>,
-        _event: &mut RightClickBlockEvent<'_>,
+        event: &mut RightClickBlockEvent<'_>,
     ) -> Flow {
         let HostSide::Server(host) = host else {
             return Flow::Continue;
         };
+        // Portal do Jarvis: isqueiro numa ametista do overworld entra em aurora;
+        // em aurora, isqueiro em qualquer bloco traz de volta ao spawn do mundo.
+        let portal_key = event.click.hand == Hand::Main
+            && event
+                .click
+                .stack
+                .is_some_and(|stack| stack.item().id(&*host) == Some("minecraft:flint_and_steel"));
+        if portal_key
+            && let Some(player) = host.player(event.click.player)
+        {
+            let dimension = player
+                .level(host)
+                .and_then(|level| level.dimension().id(host).map(str::to_owned));
+            if let Some(dimension) = dimension {
+                match dimension.as_str() {
+                    "jarvis_guide:aurora" => {
+                        // De volta: o spawn do overworld, lido do proprio overworld.
+                        let back = host
+                            .level("minecraft:overworld")
+                            .and_then(|overworld| overworld.respawn_data(&*host))
+                            .map(|data| data.position.pos());
+                        if let Some(spawn) = back {
+                            let _ = player.entity().teleport_to_level(
+                                host,
+                                "minecraft:overworld",
+                                [
+                                    f64::from(spawn.x) + 0.5,
+                                    f64::from(spawn.y),
+                                    f64::from(spawn.z) + 0.5,
+                                ],
+                                None,
+                            );
+                            let _ = player.tell(
+                                host,
+                                Text::literal(
+                                    "Jarvis: De volta a casa. O mundo real guarda o teu lugar.",
+                                ),
+                            );
+                            return Flow::Cancel;
+                        }
+                    }
+                    "minecraft:overworld" => {
+                        let amethyst = player
+                            .level(host)
+                            .and_then(|level| level.block_state(&*host, event.click.pos))
+                            .map(|state| state.block())
+                            .and_then(|block| block.id(&*host).map(str::to_owned))
+                            .as_deref()
+                            == Some("minecraft:amethyst_block");
+                        let seed = player.level(host).and_then(|level| level.seed(host));
+                        if amethyst
+                            && let Some(seed) = seed
+                        {
+                            let h = terrain_height(seed, 0, 0);
+                            let _ = player.entity().teleport_to_level(
+                                host,
+                                "jarvis_guide:aurora",
+                                [0.5, f64::from(h) + 1.0, 0.5],
+                                None,
+                            );
+                            let _ = player.tell(
+                                host,
+                                Text::literal("Jarvis: O portal esta aberto. Entra e caminha."),
+                            );
+                            return Flow::Cancel;
+                        }
+                    }
+                    _ => {}
+                }
+            }
+        }
         let n = CLICKED.fetch_add(1, Ordering::Relaxed);
         if n % 18 == 0
             && let Some(player) = host.players().acting_player()
@@ -338,6 +399,16 @@ struct AuroraGenerator {
 }
 
 impl ChunkGenerator for AuroraGenerator {
+    /// So o terreno e de jarvis. As features do vanilla (minérios, geodos,
+    /// vegetação, cavernas de luxo) correm por cima, como num mundo normal:
+    /// sem elas aurora nao tem nenhum minério para o veinminer e a industria.
+    fn vanilla_stages(&self) -> VanillaStages {
+        VanillaStages {
+            features: true,
+            ..VanillaStages::default()
+        }
+    }
+
     fn build_terrain(&self, chunk: &mut dyn ChunkAccess) {
         let pos = chunk.pos();
         let seed = chunk.seed();
