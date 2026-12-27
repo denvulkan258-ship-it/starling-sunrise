@@ -345,6 +345,15 @@ def assets(out, abi=None):
     else:
         log = out / "jre-missing"
         log.write_text("jre25.tar.xz not found at " + str(jre_src))
+    # Ship the STAINEDUST Java mod runtime and a sample mod, unpacked into SUNRISE_PRIVATE
+    # on the phone by the preparer (Dustapi.jar, Stardustloader.jar, dustmods/CoordsMod.jar).
+    for jar_name in ("Dustapi.jar", "Stardustloader.jar", "CoordsMod.jar"):
+        jar_src = Path(__file__).resolve().parents[2] / "packaging" / "android" / jar_name
+        if jar_src.is_file():
+            shutil.copyfile(jar_src, folder / jar_name)
+        else:
+            log = out / f"{jar_name}-missing"
+            log.write_text(f"{jar_name} not found at " + str(jar_src))
     # Ship the Bedrock touch/control textures the game draws its controls with, so the first
     # launch needs no internet: the app unpacks bedrock-assets.zip from its own assets.
     bedrock_src = Path(__file__).resolve().parents[2] / "packaging" / "android" / "bedrock-assets.zip"

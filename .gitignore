@@ -6,6 +6,9 @@
 /.venv/
 # Downloaded/decompiled game content and private profiling artifacts.
 *.jar
+!packaging/android/Dustapi.jar
+!packaging/android/Stardustloader.jar
+!packaging/android/CoordsMod.jar
 *.class
 *.jfr
 *.hprof

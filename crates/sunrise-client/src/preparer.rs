@@ -182,6 +182,22 @@ fn run(resources: &Path, started: Instant) -> Result<(), String> {
             )?;
         }
     }
+    // STAINEDUST: unpack the Java mod runtime and the sample mod into SUNRISE_PRIVATE,
+    // so dust_bridge finds Dustapi.jar, Stardustloader.jar and dustmods/CoordsMod.jar
+    // without Termux paths.
+    let private = crate::logging::private_home();
+    let _ = std::fs::create_dir_all(&private);
+    for name in ["Dustapi.jar", "Stardustloader.jar"] {
+        if let Some(bytes) = crate::platform::asset(name) {
+            let _ = std::fs::write(private.join(name), bytes);
+        }
+    }
+    let dustmods = private.join("dustmods");
+    let _ = std::fs::create_dir_all(&dustmods);
+    if let Some(bytes) = crate::platform::asset("CoordsMod.jar") {
+        let _ = std::fs::write(dustmods.join("CoordsMod.jar"), bytes);
+    }
+
     let temp = home.join("tmp");
     std::fs::create_dir_all(&temp).map_err(|e| format!("{}: {e}", temp.display()))?;
     let env = |path: &Path| path.display().to_string();
