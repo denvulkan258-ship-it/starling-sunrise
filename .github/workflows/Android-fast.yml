@@ -150,7 +150,7 @@ jobs:
           echo "SUNRISE_GAME_BUILD_ID=$GAME_BUILD_ID" >> "$GITHUB_ENV"
 
       - name: Juntar os mods ao jogo
-        run: python3 tools/android_bundle_mods.py freecam
+        run: python3 tools/android_bundle_mods.py
 
       - name: Build the APK (fast profile)
         env:
