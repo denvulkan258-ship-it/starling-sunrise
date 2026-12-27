@@ -1,0 +1,13 @@
+[package]
+name = "dush-integration-test"
+version = "0.1.0"
+edition = "2021"
+
+[workspace]
+
+[dependencies]
+jni = { version = "0.21", features = ["invocation"] }
+
+[[bin]]
+name = "dush-integration-test"
+path = "src/main.rs"

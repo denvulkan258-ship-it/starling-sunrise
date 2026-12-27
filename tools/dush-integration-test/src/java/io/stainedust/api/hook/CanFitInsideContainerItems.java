@@ -1,0 +1,14 @@
+package io.stainedust.api.hook;
+
+import io.stainedust.api.Side;
+import io.stainedust.api.DustHook;
+import io.stainedust.api.callback.CallbackInfo;
+import io.stainedust.api.SideAnnotation;
+/**
+ * NeoForge's `IItemExtension.canFitInsideContainerItems`: may `stack` go inside an item that holds items? `fits` arrives with vanilla's answer (`Item.canFitInsideContainerItems`): every stack fits except a shulker box. Set it `true` or `false`. It is asked, on both sides, wherever that rule is: - a shulker box's slots (`ShulkerBoxSlot.mayPlace`), in its menu and a guest's; - a bundle (`BundleContents.canItemBeInBundle`): a click that puts the stack in a bundle, and the `/item` bundle contents; - the item slots a mod gives an item (`item_container`) and its bundle slots. A hopper filling a shulker box doesn't ask: vanilla tests the block there, not this. A `true` for a shulker box lets shulker boxes nest. That is the mod's choice, and the NBT readers' depth limit still bounds it. Only the `ItemPart`s attached to `stack`'s item are asked. It is given the loop `context` of the side that runs the menu or the insert and takes no `Host`, so answer from the stack and `context` alone, and fast: a click may ask it for each slot it checks. With no part on the stack's item the cost is one table lookup, and the stack isn't converted. The contract beyond the method's name and parameters is Sunrise's reading, not checked against NeoForge's. Diverges from upstream: new hook. A client without this mod predicts vanilla here; the server corrects it. Read the borrowed stack with `get`; call `project` only to keep an owned copy.
+ */
+@SideAnnotation(Side.BOTH)
+public interface CanFitInsideContainerItems {
+    @DustHook(phase = DustHook.Phase.LISTEN)
+    void canFitInsideContainerItems(java.lang.Object stack, java.lang.Boolean fits, CallbackInfo ci);
+}

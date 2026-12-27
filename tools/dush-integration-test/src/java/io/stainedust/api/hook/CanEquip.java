@@ -1,0 +1,14 @@
+package io.stainedust.api.hook;
+
+import io.stainedust.api.Side;
+import io.stainedust.api.DustHook;
+import io.stainedust.api.callback.CallbackInfo;
+import io.stainedust.api.SideAnnotation;
+/**
+ * NeoForge's `IItemExtension.canEquip`: may `stack` go into the equipment slot `slot` of the living entity `entity`, of type `kind` (`minecraft:player`)? `slot` is an `EquipmentSlot` name: `head`, `chest`, `legs`, `feet`, `mainhand` or `offhand`, and `body` or `saddle` from a dispenser. `can_equip` arrives holding the data answer, as `LivingEntity.isEquippableInSlot` and `Equippable.canBeEquippedBy` read the stack's own `equippable` component (a stack's override replaces the item's): yes when it names that slot and its `allowed_entities` is absent or lists the entity type (an empty list allows none); with no component, removed or never there, yes for `mainhand` only. Set it either way. Asked where vanilla asks: the armour slots of a player's inventory menu (`ArmorSlot.mayPlace`, which a shift-click into one reaches too), a dispenser equipping what stands in front of it (`EquipmentDispenseItemBehavior`, one entity at a time) and a mob picking an item up off the ground (`Mob.equipItemIfPossible`). It decides whether the stack fits the slot, not what the slot holds, whether the entity may wear one at all (`canUseSlot`) or the dispenser's own rules for the entity. Only the `ItemPart`s attached to `stack`'s item are asked, on both sides, as the client's menu predicts the slot. `host` is read-only and reads live entity and world state directly, for example `entity.entity().position(host)`. A missing or despawned target refuses wherever a part is asked; the no-listener data path performs no conversion or entity lookup. A client without this mod predicts vanilla here; the server corrects it. Inside a part, `can_equip` is not asked again on the same thread: a nested `MenuRef::slot_holds` on an armour slot, or any other equip question reached through `host`, keeps the stack's data answer, so a part can read the slot it is asked about without recursing.
+ */
+@SideAnnotation(Side.BOTH)
+public interface CanEquip {
+    @DustHook(phase = DustHook.Phase.LISTEN)
+    void canEquip(java.lang.Object stack, java.lang.String slot, java.lang.Object entity, java.lang.String kind, java.lang.Boolean canequip, CallbackInfo ci);
+}

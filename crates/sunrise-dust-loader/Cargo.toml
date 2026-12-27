@@ -1,0 +1,21 @@
+[package]
+name = "sunrise-dust-loader"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+jni = { version = "0.21", features = ["invocation"] }
+libloading = "0.8"
+log = "0.4"
+
+[dev-dependencies]
+
+[lib]
+name = "sunrise_dust_loader"
+path = "src/lib.rs"
+
+[[bin]]
+name = "dust-loader-test"
+path = "src/main.rs"
+
+[workspace]
