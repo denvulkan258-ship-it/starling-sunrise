@@ -73,7 +73,7 @@ No protótipo offline em `/root/dust-sim/dist/`:
 - [x] Enfileirar mensagens do `Host.sendMessage` (JNI) e mostrá-las na barra de ação (HUD) via `client_tick_post` + `set_overlay_message` (item 2)
 - [ ] Fazer o retorno `Flow::Cancel / Continue` chegar ao Rust
 - [ ] Implementar callbacks nativos reais de `host` em Rust (começando por jogador, mundo/blocos, mensagens e `add_pack_finders` para mods de conteúdo)
-- [ ] Empacotar `libjvm.so` (+ arquivos mínimos do JRE), `Dustapi.jar` e `Stardustloader.jar` no APK Android (`STAINEDUST`, `arm64-v8a`)
+- [x] Empacotar `libjvm.so` (via `jre25.tar.xz`), `Dustapi.jar`, `Stardustloader.jar` e `CoordsMod.jar` no APK Android (`STAINEDUST`, `arm64-v8a`)
 - [ ] Testar `CoordsMod.jar` no APK real sem recompilar o jogo
 
 ---
