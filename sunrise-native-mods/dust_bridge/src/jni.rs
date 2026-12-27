@@ -48,6 +48,8 @@ const IDX_DELETE_LOCAL_REF: usize = 23;
 const IDX_GET_STATIC_METHOD_ID: usize = 113;
 const IDX_CALL_STATIC_INT_METHOD_A: usize = 131;
 const IDX_CALL_STATIC_VOID_METHOD_A: usize = 143;
+const IDX_CALL_STATIC_BOOLEAN_METHOD_A: usize = 119;
+const IDX_CALL_STATIC_OBJECT_METHOD_A: usize = 116;
 const IDX_NEW_STRING_UTF: usize = 167;
 const IDX_GET_STRING_UTF_CHARS: usize = 169;
 const IDX_RELEASE_STRING_UTF_CHARS: usize = 170;
@@ -208,6 +210,28 @@ unsafe fn call_static_void_method_a(
     f(env, class, method, args);
 }
 
+unsafe fn call_static_boolean_method_a(
+    env: *mut c_void,
+    class: *mut c_void,
+    method: *mut c_void,
+    args: *const JValue,
+) -> c_int {
+    let f: unsafe extern "C" fn(*mut c_void, *mut c_void, *mut c_void, *const JValue) -> c_int =
+        slot(env, IDX_CALL_STATIC_BOOLEAN_METHOD_A);
+    f(env, class, method, args)
+}
+
+unsafe fn call_static_object_method_a(
+    env: *mut c_void,
+    class: *mut c_void,
+    method: *mut c_void,
+    args: *const JValue,
+) -> *mut c_void {
+    let f: unsafe extern "C" fn(*mut c_void, *mut c_void, *mut c_void, *const JValue) -> *mut c_void =
+        slot(env, IDX_CALL_STATIC_OBJECT_METHOD_A);
+    f(env, class, method, args)
+}
+
 unsafe fn new_string_utf(env: *mut c_void, text: &CStr) -> *mut c_void {
     let f: unsafe extern "C" fn(*mut c_void, *const c_char) -> *mut c_void =
         slot(env, IDX_NEW_STRING_UTF);
@@ -306,6 +330,10 @@ struct JvmHandle {
     loader_cls: *mut c_void,
     /// `StardustLoader.dispatchPlayerTick(DDDJ)V`.
     tick_mid: *mut c_void,
+    /// `StardustLoader.dispatchHook(Ljava/lang/String;)Z`.
+    hook_mid: *mut c_void,
+    /// `StardustLoader.getLoadedMods()Ljava/lang/String;`.
+    mods_mid: *mut c_void,
     loaded: i32,
 }
 
@@ -434,6 +462,20 @@ unsafe fn start_jvm(classpath: &str, mods_dir: &str) -> Result<JvmHandle, String
         exception_clear(env);
         return Err("StardustLoader.dispatchPlayerTick(DDDJ) não encontrado".to_string());
     }
+    let hook_mid =
+        get_static_method_id(env, loader_cls, c"dispatchHook", c"(Ljava/lang/String;)Z");
+    if hook_mid.is_null() {
+        exception_describe(env);
+        exception_clear(env);
+        return Err("StardustLoader.dispatchHook(Ljava/lang/String;)Z não encontrado".to_string());
+    }
+    let mods_mid =
+        get_static_method_id(env, loader_cls, c"getLoadedMods", c"()Ljava/lang/String;");
+    if mods_mid.is_null() {
+        exception_describe(env);
+        exception_clear(env);
+        return Err("StardustLoader.getLoadedMods()Ljava/lang/String; não encontrado".to_string());
+    }
 
     // Call StardustLoader.init(mods_dir) to scan and register Java mods.
     let c_mods = CString::new(mods_dir).map_err(|e| e.to_string())?;
@@ -452,6 +494,8 @@ unsafe fn start_jvm(classpath: &str, mods_dir: &str) -> Result<JvmHandle, String
         jvm,
         loader_cls,
         tick_mid,
+        hook_mid,
+        mods_mid,
         loaded,
     })
 }
@@ -515,6 +559,60 @@ pub fn dispatch_tick(x: f64, y: f64, z: f64, health: i32, tick: i64) {
         } else {
             TICK_FORWARDED.fetch_add(1, Ordering::Relaxed);
         }
+    }
+}
+
+/// Fire a named Java hook and return whether it was cancelled.
+pub fn dispatch_hook(name: &str) -> bool {
+    let Some(Ok(handle)) = JVM.get() else {
+        return false;
+    };
+    unsafe {
+        let Some(env) = env_for(handle.jvm) else {
+            return false;
+        };
+        let cname = match CString::new(name) {
+            Ok(s) => s,
+            Err(_) => return false,
+        };
+        let jname = new_string_utf(env, &cname);
+        let args = [JValue { l: jname }];
+        let result = call_static_boolean_method_a(env, handle.loader_cls, handle.hook_mid, args.as_ptr());
+        delete_local_ref(env, jname);
+        if exception_check(env) {
+            exception_describe(env);
+            exception_clear(env);
+            return false;
+        }
+        result != 0
+    }
+}
+
+/// Return the mods loaded by Java, one per line.
+pub fn loaded_mods() -> Vec<String> {
+    let Some(Ok(handle)) = JVM.get() else {
+        return Vec::new();
+    };
+    unsafe {
+        let Some(env) = env_for(handle.jvm) else {
+            return Vec::new();
+        };
+        let jstr = call_static_object_method_a(env, handle.loader_cls, handle.mods_mid, std::ptr::null());
+        if jstr.is_null() || exception_check(env) {
+            exception_clear(env);
+            return Vec::new();
+        }
+        let chars = get_string_utf_chars(env, jstr);
+        let text = if chars.is_null() {
+            String::new()
+        } else {
+            CStr::from_ptr(chars).to_string_lossy().into_owned()
+        };
+        if !chars.is_null() {
+            release_string_utf_chars(env, jstr, chars);
+        }
+        delete_local_ref(env, jstr);
+        text.lines().map(str::to_owned).filter(|s| !s.is_empty()).collect()
     }
 }
 

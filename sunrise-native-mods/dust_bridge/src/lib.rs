@@ -84,6 +84,9 @@ fn ensure_runtime() -> Result<i32, String> {
     let loaded = jni::ensure_runtime(&classpath(), &mods_dir())?;
     if !LOGGED.swap(true, Ordering::Relaxed) {
         eprintln!("[DustBridge] JVM iniciada; mods Java carregados: {loaded}");
+        for m in jni::loaded_mods() {
+            eprintln!("[DustBridge]   mod: {m}");
+        }
     }
     Ok(loaded)
 }
