@@ -324,8 +324,9 @@ pub fn forwarded_ticks() -> i32 {
 /// Create the JVM once: load `libjvm.so`, register the `Host` natives, resolve
 /// `StardustLoader` and call `StardustLoader.init(mods_dir)`.
 unsafe fn start_jvm(classpath: &str, mods_dir: &str) -> Result<JvmHandle, String> {
-    let libjvm_path =
-        std::env::var("DUST_LIBJVM").unwrap_or_else(|_| DEFAULT_LIBJVM.to_string());
+    // No APK o JRE vem de `SUNRISE_PRIVATE/jre25` (extraído do jre25.tar.xz do APK).
+    // No desenvolvimento (Termux) usa o caminho padrão do OpenJDK 25.
+    let libjvm_path = std::env::var("DUST_LIBJVM").unwrap_or_else(|_| default_libjvm());
     let c_lib = CString::new(libjvm_path.clone()).map_err(|e| e.to_string())?;
     let lib = dlopen(c_lib.as_ptr(), RTLD_NOW | RTLD_GLOBAL);
     if lib.is_null() {
@@ -531,3 +532,19 @@ pub fn shutdown() {
 /// Default `libjvm.so` path (Termux OpenJDK 25, Android 30 arm64-v8a, NDK r29).
 const DEFAULT_LIBJVM: &str =
     "/data/data/com.termux/files/usr/lib/jvm/java-25-openjdk/lib/server/libjvm.so";
+
+/// Resolve o caminho do `libjvm.so`: `SUNRISE_PRIVATE` no Android, senão Termux.
+fn default_libjvm() -> String {
+    if let Some(private) = std::env::var_os("SUNRISE_PRIVATE").filter(|s| !s.is_empty()) {
+        let p = std::path::Path::new(&private).join("jre25").join("lib").join("server").join("libjvm.so");
+        if p.is_file() {
+            return p.to_string_lossy().into_owned();
+        }
+        // Algumas extrações colocam a libjvm direto em lib/.
+        let p2 = std::path::Path::new(&private).join("jre25").join("lib").join("libjvm.so");
+        if p2.is_file() {
+            return p2.to_string_lossy().into_owned();
+        }
+    }
+    DEFAULT_LIBJVM.to_string()
+}

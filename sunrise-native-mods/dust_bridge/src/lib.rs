@@ -29,26 +29,50 @@ use mod_api::{
     ClientHost, ClientTickPostEvent, Hooks, ServerHost, ServerTickEvent, ServerTickPhase, Text,
 };
 
-/// Caminho padrão dos JARs de runtime (`Dustapi.jar` e `Stardustloader.jar`).
-/// Pode ser trocado pela variável de ambiente `DUST_CLASSPATH`.
+/// Caminho padrão dos JARs de runtime (`Dustapi.jar` e `Stardustloader.jar`)
+/// no ambiente de desenvolvimento (Termux). Pode ser trocado pela variável
+/// de ambiente `DUST_CLASSPATH`.
 const DEFAULT_CLASSPATH: &str =
     "/root/dust-sim/dist/Dustapi.jar:/root/dust-sim/dist/Stardustloader.jar";
 
-/// Pasta padrão onde o `Stardustloader.jar` procura mods `.jar`.
-/// Pode ser trocada pela variável de ambiente `DUST_MODS_DIR`.
+/// Pasta padrão onde o `Stardustloader.jar` procura mods `.jar` no ambiente
+/// de desenvolvimento. Pode ser trocada pela variável de ambiente `DUST_MODS_DIR`.
 const DEFAULT_MODS_DIR: &str = "dustmods";
+
+/// No APK (Android) os arquivos vêm de `SUNRISE_PRIVATE`: os JARs ficam na
+/// raiz dessa pasta e os mods Java na subpasta `dustmods/`.
+fn default_classpath() -> String {
+    if let Some(private) = std::env::var_os("SUNRISE_PRIVATE").filter(|s| !s.is_empty()) {
+        let p = std::path::Path::new(&private);
+        format!(
+            "{}:{}",
+            p.join("Dustapi.jar").display(),
+            p.join("Stardustloader.jar").display()
+        )
+    } else {
+        DEFAULT_CLASSPATH.to_string()
+    }
+}
+
+fn default_mods_dir() -> String {
+    if let Some(private) = std::env::var_os("SUNRISE_PRIVATE").filter(|s| !s.is_empty()) {
+        format!("{}/dustmods", private.to_string_lossy())
+    } else {
+        DEFAULT_MODS_DIR.to_string()
+    }
+}
 
 /// Garante que o log de inicialização aparece uma única vez.
 static LOGGED: AtomicBool = AtomicBool::new(false);
 
-/// Lê o classpath da JVM (ambiente ou padrão).
+/// Lê o classpath da JVM (ambiente ou padrão, com fallback para `SUNRISE_PRIVATE`).
 fn classpath() -> String {
-    std::env::var("DUST_CLASSPATH").unwrap_or_else(|_| DEFAULT_CLASSPATH.to_string())
+    std::env::var("DUST_CLASSPATH").unwrap_or_else(|_| default_classpath())
 }
 
-/// Lê a pasta de mods Java (ambiente ou padrão) e garante que ela existe.
+/// Lê a pasta de mods Java (ambiente ou padrão, com fallback para `SUNRISE_PRIVATE`) e garante que ela existe.
 fn mods_dir() -> String {
-    let dir = std::env::var("DUST_MODS_DIR").unwrap_or_else(|_| DEFAULT_MODS_DIR.to_string());
+    let dir = std::env::var("DUST_MODS_DIR").unwrap_or_else(|_| default_mods_dir());
     if let Err(err) = std::fs::create_dir_all(&dir) {
         eprintln!("[DustBridge] Aviso ao criar pasta '{dir}': {err}");
     }
