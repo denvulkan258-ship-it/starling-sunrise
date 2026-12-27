@@ -1,0 +1,513 @@
+//! Pure-Rust JNI Invocation API bridge (zero external crates).
+//!
+//! This module loads `libjvm.so` with `dlopen`, creates the JVM with
+//! `JNI_CreateJavaVM`, registers the native methods of
+//! `io.stainedust.api.Host`, resolves `io.stainedust.loader.StardustLoader`
+//! and forwards game ticks to `StardustLoader.dispatchPlayerTick`.
+//!
+//! The JNI environment is a pointer (`JNIEnv*`) whose first word points to the
+//! function table (`JNINativeInterface_`), so `slot(env, index)` dereferences
+//! `env` once and reads the function pointer at that table index. The indices
+//! below are the field positions in the JDK 25 `jni.h` tables. We call only the
+//! `...A` (jvalue array) variants, so no variadic ABI is needed.
+
+#![allow(clippy::missing_safety_doc)]
+
+use std::ffi::{CStr, CString};
+use std::os::raw::{c_char, c_double, c_int, c_longlong, c_void};
+use std::sync::atomic::{AtomicI32, Ordering};
+use std::sync::{Mutex, OnceLock};
+
+// ============================================================================
+// libc FFI (dlopen / dlsym)
+// ============================================================================
+
+const RTLD_NOW: c_int = 2;
+const RTLD_GLOBAL: c_int = 0x100;
+
+unsafe extern "C" {
+    fn dlopen(filename: *const c_char, flag: c_int) -> *mut c_void;
+    fn dlsym(handle: *mut c_void, symbol: *const c_char) -> *mut c_void;
+    fn dlerror() -> *const c_char;
+}
+
+// ============================================================================
+// JNI constants and table indices (JDK 25 jni.h)
+// ============================================================================
+
+pub const JNI_VERSION_10: c_int = 0x000a_0000;
+const JNI_OK: c_int = 0;
+const JNI_EDETACHED: c_int = -2;
+
+// JNINativeInterface_ slots.
+const IDX_FIND_CLASS: usize = 6;
+const IDX_EXCEPTION_DESCRIBE: usize = 16;
+const IDX_EXCEPTION_CLEAR: usize = 17;
+const IDX_NEW_GLOBAL_REF: usize = 21;
+const IDX_DELETE_LOCAL_REF: usize = 23;
+const IDX_GET_STATIC_METHOD_ID: usize = 113;
+const IDX_CALL_STATIC_INT_METHOD_A: usize = 131;
+const IDX_CALL_STATIC_VOID_METHOD_A: usize = 143;
+const IDX_NEW_STRING_UTF: usize = 167;
+const IDX_GET_STRING_UTF_CHARS: usize = 169;
+const IDX_RELEASE_STRING_UTF_CHARS: usize = 170;
+const IDX_REGISTER_NATIVES: usize = 215;
+const IDX_EXCEPTION_CHECK: usize = 228;
+
+// JNIInvokeInterface_ slots.
+const IDX_DESTROY_JAVA_VM: usize = 3;
+const IDX_ATTACH_CURRENT_THREAD: usize = 4;
+const IDX_GET_ENV: usize = 6;
+
+// ============================================================================
+// JNI C structures
+// ============================================================================
+
+#[repr(C)]
+struct JavaVMOption {
+    option_string: *mut c_char,
+    extra_info: *mut c_void,
+}
+
+#[repr(C)]
+struct JavaVMInitArgs {
+    version: c_int,
+    n_options: c_int,
+    options: *mut JavaVMOption,
+    ignore_unrecognized: u8,
+}
+
+/// One argument slot of the `...A` JNI call variants (8 bytes, aligned).
+#[repr(C)]
+#[derive(Clone, Copy)]
+union JValue {
+    l: *mut c_void,
+    j: c_longlong,
+    d: c_double,
+    i: c_int,
+    z: u8,
+}
+
+#[repr(C)]
+struct JniNativeMethod {
+    name: *const c_char,
+    signature: *const c_char,
+    fn_ptr: *mut c_void,
+}
+
+type CreateJavaVmFn = unsafe extern "C" fn(
+    pvm: *mut *mut c_void,
+    penv: *mut *mut c_void,
+    args: *mut JavaVMInitArgs,
+) -> c_int;
+
+// ============================================================================
+// Shared game state read by the Java host callbacks
+// ============================================================================
+
+#[derive(Clone, Copy)]
+pub struct PlayerState {
+    pub x: f64,
+    pub y: f64,
+    pub z: f64,
+    pub health: i32,
+    pub tick: i64,
+}
+
+static STATE: Mutex<PlayerState> = Mutex::new(PlayerState {
+    x: 0.0,
+    y: 64.0,
+    z: 0.0,
+    health: 20,
+    tick: 0,
+});
+
+fn state() -> std::sync::MutexGuard<'static, PlayerState> {
+    STATE.lock().unwrap_or_else(|e| e.into_inner())
+}
+
+// ============================================================================
+// Function-table access helpers
+// ============================================================================
+
+/// Read the function pointer at `index` from the JNI table reachable from `vm_or_env`.
+unsafe fn slot<T: Copy>(env_or_vm: *mut c_void, index: usize) -> T {
+    // `env_or_vm` points at one word holding the function-table pointer.
+    let table = *(env_or_vm as *const *const c_void);
+    // The table is an array of function pointers; read the one at `index`.
+    let raw: *const c_void = *(table as *const *const c_void).add(index);
+    std::mem::transmute_copy::<*const c_void, T>(&raw)
+}
+
+unsafe fn find_class(env: *mut c_void, name: &CStr) -> *mut c_void {
+    let f: unsafe extern "C" fn(*mut c_void, *const c_char) -> *mut c_void =
+        slot(env, IDX_FIND_CLASS);
+    f(env, name.as_ptr())
+}
+
+unsafe fn exception_describe(env: *mut c_void) {
+    let f: unsafe extern "C" fn(*mut c_void) = slot(env, IDX_EXCEPTION_DESCRIBE);
+    f(env);
+}
+
+unsafe fn exception_clear(env: *mut c_void) {
+    let f: unsafe extern "C" fn(*mut c_void) = slot(env, IDX_EXCEPTION_CLEAR);
+    f(env);
+}
+
+unsafe fn exception_check(env: *mut c_void) -> bool {
+    let f: unsafe extern "C" fn(*mut c_void) -> u8 = slot(env, IDX_EXCEPTION_CHECK);
+    f(env) != 0
+}
+
+unsafe fn new_global_ref(env: *mut c_void, obj: *mut c_void) -> *mut c_void {
+    let f: unsafe extern "C" fn(*mut c_void, *mut c_void) -> *mut c_void =
+        slot(env, IDX_NEW_GLOBAL_REF);
+    f(env, obj)
+}
+
+unsafe fn delete_local_ref(env: *mut c_void, obj: *mut c_void) {
+    let f: unsafe extern "C" fn(*mut c_void, *mut c_void) = slot(env, IDX_DELETE_LOCAL_REF);
+    f(env, obj);
+}
+
+unsafe fn get_static_method_id(
+    env: *mut c_void,
+    class: *mut c_void,
+    name: &CStr,
+    signature: &CStr,
+) -> *mut c_void {
+    let f: unsafe extern "C" fn(
+        *mut c_void,
+        *mut c_void,
+        *const c_char,
+        *const c_char,
+    ) -> *mut c_void = slot(env, IDX_GET_STATIC_METHOD_ID);
+    f(env, class, name.as_ptr(), signature.as_ptr())
+}
+
+unsafe fn call_static_int_method_a(
+    env: *mut c_void,
+    class: *mut c_void,
+    method: *mut c_void,
+    args: *const JValue,
+) -> c_int {
+    let f: unsafe extern "C" fn(*mut c_void, *mut c_void, *mut c_void, *const JValue) -> c_int =
+        slot(env, IDX_CALL_STATIC_INT_METHOD_A);
+    f(env, class, method, args)
+}
+
+unsafe fn call_static_void_method_a(
+    env: *mut c_void,
+    class: *mut c_void,
+    method: *mut c_void,
+    args: *const JValue,
+) {
+    let f: unsafe extern "C" fn(*mut c_void, *mut c_void, *mut c_void, *const JValue) =
+        slot(env, IDX_CALL_STATIC_VOID_METHOD_A);
+    f(env, class, method, args);
+}
+
+unsafe fn new_string_utf(env: *mut c_void, text: &CStr) -> *mut c_void {
+    let f: unsafe extern "C" fn(*mut c_void, *const c_char) -> *mut c_void =
+        slot(env, IDX_NEW_STRING_UTF);
+    f(env, text.as_ptr())
+}
+
+unsafe fn get_string_utf_chars(env: *mut c_void, string: *mut c_void) -> *const c_char {
+    let f: unsafe extern "C" fn(*mut c_void, *mut c_void, *mut u8) -> *const c_char =
+        slot(env, IDX_GET_STRING_UTF_CHARS);
+    f(env, string, std::ptr::null_mut())
+}
+
+unsafe fn release_string_utf_chars(env: *mut c_void, string: *mut c_void, chars: *const c_char) {
+    let f: unsafe extern "C" fn(*mut c_void, *mut c_void, *const c_char) =
+        slot(env, IDX_RELEASE_STRING_UTF_CHARS);
+    f(env, string, chars);
+}
+
+unsafe fn register_natives(
+    env: *mut c_void,
+    class: *mut c_void,
+    methods: *const JniNativeMethod,
+    count: c_int,
+) -> c_int {
+    let f: unsafe extern "C" fn(*mut c_void, *mut c_void, *const JniNativeMethod, c_int) -> c_int =
+        slot(env, IDX_REGISTER_NATIVES);
+    f(env, class, methods, count)
+}
+
+// ============================================================================
+// Native callbacks called from Java (io.stainedust.api.Host)
+// ============================================================================
+
+unsafe extern "C" fn host_send_message(env: *mut c_void, _class: *mut c_void, msg: *mut c_void) {
+    if msg.is_null() {
+        return;
+    }
+    let chars = get_string_utf_chars(env, msg);
+    if chars.is_null() {
+        return;
+    }
+    let text = CStr::from_ptr(chars).to_string_lossy().into_owned();
+    release_string_utf_chars(env, msg, chars);
+    // Item 2 will route this line to the game's action bar; for now it is a log line.
+    eprintln!("[DustBridge][Java] {text}");
+}
+
+unsafe extern "C" fn host_get_x(_env: *mut c_void, _class: *mut c_void) -> c_double {
+    state().x
+}
+
+unsafe extern "C" fn host_get_y(_env: *mut c_void, _class: *mut c_void) -> c_double {
+    state().y
+}
+
+unsafe extern "C" fn host_get_z(_env: *mut c_void, _class: *mut c_void) -> c_double {
+    state().z
+}
+
+unsafe extern "C" fn host_get_health(_env: *mut c_void, _class: *mut c_void) -> c_int {
+    state().health
+}
+
+unsafe extern "C" fn host_get_tick(_env: *mut c_void, _class: *mut c_void) -> c_longlong {
+    state().tick
+}
+
+// ============================================================================
+// JVM lifecycle
+// ============================================================================
+
+struct JvmHandle {
+    _lib: *mut c_void,
+    jvm: *mut c_void,
+    /// Global ref to `io.stainedust.loader.StardustLoader`.
+    loader_cls: *mut c_void,
+    /// `StardustLoader.dispatchPlayerTick(DDDJ)V`.
+    tick_mid: *mut c_void,
+    loaded: i32,
+}
+
+// The JVM is designed to be shared between threads through the Invocation API.
+unsafe impl Send for JvmHandle {}
+unsafe impl Sync for JvmHandle {}
+
+static JVM: OnceLock<Result<JvmHandle, String>> = OnceLock::new();
+static TICK_FORWARDED: AtomicI32 = AtomicI32::new(0);
+
+/// Count of `dispatchPlayerTick` calls that reached the JVM.
+pub fn forwarded_ticks() -> i32 {
+    TICK_FORWARDED.load(Ordering::Relaxed)
+}
+
+/// Create the JVM once: load `libjvm.so`, register the `Host` natives, resolve
+/// `StardustLoader` and call `StardustLoader.init(mods_dir)`.
+unsafe fn start_jvm(classpath: &str, mods_dir: &str) -> Result<JvmHandle, String> {
+    let libjvm_path =
+        std::env::var("DUST_LIBJVM").unwrap_or_else(|_| DEFAULT_LIBJVM.to_string());
+    let c_lib = CString::new(libjvm_path.clone()).map_err(|e| e.to_string())?;
+    let lib = dlopen(c_lib.as_ptr(), RTLD_NOW | RTLD_GLOBAL);
+    if lib.is_null() {
+        let err = dlerror();
+        let msg = if err.is_null() {
+            "erro desconhecido em dlopen".to_string()
+        } else {
+            CStr::from_ptr(err).to_string_lossy().into_owned()
+        };
+        return Err(format!("Falha ao abrir {libjvm_path}: {msg}"));
+    }
+
+    let sym = dlsym(lib, c"JNI_CreateJavaVM".as_ptr());
+    if sym.is_null() {
+        return Err("Símbolo JNI_CreateJavaVM não encontrado em libjvm.so".to_string());
+    }
+    let create_vm: CreateJavaVmFn = std::mem::transmute(sym);
+
+    let cp = CString::new(format!("-Djava.class.path={classpath}")).map_err(|e| e.to_string())?;
+    let mut options = [JavaVMOption {
+        option_string: cp.as_ptr() as *mut c_char,
+        extra_info: std::ptr::null_mut(),
+    }];
+    let mut args = JavaVMInitArgs {
+        version: JNI_VERSION_10,
+        n_options: 1,
+        options: options.as_mut_ptr(),
+        ignore_unrecognized: 0,
+    };
+
+    let mut jvm: *mut c_void = std::ptr::null_mut();
+    let mut env: *mut c_void = std::ptr::null_mut();
+    let rc = create_vm(&mut jvm, &mut env, &mut args);
+    if rc != JNI_OK || jvm.is_null() || env.is_null() {
+        return Err(format!("JNI_CreateJavaVM falhou com código {rc}"));
+    }
+
+    // Register the native methods declared by io.stainedust.api.Host.
+    let host_cls = find_class(env, c"io/stainedust/api/Host");
+    if host_cls.is_null() {
+        exception_describe(env);
+        exception_clear(env);
+        return Err("Classe io.stainedust.api.Host não encontrada no classpath".to_string());
+    }
+    let methods = [
+        JniNativeMethod {
+            name: c"sendMessage".as_ptr(),
+            signature: c"(Ljava/lang/String;)V".as_ptr(),
+            fn_ptr: host_send_message as *const () as *mut c_void,
+        },
+        JniNativeMethod {
+            name: c"getPlayerX".as_ptr(),
+            signature: c"()D".as_ptr(),
+            fn_ptr: host_get_x as *const () as *mut c_void,
+        },
+        JniNativeMethod {
+            name: c"getPlayerY".as_ptr(),
+            signature: c"()D".as_ptr(),
+            fn_ptr: host_get_y as *const () as *mut c_void,
+        },
+        JniNativeMethod {
+            name: c"getPlayerZ".as_ptr(),
+            signature: c"()D".as_ptr(),
+            fn_ptr: host_get_z as *const () as *mut c_void,
+        },
+        JniNativeMethod {
+            name: c"getPlayerHealth".as_ptr(),
+            signature: c"()I".as_ptr(),
+            fn_ptr: host_get_health as *const () as *mut c_void,
+        },
+        JniNativeMethod {
+            name: c"getTickCount".as_ptr(),
+            signature: c"()J".as_ptr(),
+            fn_ptr: host_get_tick as *const () as *mut c_void,
+        },
+    ];
+    let rc = register_natives(env, host_cls, methods.as_ptr(), methods.len() as c_int);
+    delete_local_ref(env, host_cls);
+    if rc != 0 {
+        exception_describe(env);
+        exception_clear(env);
+        return Err(format!("RegisterNatives falhou com código {rc}"));
+    }
+
+    // Resolve the loader class and its static entry points.
+    let local_loader = find_class(env, c"io/stainedust/loader/StardustLoader");
+    if local_loader.is_null() {
+        exception_describe(env);
+        exception_clear(env);
+        return Err("Classe StardustLoader não encontrada no classpath".to_string());
+    }
+    let loader_cls = new_global_ref(env, local_loader);
+    delete_local_ref(env, local_loader);
+
+    let init_mid = get_static_method_id(env, loader_cls, c"init", c"(Ljava/lang/String;)I");
+    if init_mid.is_null() {
+        exception_describe(env);
+        exception_clear(env);
+        return Err("StardustLoader.init(String) não encontrado".to_string());
+    }
+    let tick_mid =
+        get_static_method_id(env, loader_cls, c"dispatchPlayerTick", c"(DDDJ)V");
+    if tick_mid.is_null() {
+        exception_describe(env);
+        exception_clear(env);
+        return Err("StardustLoader.dispatchPlayerTick(DDDJ) não encontrado".to_string());
+    }
+
+    // Call StardustLoader.init(mods_dir) to scan and register Java mods.
+    let c_mods = CString::new(mods_dir).map_err(|e| e.to_string())?;
+    let jmods = new_string_utf(env, &c_mods);
+    let init_args = [JValue { l: jmods }];
+    let loaded = call_static_int_method_a(env, loader_cls, init_mid, init_args.as_ptr());
+    delete_local_ref(env, jmods);
+    if exception_check(env) {
+        exception_describe(env);
+        exception_clear(env);
+        return Err("StardustLoader.init lançou uma exceção Java".to_string());
+    }
+
+    Ok(JvmHandle {
+        _lib: lib,
+        jvm,
+        loader_cls,
+        tick_mid,
+        loaded,
+    })
+}
+
+/// Initialise the JVM once (thread-safe) and return how many Java mods loaded.
+pub fn ensure_runtime(classpath: &str, mods_dir: &str) -> Result<i32, String> {
+    let res = JVM.get_or_init(|| unsafe { start_jvm(classpath, mods_dir) });
+    match res {
+        Ok(handle) => Ok(handle.loaded),
+        Err(error) => Err(error.clone()),
+    }
+}
+
+/// Get the JNI env of the calling thread, attaching it to the JVM if needed.
+unsafe fn env_for(jvm: *mut c_void) -> Option<*mut c_void> {
+    let get_env: unsafe extern "C" fn(*mut c_void, *mut *mut c_void, c_int) -> c_int =
+        slot(jvm, IDX_GET_ENV);
+    let mut env: *mut c_void = std::ptr::null_mut();
+    let rc = get_env(jvm, &mut env, JNI_VERSION_10);
+    if rc == JNI_OK && !env.is_null() {
+        return Some(env);
+    }
+    if rc == JNI_EDETACHED {
+        let attach: unsafe extern "C" fn(*mut c_void, *mut *mut c_void, *mut c_void) -> c_int =
+            slot(jvm, IDX_ATTACH_CURRENT_THREAD);
+        let rc = attach(jvm, &mut env, std::ptr::null_mut());
+        if rc == JNI_OK && !env.is_null() {
+            return Some(env);
+        }
+    }
+    None
+}
+
+/// Update the state that Java reads and call `StardustLoader.dispatchPlayerTick`.
+pub fn dispatch_tick(x: f64, y: f64, z: f64, health: i32, tick: i64) {
+    {
+        let mut s = state();
+        s.x = x;
+        s.y = y;
+        s.z = z;
+        s.health = health;
+        s.tick = tick;
+    }
+    let Some(Ok(handle)) = JVM.get() else {
+        return;
+    };
+    unsafe {
+        let Some(env) = env_for(handle.jvm) else {
+            return;
+        };
+        let args = [
+            JValue { d: x },
+            JValue { d: y },
+            JValue { d: z },
+            JValue { j: tick },
+        ];
+        call_static_void_method_a(env, handle.loader_cls, handle.tick_mid, args.as_ptr());
+        if exception_check(env) {
+            exception_describe(env);
+            exception_clear(env);
+        } else {
+            TICK_FORWARDED.fetch_add(1, Ordering::Relaxed);
+        }
+    }
+}
+
+/// Destroy the JVM (used only by the offline simulator at exit).
+pub fn shutdown() {
+    let Some(Ok(handle)) = JVM.get() else {
+        return;
+    };
+    unsafe {
+        let destroy: unsafe extern "C" fn(*mut c_void) -> c_int = slot(handle.jvm, IDX_DESTROY_JAVA_VM);
+        destroy(handle.jvm);
+    }
+}
+
+/// Default `libjvm.so` path (Termux OpenJDK 25, Android 30 arm64-v8a, NDK r29).
+const DEFAULT_LIBJVM: &str =
+    "/data/data/com.termux/files/usr/lib/jvm/java-25-openjdk/lib/server/libjvm.so";

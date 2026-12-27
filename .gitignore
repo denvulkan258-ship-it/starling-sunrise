@@ -45,6 +45,8 @@
 
 # Mod storage the game writes beside a mod it runs (--dev-mod of a source folder).
 .sunrise-mod-data/
+# SDK copies and build work the mod tools create inside a native mod folder.
+sunrise-native-mods/*/.sunrise/
 # Release-only compiled original exporter bundle.
 /exporters/
 

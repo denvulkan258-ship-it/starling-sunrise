@@ -69,7 +69,8 @@ No protótipo offline em `/root/dust-sim/dist/`:
 - [x] `Stardustloader.jar` compilado e validado offline
 - [x] `DustBrige.so` + `game_sim` validados offline com `CoordsMod.jar`
 - [x] Mod nativo `sunrise-native-mods/dust_bridge/` criado e enviado (`ecb75192` em `perf.new`) com `dlopen` de `libjvm.so`
-- [ ] Ligar `dust_bridge` diretamente ao runtime (`crates/sunrise-mod-host/` e `crates/sunrise-mod-runtime/`) com retorno `Flow::Cancel / Continue`
+- [x] Ponte JNI real em Rust puro (`src/jni.rs`, zero crates): `JNI_CreateJavaVM`, `RegisterNatives` de `io.stainedust.api.Host`, `StardustLoader.init(modsDir)` e `StardustLoader.dispatchPlayerTick(x, y, z, tick)` a cada `ServerTickEnd`, com estado real do jogador lido via `ServerHost` (`entity.position`, `LivingRef::health`, `event.context.tick`). Validado no `game_sim` offline (5 ticks com `CoordsMod.jar`).
+- [ ] Exibir na tela as mensagens do `Host.sendMessage` (barra de ação/HUD) e fazer o retorno `Flow::Cancel / Continue` chegar ao Rust
 - [ ] Implementar callbacks nativos reais de `host` em Rust (começando por jogador, mundo/blocos, mensagens e `add_pack_finders` para mods de conteúdo)
 - [ ] Empacotar `libjvm.so` (+ arquivos mínimos do JRE), `Dustapi.jar` e `Stardustloader.jar` no APK Android (`STAINEDUST`, `arm64-v8a`)
 - [ ] Testar `CoordsMod.jar` no APK real sem recompilar o jogo
