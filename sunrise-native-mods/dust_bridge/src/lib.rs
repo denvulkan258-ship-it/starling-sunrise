@@ -31,7 +31,7 @@ use mod_api::{Hooks, ServerHost, ServerTickEvent};
 const RTLD_NOW: c_int = 2;
 const RTLD_GLOBAL: c_int = 0x100;
 
-extern "C" {
+unsafe extern "C" {
     fn dlopen(filename: *const c_char, flag: c_int) -> *mut c_void;
     fn dlsym(handle: *mut c_void, symbol: *const c_char) -> *mut c_void;
     fn dlerror() -> *const c_char;
@@ -178,6 +178,7 @@ impl DustBridge {
     }
 }
 
+#[mod_api::sunrise_mod]
 impl Hooks for DustBridge {
     /// Hook oficial do Sunrise disparado a cada tick do servidor.
     ///
