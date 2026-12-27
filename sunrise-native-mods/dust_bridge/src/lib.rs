@@ -46,7 +46,7 @@ const DEFAULT_CLASSPATH: &str =
     "/root/dust-sim/dist/Dustapi.jar:/root/dust-sim/dist/Stardustloader.jar";
 
 /// Pasta padrão onde o `Stardustloader.jar` procura mods `.jar`.
-const DEFAULT_MODS_DIR: &str = "/root/dust-sim/dist/mods";
+const DEFAULT_MODS_DIR: &str = "dustmods";
 
 // ============================================================================
 // Estruturas C mínimas da Invocation API do JNI
@@ -143,6 +143,9 @@ fn ensure_jvm() -> Result<&'static JvmHandle, &'static str> {
 
         let mods_dir =
             std::env::var("DUST_MODS_DIR").unwrap_or_else(|_| DEFAULT_MODS_DIR.to_string());
+        if let Err(err) = std::fs::create_dir_all(&mods_dir) {
+            eprintln!("[DustBridge] Aviso ao criar pasta '{mods_dir}': {err}");
+        }
         eprintln!("[DustBridge] JVM iniciada! libjvm={libjvm_path} | mods={mods_dir}");
 
         Ok(JvmHandle { _lib: handle, jvm })
