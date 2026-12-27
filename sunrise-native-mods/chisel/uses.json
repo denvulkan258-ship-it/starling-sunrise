@@ -1,0 +1,521 @@
+{
+  "schema": 1,
+  "made_for": "0a875da91dbb0fdcb7ba8c42c11341aa229af51a",
+  "entries": [
+    {
+      "id": "capability:registries",
+      "hash": "2d511d9adee14cb3f84921d93b664c15"
+    },
+    {
+      "id": "handle:BlockKey::id",
+      "hash": "26da8cdb0b1a5223b09d47ae1f48653c"
+    },
+    {
+      "id": "handle:BlockState::block",
+      "hash": "8d027d482497b091963c426081d5b15c"
+    },
+    {
+      "id": "handle:BlockUpdateFlags::CLIENTS",
+      "hash": "6f081a55e375ea60326ef5f35f1e0f7f"
+    },
+    {
+      "id": "handle:BlockUpdateFlags::NEIGHBORS",
+      "hash": "2bb2955b2831056cc37a0837a48d595d"
+    },
+    {
+      "id": "handle:ComponentId::new",
+      "hash": "5ea76d353538a212465521da8abdb8a1"
+    },
+    {
+      "id": "handle:EntityRef::id",
+      "hash": "deb543bed578006f818bfc89a626fb5f"
+    },
+    {
+      "id": "handle:EntityRef::level",
+      "hash": "7a0d0a22bb6055532aa2d1078130588d"
+    },
+    {
+      "id": "handle:EntityRef::position",
+      "hash": "603b05c7a847eeca7e0168ec0880521d"
+    },
+    {
+      "id": "handle:EntityRef::push",
+      "hash": "c06888b7074ac3be9d0620da2a89c9de"
+    },
+    {
+      "id": "handle:ItemKey::id",
+      "hash": "243ae413f163c597d8f150188027b933"
+    },
+    {
+      "id": "handle:ItemResource::component",
+      "hash": "36a6234c15d91debf6328d3e14ca736e"
+    },
+    {
+      "id": "handle:ItemResource::item",
+      "hash": "5b57089fdaca8a402868874e13a62682"
+    },
+    {
+      "id": "handle:ItemResource::of",
+      "hash": "a22a72bbf0f43b57ac7a3c745669c5cb"
+    },
+    {
+      "id": "handle:ItemResource::value",
+      "hash": "03abab8c3227dc6f4d5e36827127a1ef"
+    },
+    {
+      "id": "handle:LevelRef::block",
+      "hash": "8c3219a59cbcf42175a135dcabdca388"
+    },
+    {
+      "id": "handle:LevelRef::set_block",
+      "hash": "c9e1728bcc9057d9bc8dbbfac299039b"
+    },
+    {
+      "id": "handle:LivingRef::entity",
+      "hash": "dced0582a4cfcf0538b8424603a589c0"
+    },
+    {
+      "id": "handle:LivingRef::hand_item",
+      "hash": "9a6b6517619728e38eb2830b01d86db4"
+    },
+    {
+      "id": "handle:LivingRef::id",
+      "hash": "a35157ce66e09698aa387960576e25ab"
+    },
+    {
+      "id": "handle:PlayerRef::entity",
+      "hash": "4496ceffbfa2911daa23e6d4fcd769f8"
+    },
+    {
+      "id": "handle:PlayerRef::level",
+      "hash": "94de591cba28f2632efe5780288b4afb"
+    },
+    {
+      "id": "handle:PlayerRef::may_build",
+      "hash": "c9d90c3cd185a7196f479ff2a012126c"
+    },
+    {
+      "id": "handle:Tag::compound",
+      "hash": "70703f05a0f7c855dbc121ea0438476d"
+    },
+    {
+      "id": "handle:Tag::get",
+      "hash": "5958dbb7983d487db910843aaccdc62e"
+    },
+    {
+      "id": "handle:Tag::id",
+      "hash": "0b402448a1e313ac2e52b2bcad8d7915"
+    },
+    {
+      "id": "handle:item::item_stack::ItemStack::get",
+      "hash": "536fcedec24fe86411ac41887cbf61a9"
+    },
+    {
+      "id": "handle:item::item_stack::ItemStack::item",
+      "hash": "a2db9458e996e30af3d2b680866641f3"
+    },
+    {
+      "id": "handle:item::item_stack::ItemStack::new",
+      "hash": "c1d95a503dc9868b8968bdc15c843e44"
+    },
+    {
+      "id": "hook:left_click_block",
+      "hash": "17bd48c105d6bfb6937892ef6a46a655"
+    },
+    {
+      "id": "hook:left_click_block.pos",
+      "hash": "784ff018078d419cf5e6bef8c5d15ea8"
+    },
+    {
+      "id": "hook:left_click_block.state",
+      "hash": "188f06d128ac40c26d541383a867b68f"
+    },
+    {
+      "id": "macro:horizon_mod",
+      "hash": "dd5820eaf44c3c9cddcad4d85933fca4"
+    },
+    {
+      "id": "method:Hooks::left_click_block",
+      "hash": "bf492c9cfb75cd9ce64d00df3146544c"
+    },
+    {
+      "id": "method:Players::acting_player",
+      "hash": "627aebb3e697d58a4263fc00d3c416ef"
+    },
+    {
+      "id": "method:item::item_stack::Component::id",
+      "hash": "132586f5592abd99fc10ba106b753ce4"
+    },
+    {
+      "id": "method:prelude::BlockStatesHost::block_state_default",
+      "hash": "09a6e555e4631f8feea213312463edbf",
+      "reached_from": [
+        "trait:Host",
+        "trait:ServerHost"
+      ]
+    },
+    {
+      "id": "method:prelude::EntitiesHost::entity",
+      "hash": "a35b63a55ef61ea9789749256fc45951",
+      "reached_from": [
+        "trait:Host",
+        "trait:ServerHost"
+      ]
+    },
+    {
+      "id": "method:prelude::EntitiesHost::level",
+      "hash": "9a0c614cae197ac6e1fcca5410a3a62a",
+      "reached_from": [
+        "trait:Host",
+        "trait:ServerHost"
+      ]
+    },
+    {
+      "id": "method:prelude::KeysHost::block_key",
+      "hash": "926331b2d54104c9dc6084b57c48a162",
+      "reached_from": [
+        "trait:Host",
+        "trait:ServerHost"
+      ]
+    },
+    {
+      "id": "method:prelude::LivingHost::living",
+      "hash": "69ce2bc6511768cb6064289ee5b30bc6",
+      "reached_from": [
+        "trait:Host",
+        "trait:ServerHost"
+      ]
+    },
+    {
+      "id": "method:prelude::PlayersHost::player",
+      "hash": "17d58c70c379efb80725f99428a4eb6d",
+      "reached_from": [
+        "trait:Host",
+        "trait:ServerHost"
+      ]
+    },
+    {
+      "id": "method:prelude::ServicesServerHost::players",
+      "hash": "bbbd01c2098dafa7e95681e0886f1470",
+      "reached_from": [
+        "trait:ServerHost"
+      ]
+    },
+    {
+      "id": "part:block",
+      "hash": "b01d711e4da4a88887ab44f5b3e392b3"
+    },
+    {
+      "id": "part:entity",
+      "hash": "39de1e7c3068d335c26f010c56ec5a04"
+    },
+    {
+      "id": "part:item",
+      "hash": "e68d8751e1a6de7ec8d17e3356bead2f"
+    },
+    {
+      "id": "trait:Hooks",
+      "hash": "fb4e789435e197f585d6ad8af6888d00"
+    },
+    {
+      "id": "trait:Host",
+      "hash": "e2cde1a0bfba965c2c15677b5bc613cc"
+    },
+    {
+      "id": "trait:Players",
+      "hash": "f180869612de98e207238ace823c8407"
+    },
+    {
+      "id": "trait:ServerHost",
+      "hash": "f180869612de98e207238ace823c8407"
+    },
+    {
+      "id": "trait:item::item_stack::Component",
+      "hash": "f8ba799e9cfd0203819457c7e5fa8721"
+    },
+    {
+      "id": "trait:prelude::BlockStatesHost",
+      "hash": "e2cde1a0bfba965c2c15677b5bc613cc"
+    },
+    {
+      "id": "trait:prelude::EntitiesHost",
+      "hash": "e2cde1a0bfba965c2c15677b5bc613cc"
+    },
+    {
+      "id": "trait:prelude::KeysHost",
+      "hash": "e2cde1a0bfba965c2c15677b5bc613cc"
+    },
+    {
+      "id": "trait:prelude::LivingHost",
+      "hash": "e2cde1a0bfba965c2c15677b5bc613cc"
+    },
+    {
+      "id": "trait:prelude::PlayersHost",
+      "hash": "e2cde1a0bfba965c2c15677b5bc613cc"
+    },
+    {
+      "id": "trait:prelude::ServicesServerHost",
+      "hash": "f180869612de98e207238ace823c8407"
+    },
+    {
+      "id": "type:BlockKey",
+      "hash": "4ea2ff897957788f427a70b5ebcd6910",
+      "impls": [
+        "Clone",
+        "Copy",
+        "Debug",
+        "Eq",
+        "Hash",
+        "PartialEq"
+      ],
+      "built": "none"
+    },
+    {
+      "id": "type:BlockState",
+      "hash": "af9ca6ca069faa7a811f2bd91230fdc1",
+      "impls": [
+        "Clone",
+        "Copy",
+        "Debug",
+        "Eq",
+        "From<BlockStateRecord>",
+        "Hash",
+        "PartialEq"
+      ],
+      "built": "none"
+    },
+    {
+      "id": "type:BlockUpdateFlags",
+      "hash": "4ea2ff897957788f427a70b5ebcd6910",
+      "impls": [
+        "BitOr",
+        "Clone",
+        "Copy",
+        "Debug",
+        "Default",
+        "Eq",
+        "PartialEq"
+      ],
+      "built": "none"
+    },
+    {
+      "id": "type:ComponentId",
+      "hash": "4ea2ff897957788f427a70b5ebcd6910",
+      "impls": [
+        "Clone",
+        "Debug",
+        "Eq",
+        "Hash",
+        "PartialEq"
+      ],
+      "built": "none"
+    },
+    {
+      "id": "type:Compound",
+      "hash": "7b92e054fd7677e5806c4d4967fed482",
+      "impls": [
+        "From<&item::item_stack::Components>",
+        "TryFrom<Tag>"
+      ]
+    },
+    {
+      "id": "type:EntityRef",
+      "hash": "af9ca6ca069faa7a811f2bd91230fdc1",
+      "impls": [
+        "Clone",
+        "Copy",
+        "Debug",
+        "Eq",
+        "From<LivingRef>",
+        "From<PlayerRef>",
+        "Hash",
+        "PartStateHolder",
+        "PartialEq",
+        "Sealed"
+      ],
+      "built": "none"
+    },
+    {
+      "id": "type:Hand",
+      "hash": "af455f1820bb58d85b99556cba897a90",
+      "impls": [
+        "Clone",
+        "Copy",
+        "Debug",
+        "Eq",
+        "PartialEq"
+      ]
+    },
+    {
+      "id": "type:Hand.Main",
+      "hash": "9997461e1a633098ecbd8e2a04846172"
+    },
+    {
+      "id": "type:ItemKey",
+      "hash": "4ea2ff897957788f427a70b5ebcd6910",
+      "impls": [
+        "Clone",
+        "Copy",
+        "Debug",
+        "Eq",
+        "Hash",
+        "PartialEq"
+      ],
+      "built": "none"
+    },
+    {
+      "id": "type:ItemResource",
+      "hash": "4ea2ff897957788f427a70b5ebcd6910",
+      "impls": [
+        "Clone",
+        "Debug",
+        "Eq",
+        "Hash",
+        "PartialEq",
+        "StackedResource"
+      ],
+      "built": "none"
+    },
+    {
+      "id": "type:LeftClickBlockEvent",
+      "hash": "af9ca6ca069faa7a811f2bd91230fdc1",
+      "built": "none"
+    },
+    {
+      "id": "type:LeftClickBlockEvent.pos",
+      "hash": "2f886c38851b1253b9c3e9f4940aab0f"
+    },
+    {
+      "id": "type:LeftClickBlockEvent.state",
+      "hash": "085ca0adea109f6d13b0957e38d4e477"
+    },
+    {
+      "id": "type:LevelRef",
+      "hash": "af9ca6ca069faa7a811f2bd91230fdc1",
+      "impls": [
+        "Clone",
+        "Copy",
+        "Debug",
+        "Eq",
+        "Hash",
+        "PartialEq"
+      ],
+      "built": "none"
+    },
+    {
+      "id": "type:LevelWriteError",
+      "hash": "6fa6b9ef5c0ec4cda16800c710d41145",
+      "impls": [
+        "Clone",
+        "Copy",
+        "Debug",
+        "Eq",
+        "From<LevelReadError>",
+        "From<block::block_metadata::BlockStateError>",
+        "PartialEq",
+        "backend::NoBackend"
+      ]
+    },
+    {
+      "id": "type:LivingRef",
+      "hash": "4ea2ff897957788f427a70b5ebcd6910",
+      "impls": [
+        "Clone",
+        "Copy",
+        "Debug",
+        "Eq",
+        "Hash",
+        "PartialEq"
+      ],
+      "built": "none"
+    },
+    {
+      "id": "type:PlayerRef",
+      "hash": "af9ca6ca069faa7a811f2bd91230fdc1",
+      "impls": [
+        "Clone",
+        "Copy",
+        "Debug",
+        "Eq",
+        "Fields",
+        "Hash",
+        "PartialEq"
+      ],
+      "built": "none"
+    },
+    {
+      "id": "type:Tag",
+      "hash": "a85219bbc0b4f076c29ef98c621ed349",
+      "impls": [
+        "Clone",
+        "Debug",
+        "Eq",
+        "From<&Compound>",
+        "Hash",
+        "PartialEq",
+        "TryFrom<Vec<u8>>"
+      ]
+    },
+    {
+      "id": "type:Tag.Int",
+      "hash": "f34db00170849c3697fceb7182a52eab"
+    },
+    {
+      "id": "type:Tag.List",
+      "hash": "cad12215b67a35f4af8fad7df3bc815b"
+    },
+    {
+      "id": "type:Tag.String",
+      "hash": "76775c2b2e431054c256bc6a1f0158f1"
+    },
+    {
+      "id": "type:block::block_metadata::BlockStateError",
+      "hash": "6fa6b9ef5c0ec4cda16800c710d41145",
+      "impls": [
+        "Clone",
+        "Copy",
+        "Debug",
+        "Eq",
+        "From<StateError>",
+        "PartialEq",
+        "backend::NoBackend"
+      ]
+    },
+    {
+      "id": "type:item::item_stack::ItemStack",
+      "hash": "af9ca6ca069faa7a811f2bd91230fdc1",
+      "impls": [
+        "Clone",
+        "Debug",
+        "Eq",
+        "PartialEq"
+      ],
+      "built": "none",
+      "paths": [
+        "ItemStack"
+      ]
+    },
+    {
+      "id": "type:runtime::Flow",
+      "hash": "6fa6b9ef5c0ec4cda16800c710d41145",
+      "impls": [
+        "Clone",
+        "Copy",
+        "Debug",
+        "Eq",
+        "PartialEq"
+      ],
+      "paths": [
+        "Flow"
+      ]
+    },
+    {
+      "id": "type:runtime::Flow.Cancel",
+      "hash": "f488e2c444326318e38e0b73e3ee5ebb"
+    },
+    {
+      "id": "type:runtime::Flow.Continue",
+      "hash": "f488e2c444326318e38e0b73e3ee5ebb"
+    }
+  ]
+}

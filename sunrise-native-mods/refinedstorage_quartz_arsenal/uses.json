@@ -1,0 +1,452 @@
+{
+  "schema": 1,
+  "made_for": "11cd4438f756aa5ed1fb90802dfde0cf7a9e38be",
+  "entries": [
+    {
+      "id": "capability:horizon:items",
+      "hash": "5eb74926c18f7c4342ac79721ecf520a"
+    },
+    {
+      "id": "capability:registries",
+      "hash": "2d511d9adee14cb3f84921d93b664c15"
+    },
+    {
+      "id": "handle:ComponentId::as_str",
+      "hash": "d7139ac357dc27bf8ecb0197a86b12eb"
+    },
+    {
+      "id": "handle:ComponentId::new",
+      "hash": "5ea76d353538a212465521da8abdb8a1"
+    },
+    {
+      "id": "handle:FireworkShapeIngredient::new",
+      "hash": "27f1eb169f3cbb8a75d5cc28daf3ba2a"
+    },
+    {
+      "id": "handle:Identifier::path",
+      "hash": "2fa178a7c023badbc9750a9666f46055"
+    },
+    {
+      "id": "handle:Ingredient::test",
+      "hash": "235c63337acfc808fe6fc9e60da1f672"
+    },
+    {
+      "id": "handle:Item::new",
+      "hash": "de0484764c6428ceebb240587e9a259e"
+    },
+    {
+      "id": "handle:ItemKey::id",
+      "hash": "243ae413f163c597d8f150188027b933"
+    },
+    {
+      "id": "handle:ItemResource::item",
+      "hash": "5b57089fdaca8a402868874e13a62682"
+    },
+    {
+      "id": "handle:ItemResource::matches",
+      "hash": "b10430ca16cd0ddc72e0af0511f661b9"
+    },
+    {
+      "id": "handle:ItemResource::value",
+      "hash": "03abab8c3227dc6f4d5e36827127a1ef"
+    },
+    {
+      "id": "handle:Recipe::new",
+      "hash": "723dac24421ecd1a231285911fcd2045"
+    },
+    {
+      "id": "handle:RecipeTemplate::new",
+      "hash": "b098bb6988a0734baafa6d7755ee2254"
+    },
+    {
+      "id": "handle:Tag::id",
+      "hash": "0b402448a1e313ac2e52b2bcad8d7915"
+    },
+    {
+      "id": "handle:item::item_stack::ItemStack::count",
+      "hash": "44a5eeef4eb43254daba1f039a9538ef"
+    },
+    {
+      "id": "handle:item::item_stack::ItemStack::item",
+      "hash": "a2db9458e996e30af3d2b680866641f3"
+    },
+    {
+      "id": "handle:item::item_stack::ItemStack::new",
+      "hash": "c1d95a503dc9868b8968bdc15c843e44"
+    },
+    {
+      "id": "hook:ingredient",
+      "hash": "bcbcd4b31d793aed48ce88aed510f624"
+    },
+    {
+      "id": "hook:ingredient.items",
+      "hash": "fe25da30f3c780fe38809bc868a85786"
+    },
+    {
+      "id": "hook:items",
+      "hash": "21bf9da189f8c75f62a97d22a2a1e124"
+    },
+    {
+      "id": "hook:items.items",
+      "hash": "f6a27e59f7ac75dc069a65225f7d109c"
+    },
+    {
+      "id": "macro:horizon_mod",
+      "hash": "dd5820eaf44c3c9cddcad4d85933fca4"
+    },
+    {
+      "id": "method:Hooks::ingredient",
+      "hash": "9b7178ad71776d1926ed26a66b13d5a0"
+    },
+    {
+      "id": "method:Hooks::items",
+      "hash": "f6180456d33ac43e40c531f79ec99d12"
+    },
+    {
+      "id": "method:Tags::items",
+      "hash": "bb0c9d143a4e1570ca338d2cb11ff8a4"
+    },
+    {
+      "id": "method:Tags::key",
+      "hash": "a34a9cc46da1c503d56e810da95b11af"
+    },
+    {
+      "id": "method:prelude::TagsHost::tags",
+      "hash": "e959075c1218af9675e8ab78c695c843",
+      "reached_from": [
+        "trait:Host"
+      ]
+    },
+    {
+      "id": "part:item",
+      "hash": "e68d8751e1a6de7ec8d17e3356bead2f"
+    },
+    {
+      "id": "trait:DataLoadContext",
+      "hash": "e2cde1a0bfba965c2c15677b5bc613cc"
+    },
+    {
+      "id": "trait:Hooks",
+      "hash": "fb4e789435e197f585d6ad8af6888d00"
+    },
+    {
+      "id": "trait:Host",
+      "hash": "e2cde1a0bfba965c2c15677b5bc613cc"
+    },
+    {
+      "id": "trait:ResourceHandler",
+      "hash": "0ab5f5ce742b7d60bf6adbb66226f0f8"
+    },
+    {
+      "id": "trait:Tags",
+      "hash": "e2cde1a0bfba965c2c15677b5bc613cc"
+    },
+    {
+      "id": "trait:prelude::TagsHost",
+      "hash": "e2cde1a0bfba965c2c15677b5bc613cc"
+    },
+    {
+      "id": "type:ArmPose",
+      "hash": "98b3469e9995fd614f5a084f4d56d0b4",
+      "impls": [
+        "Clone",
+        "Copy",
+        "Debug",
+        "Deserialize",
+        "Eq",
+        "PartialEq",
+        "Serialize"
+      ]
+    },
+    {
+      "id": "type:ComponentId",
+      "hash": "4ea2ff897957788f427a70b5ebcd6910",
+      "impls": [
+        "Clone",
+        "Debug",
+        "Eq",
+        "Hash",
+        "PartialEq"
+      ],
+      "built": "none"
+    },
+    {
+      "id": "type:Compound",
+      "hash": "7b92e054fd7677e5806c4d4967fed482",
+      "impls": [
+        "From<&item::item_stack::Components>",
+        "TryFrom<Tag>"
+      ]
+    },
+    {
+      "id": "type:CustomArmPose",
+      "hash": "af9ca6ca069faa7a811f2bd91230fdc1",
+      "impls": [
+        "Clone",
+        "Copy",
+        "Debug",
+        "Deserialize",
+        "Eq",
+        "PartialEq",
+        "Serialize"
+      ],
+      "built": "none"
+    },
+    {
+      "id": "type:FireworkShape",
+      "hash": "6fa6b9ef5c0ec4cda16800c710d41145",
+      "impls": [
+        "Clone",
+        "Copy",
+        "Debug",
+        "Default",
+        "Eq",
+        "PartialEq"
+      ]
+    },
+    {
+      "id": "type:FireworkShapeIngredient",
+      "hash": "af9ca6ca069faa7a811f2bd91230fdc1",
+      "impls": [
+        "Clone",
+        "Debug"
+      ],
+      "built": "none"
+    },
+    {
+      "id": "type:FireworkShapeIngredient.ingredient",
+      "hash": "739a0c30fca2bfced53862336fc8b3fd"
+    },
+    {
+      "id": "type:Identifier",
+      "hash": "4ea2ff897957788f427a70b5ebcd6910",
+      "impls": [
+        "Clone",
+        "Debug",
+        "Display",
+        "Eq",
+        "JavaKey",
+        "Ord",
+        "PartialEq",
+        "PartialOrd",
+        "TryFrom<String>"
+      ],
+      "built": "none"
+    },
+    {
+      "id": "type:Ingredient",
+      "hash": "af9ca6ca069faa7a811f2bd91230fdc1",
+      "impls": [
+        "Clone",
+        "Debug",
+        "PartialEq"
+      ],
+      "built": "none"
+    },
+    {
+      "id": "type:Ingredient.display",
+      "hash": "66e8165b1c29328d131d13daef43efed"
+    },
+    {
+      "id": "type:Ingredient.items",
+      "hash": "8ecd9ec74d6e286cd59fe77635f3d246"
+    },
+    {
+      "id": "type:IngredientEvent",
+      "hash": "b85c928b116ba7e2e6348f4381fa8060",
+      "built": "none"
+    },
+    {
+      "id": "type:IngredientEvent.items",
+      "hash": "e72e88018633c806fccdf657fee6f370"
+    },
+    {
+      "id": "type:Item",
+      "hash": "af9ca6ca069faa7a811f2bd91230fdc1",
+      "impls": [
+        "Clone",
+        "Debug",
+        "Declaration",
+        "Default",
+        "PartialEq"
+      ],
+      "built": "none"
+    },
+    {
+      "id": "type:Item.id",
+      "hash": "ee65e4037bd3adfb52e3593205b8f846"
+    },
+    {
+      "id": "type:ItemKey",
+      "hash": "4ea2ff897957788f427a70b5ebcd6910",
+      "impls": [
+        "Clone",
+        "Copy",
+        "Debug",
+        "Eq",
+        "Hash",
+        "PartialEq"
+      ],
+      "built": "none"
+    },
+    {
+      "id": "type:ItemResource",
+      "hash": "4ea2ff897957788f427a70b5ebcd6910",
+      "impls": [
+        "Clone",
+        "Debug",
+        "Eq",
+        "Hash",
+        "PartialEq",
+        "StackedResource"
+      ],
+      "built": "none"
+    },
+    {
+      "id": "type:ItemsEvent",
+      "hash": "b85c928b116ba7e2e6348f4381fa8060",
+      "built": "none"
+    },
+    {
+      "id": "type:ItemsEvent.items",
+      "hash": "e6d07c68fb2fb50c86352ec5829a60d2"
+    },
+    {
+      "id": "type:Rarity",
+      "hash": "28af54d00f606763f589c3af073c11ab",
+      "impls": [
+        "Clone",
+        "Debug",
+        "PartialEq"
+      ]
+    },
+    {
+      "id": "type:Recipe",
+      "hash": "af9ca6ca069faa7a811f2bd91230fdc1",
+      "impls": [
+        "Clone",
+        "Debug"
+      ],
+      "built": "full",
+      "fields_hash": "3ecebf6624bf91730d2b7ed1931e9458",
+      "fields": [
+        "id",
+        "kind",
+        "group",
+        "ingredients",
+        "results",
+        "cooking_time",
+        "experience",
+        "rule",
+        "json"
+      ],
+      "built_at": "src/runtime.rs:69"
+    },
+    {
+      "id": "type:Recipe.id",
+      "hash": "a18f182fb1bf17264e3c5221163316e9"
+    },
+    {
+      "id": "type:RecipeRule",
+      "hash": "6fa6b9ef5c0ec4cda16800c710d41145",
+      "impls": [
+        "Clone",
+        "Debug"
+      ]
+    },
+    {
+      "id": "type:RecipeTemplate",
+      "hash": "af9ca6ca069faa7a811f2bd91230fdc1",
+      "impls": [
+        "Clone",
+        "Debug"
+      ],
+      "built": "none"
+    },
+    {
+      "id": "type:RecipeTemplate.count",
+      "hash": "13f37d2ea1432d8d0f95eefd47ba0130"
+    },
+    {
+      "id": "type:RecipeTemplate.item",
+      "hash": "ba1a42390c0eb9101e0a4a1a0df48f21"
+    },
+    {
+      "id": "type:RecipeTrimPattern",
+      "hash": "6fa6b9ef5c0ec4cda16800c710d41145",
+      "impls": [
+        "Clone",
+        "Debug"
+      ]
+    },
+    {
+      "id": "type:RegistrationContext",
+      "hash": "af9ca6ca069faa7a811f2bd91230fdc1",
+      "impls": [
+        "RegistrationContextNew"
+      ],
+      "built": "none"
+    },
+    {
+      "id": "type:Tag",
+      "hash": "a85219bbc0b4f076c29ef98c621ed349",
+      "impls": [
+        "Clone",
+        "Debug",
+        "Eq",
+        "From<&Compound>",
+        "Hash",
+        "PartialEq",
+        "TryFrom<Vec<u8>>"
+      ]
+    },
+    {
+      "id": "type:Tag.String",
+      "hash": "76775c2b2e431054c256bc6a1f0158f1"
+    },
+    {
+      "id": "type:TagKey",
+      "hash": "4ea2ff897957788f427a70b5ebcd6910",
+      "impls": [
+        "Clone",
+        "Copy",
+        "Debug",
+        "Eq",
+        "Hash",
+        "PartialEq"
+      ],
+      "built": "none"
+    },
+    {
+      "id": "type:item::crafting::IngredientRule",
+      "hash": "6f899c81db88c96192d925c58a130f3d",
+      "impls": [
+        "Clone",
+        "Debug",
+        "PartialEq"
+      ]
+    },
+    {
+      "id": "type:item::crafting::Shape",
+      "hash": "a59885aab15ede7006beceaff552980f",
+      "impls": [
+        "Clone",
+        "Debug",
+        "Deserialize",
+        "PartialEq",
+        "Serialize"
+      ]
+    },
+    {
+      "id": "type:item::item_stack::ItemStack",
+      "hash": "af9ca6ca069faa7a811f2bd91230fdc1",
+      "impls": [
+        "Clone",
+        "Debug",
+        "Eq",
+        "PartialEq"
+      ],
+      "built": "none"
+    }
+  ]
+}

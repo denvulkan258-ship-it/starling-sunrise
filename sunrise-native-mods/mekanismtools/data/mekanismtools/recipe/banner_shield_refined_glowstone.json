@@ -1,0 +1,9 @@
+{
+  "banner": "#minecraft:banners",
+  "category": "misc",
+  "result": {
+    "id": "mekanismtools:refined_glowstone_shield"
+  },
+  "target": "mekanismtools:refined_glowstone_shield",
+  "type": "minecraft:crafting_special_shielddecoration"
+}

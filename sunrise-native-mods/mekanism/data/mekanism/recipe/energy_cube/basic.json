@@ -1,0 +1,19 @@
+{
+  "category": "misc",
+  "key": {
+    "A": "minecraft:iron_ingot",
+    "E": "minecraft:redstone_block",
+    "I": "minecraft:copper_ingot",
+    "P": "minecraft:iron_block"
+  },
+  "pattern": [
+    "AEA",
+    "IPI",
+    "AEA"
+  ],
+  "result": {
+    "count": 1,
+    "id": "mekanism:basic_energy_cube"
+  },
+  "type": "minecraft:crafting_shaped"
+}

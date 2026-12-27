@@ -1,0 +1,19 @@
+{
+  "category": "misc",
+  "key": {
+    "A": "mekanism:alloy_atomic",
+    "C": "mekanism:ultimate_control_circuit",
+    "I": "minecraft:diamond",
+    "P": "mekanism:elite_injecting_factory"
+  },
+  "pattern": [
+    "ACA",
+    "IPI",
+    "ACA"
+  ],
+  "result": {
+    "count": 1,
+    "id": "mekanism:ultimate_injecting_factory"
+  },
+  "type": "minecraft:crafting_shaped"
+}

@@ -1,0 +1,34 @@
+{
+  "variants": {
+    "facing=north,open=false": {
+      "model": "mekanism:block/metallurgic_infuser"
+    },
+    "facing=north,open=true": {
+      "model": "mekanism:block/metallurgic_infuser"
+    },
+    "facing=south,open=false": {
+      "model": "mekanism:block/metallurgic_infuser",
+      "y": 180
+    },
+    "facing=south,open=true": {
+      "model": "mekanism:block/metallurgic_infuser",
+      "y": 180
+    },
+    "facing=east,open=false": {
+      "model": "mekanism:block/metallurgic_infuser",
+      "y": 90
+    },
+    "facing=east,open=true": {
+      "model": "mekanism:block/metallurgic_infuser",
+      "y": 90
+    },
+    "facing=west,open=false": {
+      "model": "mekanism:block/metallurgic_infuser",
+      "y": -90
+    },
+    "facing=west,open=true": {
+      "model": "mekanism:block/metallurgic_infuser",
+      "y": -90
+    }
+  }
+}

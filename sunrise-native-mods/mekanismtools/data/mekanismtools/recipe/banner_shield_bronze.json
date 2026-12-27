@@ -1,0 +1,9 @@
+{
+  "banner": "#minecraft:banners",
+  "category": "misc",
+  "result": {
+    "id": "mekanismtools:bronze_shield"
+  },
+  "target": "mekanismtools:bronze_shield",
+  "type": "minecraft:crafting_special_shielddecoration"
+}

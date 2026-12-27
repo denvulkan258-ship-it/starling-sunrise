@@ -1,0 +1,13 @@
+{
+  "ingredients": [
+    "oritech:resource_node_copper"
+  ],
+  "results": [
+    {
+      "count": 1,
+      "id": "minecraft:raw_copper"
+    }
+  ],
+  "time": 1,
+  "type": "oritech:deep_drill"
+}

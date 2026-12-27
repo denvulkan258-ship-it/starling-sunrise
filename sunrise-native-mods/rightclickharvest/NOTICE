@@ -1,0 +1,11 @@
+Right Click Harvest for Horizon 26.3 (version 0.4.0)
+
+A port of Right Click Harvest 4.6.1 by Jamalam.
+Original source: https://github.com/JamCoreModding/right-click-harvest
+Original licence: MIT
+
+Ported to Horizon by lavoide: the rules are re-implemented in Rust on Horizon's mod API (no Java
+code is included). This port is distributed under the same licence as the original (MIT); the licence text is in LICENSE. Built
+against Horizon's exact-build SDK dd67b76ff23e28c6d8e21859df600d31572f81a0.
+
+LICENSE is the original repository's file (the jar has none).

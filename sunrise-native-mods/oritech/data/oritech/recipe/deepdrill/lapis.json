@@ -1,0 +1,13 @@
+{
+  "ingredients": [
+    "oritech:resource_node_lapis"
+  ],
+  "results": [
+    {
+      "count": 1,
+      "id": "minecraft:lapis_lazuli"
+    }
+  ],
+  "time": 1,
+  "type": "oritech:deep_drill"
+}

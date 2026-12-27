@@ -1,0 +1,13 @@
+id = "veinminer"
+name = "VeinMiner"
+version = "0.1.0"
+description = "Break connected ore veins at once."
+authors = []
+api = "0.2"
+side = "server"
+capabilities = []
+
+[native]
+game = "26.3"
+sunrise = "8eb271b31629aa7941618596b70ca93fc576fcb5"
+mixins = "e59da9094f0c2fdda6c627fe9eff22dec6a906f0"

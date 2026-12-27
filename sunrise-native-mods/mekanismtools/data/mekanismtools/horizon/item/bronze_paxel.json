@@ -1,0 +1,53 @@
+{
+  "components": {
+    "minecraft:attribute_modifiers": [
+      {
+        "amount": 10.0,
+        "id": "minecraft:base_attack_damage",
+        "operation": "add_value",
+        "slot": "mainhand",
+        "type": "minecraft:attack_damage"
+      },
+      {
+        "amount": -2.4,
+        "id": "minecraft:base_attack_speed",
+        "operation": "add_value",
+        "slot": "mainhand",
+        "type": "minecraft:attack_speed"
+      }
+    ],
+    "minecraft:block_transformer": "minecraft:axe",
+    "minecraft:enchantable": {
+      "value": 10
+    },
+    "minecraft:item_model": "mekanismtools:bronze_paxel",
+    "minecraft:max_damage": 750,
+    "minecraft:repairable": {
+      "items": "#c:ingots/bronze"
+    },
+    "minecraft:tool": {
+      "rules": [
+        {
+          "blocks": "#mekanismtools:incorrect_for_bronze_tool",
+          "correct_for_drops": false
+        },
+        {
+          "blocks": "#minecraft:mineable/pickaxe",
+          "correct_for_drops": true,
+          "speed": 7.0
+        },
+        {
+          "blocks": "#minecraft:mineable/axe",
+          "correct_for_drops": true,
+          "speed": 7.0
+        },
+        {
+          "blocks": "#minecraft:mineable/shovel",
+          "correct_for_drops": true,
+          "speed": 7.0
+        }
+      ]
+    }
+  },
+  "template": "minecraft:iron_pickaxe"
+}

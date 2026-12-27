@@ -1,0 +1,21 @@
+{
+  "discard_chance_on_air_exposure": 0.3,
+  "size": 5,
+  "targets": [
+    {
+      "state": "oritech:deepslate_platinum_ore",
+      "target": {
+        "predicate_type": "minecraft:tag_match",
+        "tag": "minecraft:deepslate_ore_replaceables"
+      }
+    },
+    {
+      "state": "oritech:endstone_platinum_ore",
+      "target": {
+        "block": "minecraft:end_stone",
+        "predicate_type": "minecraft:block_match"
+      }
+    }
+  ],
+  "type": "minecraft:ore"
+}

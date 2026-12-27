@@ -1,0 +1,9 @@
+{
+  "banner": "#minecraft:banners",
+  "category": "misc",
+  "result": {
+    "id": "mekanismtools:lapis_lazuli_shield"
+  },
+  "target": "mekanismtools:lapis_lazuli_shield",
+  "type": "minecraft:crafting_special_shielddecoration"
+}

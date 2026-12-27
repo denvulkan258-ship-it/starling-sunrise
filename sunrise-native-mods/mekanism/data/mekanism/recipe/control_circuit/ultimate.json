@@ -1,0 +1,15 @@
+{
+  "category": "misc",
+  "key": {
+    "A": "mekanism:alloy_atomic",
+    "C": "mekanism:elite_control_circuit"
+  },
+  "pattern": [
+    "ACA"
+  ],
+  "result": {
+    "count": 1,
+    "id": "mekanism:ultimate_control_circuit"
+  },
+  "type": "minecraft:crafting_shaped"
+}

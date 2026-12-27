@@ -1,0 +1,23 @@
+[package]
+# Port of Dynamic Trees 1.7.2 (DynamicTreesTeam/DynamicTrees, branch release/1.21.1,
+# commit 8bf66d83ac3a707fe482782fe21d2cb732527c66, MIT). Minecraft Java 1.21.1
+# NeoForge; the port targets Horizon 26.3 at the pin in horizon-mod.toml.
+# Clean-room Rust rewrite from the mod's behaviour (FINDINGS.md); local-only
+# until publishing is approved, publishable under MIT with this source.
+#
+# Cargo's name and version are not the mod's identity: horizon-mod.toml is.
+name = "dynamictrees"
+version = "0.1.0"
+edition = "2024"
+license = "MIT"
+description = "Dynamic Trees for Horizon, slice 1: the oak grows from an acorn over time"
+publish = false
+
+[lib]
+crate-type = ["cdylib"]
+
+[dependencies]
+# The pinned SDK's API crate, fetched into .horizon/sdk/ by any `cargo horizon-mod` command (the
+# launcher builds against its own copy of the same build). Any other registry dependency must be
+# pinned with `horizon-launcher native-lock .` before building.
+sunrise-mod-api = { path = ".sunrise/sdk/api/crates/sunrise-mod-api" }

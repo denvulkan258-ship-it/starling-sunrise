@@ -1,0 +1,13 @@
+{
+  "ingredients": [
+    "oritech:resource_node_gold"
+  ],
+  "results": [
+    {
+      "count": 1,
+      "id": "minecraft:raw_gold"
+    }
+  ],
+  "time": 1,
+  "type": "oritech:deep_drill"
+}

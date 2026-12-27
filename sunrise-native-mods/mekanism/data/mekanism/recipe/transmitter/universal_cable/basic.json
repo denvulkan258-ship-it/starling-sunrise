@@ -1,0 +1,15 @@
+{
+  "category": "misc",
+  "key": {
+    "#": "minecraft:redstone",
+    "S": "minecraft:iron_ingot"
+  },
+  "pattern": [
+    "S#S"
+  ],
+  "result": {
+    "count": 8,
+    "id": "mekanism:basic_universal_cable"
+  },
+  "type": "minecraft:crafting_shaped"
+}

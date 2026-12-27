@@ -1,0 +1,9 @@
+{
+  "banner": "#minecraft:banners",
+  "category": "misc",
+  "result": {
+    "id": "mekanismtools:osmium_shield"
+  },
+  "target": "mekanismtools:osmium_shield",
+  "type": "minecraft:crafting_special_shielddecoration"
+}

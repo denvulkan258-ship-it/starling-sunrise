@@ -1,0 +1,53 @@
+{
+  "components": {
+    "minecraft:attribute_modifiers": [
+      {
+        "amount": 11.0,
+        "id": "minecraft:base_attack_damage",
+        "operation": "add_value",
+        "slot": "mainhand",
+        "type": "minecraft:attack_damage"
+      },
+      {
+        "amount": -2.4,
+        "id": "minecraft:base_attack_speed",
+        "operation": "add_value",
+        "slot": "mainhand",
+        "type": "minecraft:attack_speed"
+      }
+    ],
+    "minecraft:block_transformer": "minecraft:axe",
+    "minecraft:enchantable": {
+      "value": 16
+    },
+    "minecraft:item_model": "mekanismtools:steel_paxel",
+    "minecraft:max_damage": 1000,
+    "minecraft:repairable": {
+      "items": "#c:ingots/steel"
+    },
+    "minecraft:tool": {
+      "rules": [
+        {
+          "blocks": "#mekanismtools:incorrect_for_steel_tool",
+          "correct_for_drops": false
+        },
+        {
+          "blocks": "#minecraft:mineable/pickaxe",
+          "correct_for_drops": true,
+          "speed": 8.0
+        },
+        {
+          "blocks": "#minecraft:mineable/axe",
+          "correct_for_drops": true,
+          "speed": 8.0
+        },
+        {
+          "blocks": "#minecraft:mineable/shovel",
+          "correct_for_drops": true,
+          "speed": 8.0
+        }
+      ]
+    }
+  },
+  "template": "minecraft:diamond_pickaxe"
+}

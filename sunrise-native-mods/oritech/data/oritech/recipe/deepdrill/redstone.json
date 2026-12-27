@@ -1,0 +1,13 @@
+{
+  "ingredients": [
+    "oritech:resource_node_redstone"
+  ],
+  "results": [
+    {
+      "count": 1,
+      "id": "minecraft:redstone"
+    }
+  ],
+  "time": 1,
+  "type": "oritech:deep_drill"
+}

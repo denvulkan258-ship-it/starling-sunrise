@@ -1,0 +1,19 @@
+{
+  "category": "equipment",
+  "key": {
+    "A": "mekanismtools:steel_axe",
+    "P": "mekanismtools:steel_pickaxe",
+    "R": "#c:ingots/iron",
+    "S": "mekanismtools:steel_shovel"
+  },
+  "pattern": [
+    "APS",
+    " R ",
+    " R "
+  ],
+  "result": {
+    "count": 1,
+    "id": "mekanismtools:steel_paxel"
+  },
+  "type": "minecraft:crafting_shaped"
+}

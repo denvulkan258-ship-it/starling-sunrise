@@ -1,0 +1,15 @@
+{
+  "category": "misc",
+  "key": {
+    "A": "mekanism:alloy_infused",
+    "C": "mekanism:basic_control_circuit"
+  },
+  "pattern": [
+    "ACA"
+  ],
+  "result": {
+    "count": 1,
+    "id": "mekanism:advanced_control_circuit"
+  },
+  "type": "minecraft:crafting_shaped"
+}

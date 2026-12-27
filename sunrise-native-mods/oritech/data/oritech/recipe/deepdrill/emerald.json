@@ -1,0 +1,13 @@
+{
+  "ingredients": [
+    "oritech:resource_node_emerald"
+  ],
+  "results": [
+    {
+      "count": 1,
+      "id": "minecraft:emerald"
+    }
+  ],
+  "time": 1,
+  "type": "oritech:deep_drill"
+}

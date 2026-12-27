@@ -1,0 +1,19 @@
+{
+  "category": "misc",
+  "key": {
+    "A": "mekanism:alloy_infused",
+    "C": "mekanism:advanced_control_circuit",
+    "I": "mekanism:ingot_osmium",
+    "P": "mekanism:basic_injecting_factory"
+  },
+  "pattern": [
+    "ACA",
+    "IPI",
+    "ACA"
+  ],
+  "result": {
+    "count": 1,
+    "id": "mekanism:advanced_injecting_factory"
+  },
+  "type": "minecraft:crafting_shaped"
+}

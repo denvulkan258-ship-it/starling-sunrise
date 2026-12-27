@@ -1,0 +1,19 @@
+{
+  "category": "misc",
+  "key": {
+    "A": "mekanism:alloy_reinforced",
+    "C": "mekanism:elite_control_circuit",
+    "I": "minecraft:gold_ingot",
+    "P": "mekanism:advanced_crushing_factory"
+  },
+  "pattern": [
+    "ACA",
+    "IPI",
+    "ACA"
+  ],
+  "result": {
+    "count": 1,
+    "id": "mekanism:elite_crushing_factory"
+  },
+  "type": "minecraft:crafting_shaped"
+}

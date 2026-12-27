@@ -1,0 +1,13 @@
+{
+  "ingredients": [
+    "oritech:resource_node_coal"
+  ],
+  "results": [
+    {
+      "count": 1,
+      "id": "minecraft:coal"
+    }
+  ],
+  "time": 1,
+  "type": "oritech:deep_drill"
+}

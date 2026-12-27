@@ -1,0 +1,13 @@
+{
+  "ingredients": [
+    "minecraft:bone"
+  ],
+  "results": [
+    {
+      "count": 6,
+      "id": "minecraft:bone_meal"
+    }
+  ],
+  "time": 100,
+  "type": "oritech:pulverizer"
+}

@@ -1,0 +1,55 @@
+# Mekanism Covers for Horizon — the mechanical half of a cosmetic Mekanism add-on.
+#
+# Upstream (`dev.lucaargolo.mekanismcovers`, MPL-2.0) adds covers to Mekanism's transmitters:
+# four empty covers from osmium nuggets, wood dust and glass; a filled cover carries a block id
+# in its `mekanismcovers:cover_block` component; right-clicking a cable, pipe or tube with one
+# makes the transmitter wear that block (a second cover drops the first); a wrench strips it;
+# breaking the transmitter drops it as a filled cover; the special `crafting_special_cover`
+# recipe fills an empty cover with a block and strips a filled one back, returning the block.
+#
+# This package carries the items, the component, both recipes and the per-transmitter cover
+# state with its replace/strip/drop rules. The **appearance** half (drawing the cover instead of
+# the transmitter, the full-block collision shape, the cover's light) has no hook at this pin
+# for a block another package registers; `notes.md` names the missing symbols.
+id = "mekanismcovers"
+name = "Mekanism Covers"
+version = "0.2.5"
+description = """A port of Mekanism Covers for Horizon: empty covers crafted from iron nuggets, oak
+planks and glass, a cover filled with any full block through the mod's own special crafting
+recipe, and a filled cover right-clicked onto a Mekanism transmitter so the transmitter carries
+that block (a second cover replaces and drops the first, sneak + right-click with an empty cover
+strips it, and breaking the transmitter drops it). The fill refuses a block whose item carries
+state a block id cannot keep — a block-entity block such as a shulker box, or any stack with
+components (contents, a custom name, an enchantment) — so no stack is consumed into data loss. A
+cover stack that carries components of its own (a filled cover renamed in an anvil) is refused on
+the transmitter for the same reason: the click keeps only the block id, so its strip would lose
+them. The cover rides the transmitter's own saved
+data (mekanismcovers:cover), so it survives a reload with the block. The cover's appearance — the
+cover drawn instead of the transmitter, the full-block shape and its light — is recorded as a gap:
+the pinned API has no per-position appearance, shape or light override for a block another
+package registers. Re-measured against the pinned SDK surface (819 hooks) at `11cd443` on 2026-12-10: it has
+no `get_appearance`/`block_appearance` hook, so the cover can be stored on the transmitter but not
+drawn; `notes.md` and `evidence/mekanismcovers/repin-11cd443/pin-recheck-11cd443.log` carry the measurement."""
+authors = ["D4rkness_King", "AdLf0208"]
+# The content API: exact and checked. The package ships carried content beside its code, so the
+# capability is a real claim.
+api = "0.2"
+# The installation side, not the hook's: the cover state and its drops are server-side, and a LAN
+# host or single-player world runs them inside the client installation.
+side = "both"
+capabilities = ["registries"]
+
+# The parent is required, not an optional integration: a cover is worn by a Mekanism
+# transmitter (`mekanism:basic_universal_cable`) and the cover key lives in that transmitter's
+# own saved data, so the parent's code has to be installed. The floor is the first Mekanism
+# package this port actually ran against in game (`VALIDATION.md`, the 2026-11-21 cover leg,
+# which staged mekanism 0.2.2); 0.2.0/0.2.1 were never exercised with a cable this package
+# writes to. Mekanism 0.2.3's only change (the chemical tank) leaves the cable and its saved data
+# byte-identical, and every later version the resolver checks keeps them.
+[dependencies]
+mekanism = { version = ">=0.2.2", reason = "The covers are worn by Mekanism transmitters and the cover state lives in the transmitter's saved data; this package binds to mekanism:basic_universal_cable and its block entity.", url = "https://github.com/AdLf0208/mekanism" }
+
+[native]
+game = "26.3"
+sunrise = "8eb271b31629aa7941618596b70ca93fc576fcb5"
+mixins = "e59da9094f0c2fdda6c627fe9eff22dec6a906f0"

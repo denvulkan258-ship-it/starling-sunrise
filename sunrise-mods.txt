@@ -1,0 +1,26 @@
+# Mods ativados para build com mods nativos
+mod.barrel_roll:true
+mod.better_inventory:true
+mod.better_third_person:true
+mod.botanypots:true
+mod.camera_overhaul:true
+mod.chisel:true
+mod.create:true
+mod.create_hypertube:true
+mod.dynamictrees:true
+mod.elevatorid:true
+mod.flashback_camera:true
+mod.freecam:true
+mod.invisibleframes:true
+mod.jarvis_guide:true
+mod.mekanism:true
+mod.mekanismcovers:true
+mod.mekanismtools:true
+mod.oritech:true
+mod.refinedstorage_quartz_arsenal:true
+mod.rightclickharvest:true
+mod.shoulder_surfing:true
+mod.skins_3d:true
+mod.supercapes:true
+mod.travelerstitles:true
+mod.veinminer:true

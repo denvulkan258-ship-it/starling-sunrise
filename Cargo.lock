@@ -4837,14 +4837,14 @@ dependencies = [
  "sunrise-telemetry",
  "sunrise-threads",
  "sunrise-world",
+ "tar",
  "tempfile",
  "toml",
  "ureq",
  "url",
  "winit",
- "zip",
- "tar",
  "xz2",
+ "zip",
 ]
 
 [[package]]
@@ -4987,6 +4987,7 @@ dependencies = [
  "sunrise-theme",
  "sunrise-threads",
  "sunrise-world",
+ "tar",
  "tempfile",
  "toml",
  "ureq",
@@ -4994,9 +4995,8 @@ dependencies = [
  "wgpu",
  "winit",
  "xxhash-rust",
- "zip",
- "tar",
  "xz2",
+ "zip",
 ]
 
 [[package]]

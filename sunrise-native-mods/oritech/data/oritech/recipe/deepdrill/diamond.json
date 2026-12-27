@@ -1,0 +1,13 @@
+{
+  "ingredients": [
+    "oritech:resource_node_diamond"
+  ],
+  "results": [
+    {
+      "count": 1,
+      "id": "minecraft:diamond"
+    }
+  ],
+  "time": 1,
+  "type": "oritech:deep_drill"
+}

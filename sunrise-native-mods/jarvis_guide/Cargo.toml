@@ -1,0 +1,11 @@
+[package]
+name = "mod-jarvis-guide"
+version = "0.1.0"
+edition = "2024"
+
+[lib]
+name = "jarvis_guide"
+crate-type = ["cdylib"]
+
+[dependencies]
+sunrise-mod-api = { path = ".sunrise/sdk/api/crates/sunrise-mod-api" }

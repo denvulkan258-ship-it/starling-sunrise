@@ -1,0 +1,53 @@
+{
+  "components": {
+    "minecraft:attribute_modifiers": [
+      {
+        "amount": 10.0,
+        "id": "minecraft:base_attack_damage",
+        "operation": "add_value",
+        "slot": "mainhand",
+        "type": "minecraft:attack_damage"
+      },
+      {
+        "amount": -2.4,
+        "id": "minecraft:base_attack_speed",
+        "operation": "add_value",
+        "slot": "mainhand",
+        "type": "minecraft:attack_speed"
+      }
+    ],
+    "minecraft:block_transformer": "minecraft:axe",
+    "minecraft:enchantable": {
+      "value": 15
+    },
+    "minecraft:item_model": "mekanismtools:netherite_paxel",
+    "minecraft:max_damage": 4062,
+    "minecraft:repairable": {
+      "items": "#minecraft:netherite_tool_materials"
+    },
+    "minecraft:tool": {
+      "rules": [
+        {
+          "blocks": "#minecraft:incorrect_for_netherite_tool",
+          "correct_for_drops": false
+        },
+        {
+          "blocks": "#minecraft:mineable/pickaxe",
+          "correct_for_drops": true,
+          "speed": 9.0
+        },
+        {
+          "blocks": "#minecraft:mineable/axe",
+          "correct_for_drops": true,
+          "speed": 9.0
+        },
+        {
+          "blocks": "#minecraft:mineable/shovel",
+          "correct_for_drops": true,
+          "speed": 9.0
+        }
+      ]
+    }
+  },
+  "template": "minecraft:netherite_pickaxe"
+}

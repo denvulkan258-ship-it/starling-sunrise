@@ -1,0 +1,19 @@
+{
+  "category": "misc",
+  "key": {
+    "F": "minecraft:furnace",
+    "I": "minecraft:iron_ingot",
+    "O": "mekanism:ingot_osmium",
+    "R": "minecraft:redstone"
+  },
+  "pattern": [
+    "IFI",
+    "ROR",
+    "IFI"
+  ],
+  "result": {
+    "count": 1,
+    "id": "mekanism:metallurgic_infuser"
+  },
+  "type": "minecraft:crafting_shaped"
+}

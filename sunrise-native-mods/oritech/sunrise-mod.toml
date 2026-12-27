@@ -1,0 +1,83 @@
+# The only manifest and the only identity of this mod (mod API 0.2, SDK layout).
+# Cargo's package name and version are not the mod's.
+id = "oritech"
+name = "Oritech"
+version = "0.2.30"
+description = """A port of Oritech 1.2.13 for Horizon, slices 1 to 10: the Basic Generator, the Pulverizer, the Powered
+Furnace multiblock, the Industrial Chiller, the Lava Generator, the machine addon system, the Control
+Unit Addon, the material and component chain, the Assembler, the Centrifuge and the Foundry. The generator burns any fuel the game's fuel table knows for 32 FE a tick into a 50,000 FE
+buffer that accepts no inserts and gives 256 FE a call; the pulverizer spends 32 FE a tick and turns one
+input into its recipe's results in the recipe's time, reading the jar's own `oritech:pulverizer` files;
+the powered furnace is a controller plus one of the seven machine cores above it that smelts any vanilla
+smelting recipe at twice a vanilla furnace's speed for 32 FE a tick; the chiller is the mod's first fluid
+machine — a controller plus a core to its north, one four-bucket tank, that freezes a bucket of water
+into three ice or a bucket of lava into two obsidian in 200 ticks for 6,400 FE, from the jar's own
+`oritech:cooler` recipes; the lava generator burns 100 mB of lava in 120 ticks for exactly 7,680 FE,
+pushes it to its ten targets, and is a controller plus a core above it. The six default addon blocks —
+speed, efficiency, Synergy Matrix, Auxiliary Processing Chamber, capacitor and burst — sit in each
+machine's own addon slots and are scanned every tick: they multiply its speed and energy use (additively,
+the jar's shipped default), add chambers, capacity and insert rate, or charge a burst that runs a machine
+eight times as fast. The seventh addon, the Control Unit Addon, gates its machine: a redstone signal at
+the addon holds the whole tick (no recipe, no progress, no FE) until the signal goes.
+The assembler is the mod's four-input machine: a controller plus three cores that matches its recipe's
+ingredients in any slot order, spends 128 FE a tick, and turns one nickel, one steel and two coils into
+two motors in 48 ticks for 6,144 FE from the jar's own `oritech:assembler` files.
+The centrifuge is the mod's separator: a controller plus a core above it, one input and two outputs, that
+turns a coal dust into a carbon fibre strand in 50 ticks for 3,200 FE, and — with the eighth addon, the
+Fluid Addon, in one of its two slots — runs the jar's `oritech:centrifuge_fluid` table too: 250 mB of
+water and a dirt become one clay in 100 ticks for 6,400 FE. The pulverizer's coal recipe and the
+centrifuge's carbon recipe feed `core3`, so the chain is craftable from the components down.
+The foundry is the mod's alloying multiblock: a controller plus three cores, two input slots and one
+output, that spends 128 FE a tick and matches its recipe's two ingredients in any slot order — one
+iron and one coal dust become one steel in 26 ticks for 3,328 FE, a gold and a redstone one electrum,
+a diamond and a nickel one adamant, and a gold and a netherite scrap one netherite, each in 80 ticks
+for 10,240 FE, from the jar's own `oritech:foundry` files.
+The Fragment Forge is the last item-only processing machine: a controller plus seven cores, one input
+and three outputs, a 50,000 FE buffer taking 2,048 an insert and spending 256 FE a tick. Its jar's
+`oritech:grinder` recipe for iron ore yields two raw iron and one raw nickel in 40 ticks for exactly
+10,240 FE; the raw nickel smelts in the powered furnace into one nickel ingot in 100 ticks for 3,200
+FE — the ore-to-ingot chain, without worldgen.
+The Atomic Forge is the recipe-sized, charge-gated machine: a controller plus eight cores in a ring
+at its own level, three inputs and one output. Upstream resizes its storage to `energyPerTick x time`
+(1,024 x 5 = 5,120 FE for the jar's `wafer.json`) and will not run until that buffer is completely
+full; a full charge makes one silicon wafer from carbon fibre and two silicon and spends every FE,
+while 5,119 FE makes and spends nothing. Its 18 other jar files are inert here (gems, fluxite,
+duratium, Mekanism compat, and the plastic-gated computing chain), so they are recorded, not carried.
+Every buffer is a real block energy capability another mod's cable can read, every tank a real block
+fluid handler another mod's pipe can fill, and a fuelled generator pushes its FE to the machines beside
+it. Two of the mod's own fluids are declared (tank-only) since 0.2.20: a bucket of `still_steam`
+freezes into three snow blocks in the chiller, and 100 mB of `still_sheol_fire` burns 800 ticks in
+the lava generator. The Refinery is the fluid-output machine: a controller plus nine cores, one input tank and three
+output tanks (its own and the two chamber-module nodes, modules scaled as upstream), that turns 1000 mB of lava into
+4000 mB of still_steam, 100 mB of still_sulfuric_acid and 200 mB of still_sheol_fire in 80 ticks for 5120 FE; all
+seventeen of the jar's `still_*` fluids are declared tank-only since 0.2.21. Not yet ported: the GUI, GeckoLib models, the energy network, the ore-processing chain, the rest of
+the oil chain (the refinery's other 21 files: still_*-input and `#c:`-tag recipes this pack cannot supply), the special
+addons (the control unit's four comparator modes, proxy, extender), the other multiblock
+machines. The nickel and platinum ores generate as placed minecraft:ore features since 0.2.22, with
+their jar loot tables giving raw nickel and raw platinum; the resource-node features behind the deep
+drill are custom Java feature types this nightly cannot decode, so node worldgen is still a gap, but
+since 0.2.23 the eleven resource-node blocks are carried and the Deep Drill (the jar's "Bedrock
+Extractor") drills a placed node: a controller plus twenty-six cores that spends 1,024 FE a step for
+twenty steps and grants the node's raw drop, a nickel node giving exactly one raw nickel for exactly
+20,480 FE, with the node block itself never consumed. Since 0.2.24 the Enderic Laser arm feeds that
+drill: a controller plus one core, a 20,000 FE buffer, aimed at a machine it hands 128 FE a tick —
+past the drill's 0 insert limit, as upstream's laser transfer does — so a generator beside the arm
+drills one raw nickel for exactly 20,480 FE through the arm, with no cable able to feed the drill at all. Since 0.2.25 the Target Designator aims that arm:
+clicking any block stores its position on the designator itself (`oritech:target_position`), clicking the arm then aims it there, and clicking air stores
+nothing — the arm-fed drill runs with no harness command in the leg. Since 0.2.26 the arm also mines the block it is aimed at when that block holds no FE buffer: at 128 FE a firing it spends the jar's hardness-scaled cost (a stone block its (int)(1024 * sqrt(1.5)) = 1254 progress, ten firings, exactly 1280 FE) into its three slots, so a generator-fed arm aimed at a lone stone leaves one cobblestone in slot 0 and air where the stone stood; unbreakable blocks are refused at the aim and inert at the firing. Since 0.2.28 a Hunter Addon in the arm's slot makes it hunt instead: it scans 4.5 blocks around its head for the nearest living hostile it can see and fires lightning at it for 2.0 damage every tenth tick at 128 FE a firing (3.0 at 192 FE under a speed addon), and an aimed budding amethyst is energized — random-ticked every firing but the fortieth — instead of mined. Since 0.2.29 the arm's four special addons work in its slot: a Quarry Addon mines the half-open cube around its aim queue-first, a Yield Addon breaks blocks with a fortune tool (at most fortune 3), a Silk Touch Addon breaks them with a silk-touch tool instead — a stone comes back as stone, not cobblestone — taking priority over yield, and a Crop Filter Addon refuses immature age-bearing crops outright, paying nothing until they mature."""
+authors = ["Rearth", "AdLf0208"]
+# A native mod: Rust in src/, compiled by the launcher against the game build [native] pins, beside
+# the carried assets/ and data/. The id is the resource namespace and the only identity.
+api = "0.2"
+# "both" is the installation side: the machines run on the server, and single player's integrated
+# server belongs to the client installation.
+side = "both"
+# The one shared value every manifest carries ("May add blocks, items, mob effects and entity
+# types"); this mod declares thirty machine blocks and their block entities plus four ore
+# blocks, so it is used, not just required.
+capabilities = ["registries"]
+
+[native]
+game = "26.3"
+sunrise = "8eb271b31629aa7941618596b70ca93fc576fcb5"
+mixins = "e59da9094f0c2fdda6c627fe9eff22dec6a906f0"

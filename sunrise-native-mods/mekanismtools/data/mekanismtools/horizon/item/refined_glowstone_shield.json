@@ -1,0 +1,13 @@
+{
+  "components": {
+    "minecraft:enchantable": {
+      "value": 20
+    },
+    "minecraft:item_model": "mekanismtools:refined_glowstone_shield",
+    "minecraft:max_damage": 381,
+    "minecraft:repairable": {
+      "items": "#c:ingots/refined_glowstone"
+    }
+  },
+  "template": "minecraft:shield"
+}

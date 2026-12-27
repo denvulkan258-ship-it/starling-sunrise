@@ -1,0 +1,21 @@
+{
+  "icon": "oritech:motor",
+  "items": [
+    "oritech:steel_ingot",
+    "oritech:nickel_ingot",
+    "oritech:electrum_ingot",
+    "oritech:raw_silicon",
+    "oritech:silicon",
+    "oritech:magnetic_coil",
+    "oritech:motor",
+    "oritech:adamant_ingot",
+    "oritech:coal_dust",
+    "oritech:carbon_fibre_strands",
+    "oritech:raw_nickel",
+    "oritech:raw_platinum",
+    "oritech:raw_uranium",
+    "oritech:silicon_wafer",
+    "oritech:target_designator"
+  ],
+  "title": "itemgroup.oritech.components"
+}

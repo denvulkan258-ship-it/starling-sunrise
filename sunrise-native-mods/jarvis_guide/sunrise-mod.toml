@@ -1,0 +1,12 @@
+id = "jarvis_guide"
+name = "Jarvis Guide"
+version = "0.1.0"
+description = "Guia filosofico estilo Jarvis com frases ao entrar no mundo e ao agir, mais um mundo cinematografico com vales, cavernas, montanhas, florestas densas e aldeias com nomes."
+authors = ["Voce"]
+api = "0.2"
+side = "both"
+capabilities = ["registries"]
+
+[native]
+game = "26.3"
+sunrise = "8eb271b31629aa7941618596b70ca93fc576fcb5"

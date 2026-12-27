@@ -1,0 +1,13 @@
+{
+  "ingredients": [
+    "oritech:resource_node_iron"
+  ],
+  "results": [
+    {
+      "count": 1,
+      "id": "minecraft:raw_iron"
+    }
+  ],
+  "time": 1,
+  "type": "oritech:deep_drill"
+}

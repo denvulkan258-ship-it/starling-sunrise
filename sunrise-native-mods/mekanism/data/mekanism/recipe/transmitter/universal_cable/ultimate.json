@@ -1,0 +1,17 @@
+{
+  "category": "misc",
+  "key": {
+    "A": "mekanism:alloy_atomic",
+    "P": "mekanism:elite_universal_cable"
+  },
+  "pattern": [
+    "PPP",
+    "PAP",
+    "PPP"
+  ],
+  "result": {
+    "count": 8,
+    "id": "mekanism:ultimate_universal_cable"
+  },
+  "type": "minecraft:crafting_shaped"
+}
