@@ -25,7 +25,9 @@ mod jni;
 
 use std::sync::atomic::{AtomicBool, Ordering};
 
-use mod_api::{Hooks, ServerHost, ServerTickEvent, ServerTickPhase};
+use mod_api::{
+    ClientHost, ClientTickPostEvent, Hooks, ServerHost, ServerTickEvent, ServerTickPhase, Text,
+};
 
 /// Caminho padrão dos JARs de runtime (`Dustapi.jar` e `Stardustloader.jar`).
 /// Pode ser trocado pela variável de ambiente `DUST_CLASSPATH`.
@@ -120,5 +122,25 @@ impl Hooks for DustBridge {
 
         // Atualiza o estado lido pelos métodos nativos e chama o Java.
         jni::dispatch_tick(x, y, z, health, tick);
+    }
+
+    /// Hook do lado do cliente: drena as mensagens pedidas pelos mods Java
+    /// (via `Host.sendMessage`) e mostra cada uma na barra de ação (HUD).
+    ///
+    /// Também garante que a JVM esteja ativa no processo do cliente, para que
+    /// mods Java possam rodar mesmo quando não há servidor local.
+    fn client_tick_post(&self, host: &mut dyn ClientHost, _event: &mut ClientTickPostEvent) {
+        if let Err(err) = ensure_runtime() {
+            // Avisa uma vez; em ambientes sem JVM (ex.: cliente puro) não trava.
+            if !LOGGED.load(Ordering::Relaxed) {
+                eprintln!("[DustBridge] Aviso: JVM indisponível no cliente: {err}");
+            }
+            return;
+        }
+
+        // Mostra na barra de ação cada mensagem enfileirada pelo Java.
+        for msg in jni::take_messages() {
+            let _ = host.set_overlay_message(Text::literal(msg), false);
+        }
     }
 }

@@ -241,6 +241,25 @@ unsafe fn register_natives(
 // Native callbacks called from Java (io.stainedust.api.Host)
 // ============================================================================
 
+/// Fila de mensagens pedidas por mods Java via `Host.sendMessage`.
+/// O lado do cliente drena esta fila em `client_tick_post` e mostra na HUD.
+static PENDING_MESSAGES: Mutex<Vec<String>> = Mutex::new(Vec::new());
+
+/// Enfileira uma mensagem vinda do Java para ser mostrada na barra de ação.
+pub fn queue_message(text: String) {
+    if let Ok(mut q) = PENDING_MESSAGES.lock() {
+        q.push(text);
+    }
+}
+
+/// Drena todas as mensagens pendentes (usado pelo lado do cliente).
+pub fn take_messages() -> Vec<String> {
+    PENDING_MESSAGES
+        .lock()
+        .map(|mut q| std::mem::take(&mut *q))
+        .unwrap_or_default()
+}
+
 unsafe extern "C" fn host_send_message(env: *mut c_void, _class: *mut c_void, msg: *mut c_void) {
     if msg.is_null() {
         return;
@@ -251,8 +270,9 @@ unsafe extern "C" fn host_send_message(env: *mut c_void, _class: *mut c_void, ms
     }
     let text = CStr::from_ptr(chars).to_string_lossy().into_owned();
     release_string_utf_chars(env, msg, chars);
-    // Item 2 will route this line to the game's action bar; for now it is a log line.
+    // Item 2: a mensagem vai para a barra de ação do jogo (HUD), não só ao terminal.
     eprintln!("[DustBridge][Java] {text}");
+    queue_message(text);
 }
 
 unsafe extern "C" fn host_get_x(_env: *mut c_void, _class: *mut c_void) -> c_double {
