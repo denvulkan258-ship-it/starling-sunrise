@@ -1,0 +1,13 @@
+id = "dust_bridge"
+name = "DustBridge (Java/JNI Mod Loader)"
+version = "0.1.0"
+description = "Ponte nativa Rust <-> JVM (dlopen libjvm.so) que carrega Stardustloader.jar, Dustapi.jar e mods Java (.jar) em runtime."
+authors = ["STAINEDUST"]
+api = "0.2"
+side = "both"
+capabilities = ["registries"]
+
+[native]
+game = "26.3"
+sunrise = "8eb271b31629aa7941618596b70ca93fc576fcb5"
+mixins = "e59da9094f0c2fdda6c627fe9eff22dec6a906f0"

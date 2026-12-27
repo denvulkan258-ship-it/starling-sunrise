@@ -1,0 +1,12 @@
+[package]
+name = "mod-dust-bridge"
+version = "0.1.0"
+edition = "2024"
+
+[lib]
+name = "dust_bridge"
+crate-type = ["cdylib"]
+
+[dependencies]
+# SDK oficial do Sunrise (mesmo padrao dos demais mods em sunrise-native-mods/).
+sunrise-mod-api = { path = ".sunrise/sdk/api/crates/sunrise-mod-api" }
