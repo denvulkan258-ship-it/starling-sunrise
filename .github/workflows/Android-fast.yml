@@ -141,13 +141,6 @@ jobs:
           sudo swapon "$where/release.swap"
           free -h
 
-      # Staged game: the checkout becomes the staged copy (slots plus functions.json, internals.json, loops.json).
-      - name: The staged game
-        run: |
-          staged=$(python3 tools/prebuilt_game.py stage "$RUNNER_TEMP/staging" --widen | tail -1)
-          rsync -a --delete --exclude .git --exclude target "$staged/" ./
-          ls functions.json internals.json loops.json
-
       - name: The game build native mods are made for
         if: inputs.game_build_id != ''
         env:
@@ -156,12 +149,11 @@ jobs:
           [[ "$GAME_BUILD_ID" =~ ^[0-9a-f]{40}$ ]] || { echo "Not a full commit: $GAME_BUILD_ID"; exit 1; }
           echo "SUNRISE_GAME_BUILD_ID=$GAME_BUILD_ID" >> "$GITHUB_ENV"
 
-      - name: The game and the mod API as dylibs
-        run: python3 tools/android_native_sdk.py prepare
+      - name: Juntar os mods ao jogo
+        run: python3 tools/android_bundle_mods.py freecam
 
       - name: Build the APK (fast profile)
         env:
-          RUSTFLAGS: -C prefer-dynamic
           SUNRISE_ANDROID_KEY_ALIAS: ${{ env.RELEASE_BUILD == 'true' && secrets.STARLING_KEY_ALIAS || 'horizon-debug' }}
           SUNRISE_ANDROID_STORE_PASSWORD: ${{ secrets.STARLING_STORE_PASSWORD }}
           SUNRISE_ANDROID_KEY_PASSWORD: ${{ secrets.STARLING_KEY_PASSWORD }}
