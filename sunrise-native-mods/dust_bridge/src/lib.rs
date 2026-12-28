@@ -50,7 +50,7 @@ use mod_api::{
     LivingConversionPostEvent, LivingDeathPostEvent, LivingEquipmentChangeEvent,
     MenuBackgroundEvent, MenuRemovedEvent, MenuSlotChangedEvent, MinecartPassEvent,
     MobEffectAddedEvent, ModContainerViewersEvent, ModelBakingCompletedEvent, MouseButtonPostEvent,
-    MovementInputUpdateEvent, MusicEvent, OnEffectAddedEvent, PanelEvent, PlaySoundEvent,
+    MovementInputUpdateEvent, MusicEvent, OnEffectAddedEvent, PanelEventEvent, PlaySoundEvent,
     PlayerAdvancementDoneEvent, PlayerAdvancementProgressEvent, PlayerBedLeaveEvent,
     PlayerBrewedPotionEvent, PlayerBundleItemSelectEvent, PlayerChangeBeaconEffectEvent,
     PlayerChangedDimensionEvent, PlayerClientLoadedWorldEvent, PlayerCloneEvent,
