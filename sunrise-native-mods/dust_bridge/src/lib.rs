@@ -92,27 +92,84 @@ const DEFAULT_CLASSPATH: &str =
 /// de desenvolvimento. Pode ser trocada pela variável de ambiente `DUST_MODS_DIR`.
 const DEFAULT_MODS_DIR: &str = "dustmods";
 
+/// Candidatos de pasta em armazenamento compartilhado do Android onde o
+/// usuário pode colocar `Dustapi.jar`, `Stardustloader.jar` e `dustmods/`
+/// sem precisar definir variáveis de ambiente. O bridge tenta cada um em
+/// ordem e usa o primeiro que existir.
+const SHARED_STORAGE_CANDIDATES: &[&str] = &[
+    "/storage/emulated/0/StarlingPreview",
+    "/storage/emulated/0/Starling",
+    "/sdcard/StarlingPreview",
+    "/sdcard/Starling",
+];
+
+/// Primeira pasta de armazenamento compartilhado que existe no aparelho,
+/// ou `None` se nenhum candidato for encontrado.
+fn shared_storage_dir() -> Option<String> {
+    for cand in SHARED_STORAGE_CANDIDATES {
+        if std::path::Path::new(cand).exists() {
+            return Some(cand.to_string());
+        }
+    }
+    None
+}
+
 /// No APK (Android) os arquivos vêm de `SUNRISE_PRIVATE`: os JARs ficam na
-/// raiz dessa pasta e os mods Java na subpasta `dustmods/`.
+/// raiz dessa pasta e os mods Java na subpasta `dustmods/`. Quando
+/// `SUNRISE_PRIVATE` não está definido (ou não tem os arquivos), tenta
+/// armazenamento compartilhado antes de cair no padrão do Termux.
 fn default_classpath() -> String {
+    // 1. Variável de ambiente sempre vence.
+    if let Ok(cp) = std::env::var("DUST_CLASSPATH").filter(|s| !s.is_empty()) {
+        return cp;
+    }
+    // 2. SUNRISE_PRIVATE (privado do app no Android).
     if let Some(private) = std::env::var_os("SUNRISE_PRIVATE").filter(|s| !s.is_empty()) {
         let p = std::path::Path::new(&private);
-        format!(
-            "{}:{}",
-            p.join("Dustapi.jar").display(),
-            p.join("Stardustloader.jar").display()
-        )
-    } else {
-        DEFAULT_CLASSPATH.to_string()
+        if p.join("Dustapi.jar").exists() || p.join("Stardustloader.jar").exists() {
+            return format!(
+                "{}:{}",
+                p.join("Dustapi.jar").display(),
+                p.join("Stardustloader.jar").display()
+            );
+        }
     }
+    // 3. Armazenamento compartilhado (sem precisar de variável de ambiente).
+    if let Some(shared) = shared_storage_dir() {
+        let p = std::path::Path::new(&shared);
+        if p.join("Dustapi.jar").exists() || p.join("Stardustloader.jar").exists() {
+            return format!(
+                "{}:{}",
+                p.join("Dustapi.jar").display(),
+                p.join("Stardustloader.jar").display()
+            );
+        }
+    }
+    // 4. Padrão do Termux.
+    DEFAULT_CLASSPATH.to_string()
 }
 
 fn default_mods_dir() -> String {
-    if let Some(private) = std::env::var_os("SUNRISE_PRIVATE").filter(|s| !s.is_empty()) {
-        format!("{}/dustmods", private.to_string_lossy())
-    } else {
-        DEFAULT_MODS_DIR.to_string()
+    // Variável de ambiente sempre vence.
+    if let Ok(dir) = std::env::var("DUST_MODS_DIR").filter(|s| !s.is_empty()) {
+        return dir;
     }
+    // SUNRISE_PRIVATE/dustmods (privado do app no Android).
+    if let Some(private) = std::env::var_os("SUNRISE_PRIVATE").filter(|s| !s.is_empty()) {
+        let dir = format!("{}/dustmods", private.to_string_lossy());
+        if std::path::Path::new(&dir).exists() {
+            return dir;
+        }
+    }
+    // Armazenamento compartilhado/dustmods (sem precisar de variável).
+    if let Some(shared) = shared_storage_dir() {
+        let dir = format!("{}/dustmods", shared);
+        if std::path::Path::new(&dir).exists() {
+            return dir;
+        }
+    }
+    // Padrão do Termux.
+    DEFAULT_MODS_DIR.to_string()
 }
 
 /// Garante que o log de inicialização aparece uma única vez.
