@@ -327,16 +327,6 @@ impl Hooks for DustBridge {
         let _ = host;
     }
 
-    fn flip_frame(&self, host: &mut dyn ClientHost, _event: &mut FlipFrameEvent) {
-        if let Err(err) = ensure_runtime() {
-            return;
-        }
-        if !jni::dispatch_hook("flip_frame") {
-            return;
-        }
-        let _ = host;
-    }
-
     fn left_click_empty(&self, host: &mut dyn ClientHost, _event: &mut LeftClickEmptyEvent) {
         if let Err(err) = ensure_runtime() {
             return;
@@ -347,7 +337,11 @@ impl Hooks for DustBridge {
         let _ = host;
     }
 
-    fn model_baking_completed(&self, host: &mut dyn ClientHost, _event: &mut ModelBakingCompletedEvent) {
+    fn model_baking_completed(
+        &self,
+        host: &mut dyn ClientHost,
+        _event: &mut ModelBakingCompletedEvent,
+    ) {
         if let Err(err) = ensure_runtime() {
             return;
         }
@@ -357,7 +351,11 @@ impl Hooks for DustBridge {
         let _ = host;
     }
 
-    fn server_tick_rate_changed(&self, host: &mut dyn ServerHost, _event: &mut ServerTickRateChangedEvent) {
+    fn server_tick_rate_changed(
+        &self,
+        host: &mut dyn ServerHost,
+        _event: &mut ServerTickRateChangedEvent,
+    ) {
         if let Err(err) = ensure_runtime() {
             return;
         }
@@ -367,7 +365,11 @@ impl Hooks for DustBridge {
         let _ = host;
     }
 
-    fn add_attribute_tooltips(&self, host: &mut dyn ClientHost, _event: &mut AddAttributeTooltipsEvent<'_>) {
+    fn add_attribute_tooltips(
+        &self,
+        host: &dyn ClientHost,
+        event: &mut AddAttributeTooltipsEvent<'_>,
+    ) {
         if ensure_runtime().is_err() {
             return;
         }
@@ -391,7 +393,7 @@ impl Hooks for DustBridge {
         let _ = host;
     }
 
-    fn arm_pose_transform(&self, host: &mut dyn ClientHost, _event: &mut ArmPoseTransformEvent<'_>) {
+    fn arm_pose_transform(&self, host: &dyn ClientHost, event: &mut ArmPoseTransformEvent<'_>) {
         if ensure_runtime().is_err() {
             return;
         }
@@ -399,7 +401,11 @@ impl Hooks for DustBridge {
         let _ = host;
     }
 
-    fn beacon_state_change(&self, host: &mut dyn ServerHost, _event: &mut BeaconStateChangeEvent<'_>) {
+    fn beacon_state_change(
+        &self,
+        host: &mut dyn ServerHost,
+        _event: &mut BeaconStateChangeEvent<'_>,
+    ) {
         if ensure_runtime().is_err() {
             return;
         }
@@ -407,7 +413,7 @@ impl Hooks for DustBridge {
         let _ = host;
     }
 
-    fn biome_colors(&self, host: &mut dyn ClientHost, _event: &mut BiomeColorsEvent<'_>) {
+    fn biome_colors(&self, host: &dyn ClientHost, event: &mut BiomeColorsEvent<'_>) {
         if ensure_runtime().is_err() {
             return;
         }
@@ -431,7 +437,7 @@ impl Hooks for DustBridge {
         let _ = host;
     }
 
-    fn calculate_player_turn(&self, host: &mut dyn ClientHost, _event: &mut CalculatePlayerTurnEvent<'_>) {
+    fn calculate_player_turn(&self, host: &dyn ClientHost, event: &mut CalculatePlayerTurnEvent) {
         if ensure_runtime().is_err() {
             return;
         }
@@ -439,7 +445,7 @@ impl Hooks for DustBridge {
         let _ = host;
     }
 
-    fn camera_distance(&self, host: &mut dyn ClientHost, _event: &mut CameraDistanceEvent<'_>) {
+    fn camera_distance(&self, host: &dyn ClientHost, event: &mut CameraDistanceEvent<'_>) {
         if ensure_runtime().is_err() {
             return;
         }
@@ -447,7 +453,7 @@ impl Hooks for DustBridge {
         let _ = host;
     }
 
-    fn camera_position(&self, host: &mut dyn ClientHost, _event: &mut CameraPositionEvent<'_>) {
+    fn camera_position(&self, host: &dyn ClientHost, event: &mut CameraPositionEvent<'_>) {
         if ensure_runtime().is_err() {
             return;
         }
@@ -455,7 +461,7 @@ impl Hooks for DustBridge {
         let _ = host;
     }
 
-    fn camera_submersion(&self, host: &mut dyn ClientHost, _event: &mut CameraSubmersionEvent<'_>) {
+    fn camera_submersion(&self, host: &dyn ClientHost, event: &mut CameraSubmersionEvent<'_>) {
         if ensure_runtime().is_err() {
             return;
         }
@@ -487,7 +493,11 @@ impl Hooks for DustBridge {
         let _ = host;
     }
 
-    fn chat_suggestion_applied(&self, host: &mut dyn ClientHost, _event: &mut ChatSuggestionAppliedEvent<'_>) {
+    fn chat_suggestion_applied(
+        &self,
+        host: &dyn ClientHost,
+        event: &mut ChatSuggestionAppliedEvent<'_>,
+    ) {
         if ensure_runtime().is_err() {
             return;
         }
@@ -495,7 +505,11 @@ impl Hooks for DustBridge {
         let _ = host;
     }
 
-    fn client_break_progress(&self, host: &mut dyn ClientHost, _event: &mut ClientBreakProgressEvent<'_>) {
+    fn client_break_progress(
+        &self,
+        host: &dyn ClientHost,
+        event: &mut ClientBreakProgressEvent<'_>,
+    ) {
         if ensure_runtime().is_err() {
             return;
         }
@@ -503,7 +517,11 @@ impl Hooks for DustBridge {
         let _ = host;
     }
 
-    fn client_information_updated(&self, host: &mut dyn ServerHost, _event: &mut ClientInformationUpdatedEvent<'_>) {
+    fn client_information_updated(
+        &self,
+        host: &mut dyn ServerHost,
+        _event: &mut ClientInformationUpdatedEvent<'_>,
+    ) {
         if ensure_runtime().is_err() {
             return;
         }
@@ -519,7 +537,11 @@ impl Hooks for DustBridge {
         let _ = host;
     }
 
-    fn client_pause_change_post(&self, host: &mut dyn ClientHost, _event: &mut ClientPauseChangePostEvent<'_>) {
+    fn client_pause_change_post(
+        &self,
+        host: &mut dyn ClientHost,
+        event: &mut ClientPauseChangePostEvent,
+    ) {
         if ensure_runtime().is_err() {
             return;
         }
@@ -527,7 +549,11 @@ impl Hooks for DustBridge {
         let _ = host;
     }
 
-    fn client_player_change_game_type(&self, host: &mut dyn ClientHost, _event: &mut ClientPlayerChangeGameTypeEvent<'_>) {
+    fn client_player_change_game_type(
+        &self,
+        host: &mut dyn ClientHost,
+        event: &mut ClientPlayerChangeGameTypeEvent,
+    ) {
         if ensure_runtime().is_err() {
             return;
         }
@@ -535,7 +561,7 @@ impl Hooks for DustBridge {
         let _ = host;
     }
 
-    fn client_player_clone(&self, host: &mut dyn ClientHost, _event: &mut ClientPlayerCloneEvent<'_>) {
+    fn client_player_clone(&self, host: &mut dyn ClientHost, event: &mut ClientPlayerCloneEvent) {
         if ensure_runtime().is_err() {
             return;
         }
@@ -543,7 +569,11 @@ impl Hooks for DustBridge {
         let _ = host;
     }
 
-    fn client_player_logging_in(&self, host: &mut dyn ClientHost, _event: &mut ClientPlayerLoggingInEvent<'_>) {
+    fn client_player_logging_in(
+        &self,
+        host: &mut dyn ClientHost,
+        event: &mut ClientPlayerLoggingInEvent,
+    ) {
         if ensure_runtime().is_err() {
             return;
         }
@@ -551,7 +581,11 @@ impl Hooks for DustBridge {
         let _ = host;
     }
 
-    fn client_player_logging_out(&self, host: &mut dyn ClientHost, _event: &mut ClientPlayerLoggingOutEvent<'_>) {
+    fn client_player_logging_out(
+        &self,
+        host: &mut dyn ClientHost,
+        event: &mut ClientPlayerLoggingOutEvent,
+    ) {
         if ensure_runtime().is_err() {
             return;
         }
@@ -567,7 +601,7 @@ impl Hooks for DustBridge {
         let _ = host;
     }
 
-    fn compute_camera_angles(&self, host: &mut dyn ClientHost, _event: &mut ComputeCameraAnglesEvent<'_>) {
+    fn compute_camera_angles(&self, host: &dyn ClientHost, event: &mut ComputeCameraAnglesEvent) {
         if ensure_runtime().is_err() {
             return;
         }
@@ -575,7 +609,7 @@ impl Hooks for DustBridge {
         let _ = host;
     }
 
-    fn compute_fog_color(&self, host: &mut dyn ClientHost, _event: &mut ComputeFogColorEvent<'_>) {
+    fn compute_fog_color(&self, host: &dyn ClientHost, event: &mut ComputeFogColorEvent<'_>) {
         if ensure_runtime().is_err() {
             return;
         }
@@ -583,7 +617,7 @@ impl Hooks for DustBridge {
         let _ = host;
     }
 
-    fn compute_fov(&self, host: &mut dyn ClientHost, _event: &mut ComputeFovEvent<'_>) {
+    fn compute_fov(&self, host: &dyn ClientHost, event: &mut ComputeFovEvent) {
         if ensure_runtime().is_err() {
             return;
         }
@@ -591,7 +625,7 @@ impl Hooks for DustBridge {
         let _ = host;
     }
 
-    fn compute_fov_modifier(&self, host: &mut dyn ClientHost, _event: &mut ComputeFovModifierEvent<'_>) {
+    fn compute_fov_modifier(&self, host: &dyn ClientHost, event: &mut ComputeFovModifierEvent) {
         if ensure_runtime().is_err() {
             return;
         }
@@ -615,7 +649,7 @@ impl Hooks for DustBridge {
         let _ = host;
     }
 
-    fn contained_fluid(&self, host: &mut dyn ClientHost, _event: &mut ContainedFluidEvent<'_>) {
+    fn contained_fluid(&self, host: &dyn ClientHost, event: &mut ContainedFluidEvent<'_>) {
         if ensure_runtime().is_err() {
             return;
         }
@@ -623,7 +657,7 @@ impl Hooks for DustBridge {
         let _ = host;
     }
 
-    fn contents_changed(&self, host: &mut dyn ServerHost, _event: &mut ContentsChangedEvent<'_>) {
+    fn contents_changed(&self, host: &mut dyn ServerHost, event: &mut ContentsChangedEvent) {
         if ensure_runtime().is_err() {
             return;
         }
@@ -647,7 +681,7 @@ impl Hooks for DustBridge {
         let _ = host;
     }
 
-    fn creeper_power(&self, host: &mut dyn ServerHost, _event: &mut CreeperPowerEvent<'_>) {
+    fn creeper_power(&self, host: &mut dyn ServerHost, event: &mut CreeperPowerEvent) {
         if ensure_runtime().is_err() {
             return;
         }
@@ -655,7 +689,11 @@ impl Hooks for DustBridge {
         let _ = host;
     }
 
-    fn customize_chat_overlay(&self, host: &mut dyn ClientHost, _event: &mut CustomizeChatOverlayEvent<'_>) {
+    fn customize_chat_overlay(
+        &self,
+        host: &mut dyn ClientHost,
+        event: &mut CustomizeChatOverlayEvent,
+    ) {
         if ensure_runtime().is_err() {
             return;
         }
@@ -663,7 +701,11 @@ impl Hooks for DustBridge {
         let _ = host;
     }
 
-    fn difficulty_changed(&self, host: &mut dyn ServerHost, _event: &mut DifficultyChangedEvent<'_>) {
+    fn difficulty_changed(
+        &self,
+        host: &mut dyn ServerHost,
+        _event: &mut DifficultyChangedEvent<'_>,
+    ) {
         if ensure_runtime().is_err() {
             return;
         }
@@ -671,7 +713,7 @@ impl Hooks for DustBridge {
         let _ = host;
     }
 
-    fn dragon_respawn_stage(&self, host: &mut dyn ServerHost, _event: &mut DragonRespawnStageEvent<'_>) {
+    fn dragon_respawn_stage(&self, host: &mut dyn ServerHost, event: &mut DragonRespawnStageEvent) {
         if ensure_runtime().is_err() {
             return;
         }
@@ -687,7 +729,11 @@ impl Hooks for DustBridge {
         let _ = host;
     }
 
-    fn end_crystal_destroyed(&self, host: &mut dyn ServerHost, _event: &mut EndCrystalDestroyedEvent<'_>) {
+    fn end_crystal_destroyed(
+        &self,
+        host: &mut dyn ServerHost,
+        event: &mut EndCrystalDestroyedEvent,
+    ) {
         if ensure_runtime().is_err() {
             return;
         }
@@ -711,7 +757,7 @@ impl Hooks for DustBridge {
         let _ = host;
     }
 
-    fn exp_bottle(&self, host: &mut dyn ServerHost, _event: &mut ExpBottleEvent<'_>) {
+    fn exp_bottle(&self, host: &mut dyn ServerHost, event: &mut ExpBottleEvent) {
         if ensure_runtime().is_err() {
             return;
         }
@@ -719,7 +765,11 @@ impl Hooks for DustBridge {
         let _ = host;
     }
 
-    fn experience_orb_can_merge(&self, host: &mut dyn ServerHost, _event: &mut ExperienceOrbCanMergeEvent<'_>) {
+    fn experience_orb_can_merge(
+        &self,
+        host: &mut dyn ServerHost,
+        _event: &mut ExperienceOrbCanMergeEvent<'_>,
+    ) {
         if ensure_runtime().is_err() {
             return;
         }
@@ -727,7 +777,7 @@ impl Hooks for DustBridge {
         let _ = host;
     }
 
-    fn explosion_prime(&self, host: &mut dyn ServerHost, _event: &mut ExplosionPrimeEvent<'_>) {
+    fn explosion_prime(&self, host: &mut dyn ServerHost, event: &mut ExplosionPrimeEvent) {
         if ensure_runtime().is_err() {
             return;
         }
@@ -735,7 +785,7 @@ impl Hooks for DustBridge {
         let _ = host;
     }
 
-    fn firework_explode(&self, host: &mut dyn ServerHost, _event: &mut FireworkExplodeEvent<'_>) {
+    fn firework_explode(&self, host: &mut dyn ServerHost, event: &mut FireworkExplodeEvent) {
         if ensure_runtime().is_err() {
             return;
         }
@@ -743,7 +793,7 @@ impl Hooks for DustBridge {
         let _ = host;
     }
 
-    fn fluid_tooltip(&self, host: &mut dyn ClientHost, _event: &mut FluidTooltipEvent<'_>) {
+    fn fluid_tooltip(&self, host: &dyn ClientHost, event: &mut FluidTooltipEvent<'_>) {
         if ensure_runtime().is_err() {
             return;
         }
@@ -767,8 +817,11 @@ impl Hooks for DustBridge {
         let _ = host;
     }
 
-
-    fn furnace_start_smelt(&self, host: &mut dyn ServerHost, _event: &mut FurnaceStartSmeltEvent<'_>) {
+    fn furnace_start_smelt(
+        &self,
+        host: &mut dyn ServerHost,
+        _event: &mut FurnaceStartSmeltEvent<'_>,
+    ) {
         if ensure_runtime().is_err() {
             return;
         }
@@ -784,7 +837,11 @@ impl Hooks for DustBridge {
         let _ = host;
     }
 
-    fn gather_effect_screen_tooltips(&self, host: &mut dyn ClientHost, _event: &mut GatherEffectScreenTooltipsEvent<'_>) {
+    fn gather_effect_screen_tooltips(
+        &self,
+        host: &dyn ClientHost,
+        event: &mut GatherEffectScreenTooltipsEvent<'_, '_>,
+    ) {
         if ensure_runtime().is_err() {
             return;
         }
@@ -792,7 +849,11 @@ impl Hooks for DustBridge {
         let _ = host;
     }
 
-    fn gather_skipped_attribute_tooltips(&self, host: &mut dyn ClientHost, _event: &mut GatherSkippedAttributeTooltipsEvent<'_>) {
+    fn gather_skipped_attribute_tooltips(
+        &self,
+        host: &dyn ClientHost,
+        event: &mut GatherSkippedAttributeTooltipsEvent<'_>,
+    ) {
         if ensure_runtime().is_err() {
             return;
         }
@@ -800,7 +861,11 @@ impl Hooks for DustBridge {
         let _ = host;
     }
 
-    fn get_equipment_drop_chance(&self, host: &mut dyn ServerHost, _event: &mut GetEquipmentDropChanceEvent<'_>) {
+    fn get_equipment_drop_chance(
+        &self,
+        host: &mut dyn ServerHost,
+        _event: &mut GetEquipmentDropChanceEvent<'_>,
+    ) {
         if ensure_runtime().is_err() {
             return;
         }
@@ -808,7 +873,7 @@ impl Hooks for DustBridge {
         let _ = host;
     }
 
-    fn gui_layer_post(&self, host: &mut dyn ClientHost, _event: &mut GuiLayerPostEvent<'_>) {
+    fn gui_layer_post(&self, host: &dyn ClientHost, event: &mut GuiLayerPostEvent<'_>) {
         if ensure_runtime().is_err() {
             return;
         }
@@ -816,7 +881,7 @@ impl Hooks for DustBridge {
         let _ = host;
     }
 
-    fn highlight_tip(&self, host: &mut dyn ClientHost, _event: &mut HighlightTipEvent<'_>) {
+    fn highlight_tip(&self, host: &dyn ClientHost, event: &mut HighlightTipEvent<'_>) {
         if ensure_runtime().is_err() {
             return;
         }
@@ -824,7 +889,11 @@ impl Hooks for DustBridge {
         let _ = host;
     }
 
-    fn hopper_inventory_search(&self, host: &mut dyn ServerHost, _event: &mut HopperInventorySearchEvent<'_>) {
+    fn hopper_inventory_search(
+        &self,
+        host: &mut dyn ServerHost,
+        event: &mut HopperInventorySearchEvent,
+    ) {
         if ensure_runtime().is_err() {
             return;
         }
@@ -832,7 +901,11 @@ impl Hooks for DustBridge {
         let _ = host;
     }
 
-    fn hotbar_attack_indicator_progress(&self, host: &mut dyn ClientHost, _event: &mut HotbarAttackIndicatorProgressEvent<'_>) {
+    fn hotbar_attack_indicator_progress(
+        &self,
+        host: &dyn ClientHost,
+        event: &mut HotbarAttackIndicatorProgressEvent,
+    ) {
         if ensure_runtime().is_err() {
             return;
         }
@@ -840,7 +913,7 @@ impl Hooks for DustBridge {
         let _ = host;
     }
 
-    fn humanoid_setup_anim(&self, host: &mut dyn ClientHost, _event: &mut HumanoidSetupAnimEvent<'_>) {
+    fn humanoid_setup_anim(&self, host: &dyn ClientHost, event: &mut HumanoidSetupAnimEvent<'_>) {
         if ensure_runtime().is_err() {
             return;
         }
@@ -864,7 +937,7 @@ impl Hooks for DustBridge {
         let _ = host;
     }
 
-    fn item_bar(&self, host: &mut dyn ClientHost, _event: &mut ItemBarEvent<'_>) {
+    fn item_bar(&self, host: &dyn ClientHost, event: &mut ItemBarEvent<'_>) {
         if ensure_runtime().is_err() {
             return;
         }
@@ -880,7 +953,7 @@ impl Hooks for DustBridge {
         let _ = host;
     }
 
-    fn item_decorations(&self, host: &mut dyn ClientHost, _event: &mut ItemDecorationsEvent<'_>) {
+    fn item_decorations(&self, host: &dyn ClientHost, event: &mut ItemDecorationsEvent<'_>) {
         if ensure_runtime().is_err() {
             return;
         }
@@ -888,7 +961,7 @@ impl Hooks for DustBridge {
         let _ = host;
     }
 
-    fn item_expire(&self, host: &mut dyn ServerHost, _event: &mut ItemExpireEvent<'_>) {
+    fn item_expire(&self, host: &mut dyn ServerHost, event: &mut ItemExpireEvent) {
         if ensure_runtime().is_err() {
             return;
         }
@@ -896,7 +969,7 @@ impl Hooks for DustBridge {
         let _ = host;
     }
 
-    fn item_model_property(&self, host: &mut dyn ClientHost, _event: &mut ItemModelPropertyEvent<'_>) {
+    fn item_model_property(&self, host: &dyn ClientHost, event: &mut ItemModelPropertyEvent<'_>) {
         if ensure_runtime().is_err() {
             return;
         }
@@ -912,7 +985,11 @@ impl Hooks for DustBridge {
         let _ = host;
     }
 
-    fn item_picked_up_post(&self, host: &mut dyn ServerHost, _event: &mut ItemPickedUpPostEvent<'_>) {
+    fn item_picked_up_post(
+        &self,
+        host: &mut dyn ServerHost,
+        _event: &mut ItemPickedUpPostEvent<'_>,
+    ) {
         if ensure_runtime().is_err() {
             return;
         }
@@ -928,7 +1005,7 @@ impl Hooks for DustBridge {
         let _ = host;
     }
 
-    fn item_tooltip(&self, host: &mut dyn ClientHost, _event: &mut ItemTooltipEvent<'_>) {
+    fn item_tooltip(&self, host: &dyn ClientHost, event: &mut ItemTooltipEvent<'_>) {
         if ensure_runtime().is_err() {
             return;
         }
@@ -936,7 +1013,7 @@ impl Hooks for DustBridge {
         let _ = host;
     }
 
-    fn living_breathe(&self, host: &mut dyn ServerHost, _event: &mut LivingBreatheEvent<'_>) {
+    fn living_breathe(&self, host: &mut dyn ServerHost, event: &mut LivingBreatheEvent) {
         if ensure_runtime().is_err() {
             return;
         }
@@ -944,7 +1021,11 @@ impl Hooks for DustBridge {
         let _ = host;
     }
 
-    fn living_conversion_post(&self, host: &mut dyn ServerHost, _event: &mut LivingConversionPostEvent<'_>) {
+    fn living_conversion_post(
+        &self,
+        host: &mut dyn ServerHost,
+        _event: &mut LivingConversionPostEvent<'_>,
+    ) {
         if ensure_runtime().is_err() {
             return;
         }
@@ -960,7 +1041,11 @@ impl Hooks for DustBridge {
         let _ = host;
     }
 
-    fn living_equipment_change(&self, host: &mut dyn ServerHost, _event: &mut LivingEquipmentChangeEvent<'_>) {
+    fn living_equipment_change(
+        &self,
+        host: &mut dyn ServerHost,
+        _event: &mut LivingEquipmentChangeEvent<'_>,
+    ) {
         if ensure_runtime().is_err() {
             return;
         }
@@ -968,7 +1053,7 @@ impl Hooks for DustBridge {
         let _ = host;
     }
 
-    fn menu_background(&self, host: &mut dyn ClientHost, _event: &mut MenuBackgroundEvent<'_>) {
+    fn menu_background(&self, host: &dyn ClientHost, event: &mut MenuBackgroundEvent<'_>) {
         if ensure_runtime().is_err() {
             return;
         }
@@ -992,7 +1077,7 @@ impl Hooks for DustBridge {
         let _ = host;
     }
 
-    fn minecart_pass(&self, host: &mut dyn ServerHost, _event: &mut MinecartPassEvent<'_>) {
+    fn minecart_pass(&self, host: &mut dyn ServerHost, event: &mut MinecartPassEvent) {
         if ensure_runtime().is_err() {
             return;
         }
@@ -1008,7 +1093,11 @@ impl Hooks for DustBridge {
         let _ = host;
     }
 
-    fn mod_container_viewers(&self, host: &mut dyn ServerHost, _event: &mut ModContainerViewersEvent<'_>) {
+    fn mod_container_viewers(
+        &self,
+        host: &mut dyn ServerHost,
+        _event: &mut ModContainerViewersEvent<'_>,
+    ) {
         if ensure_runtime().is_err() {
             return;
         }
@@ -1016,7 +1105,7 @@ impl Hooks for DustBridge {
         let _ = host;
     }
 
-    fn mouse_button_post(&self, host: &mut dyn ClientHost, _event: &mut MouseButtonPostEvent<'_>) {
+    fn mouse_button_post(&self, host: &mut dyn ClientHost, event: &mut MouseButtonPostEvent) {
         if ensure_runtime().is_err() {
             return;
         }
@@ -1024,7 +1113,11 @@ impl Hooks for DustBridge {
         let _ = host;
     }
 
-    fn movement_input_update(&self, host: &mut dyn ClientHost, _event: &mut MovementInputUpdateEvent<'_>) {
+    fn movement_input_update(
+        &self,
+        host: &dyn ClientHost,
+        event: &mut MovementInputUpdateEvent<'_>,
+    ) {
         if ensure_runtime().is_err() {
             return;
         }
@@ -1032,7 +1125,7 @@ impl Hooks for DustBridge {
         let _ = host;
     }
 
-    fn music(&self, host: &mut dyn ClientHost, _event: &mut MusicEvent<'_>) {
+    fn music(&self, host: &dyn ClientHost, event: &mut MusicEvent<'_>) {
         if ensure_runtime().is_err() {
             return;
         }
@@ -1040,7 +1133,7 @@ impl Hooks for DustBridge {
         let _ = host;
     }
 
-    fn on_effect_added(&self, host: &mut dyn ServerHost, _event: &mut OnEffectAddedEvent<'_>) {
+    fn on_effect_added(&self, host: &mut dyn ServerHost, event: &mut OnEffectAddedEvent) {
         if ensure_runtime().is_err() {
             return;
         }
@@ -1064,7 +1157,11 @@ impl Hooks for DustBridge {
         let _ = host;
     }
 
-    fn player_advancement_done(&self, host: &mut dyn ServerHost, _event: &mut PlayerAdvancementDoneEvent<'_>) {
+    fn player_advancement_done(
+        &self,
+        host: &mut dyn ServerHost,
+        _event: &mut PlayerAdvancementDoneEvent<'_>,
+    ) {
         if ensure_runtime().is_err() {
             return;
         }
@@ -1072,27 +1169,15 @@ impl Hooks for DustBridge {
         let _ = host;
     }
 
-    fn player_advancement_progress(&self, host: &mut dyn ServerHost, _event: &mut PlayerAdvancementProgressEvent<'_>) {
+    fn player_advancement_progress(
+        &self,
+        host: &mut dyn ServerHost,
+        _event: &mut PlayerAdvancementProgressEvent<'_>,
+    ) {
         if ensure_runtime().is_err() {
             return;
         }
         let _ = jni::dispatch_hook("player_advancement_progress");
-        let _ = host;
-    }
-
-    fn player_arm_swing(&self, host: &mut dyn ServerHost, _event: &mut PlayerArmSwingEvent<'_>) {
-        if ensure_runtime().is_err() {
-            return;
-        }
-        let _ = jni::dispatch_hook("player_arm_swing");
-        let _ = host;
-    }
-
-    fn player_attack_cooldown_reset(&self, host: &mut dyn ServerHost, _event: &mut PlayerAttackCooldownResetEvent<'_>) {
-        if ensure_runtime().is_err() {
-            return;
-        }
-        let _ = jni::dispatch_hook("player_attack_cooldown_reset");
         let _ = host;
     }
 
@@ -1104,7 +1189,11 @@ impl Hooks for DustBridge {
         let _ = host;
     }
 
-    fn player_brewed_potion(&self, host: &mut dyn ServerHost, _event: &mut PlayerBrewedPotionEvent<'_>) {
+    fn player_brewed_potion(
+        &self,
+        host: &mut dyn ServerHost,
+        _event: &mut PlayerBrewedPotionEvent<'_>,
+    ) {
         if ensure_runtime().is_err() {
             return;
         }
@@ -1112,7 +1201,11 @@ impl Hooks for DustBridge {
         let _ = host;
     }
 
-    fn player_bundle_item_select(&self, host: &mut dyn ServerHost, _event: &mut PlayerBundleItemSelectEvent<'_>) {
+    fn player_bundle_item_select(
+        &self,
+        host: &mut dyn ServerHost,
+        _event: &mut PlayerBundleItemSelectEvent<'_>,
+    ) {
         if ensure_runtime().is_err() {
             return;
         }
@@ -1120,7 +1213,11 @@ impl Hooks for DustBridge {
         let _ = host;
     }
 
-    fn player_change_beacon_effect(&self, host: &mut dyn ServerHost, _event: &mut PlayerChangeBeaconEffectEvent<'_>) {
+    fn player_change_beacon_effect(
+        &self,
+        host: &mut dyn ServerHost,
+        _event: &mut PlayerChangeBeaconEffectEvent<'_>,
+    ) {
         if ensure_runtime().is_err() {
             return;
         }
@@ -1128,7 +1225,11 @@ impl Hooks for DustBridge {
         let _ = host;
     }
 
-    fn player_changed_dimension(&self, host: &mut dyn ServerHost, _event: &mut PlayerChangedDimensionEvent<'_>) {
+    fn player_changed_dimension(
+        &self,
+        host: &mut dyn ServerHost,
+        _event: &mut PlayerChangedDimensionEvent<'_>,
+    ) {
         if ensure_runtime().is_err() {
             return;
         }
@@ -1136,7 +1237,11 @@ impl Hooks for DustBridge {
         let _ = host;
     }
 
-    fn player_client_loaded_world(&self, host: &mut dyn ServerHost, _event: &mut PlayerClientLoadedWorldEvent<'_>) {
+    fn player_client_loaded_world(
+        &self,
+        host: &mut dyn ServerHost,
+        _event: &mut PlayerClientLoadedWorldEvent<'_>,
+    ) {
         if ensure_runtime().is_err() {
             return;
         }
@@ -1152,7 +1257,11 @@ impl Hooks for DustBridge {
         let _ = host;
     }
 
-    fn player_container_close(&self, host: &mut dyn ServerHost, _event: &mut PlayerContainerCloseEvent<'_>) {
+    fn player_container_close(
+        &self,
+        host: &mut dyn ServerHost,
+        _event: &mut PlayerContainerCloseEvent<'_>,
+    ) {
         if ensure_runtime().is_err() {
             return;
         }
@@ -1160,14 +1269,17 @@ impl Hooks for DustBridge {
         let _ = host;
     }
 
-    fn player_container_open(&self, host: &mut dyn ServerHost, _event: &mut PlayerContainerOpenEvent<'_>) {
+    fn player_container_open(
+        &self,
+        host: &mut dyn ServerHost,
+        _event: &mut PlayerContainerOpenEvent<'_>,
+    ) {
         if ensure_runtime().is_err() {
             return;
         }
         let _ = jni::dispatch_hook("player_container_open");
         let _ = host;
     }
-
 
     fn player_deep_sleep(&self, host: &mut dyn ServerHost, _event: &mut PlayerDeepSleepEvent<'_>) {
         if ensure_runtime().is_err() {
@@ -1185,7 +1297,11 @@ impl Hooks for DustBridge {
         let _ = host;
     }
 
-    fn player_elytra_boost(&self, host: &mut dyn ServerHost, _event: &mut PlayerElytraBoostEvent<'_>) {
+    fn player_elytra_boost(
+        &self,
+        host: &mut dyn ServerHost,
+        _event: &mut PlayerElytraBoostEvent<'_>,
+    ) {
         if ensure_runtime().is_err() {
             return;
         }
@@ -1193,7 +1309,11 @@ impl Hooks for DustBridge {
         let _ = host;
     }
 
-    fn player_enchant_item(&self, host: &mut dyn ServerHost, _event: &mut PlayerEnchantItemEvent<'_>) {
+    fn player_enchant_item(
+        &self,
+        host: &mut dyn ServerHost,
+        _event: &mut PlayerEnchantItemEvent<'_>,
+    ) {
         if ensure_runtime().is_err() {
             return;
         }
@@ -1201,15 +1321,11 @@ impl Hooks for DustBridge {
         let _ = host;
     }
 
-    fn player_exp_cooldown_change(&self, host: &mut dyn ServerHost, _event: &mut PlayerExpCooldownChangeEvent<'_>) {
-        if ensure_runtime().is_err() {
-            return;
-        }
-        let _ = jni::dispatch_hook("player_exp_cooldown_change");
-        let _ = host;
-    }
-
-    fn player_flower_pot_manipulate(&self, host: &mut dyn ServerHost, _event: &mut PlayerFlowerPotManipulateEvent<'_>) {
+    fn player_flower_pot_manipulate(
+        &self,
+        host: &mut dyn ServerHost,
+        _event: &mut PlayerFlowerPotManipulateEvent<'_>,
+    ) {
         if ensure_runtime().is_err() {
             return;
         }
@@ -1217,7 +1333,11 @@ impl Hooks for DustBridge {
         let _ = host;
     }
 
-    fn player_flyable_fall(&self, host: &mut dyn ServerHost, _event: &mut PlayerFlyableFallEvent<'_>) {
+    fn player_flyable_fall(
+        &self,
+        host: &mut dyn ServerHost,
+        _event: &mut PlayerFlyableFallEvent<'_>,
+    ) {
         if ensure_runtime().is_err() {
             return;
         }
@@ -1225,23 +1345,11 @@ impl Hooks for DustBridge {
         let _ = host;
     }
 
-    fn player_heart_type(&self, host: &mut dyn ClientHost, _event: &mut PlayerHeartTypeEvent<'_>) {
-        if ensure_runtime().is_err() {
-            return;
-        }
-        let _ = jni::dispatch_hook("player_heart_type");
-        let _ = host;
-    }
-
-    fn player_input(&self, host: &mut dyn ServerHost, _event: &mut PlayerInputEvent<'_>) {
-        if ensure_runtime().is_err() {
-            return;
-        }
-        let _ = jni::dispatch_hook("player_input");
-        let _ = host;
-    }
-
-    fn player_insert_lectern_book(&self, host: &mut dyn ServerHost, _event: &mut PlayerInsertLecternBookEvent<'_>) {
+    fn player_insert_lectern_book(
+        &self,
+        host: &mut dyn ServerHost,
+        _event: &mut PlayerInsertLecternBookEvent<'_>,
+    ) {
         if ensure_runtime().is_err() {
             return;
         }
@@ -1249,7 +1357,11 @@ impl Hooks for DustBridge {
         let _ = host;
     }
 
-    fn player_inventory_changed(&self, host: &mut dyn ServerHost, _event: &mut PlayerInventoryChangedEvent<'_>) {
+    fn player_inventory_changed(
+        &self,
+        host: &mut dyn ServerHost,
+        _event: &mut PlayerInventoryChangedEvent<'_>,
+    ) {
         if ensure_runtime().is_err() {
             return;
         }
@@ -1265,7 +1377,11 @@ impl Hooks for DustBridge {
         let _ = host;
     }
 
-    fn player_item_smithed(&self, host: &mut dyn ServerHost, _event: &mut PlayerItemSmithedEvent<'_>) {
+    fn player_item_smithed(
+        &self,
+        host: &mut dyn ServerHost,
+        _event: &mut PlayerItemSmithedEvent<'_>,
+    ) {
         if ensure_runtime().is_err() {
             return;
         }
@@ -1281,7 +1397,11 @@ impl Hooks for DustBridge {
         let _ = host;
     }
 
-    fn player_lectern_page_change(&self, host: &mut dyn ServerHost, _event: &mut PlayerLecternPageChangeEvent<'_>) {
+    fn player_lectern_page_change(
+        &self,
+        host: &mut dyn ServerHost,
+        _event: &mut PlayerLecternPageChangeEvent<'_>,
+    ) {
         if ensure_runtime().is_err() {
             return;
         }
@@ -1289,7 +1409,11 @@ impl Hooks for DustBridge {
         let _ = host;
     }
 
-    fn player_load_from_file(&self, host: &mut dyn ServerHost, _event: &mut PlayerLoadFromFileEvent<'_>) {
+    fn player_load_from_file(
+        &self,
+        host: &mut dyn ServerHost,
+        _event: &mut PlayerLoadFromFileEvent<'_>,
+    ) {
         if ensure_runtime().is_err() {
             return;
         }
@@ -1305,7 +1429,11 @@ impl Hooks for DustBridge {
         let _ = host;
     }
 
-    fn player_loom_pattern_select(&self, host: &mut dyn ServerHost, _event: &mut PlayerLoomPatternSelectEvent<'_>) {
+    fn player_loom_pattern_select(
+        &self,
+        host: &mut dyn ServerHost,
+        _event: &mut PlayerLoomPatternSelectEvent<'_>,
+    ) {
         if ensure_runtime().is_err() {
             return;
         }
@@ -1329,7 +1457,11 @@ impl Hooks for DustBridge {
         let _ = host;
     }
 
-    fn player_pickup_arrow(&self, host: &mut dyn ServerHost, _event: &mut PlayerPickupArrowEvent<'_>) {
+    fn player_pickup_arrow(
+        &self,
+        host: &mut dyn ServerHost,
+        _event: &mut PlayerPickupArrowEvent<'_>,
+    ) {
         if ensure_runtime().is_err() {
             return;
         }
@@ -1345,7 +1477,11 @@ impl Hooks for DustBridge {
         let _ = host;
     }
 
-    fn player_recipe_book_click(&self, host: &mut dyn ServerHost, _event: &mut PlayerRecipeBookClickEvent<'_>) {
+    fn player_recipe_book_click(
+        &self,
+        host: &mut dyn ServerHost,
+        _event: &mut PlayerRecipeBookClickEvent<'_>,
+    ) {
         if ensure_runtime().is_err() {
             return;
         }
@@ -1353,7 +1489,11 @@ impl Hooks for DustBridge {
         let _ = host;
     }
 
-    fn player_recipe_book_settings_change(&self, host: &mut dyn ServerHost, _event: &mut PlayerRecipeBookSettingsChangeEvent<'_>) {
+    fn player_recipe_book_settings_change(
+        &self,
+        host: &mut dyn ServerHost,
+        _event: &mut PlayerRecipeBookSettingsChangeEvent<'_>,
+    ) {
         if ensure_runtime().is_err() {
             return;
         }
@@ -1361,7 +1501,11 @@ impl Hooks for DustBridge {
         let _ = host;
     }
 
-    fn player_respawn_position(&self, host: &mut dyn ServerHost, _event: &mut PlayerRespawnPositionEvent<'_>) {
+    fn player_respawn_position(
+        &self,
+        host: &mut dyn ServerHost,
+        _event: &mut PlayerRespawnPositionEvent<'_>,
+    ) {
         if ensure_runtime().is_err() {
             return;
         }
@@ -1385,7 +1529,11 @@ impl Hooks for DustBridge {
         let _ = host;
     }
 
-    fn player_save_to_file(&self, host: &mut dyn ServerHost, _event: &mut PlayerSaveToFileEvent<'_>) {
+    fn player_save_to_file(
+        &self,
+        host: &mut dyn ServerHost,
+        _event: &mut PlayerSaveToFileEvent<'_>,
+    ) {
         if ensure_runtime().is_err() {
             return;
         }
@@ -1393,7 +1541,11 @@ impl Hooks for DustBridge {
         let _ = host;
     }
 
-    fn player_shield_disable(&self, host: &mut dyn ServerHost, _event: &mut PlayerShieldDisableEvent<'_>) {
+    fn player_shield_disable(
+        &self,
+        host: &mut dyn ServerHost,
+        _event: &mut PlayerShieldDisableEvent<'_>,
+    ) {
         if ensure_runtime().is_err() {
             return;
         }
@@ -1409,15 +1561,11 @@ impl Hooks for DustBridge {
         let _ = host;
     }
 
-    fn player_start_tracking(&self, host: &mut dyn ServerHost, _event: &mut PlayerStartTrackingEvent<'_>) {
-        if ensure_runtime().is_err() {
-            return;
-        }
-        let _ = jni::dispatch_hook("player_start_tracking");
-        let _ = host;
-    }
-
-    fn player_stonecutter_recipe_select(&self, host: &mut dyn ServerHost, _event: &mut PlayerStonecutterRecipeSelectEvent<'_>) {
+    fn player_stonecutter_recipe_select(
+        &self,
+        host: &mut dyn ServerHost,
+        _event: &mut PlayerStonecutterRecipeSelectEvent<'_>,
+    ) {
         if ensure_runtime().is_err() {
             return;
         }
@@ -1425,15 +1573,11 @@ impl Hooks for DustBridge {
         let _ = host;
     }
 
-    fn player_stop_tracking(&self, host: &mut dyn ServerHost, _event: &mut PlayerStopTrackingEvent<'_>) {
-        if ensure_runtime().is_err() {
-            return;
-        }
-        let _ = jni::dispatch_hook("player_stop_tracking");
-        let _ = host;
-    }
-
-    fn player_swap_with_equipment_slot(&self, host: &mut dyn ServerHost, _event: &mut PlayerSwapWithEquipmentSlotEvent<'_>) {
+    fn player_swap_with_equipment_slot(
+        &self,
+        host: &mut dyn ServerHost,
+        _event: &mut PlayerSwapWithEquipmentSlotEvent<'_>,
+    ) {
         if ensure_runtime().is_err() {
             return;
         }
@@ -1441,7 +1585,11 @@ impl Hooks for DustBridge {
         let _ = host;
     }
 
-    fn player_switch_hotbar_slot_post(&self, host: &mut dyn ServerHost, _event: &mut PlayerSwitchHotbarSlotPostEvent<'_>) {
+    fn player_switch_hotbar_slot_post(
+        &self,
+        host: &mut dyn ServerHost,
+        event: &mut PlayerSwitchHotbarSlotPostEvent,
+    ) {
         if ensure_runtime().is_err() {
             return;
         }
@@ -1449,7 +1597,11 @@ impl Hooks for DustBridge {
         let _ = host;
     }
 
-    fn player_take_lectern_book(&self, host: &mut dyn ServerHost, _event: &mut PlayerTakeLecternBookEvent<'_>) {
+    fn player_take_lectern_book(
+        &self,
+        host: &mut dyn ServerHost,
+        _event: &mut PlayerTakeLecternBookEvent<'_>,
+    ) {
         if ensure_runtime().is_err() {
             return;
         }
@@ -1465,27 +1617,15 @@ impl Hooks for DustBridge {
         let _ = host;
     }
 
-    fn player_toggle_sneak(&self, host: &mut dyn ServerHost, _event: &mut PlayerToggleSneakEvent<'_>) {
+    fn player_toggle_sneak(
+        &self,
+        host: &mut dyn ServerHost,
+        _event: &mut PlayerToggleSneakEvent<'_>,
+    ) {
         if ensure_runtime().is_err() {
             return;
         }
         let _ = jni::dispatch_hook("player_toggle_sneak");
-        let _ = host;
-    }
-
-    fn player_turn(&self, host: &mut dyn ClientHost, _event: &mut PlayerTurnEvent<'_>) {
-        if ensure_runtime().is_err() {
-            return;
-        }
-        let _ = jni::dispatch_hook("player_turn");
-        let _ = host;
-    }
-
-    fn player_velocity(&self, host: &mut dyn ServerHost, _event: &mut PlayerVelocityEvent<'_>) {
-        if ensure_runtime().is_err() {
-            return;
-        }
-        let _ = jni::dispatch_hook("player_velocity");
         let _ = host;
     }
 
@@ -1497,7 +1637,7 @@ impl Hooks for DustBridge {
         let _ = host;
     }
 
-    fn potion_brew_post(&self, host: &mut dyn ServerHost, _event: &mut PotionBrewPostEvent<'_>) {
+    fn potion_brew_post(&self, host: &mut dyn ServerHost, event: &mut PotionBrewPostEvent<'_, '_>) {
         if ensure_runtime().is_err() {
             return;
         }
@@ -1513,7 +1653,11 @@ impl Hooks for DustBridge {
         let _ = host;
     }
 
-    fn prepare_hopper_transfer(&self, host: &mut dyn ServerHost, _event: &mut PrepareHopperTransferEvent<'_>) {
+    fn prepare_hopper_transfer(
+        &self,
+        host: &mut dyn ServerHost,
+        event: &mut PrepareHopperTransferEvent,
+    ) {
         if ensure_runtime().is_err() {
             return;
         }
@@ -1521,7 +1665,11 @@ impl Hooks for DustBridge {
         let _ = host;
     }
 
-    fn prepare_item_enchant(&self, host: &mut dyn ServerHost, _event: &mut PrepareItemEnchantEvent<'_>) {
+    fn prepare_item_enchant(
+        &self,
+        host: &mut dyn ServerHost,
+        _event: &mut PrepareItemEnchantEvent<'_>,
+    ) {
         if ensure_runtime().is_err() {
             return;
         }
@@ -1529,7 +1677,7 @@ impl Hooks for DustBridge {
         let _ = host;
     }
 
-    fn raid_spawn_wave(&self, host: &mut dyn ServerHost, _event: &mut RaidSpawnWaveEvent<'_>) {
+    fn raid_spawn_wave(&self, host: &mut dyn ServerHost, event: &mut RaidSpawnWaveEvent) {
         if ensure_runtime().is_err() {
             return;
         }
@@ -1545,7 +1693,7 @@ impl Hooks for DustBridge {
         let _ = host;
     }
 
-    fn recipe_book_ghost(&self, host: &mut dyn ClientHost, _event: &mut RecipeBookGhostEvent<'_>) {
+    fn recipe_book_ghost(&self, host: &dyn ClientHost, event: &mut RecipeBookGhostEvent<'_>) {
         if ensure_runtime().is_err() {
             return;
         }
@@ -1569,7 +1717,11 @@ impl Hooks for DustBridge {
         let _ = host;
     }
 
-    fn register_behaviors(&self, host: &mut dyn ServerHost, _event: &mut RegisterBehaviorsEvent<'_>) {
+    fn register_behaviors(
+        &self,
+        host: &mut dyn ServerHost,
+        event: &mut RegisterBehaviorsEvent<'_, '_>,
+    ) {
         if ensure_runtime().is_err() {
             return;
         }
@@ -1577,7 +1729,11 @@ impl Hooks for DustBridge {
         let _ = host;
     }
 
-    fn register_configuration_tasks(&self, host: &mut dyn ServerHost, _event: &mut RegisterConfigurationTasksEvent<'_>) {
+    fn register_configuration_tasks(
+        &self,
+        host: &mut dyn ServerHost,
+        _event: &mut RegisterConfigurationTasksEvent<'_>,
+    ) {
         if ensure_runtime().is_err() {
             return;
         }
@@ -1585,7 +1741,7 @@ impl Hooks for DustBridge {
         let _ = host;
     }
 
-    fn register_goals(&self, host: &mut dyn ServerHost, _event: &mut RegisterGoalsEvent<'_>) {
+    fn register_goals(&self, host: &mut dyn ServerHost, event: &mut RegisterGoalsEvent<'_, '_>) {
         if ensure_runtime().is_err() {
             return;
         }
@@ -1593,7 +1749,11 @@ impl Hooks for DustBridge {
         let _ = host;
     }
 
-    fn resource_pack_status(&self, host: &mut dyn ServerHost, _event: &mut ResourcePackStatusEvent<'_>) {
+    fn resource_pack_status(
+        &self,
+        host: &mut dyn ServerHost,
+        _event: &mut ResourcePackStatusEvent<'_>,
+    ) {
         if ensure_runtime().is_err() {
             return;
         }
@@ -1601,7 +1761,7 @@ impl Hooks for DustBridge {
         let _ = host;
     }
 
-    fn right_click_empty(&self, host: &mut dyn ClientHost, _event: &mut RightClickEmptyEvent<'_>) {
+    fn right_click_empty(&self, host: &mut dyn ClientHost, event: &mut RightClickEmptyEvent) {
         if ensure_runtime().is_err() {
             return;
         }
@@ -1609,7 +1769,11 @@ impl Hooks for DustBridge {
         let _ = host;
     }
 
-    fn screen_char_typed_post(&self, host: &mut dyn ClientHost, _event: &mut ScreenCharTypedPostEvent<'_>) {
+    fn screen_char_typed_post(
+        &self,
+        host: &mut dyn ClientHost,
+        _event: &mut ScreenCharTypedPostEvent<'_>,
+    ) {
         if ensure_runtime().is_err() {
             return;
         }
@@ -1617,7 +1781,7 @@ impl Hooks for DustBridge {
         let _ = host;
     }
 
-    fn screen_closing(&self, host: &mut dyn ClientHost, _event: &mut ScreenClosingEvent<'_>) {
+    fn screen_closing(&self, host: &dyn ClientHost, event: &mut ScreenClosingEvent<'_>) {
         if ensure_runtime().is_err() {
             return;
         }
@@ -1625,7 +1789,7 @@ impl Hooks for DustBridge {
         let _ = host;
     }
 
-    fn screen_files_dropped(&self, host: &mut dyn ClientHost, _event: &mut ScreenFilesDroppedEvent<'_>) {
+    fn screen_files_dropped(&self, host: &dyn ClientHost, event: &mut ScreenFilesDroppedEvent<'_>) {
         if ensure_runtime().is_err() {
             return;
         }
@@ -1633,7 +1797,7 @@ impl Hooks for DustBridge {
         let _ = host;
     }
 
-    fn screen_init_post(&self, host: &mut dyn ClientHost, _event: &mut ScreenInitPostEvent<'_>) {
+    fn screen_init_post(&self, host: &dyn ClientHost, event: &mut ScreenInitPostEvent<'_>) {
         if ensure_runtime().is_err() {
             return;
         }
@@ -1641,7 +1805,11 @@ impl Hooks for DustBridge {
         let _ = host;
     }
 
-    fn screen_mouse_dragged_post(&self, host: &mut dyn ClientHost, _event: &mut ScreenMouseDraggedPostEvent<'_>) {
+    fn screen_mouse_dragged_post(
+        &self,
+        host: &mut dyn ClientHost,
+        _event: &mut ScreenMouseDraggedPostEvent<'_>,
+    ) {
         if ensure_runtime().is_err() {
             return;
         }
@@ -1649,7 +1817,11 @@ impl Hooks for DustBridge {
         let _ = host;
     }
 
-    fn screen_mouse_scrolled_post(&self, host: &mut dyn ClientHost, _event: &mut ScreenMouseScrolledPostEvent<'_>) {
+    fn screen_mouse_scrolled_post(
+        &self,
+        host: &mut dyn ClientHost,
+        _event: &mut ScreenMouseScrolledPostEvent<'_>,
+    ) {
         if ensure_runtime().is_err() {
             return;
         }
@@ -1657,7 +1829,11 @@ impl Hooks for DustBridge {
         let _ = host;
     }
 
-    fn screen_pointer_motion(&self, host: &mut dyn ClientHost, _event: &mut ScreenPointerMotionEvent<'_>) {
+    fn screen_pointer_motion(
+        &self,
+        host: &dyn ClientHost,
+        event: &mut ScreenPointerMotionEvent<'_>,
+    ) {
         if ensure_runtime().is_err() {
             return;
         }
@@ -1665,7 +1841,7 @@ impl Hooks for DustBridge {
         let _ = host;
     }
 
-    fn screen_preedit_post(&self, host: &mut dyn ClientHost, _event: &mut ScreenPreeditPostEvent<'_>) {
+    fn screen_preedit_post(&self, host: &dyn ClientHost, event: &mut ScreenPreeditPostEvent<'_>) {
         if ensure_runtime().is_err() {
             return;
         }
@@ -1681,7 +1857,11 @@ impl Hooks for DustBridge {
         let _ = host;
     }
 
-    fn server_about_to_start(&self, host: &mut dyn ServerHost, _event: &mut ServerAboutToStartEvent<'_>) {
+    fn server_about_to_start(
+        &self,
+        host: &mut dyn ServerHost,
+        event: &mut ServerAboutToStartEvent,
+    ) {
         if ensure_runtime().is_err() {
             return;
         }
@@ -1689,7 +1869,7 @@ impl Hooks for DustBridge {
         let _ = host;
     }
 
-    fn server_started(&self, host: &mut dyn ServerHost, _event: &mut ServerStartedEvent<'_>) {
+    fn server_started(&self, host: &mut dyn ServerHost, event: &mut ServerStartedEvent) {
         if ensure_runtime().is_err() {
             return;
         }
@@ -1697,7 +1877,7 @@ impl Hooks for DustBridge {
         let _ = host;
     }
 
-    fn server_starting(&self, host: &mut dyn ServerHost, _event: &mut ServerStartingEvent<'_>) {
+    fn server_starting(&self, host: &mut dyn ServerHost, event: &mut ServerStartingEvent) {
         if ensure_runtime().is_err() {
             return;
         }
@@ -1705,7 +1885,7 @@ impl Hooks for DustBridge {
         let _ = host;
     }
 
-    fn server_stopped(&self, host: &mut dyn ServerHost, _event: &mut ServerStoppedEvent<'_>) {
+    fn server_stopped(&self, host: &mut dyn ServerHost, event: &mut ServerStoppedEvent) {
         if ensure_runtime().is_err() {
             return;
         }
@@ -1713,7 +1893,7 @@ impl Hooks for DustBridge {
         let _ = host;
     }
 
-    fn server_stopping(&self, host: &mut dyn ServerHost, _event: &mut ServerStoppingEvent<'_>) {
+    fn server_stopping(&self, host: &mut dyn ServerHost, event: &mut ServerStoppingEvent) {
         if ensure_runtime().is_err() {
             return;
         }
@@ -1729,7 +1909,7 @@ impl Hooks for DustBridge {
         let _ = host;
     }
 
-    fn shader_params(&self, host: &mut dyn ClientHost, _event: &mut ShaderParamsEvent<'_>) {
+    fn shader_params(&self, host: &dyn ClientHost, event: &mut ShaderParamsEvent<'_>) {
         if ensure_runtime().is_err() {
             return;
         }
@@ -1737,7 +1917,11 @@ impl Hooks for DustBridge {
         let _ = host;
     }
 
-    fn should_cause_reequip_animation(&self, host: &mut dyn ClientHost, _event: &mut ShouldCauseReequipAnimationEvent<'_>) {
+    fn should_cause_reequip_animation(
+        &self,
+        host: &dyn ClientHost,
+        event: &mut ShouldCauseReequipAnimationEvent<'_>,
+    ) {
         if ensure_runtime().is_err() {
             return;
         }
@@ -1753,7 +1937,11 @@ impl Hooks for DustBridge {
         let _ = host;
     }
 
-    fn submit_custom_geometry(&self, host: &mut dyn ClientHost, _event: &mut SubmitCustomGeometryEvent<'_>) {
+    fn submit_custom_geometry(
+        &self,
+        host: &dyn ClientHost,
+        event: &mut SubmitCustomGeometryEvent<'_>,
+    ) {
         if ensure_runtime().is_err() {
             return;
         }
@@ -1769,7 +1957,11 @@ impl Hooks for DustBridge {
         let _ = host;
     }
 
-    fn texture_atlas_stitched(&self, host: &mut dyn ClientHost, _event: &mut TextureAtlasStitchedEvent<'_>) {
+    fn texture_atlas_stitched(
+        &self,
+        host: &mut dyn ClientHost,
+        event: &mut TextureAtlasStitchedEvent,
+    ) {
         if ensure_runtime().is_err() {
             return;
         }
@@ -1785,7 +1977,11 @@ impl Hooks for DustBridge {
         let _ = host;
     }
 
-    fn vault_change_state(&self, host: &mut dyn ServerHost, _event: &mut VaultChangeStateEvent<'_>) {
+    fn vault_change_state(
+        &self,
+        host: &mut dyn ServerHost,
+        _event: &mut VaultChangeStateEvent<'_>,
+    ) {
         if ensure_runtime().is_err() {
             return;
         }
@@ -1825,7 +2021,7 @@ impl Hooks for DustBridge {
         let _ = host;
     }
 
-    fn visuals(&self, host: &mut dyn ClientHost, _event: &mut VisualsEvent<'_>) {
+    fn visuals(&self, host: &dyn ClientHost, event: &mut VisualsEvent<'_>) {
         if ensure_runtime().is_err() {
             return;
         }
@@ -1833,7 +2029,11 @@ impl Hooks for DustBridge {
         let _ = host;
     }
 
-    fn whitelist_state_update(&self, host: &mut dyn ServerHost, _event: &mut WhitelistStateUpdateEvent<'_>) {
+    fn whitelist_state_update(
+        &self,
+        host: &mut dyn ServerHost,
+        event: &mut WhitelistStateUpdateEvent,
+    ) {
         if ensure_runtime().is_err() {
             return;
         }
@@ -1841,7 +2041,7 @@ impl Hooks for DustBridge {
         let _ = host;
     }
 
-    fn window_resize(&self, host: &mut dyn ClientHost, _event: &mut WindowResizeEvent<'_>) {
+    fn window_resize(&self, host: &mut dyn ClientHost, event: &mut WindowResizeEvent) {
         if ensure_runtime().is_err() {
             return;
         }
@@ -1849,7 +2049,11 @@ impl Hooks for DustBridge {
         let _ = host;
     }
 
-    fn world_border_bounds_change_finish(&self, host: &mut dyn ServerHost, _event: &mut WorldBorderBoundsChangeFinishEvent<'_>) {
+    fn world_border_bounds_change_finish(
+        &self,
+        host: &mut dyn ServerHost,
+        event: &mut WorldBorderBoundsChangeFinishEvent,
+    ) {
         if ensure_runtime().is_err() {
             return;
         }
@@ -1857,7 +2061,11 @@ impl Hooks for DustBridge {
         let _ = host;
     }
 
-    fn world_border_bounds_changed(&self, host: &mut dyn ServerHost, _event: &mut WorldBorderBoundsChangedEvent<'_>) {
+    fn world_border_bounds_changed(
+        &self,
+        host: &mut dyn ServerHost,
+        event: &mut WorldBorderBoundsChangedEvent,
+    ) {
         if ensure_runtime().is_err() {
             return;
         }
@@ -1865,7 +2073,11 @@ impl Hooks for DustBridge {
         let _ = host;
     }
 
-    fn world_border_center_changed(&self, host: &mut dyn ServerHost, _event: &mut WorldBorderCenterChangedEvent<'_>) {
+    fn world_border_center_changed(
+        &self,
+        host: &mut dyn ServerHost,
+        event: &mut WorldBorderCenterChangedEvent,
+    ) {
         if ensure_runtime().is_err() {
             return;
         }
@@ -1873,7 +2085,7 @@ impl Hooks for DustBridge {
         let _ = host;
     }
 
-    fn world_save_start(&self, host: &mut dyn ServerHost, _event: &mut WorldSaveStartEvent<'_>) {
+    fn world_save_start(&self, host: &mut dyn ServerHost, event: &mut WorldSaveStartEvent) {
         if ensure_runtime().is_err() {
             return;
         }
@@ -1881,7 +2093,7 @@ impl Hooks for DustBridge {
         let _ = host;
     }
 
-    fn world_saved(&self, host: &mut dyn ServerHost, _event: &mut WorldSavedEvent<'_>) {
+    fn world_saved(&self, host: &mut dyn ServerHost, event: &mut WorldSavedEvent) {
         if ensure_runtime().is_err() {
             return;
         }
@@ -1896,7 +2108,4 @@ impl Hooks for DustBridge {
         let _ = jni::dispatch_hook("xp_orb_targeting");
         let _ = host;
     }
-
-
-
 }
