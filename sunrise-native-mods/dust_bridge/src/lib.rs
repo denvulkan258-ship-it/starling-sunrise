@@ -300,4 +300,1603 @@ impl Hooks for DustBridge {
             let _ = host.set_overlay_message(Text::literal(msg), false);
         }
     }
+
+    fn client_stopped(&self, host: &mut dyn ClientHost, _event: &mut ClientStoppedEvent) {
+        if let Err(err) = ensure_runtime() {
+            if !LOGGED.load(Ordering::Relaxed) {
+                eprintln!("[DustBridge] Aviso: JVM indisponível no cliente: {err}");
+            }
+            return;
+        }
+        if !jni::dispatch_hook("client_stopped") {
+            return;
+        }
+        let _ = host;
+    }
+
+    fn client_stopping(&self, host: &mut dyn ClientHost, _event: &mut ClientStoppingEvent) {
+        if let Err(err) = ensure_runtime() {
+            if !LOGGED.load(Ordering::Relaxed) {
+                eprintln!("[DustBridge] Aviso: JVM indisponível no cliente: {err}");
+            }
+            return;
+        }
+        if !jni::dispatch_hook("client_stopping") {
+            return;
+        }
+        let _ = host;
+    }
+
+    fn flip_frame(&self, host: &mut dyn ClientHost, _event: &mut FlipFrameEvent) {
+        if let Err(err) = ensure_runtime() {
+            return;
+        }
+        if !jni::dispatch_hook("flip_frame") {
+            return;
+        }
+        let _ = host;
+    }
+
+    fn left_click_empty(&self, host: &mut dyn ClientHost, _event: &mut LeftClickEmptyEvent) {
+        if let Err(err) = ensure_runtime() {
+            return;
+        }
+        if !jni::dispatch_hook("left_click_empty") {
+            return;
+        }
+        let _ = host;
+    }
+
+    fn model_baking_completed(&self, host: &mut dyn ClientHost, _event: &mut ModelBakingCompletedEvent) {
+        if let Err(err) = ensure_runtime() {
+            return;
+        }
+        if !jni::dispatch_hook("model_baking_completed") {
+            return;
+        }
+        let _ = host;
+    }
+
+    fn server_tick_rate_changed(&self, host: &mut dyn ServerHost, _event: &mut ServerTickRateChangedEvent) {
+        if let Err(err) = ensure_runtime() {
+            return;
+        }
+        if !jni::dispatch_hook("server_tick_rate_changed") {
+            return;
+        }
+        let _ = host;
+    }
+
+    fn add_attribute_tooltips(&self, host: &mut dyn ClientHost, _event: &mut AddAttributeTooltipsEvent<'_>) {
+        if ensure_runtime().is_err() {
+            return;
+        }
+        let _ = jni::dispatch_hook("add_attribute_tooltips");
+        let _ = host;
+    }
+
+    fn anvil_craft_post(&self, host: &mut dyn ServerHost, _event: &mut AnvilCraftPostEvent<'_>) {
+        if ensure_runtime().is_err() {
+            return;
+        }
+        let _ = jni::dispatch_hook("anvil_craft_post");
+        let _ = host;
+    }
+
+    fn anvil_damaged(&self, host: &mut dyn ServerHost, _event: &mut AnvilDamagedEvent<'_>) {
+        if ensure_runtime().is_err() {
+            return;
+        }
+        let _ = jni::dispatch_hook("anvil_damaged");
+        let _ = host;
+    }
+
+    fn arm_pose_transform(&self, host: &mut dyn ClientHost, _event: &mut ArmPoseTransformEvent<'_>) {
+        if ensure_runtime().is_err() {
+            return;
+        }
+        let _ = jni::dispatch_hook("arm_pose_transform");
+        let _ = host;
+    }
+
+    fn beacon_state_change(&self, host: &mut dyn ServerHost, _event: &mut BeaconStateChangeEvent<'_>) {
+        if ensure_runtime().is_err() {
+            return;
+        }
+        let _ = jni::dispatch_hook("beacon_state_change");
+        let _ = host;
+    }
+
+    fn biome_colors(&self, host: &mut dyn ClientHost, _event: &mut BiomeColorsEvent<'_>) {
+        if ensure_runtime().is_err() {
+            return;
+        }
+        let _ = jni::dispatch_hook("biome_colors");
+        let _ = host;
+    }
+
+    fn brewing_fuel(&self, host: &mut dyn ServerHost, _event: &mut BrewingFuelEvent<'_>) {
+        if ensure_runtime().is_err() {
+            return;
+        }
+        let _ = jni::dispatch_hook("brewing_fuel");
+        let _ = host;
+    }
+
+    fn brewing_start(&self, host: &mut dyn ServerHost, _event: &mut BrewingStartEvent<'_>) {
+        if ensure_runtime().is_err() {
+            return;
+        }
+        let _ = jni::dispatch_hook("brewing_start");
+        let _ = host;
+    }
+
+    fn calculate_player_turn(&self, host: &mut dyn ClientHost, _event: &mut CalculatePlayerTurnEvent<'_>) {
+        if ensure_runtime().is_err() {
+            return;
+        }
+        let _ = jni::dispatch_hook("calculate_player_turn");
+        let _ = host;
+    }
+
+    fn camera_distance(&self, host: &mut dyn ClientHost, _event: &mut CameraDistanceEvent<'_>) {
+        if ensure_runtime().is_err() {
+            return;
+        }
+        let _ = jni::dispatch_hook("camera_distance");
+        let _ = host;
+    }
+
+    fn camera_position(&self, host: &mut dyn ClientHost, _event: &mut CameraPositionEvent<'_>) {
+        if ensure_runtime().is_err() {
+            return;
+        }
+        let _ = jni::dispatch_hook("camera_position");
+        let _ = host;
+    }
+
+    fn camera_submersion(&self, host: &mut dyn ClientHost, _event: &mut CameraSubmersionEvent<'_>) {
+        if ensure_runtime().is_err() {
+            return;
+        }
+        let _ = jni::dispatch_hook("camera_submersion");
+        let _ = host;
+    }
+
+    fn camera_type_cycle(&self, host: &mut dyn ClientHost, _event: &mut CameraTypeCycleEvent<'_>) {
+        if ensure_runtime().is_err() {
+            return;
+        }
+        let _ = jni::dispatch_hook("camera_type_cycle");
+        let _ = host;
+    }
+
+    fn campfire_start(&self, host: &mut dyn ServerHost, _event: &mut CampfireStartEvent<'_>) {
+        if ensure_runtime().is_err() {
+            return;
+        }
+        let _ = jni::dispatch_hook("campfire_start");
+        let _ = host;
+    }
+
+    fn can_player_sleep(&self, host: &mut dyn ServerHost, _event: &mut CanPlayerSleepEvent<'_>) {
+        if ensure_runtime().is_err() {
+            return;
+        }
+        let _ = jni::dispatch_hook("can_player_sleep");
+        let _ = host;
+    }
+
+    fn chat_suggestion_applied(&self, host: &mut dyn ClientHost, _event: &mut ChatSuggestionAppliedEvent<'_>) {
+        if ensure_runtime().is_err() {
+            return;
+        }
+        let _ = jni::dispatch_hook("chat_suggestion_applied");
+        let _ = host;
+    }
+
+    fn client_break_progress(&self, host: &mut dyn ClientHost, _event: &mut ClientBreakProgressEvent<'_>) {
+        if ensure_runtime().is_err() {
+            return;
+        }
+        let _ = jni::dispatch_hook("client_break_progress");
+        let _ = host;
+    }
+
+    fn client_information_updated(&self, host: &mut dyn ServerHost, _event: &mut ClientInformationUpdatedEvent<'_>) {
+        if ensure_runtime().is_err() {
+            return;
+        }
+        let _ = jni::dispatch_hook("client_information_updated");
+        let _ = host;
+    }
+
+    fn client_packet(&self, host: &mut dyn ClientHost, _event: &mut ClientPacketEvent<'_>) {
+        if ensure_runtime().is_err() {
+            return;
+        }
+        let _ = jni::dispatch_hook("client_packet");
+        let _ = host;
+    }
+
+    fn client_pause_change_post(&self, host: &mut dyn ClientHost, _event: &mut ClientPauseChangePostEvent<'_>) {
+        if ensure_runtime().is_err() {
+            return;
+        }
+        let _ = jni::dispatch_hook("client_pause_change_post");
+        let _ = host;
+    }
+
+    fn client_player_change_game_type(&self, host: &mut dyn ClientHost, _event: &mut ClientPlayerChangeGameTypeEvent<'_>) {
+        if ensure_runtime().is_err() {
+            return;
+        }
+        let _ = jni::dispatch_hook("client_player_change_game_type");
+        let _ = host;
+    }
+
+    fn client_player_clone(&self, host: &mut dyn ClientHost, _event: &mut ClientPlayerCloneEvent<'_>) {
+        if ensure_runtime().is_err() {
+            return;
+        }
+        let _ = jni::dispatch_hook("client_player_clone");
+        let _ = host;
+    }
+
+    fn client_player_logging_in(&self, host: &mut dyn ClientHost, _event: &mut ClientPlayerLoggingInEvent<'_>) {
+        if ensure_runtime().is_err() {
+            return;
+        }
+        let _ = jni::dispatch_hook("client_player_logging_in");
+        let _ = host;
+    }
+
+    fn client_player_logging_out(&self, host: &mut dyn ClientHost, _event: &mut ClientPlayerLoggingOutEvent<'_>) {
+        if ensure_runtime().is_err() {
+            return;
+        }
+        let _ = jni::dispatch_hook("client_player_logging_out");
+        let _ = host;
+    }
+
+    fn compost_item(&self, host: &mut dyn ServerHost, _event: &mut CompostItemEvent<'_>) {
+        if ensure_runtime().is_err() {
+            return;
+        }
+        let _ = jni::dispatch_hook("compost_item");
+        let _ = host;
+    }
+
+    fn compute_camera_angles(&self, host: &mut dyn ClientHost, _event: &mut ComputeCameraAnglesEvent<'_>) {
+        if ensure_runtime().is_err() {
+            return;
+        }
+        let _ = jni::dispatch_hook("compute_camera_angles");
+        let _ = host;
+    }
+
+    fn compute_fog_color(&self, host: &mut dyn ClientHost, _event: &mut ComputeFogColorEvent<'_>) {
+        if ensure_runtime().is_err() {
+            return;
+        }
+        let _ = jni::dispatch_hook("compute_fog_color");
+        let _ = host;
+    }
+
+    fn compute_fov(&self, host: &mut dyn ClientHost, _event: &mut ComputeFovEvent<'_>) {
+        if ensure_runtime().is_err() {
+            return;
+        }
+        let _ = jni::dispatch_hook("compute_fov");
+        let _ = host;
+    }
+
+    fn compute_fov_modifier(&self, host: &mut dyn ClientHost, _event: &mut ComputeFovModifierEvent<'_>) {
+        if ensure_runtime().is_err() {
+            return;
+        }
+        let _ = jni::dispatch_hook("compute_fov_modifier");
+        let _ = host;
+    }
+
+    fn console_line(&self, host: &mut dyn ServerHost, _event: &mut ConsoleLineEvent<'_>) {
+        if ensure_runtime().is_err() {
+            return;
+        }
+        let _ = jni::dispatch_hook("console_line");
+        let _ = host;
+    }
+
+    fn consume_effect(&self, host: &mut dyn ServerHost, _event: &mut ConsumeEffectEvent<'_>) {
+        if ensure_runtime().is_err() {
+            return;
+        }
+        let _ = jni::dispatch_hook("consume_effect");
+        let _ = host;
+    }
+
+    fn contained_fluid(&self, host: &mut dyn ClientHost, _event: &mut ContainedFluidEvent<'_>) {
+        if ensure_runtime().is_err() {
+            return;
+        }
+        let _ = jni::dispatch_hook("contained_fluid");
+        let _ = host;
+    }
+
+    fn contents_changed(&self, host: &mut dyn ServerHost, _event: &mut ContentsChangedEvent<'_>) {
+        if ensure_runtime().is_err() {
+            return;
+        }
+        let _ = jni::dispatch_hook("contents_changed");
+        let _ = host;
+    }
+
+    fn crafter_craft(&self, host: &mut dyn ServerHost, _event: &mut CrafterCraftEvent<'_>) {
+        if ensure_runtime().is_err() {
+            return;
+        }
+        let _ = jni::dispatch_hook("crafter_craft");
+        let _ = host;
+    }
+
+    fn creeper_ignite(&self, host: &mut dyn ServerHost, _event: &mut CreeperIgniteEvent<'_>) {
+        if ensure_runtime().is_err() {
+            return;
+        }
+        let _ = jni::dispatch_hook("creeper_ignite");
+        let _ = host;
+    }
+
+    fn creeper_power(&self, host: &mut dyn ServerHost, _event: &mut CreeperPowerEvent<'_>) {
+        if ensure_runtime().is_err() {
+            return;
+        }
+        let _ = jni::dispatch_hook("creeper_power");
+        let _ = host;
+    }
+
+    fn customize_chat_overlay(&self, host: &mut dyn ClientHost, _event: &mut CustomizeChatOverlayEvent<'_>) {
+        if ensure_runtime().is_err() {
+            return;
+        }
+        let _ = jni::dispatch_hook("customize_chat_overlay");
+        let _ = host;
+    }
+
+    fn difficulty_changed(&self, host: &mut dyn ServerHost, _event: &mut DifficultyChangedEvent<'_>) {
+        if ensure_runtime().is_err() {
+            return;
+        }
+        let _ = jni::dispatch_hook("difficulty_changed");
+        let _ = host;
+    }
+
+    fn dragon_respawn_stage(&self, host: &mut dyn ServerHost, _event: &mut DragonRespawnStageEvent<'_>) {
+        if ensure_runtime().is_err() {
+            return;
+        }
+        let _ = jni::dispatch_hook("dragon_respawn_stage");
+        let _ = host;
+    }
+
+    fn enchant_item(&self, host: &mut dyn ServerHost, _event: &mut EnchantItemEvent<'_>) {
+        if ensure_runtime().is_err() {
+            return;
+        }
+        let _ = jni::dispatch_hook("enchant_item");
+        let _ = host;
+    }
+
+    fn end_crystal_destroyed(&self, host: &mut dyn ServerHost, _event: &mut EndCrystalDestroyedEvent<'_>) {
+        if ensure_runtime().is_err() {
+            return;
+        }
+        let _ = jni::dispatch_hook("end_crystal_destroyed");
+        let _ = host;
+    }
+
+    fn entities_load(&self, host: &mut dyn ServerHost, _event: &mut EntitiesLoadEvent<'_>) {
+        if ensure_runtime().is_err() {
+            return;
+        }
+        let _ = jni::dispatch_hook("entities_load");
+        let _ = host;
+    }
+
+    fn entities_unload(&self, host: &mut dyn ServerHost, _event: &mut EntitiesUnloadEvent<'_>) {
+        if ensure_runtime().is_err() {
+            return;
+        }
+        let _ = jni::dispatch_hook("entities_unload");
+        let _ = host;
+    }
+
+    fn exp_bottle(&self, host: &mut dyn ServerHost, _event: &mut ExpBottleEvent<'_>) {
+        if ensure_runtime().is_err() {
+            return;
+        }
+        let _ = jni::dispatch_hook("exp_bottle");
+        let _ = host;
+    }
+
+    fn experience_orb_can_merge(&self, host: &mut dyn ServerHost, _event: &mut ExperienceOrbCanMergeEvent<'_>) {
+        if ensure_runtime().is_err() {
+            return;
+        }
+        let _ = jni::dispatch_hook("experience_orb_can_merge");
+        let _ = host;
+    }
+
+    fn explosion_prime(&self, host: &mut dyn ServerHost, _event: &mut ExplosionPrimeEvent<'_>) {
+        if ensure_runtime().is_err() {
+            return;
+        }
+        let _ = jni::dispatch_hook("explosion_prime");
+        let _ = host;
+    }
+
+    fn firework_explode(&self, host: &mut dyn ServerHost, _event: &mut FireworkExplodeEvent<'_>) {
+        if ensure_runtime().is_err() {
+            return;
+        }
+        let _ = jni::dispatch_hook("firework_explode");
+        let _ = host;
+    }
+
+    fn fluid_tooltip(&self, host: &mut dyn ClientHost, _event: &mut FluidTooltipEvent<'_>) {
+        if ensure_runtime().is_err() {
+            return;
+        }
+        let _ = jni::dispatch_hook("fluid_tooltip");
+        let _ = host;
+    }
+
+    fn furnace_burn(&self, host: &mut dyn ServerHost, _event: &mut FurnaceBurnEvent<'_>) {
+        if ensure_runtime().is_err() {
+            return;
+        }
+        let _ = jni::dispatch_hook("furnace_burn");
+        let _ = host;
+    }
+
+    fn furnace_smelt(&self, host: &mut dyn ServerHost, _event: &mut FurnaceSmeltEvent<'_>) {
+        if ensure_runtime().is_err() {
+            return;
+        }
+        let _ = jni::dispatch_hook("furnace_smelt");
+        let _ = host;
+    }
+
+
+    fn furnace_start_smelt(&self, host: &mut dyn ServerHost, _event: &mut FurnaceStartSmeltEvent<'_>) {
+        if ensure_runtime().is_err() {
+            return;
+        }
+        let _ = jni::dispatch_hook("furnace_start_smelt");
+        let _ = host;
+    }
+
+    fn game_rule_changed(&self, host: &mut dyn ServerHost, _event: &mut GameRuleChangedEvent<'_>) {
+        if ensure_runtime().is_err() {
+            return;
+        }
+        let _ = jni::dispatch_hook("game_rule_changed");
+        let _ = host;
+    }
+
+    fn gather_effect_screen_tooltips(&self, host: &mut dyn ClientHost, _event: &mut GatherEffectScreenTooltipsEvent<'_>) {
+        if ensure_runtime().is_err() {
+            return;
+        }
+        let _ = jni::dispatch_hook("gather_effect_screen_tooltips");
+        let _ = host;
+    }
+
+    fn gather_skipped_attribute_tooltips(&self, host: &mut dyn ClientHost, _event: &mut GatherSkippedAttributeTooltipsEvent<'_>) {
+        if ensure_runtime().is_err() {
+            return;
+        }
+        let _ = jni::dispatch_hook("gather_skipped_attribute_tooltips");
+        let _ = host;
+    }
+
+    fn get_equipment_drop_chance(&self, host: &mut dyn ServerHost, _event: &mut GetEquipmentDropChanceEvent<'_>) {
+        if ensure_runtime().is_err() {
+            return;
+        }
+        let _ = jni::dispatch_hook("get_equipment_drop_chance");
+        let _ = host;
+    }
+
+    fn gui_layer_post(&self, host: &mut dyn ClientHost, _event: &mut GuiLayerPostEvent<'_>) {
+        if ensure_runtime().is_err() {
+            return;
+        }
+        let _ = jni::dispatch_hook("gui_layer_post");
+        let _ = host;
+    }
+
+    fn highlight_tip(&self, host: &mut dyn ClientHost, _event: &mut HighlightTipEvent<'_>) {
+        if ensure_runtime().is_err() {
+            return;
+        }
+        let _ = jni::dispatch_hook("highlight_tip");
+        let _ = host;
+    }
+
+    fn hopper_inventory_search(&self, host: &mut dyn ServerHost, _event: &mut HopperInventorySearchEvent<'_>) {
+        if ensure_runtime().is_err() {
+            return;
+        }
+        let _ = jni::dispatch_hook("hopper_inventory_search");
+        let _ = host;
+    }
+
+    fn hotbar_attack_indicator_progress(&self, host: &mut dyn ClientHost, _event: &mut HotbarAttackIndicatorProgressEvent<'_>) {
+        if ensure_runtime().is_err() {
+            return;
+        }
+        let _ = jni::dispatch_hook("hotbar_attack_indicator_progress");
+        let _ = host;
+    }
+
+    fn humanoid_setup_anim(&self, host: &mut dyn ClientHost, _event: &mut HumanoidSetupAnimEvent<'_>) {
+        if ensure_runtime().is_err() {
+            return;
+        }
+        let _ = jni::dispatch_hook("humanoid_setup_anim");
+        let _ = host;
+    }
+
+    fn hurt_enemy(&self, host: &mut dyn ServerHost, _event: &mut HurtEnemyEvent<'_>) {
+        if ensure_runtime().is_err() {
+            return;
+        }
+        let _ = jni::dispatch_hook("hurt_enemy");
+        let _ = host;
+    }
+
+    fn input_key(&self, host: &mut dyn ClientHost, _event: &mut InputKeyEvent<'_>) {
+        if ensure_runtime().is_err() {
+            return;
+        }
+        let _ = jni::dispatch_hook("input_key");
+        let _ = host;
+    }
+
+    fn item_bar(&self, host: &mut dyn ClientHost, _event: &mut ItemBarEvent<'_>) {
+        if ensure_runtime().is_err() {
+            return;
+        }
+        let _ = jni::dispatch_hook("item_bar");
+        let _ = host;
+    }
+
+    fn item_crafted(&self, host: &mut dyn ServerHost, _event: &mut ItemCraftedEvent<'_>) {
+        if ensure_runtime().is_err() {
+            return;
+        }
+        let _ = jni::dispatch_hook("item_crafted");
+        let _ = host;
+    }
+
+    fn item_decorations(&self, host: &mut dyn ClientHost, _event: &mut ItemDecorationsEvent<'_>) {
+        if ensure_runtime().is_err() {
+            return;
+        }
+        let _ = jni::dispatch_hook("item_decorations");
+        let _ = host;
+    }
+
+    fn item_expire(&self, host: &mut dyn ServerHost, _event: &mut ItemExpireEvent<'_>) {
+        if ensure_runtime().is_err() {
+            return;
+        }
+        let _ = jni::dispatch_hook("item_expire");
+        let _ = host;
+    }
+
+    fn item_model_property(&self, host: &mut dyn ClientHost, _event: &mut ItemModelPropertyEvent<'_>) {
+        if ensure_runtime().is_err() {
+            return;
+        }
+        let _ = jni::dispatch_hook("item_model_property");
+        let _ = host;
+    }
+
+    fn item_picked_up(&self, host: &mut dyn ServerHost, _event: &mut ItemPickedUpEvent<'_>) {
+        if ensure_runtime().is_err() {
+            return;
+        }
+        let _ = jni::dispatch_hook("item_picked_up");
+        let _ = host;
+    }
+
+    fn item_picked_up_post(&self, host: &mut dyn ServerHost, _event: &mut ItemPickedUpPostEvent<'_>) {
+        if ensure_runtime().is_err() {
+            return;
+        }
+        let _ = jni::dispatch_hook("item_picked_up_post");
+        let _ = host;
+    }
+
+    fn item_spawn(&self, host: &mut dyn ServerHost, _event: &mut ItemSpawnEvent<'_>) {
+        if ensure_runtime().is_err() {
+            return;
+        }
+        let _ = jni::dispatch_hook("item_spawn");
+        let _ = host;
+    }
+
+    fn item_tooltip(&self, host: &mut dyn ClientHost, _event: &mut ItemTooltipEvent<'_>) {
+        if ensure_runtime().is_err() {
+            return;
+        }
+        let _ = jni::dispatch_hook("item_tooltip");
+        let _ = host;
+    }
+
+    fn living_breathe(&self, host: &mut dyn ServerHost, _event: &mut LivingBreatheEvent<'_>) {
+        if ensure_runtime().is_err() {
+            return;
+        }
+        let _ = jni::dispatch_hook("living_breathe");
+        let _ = host;
+    }
+
+    fn living_conversion_post(&self, host: &mut dyn ServerHost, _event: &mut LivingConversionPostEvent<'_>) {
+        if ensure_runtime().is_err() {
+            return;
+        }
+        let _ = jni::dispatch_hook("living_conversion_post");
+        let _ = host;
+    }
+
+    fn living_death_post(&self, host: &mut dyn ServerHost, _event: &mut LivingDeathPostEvent<'_>) {
+        if ensure_runtime().is_err() {
+            return;
+        }
+        let _ = jni::dispatch_hook("living_death_post");
+        let _ = host;
+    }
+
+    fn living_equipment_change(&self, host: &mut dyn ServerHost, _event: &mut LivingEquipmentChangeEvent<'_>) {
+        if ensure_runtime().is_err() {
+            return;
+        }
+        let _ = jni::dispatch_hook("living_equipment_change");
+        let _ = host;
+    }
+
+    fn menu_background(&self, host: &mut dyn ClientHost, _event: &mut MenuBackgroundEvent<'_>) {
+        if ensure_runtime().is_err() {
+            return;
+        }
+        let _ = jni::dispatch_hook("menu_background");
+        let _ = host;
+    }
+
+    fn menu_removed(&self, host: &mut dyn ServerHost, _event: &mut MenuRemovedEvent<'_>) {
+        if ensure_runtime().is_err() {
+            return;
+        }
+        let _ = jni::dispatch_hook("menu_removed");
+        let _ = host;
+    }
+
+    fn menu_slot_changed(&self, host: &mut dyn ServerHost, _event: &mut MenuSlotChangedEvent<'_>) {
+        if ensure_runtime().is_err() {
+            return;
+        }
+        let _ = jni::dispatch_hook("menu_slot_changed");
+        let _ = host;
+    }
+
+    fn minecart_pass(&self, host: &mut dyn ServerHost, _event: &mut MinecartPassEvent<'_>) {
+        if ensure_runtime().is_err() {
+            return;
+        }
+        let _ = jni::dispatch_hook("minecart_pass");
+        let _ = host;
+    }
+
+    fn mob_effect_added(&self, host: &mut dyn ServerHost, _event: &mut MobEffectAddedEvent<'_>) {
+        if ensure_runtime().is_err() {
+            return;
+        }
+        let _ = jni::dispatch_hook("mob_effect_added");
+        let _ = host;
+    }
+
+    fn mod_container_viewers(&self, host: &mut dyn ServerHost, _event: &mut ModContainerViewersEvent<'_>) {
+        if ensure_runtime().is_err() {
+            return;
+        }
+        let _ = jni::dispatch_hook("mod_container_viewers");
+        let _ = host;
+    }
+
+    fn mouse_button_post(&self, host: &mut dyn ClientHost, _event: &mut MouseButtonPostEvent<'_>) {
+        if ensure_runtime().is_err() {
+            return;
+        }
+        let _ = jni::dispatch_hook("mouse_button_post");
+        let _ = host;
+    }
+
+    fn movement_input_update(&self, host: &mut dyn ClientHost, _event: &mut MovementInputUpdateEvent<'_>) {
+        if ensure_runtime().is_err() {
+            return;
+        }
+        let _ = jni::dispatch_hook("movement_input_update");
+        let _ = host;
+    }
+
+    fn music(&self, host: &mut dyn ClientHost, _event: &mut MusicEvent<'_>) {
+        if ensure_runtime().is_err() {
+            return;
+        }
+        let _ = jni::dispatch_hook("music");
+        let _ = host;
+    }
+
+    fn on_effect_added(&self, host: &mut dyn ServerHost, _event: &mut OnEffectAddedEvent<'_>) {
+        if ensure_runtime().is_err() {
+            return;
+        }
+        let _ = jni::dispatch_hook("on_effect_added");
+        let _ = host;
+    }
+
+    fn panel_event(&self, host: &mut dyn ClientHost, _event: &mut PanelEventEvent<'_>) {
+        if ensure_runtime().is_err() {
+            return;
+        }
+        let _ = jni::dispatch_hook("panel_event");
+        let _ = host;
+    }
+
+    fn play_sound(&self, host: &mut dyn ClientHost, _event: &mut PlaySoundEvent<'_>) {
+        if ensure_runtime().is_err() {
+            return;
+        }
+        let _ = jni::dispatch_hook("play_sound");
+        let _ = host;
+    }
+
+    fn player_advancement_done(&self, host: &mut dyn ServerHost, _event: &mut PlayerAdvancementDoneEvent<'_>) {
+        if ensure_runtime().is_err() {
+            return;
+        }
+        let _ = jni::dispatch_hook("player_advancement_done");
+        let _ = host;
+    }
+
+    fn player_advancement_progress(&self, host: &mut dyn ServerHost, _event: &mut PlayerAdvancementProgressEvent<'_>) {
+        if ensure_runtime().is_err() {
+            return;
+        }
+        let _ = jni::dispatch_hook("player_advancement_progress");
+        let _ = host;
+    }
+
+    fn player_arm_swing(&self, host: &mut dyn ServerHost, _event: &mut PlayerArmSwingEvent<'_>) {
+        if ensure_runtime().is_err() {
+            return;
+        }
+        let _ = jni::dispatch_hook("player_arm_swing");
+        let _ = host;
+    }
+
+    fn player_attack_cooldown_reset(&self, host: &mut dyn ServerHost, _event: &mut PlayerAttackCooldownResetEvent<'_>) {
+        if ensure_runtime().is_err() {
+            return;
+        }
+        let _ = jni::dispatch_hook("player_attack_cooldown_reset");
+        let _ = host;
+    }
+
+    fn player_bed_leave(&self, host: &mut dyn ServerHost, _event: &mut PlayerBedLeaveEvent<'_>) {
+        if ensure_runtime().is_err() {
+            return;
+        }
+        let _ = jni::dispatch_hook("player_bed_leave");
+        let _ = host;
+    }
+
+    fn player_brewed_potion(&self, host: &mut dyn ServerHost, _event: &mut PlayerBrewedPotionEvent<'_>) {
+        if ensure_runtime().is_err() {
+            return;
+        }
+        let _ = jni::dispatch_hook("player_brewed_potion");
+        let _ = host;
+    }
+
+    fn player_bundle_item_select(&self, host: &mut dyn ServerHost, _event: &mut PlayerBundleItemSelectEvent<'_>) {
+        if ensure_runtime().is_err() {
+            return;
+        }
+        let _ = jni::dispatch_hook("player_bundle_item_select");
+        let _ = host;
+    }
+
+    fn player_change_beacon_effect(&self, host: &mut dyn ServerHost, _event: &mut PlayerChangeBeaconEffectEvent<'_>) {
+        if ensure_runtime().is_err() {
+            return;
+        }
+        let _ = jni::dispatch_hook("player_change_beacon_effect");
+        let _ = host;
+    }
+
+    fn player_changed_dimension(&self, host: &mut dyn ServerHost, _event: &mut PlayerChangedDimensionEvent<'_>) {
+        if ensure_runtime().is_err() {
+            return;
+        }
+        let _ = jni::dispatch_hook("player_changed_dimension");
+        let _ = host;
+    }
+
+    fn player_client_loaded_world(&self, host: &mut dyn ServerHost, _event: &mut PlayerClientLoadedWorldEvent<'_>) {
+        if ensure_runtime().is_err() {
+            return;
+        }
+        let _ = jni::dispatch_hook("player_client_loaded_world");
+        let _ = host;
+    }
+
+    fn player_clone(&self, host: &mut dyn ServerHost, _event: &mut PlayerCloneEvent<'_>) {
+        if ensure_runtime().is_err() {
+            return;
+        }
+        let _ = jni::dispatch_hook("player_clone");
+        let _ = host;
+    }
+
+    fn player_container_close(&self, host: &mut dyn ServerHost, _event: &mut PlayerContainerCloseEvent<'_>) {
+        if ensure_runtime().is_err() {
+            return;
+        }
+        let _ = jni::dispatch_hook("player_container_close");
+        let _ = host;
+    }
+
+    fn player_container_open(&self, host: &mut dyn ServerHost, _event: &mut PlayerContainerOpenEvent<'_>) {
+        if ensure_runtime().is_err() {
+            return;
+        }
+        let _ = jni::dispatch_hook("player_container_open");
+        let _ = host;
+    }
+
+
+    fn player_deep_sleep(&self, host: &mut dyn ServerHost, _event: &mut PlayerDeepSleepEvent<'_>) {
+        if ensure_runtime().is_err() {
+            return;
+        }
+        let _ = jni::dispatch_hook("player_deep_sleep");
+        let _ = host;
+    }
+
+    fn player_egg_throw(&self, host: &mut dyn ServerHost, _event: &mut PlayerEggThrowEvent<'_>) {
+        if ensure_runtime().is_err() {
+            return;
+        }
+        let _ = jni::dispatch_hook("player_egg_throw");
+        let _ = host;
+    }
+
+    fn player_elytra_boost(&self, host: &mut dyn ServerHost, _event: &mut PlayerElytraBoostEvent<'_>) {
+        if ensure_runtime().is_err() {
+            return;
+        }
+        let _ = jni::dispatch_hook("player_elytra_boost");
+        let _ = host;
+    }
+
+    fn player_enchant_item(&self, host: &mut dyn ServerHost, _event: &mut PlayerEnchantItemEvent<'_>) {
+        if ensure_runtime().is_err() {
+            return;
+        }
+        let _ = jni::dispatch_hook("player_enchant_item");
+        let _ = host;
+    }
+
+    fn player_exp_cooldown_change(&self, host: &mut dyn ServerHost, _event: &mut PlayerExpCooldownChangeEvent<'_>) {
+        if ensure_runtime().is_err() {
+            return;
+        }
+        let _ = jni::dispatch_hook("player_exp_cooldown_change");
+        let _ = host;
+    }
+
+    fn player_flower_pot_manipulate(&self, host: &mut dyn ServerHost, _event: &mut PlayerFlowerPotManipulateEvent<'_>) {
+        if ensure_runtime().is_err() {
+            return;
+        }
+        let _ = jni::dispatch_hook("player_flower_pot_manipulate");
+        let _ = host;
+    }
+
+    fn player_flyable_fall(&self, host: &mut dyn ServerHost, _event: &mut PlayerFlyableFallEvent<'_>) {
+        if ensure_runtime().is_err() {
+            return;
+        }
+        let _ = jni::dispatch_hook("player_flyable_fall");
+        let _ = host;
+    }
+
+    fn player_heart_type(&self, host: &mut dyn ClientHost, _event: &mut PlayerHeartTypeEvent<'_>) {
+        if ensure_runtime().is_err() {
+            return;
+        }
+        let _ = jni::dispatch_hook("player_heart_type");
+        let _ = host;
+    }
+
+    fn player_input(&self, host: &mut dyn ServerHost, _event: &mut PlayerInputEvent<'_>) {
+        if ensure_runtime().is_err() {
+            return;
+        }
+        let _ = jni::dispatch_hook("player_input");
+        let _ = host;
+    }
+
+    fn player_insert_lectern_book(&self, host: &mut dyn ServerHost, _event: &mut PlayerInsertLecternBookEvent<'_>) {
+        if ensure_runtime().is_err() {
+            return;
+        }
+        let _ = jni::dispatch_hook("player_insert_lectern_book");
+        let _ = host;
+    }
+
+    fn player_inventory_changed(&self, host: &mut dyn ServerHost, _event: &mut PlayerInventoryChangedEvent<'_>) {
+        if ensure_runtime().is_err() {
+            return;
+        }
+        let _ = jni::dispatch_hook("player_inventory_changed");
+        let _ = host;
+    }
+
+    fn player_item_mend(&self, host: &mut dyn ServerHost, _event: &mut PlayerItemMendEvent<'_>) {
+        if ensure_runtime().is_err() {
+            return;
+        }
+        let _ = jni::dispatch_hook("player_item_mend");
+        let _ = host;
+    }
+
+    fn player_item_smithed(&self, host: &mut dyn ServerHost, _event: &mut PlayerItemSmithedEvent<'_>) {
+        if ensure_runtime().is_err() {
+            return;
+        }
+        let _ = jni::dispatch_hook("player_item_smithed");
+        let _ = host;
+    }
+
+    fn player_kicked(&self, host: &mut dyn ServerHost, _event: &mut PlayerKickedEvent<'_>) {
+        if ensure_runtime().is_err() {
+            return;
+        }
+        let _ = jni::dispatch_hook("player_kicked");
+        let _ = host;
+    }
+
+    fn player_lectern_page_change(&self, host: &mut dyn ServerHost, _event: &mut PlayerLecternPageChangeEvent<'_>) {
+        if ensure_runtime().is_err() {
+            return;
+        }
+        let _ = jni::dispatch_hook("player_lectern_page_change");
+        let _ = host;
+    }
+
+    fn player_load_from_file(&self, host: &mut dyn ServerHost, _event: &mut PlayerLoadFromFileEvent<'_>) {
+        if ensure_runtime().is_err() {
+            return;
+        }
+        let _ = jni::dispatch_hook("player_load_from_file");
+        let _ = host;
+    }
+
+    fn player_logged_out(&self, host: &mut dyn ServerHost, _event: &mut PlayerLoggedOutEvent<'_>) {
+        if ensure_runtime().is_err() {
+            return;
+        }
+        let _ = jni::dispatch_hook("player_logged_out");
+        let _ = host;
+    }
+
+    fn player_loom_pattern_select(&self, host: &mut dyn ServerHost, _event: &mut PlayerLoomPatternSelectEvent<'_>) {
+        if ensure_runtime().is_err() {
+            return;
+        }
+        let _ = jni::dispatch_hook("player_loom_pattern_select");
+        let _ = host;
+    }
+
+    fn player_map_filled(&self, host: &mut dyn ServerHost, _event: &mut PlayerMapFilledEvent<'_>) {
+        if ensure_runtime().is_err() {
+            return;
+        }
+        let _ = jni::dispatch_hook("player_map_filled");
+        let _ = host;
+    }
+
+    fn player_open_sign(&self, host: &mut dyn ServerHost, _event: &mut PlayerOpenSignEvent<'_>) {
+        if ensure_runtime().is_err() {
+            return;
+        }
+        let _ = jni::dispatch_hook("player_open_sign");
+        let _ = host;
+    }
+
+    fn player_pickup_arrow(&self, host: &mut dyn ServerHost, _event: &mut PlayerPickupArrowEvent<'_>) {
+        if ensure_runtime().is_err() {
+            return;
+        }
+        let _ = jni::dispatch_hook("player_pickup_arrow");
+        let _ = host;
+    }
+
+    fn player_pong(&self, host: &mut dyn ServerHost, _event: &mut PlayerPongEvent<'_>) {
+        if ensure_runtime().is_err() {
+            return;
+        }
+        let _ = jni::dispatch_hook("player_pong");
+        let _ = host;
+    }
+
+    fn player_recipe_book_click(&self, host: &mut dyn ServerHost, _event: &mut PlayerRecipeBookClickEvent<'_>) {
+        if ensure_runtime().is_err() {
+            return;
+        }
+        let _ = jni::dispatch_hook("player_recipe_book_click");
+        let _ = host;
+    }
+
+    fn player_recipe_book_settings_change(&self, host: &mut dyn ServerHost, _event: &mut PlayerRecipeBookSettingsChangeEvent<'_>) {
+        if ensure_runtime().is_err() {
+            return;
+        }
+        let _ = jni::dispatch_hook("player_recipe_book_settings_change");
+        let _ = host;
+    }
+
+    fn player_respawn_position(&self, host: &mut dyn ServerHost, _event: &mut PlayerRespawnPositionEvent<'_>) {
+        if ensure_runtime().is_err() {
+            return;
+        }
+        let _ = jni::dispatch_hook("player_respawn_position");
+        let _ = host;
+    }
+
+    fn player_respawned(&self, host: &mut dyn ServerHost, _event: &mut PlayerRespawnedEvent<'_>) {
+        if ensure_runtime().is_err() {
+            return;
+        }
+        let _ = jni::dispatch_hook("player_respawned");
+        let _ = host;
+    }
+
+    fn player_riptide(&self, host: &mut dyn ServerHost, _event: &mut PlayerRiptideEvent<'_>) {
+        if ensure_runtime().is_err() {
+            return;
+        }
+        let _ = jni::dispatch_hook("player_riptide");
+        let _ = host;
+    }
+
+    fn player_save_to_file(&self, host: &mut dyn ServerHost, _event: &mut PlayerSaveToFileEvent<'_>) {
+        if ensure_runtime().is_err() {
+            return;
+        }
+        let _ = jni::dispatch_hook("player_save_to_file");
+        let _ = host;
+    }
+
+    fn player_shield_disable(&self, host: &mut dyn ServerHost, _event: &mut PlayerShieldDisableEvent<'_>) {
+        if ensure_runtime().is_err() {
+            return;
+        }
+        let _ = jni::dispatch_hook("player_shield_disable");
+        let _ = host;
+    }
+
+    fn player_sprint(&self, host: &mut dyn ServerHost, _event: &mut PlayerSprintEvent<'_>) {
+        if ensure_runtime().is_err() {
+            return;
+        }
+        let _ = jni::dispatch_hook("player_sprint");
+        let _ = host;
+    }
+
+    fn player_start_tracking(&self, host: &mut dyn ServerHost, _event: &mut PlayerStartTrackingEvent<'_>) {
+        if ensure_runtime().is_err() {
+            return;
+        }
+        let _ = jni::dispatch_hook("player_start_tracking");
+        let _ = host;
+    }
+
+    fn player_stonecutter_recipe_select(&self, host: &mut dyn ServerHost, _event: &mut PlayerStonecutterRecipeSelectEvent<'_>) {
+        if ensure_runtime().is_err() {
+            return;
+        }
+        let _ = jni::dispatch_hook("player_stonecutter_recipe_select");
+        let _ = host;
+    }
+
+    fn player_stop_tracking(&self, host: &mut dyn ServerHost, _event: &mut PlayerStopTrackingEvent<'_>) {
+        if ensure_runtime().is_err() {
+            return;
+        }
+        let _ = jni::dispatch_hook("player_stop_tracking");
+        let _ = host;
+    }
+
+    fn player_swap_with_equipment_slot(&self, host: &mut dyn ServerHost, _event: &mut PlayerSwapWithEquipmentSlotEvent<'_>) {
+        if ensure_runtime().is_err() {
+            return;
+        }
+        let _ = jni::dispatch_hook("player_swap_with_equipment_slot");
+        let _ = host;
+    }
+
+    fn player_switch_hotbar_slot_post(&self, host: &mut dyn ServerHost, _event: &mut PlayerSwitchHotbarSlotPostEvent<'_>) {
+        if ensure_runtime().is_err() {
+            return;
+        }
+        let _ = jni::dispatch_hook("player_switch_hotbar_slot_post");
+        let _ = host;
+    }
+
+    fn player_take_lectern_book(&self, host: &mut dyn ServerHost, _event: &mut PlayerTakeLecternBookEvent<'_>) {
+        if ensure_runtime().is_err() {
+            return;
+        }
+        let _ = jni::dispatch_hook("player_take_lectern_book");
+        let _ = host;
+    }
+
+    fn player_teleported(&self, host: &mut dyn ServerHost, _event: &mut PlayerTeleportedEvent<'_>) {
+        if ensure_runtime().is_err() {
+            return;
+        }
+        let _ = jni::dispatch_hook("player_teleported");
+        let _ = host;
+    }
+
+    fn player_toggle_sneak(&self, host: &mut dyn ServerHost, _event: &mut PlayerToggleSneakEvent<'_>) {
+        if ensure_runtime().is_err() {
+            return;
+        }
+        let _ = jni::dispatch_hook("player_toggle_sneak");
+        let _ = host;
+    }
+
+    fn player_turn(&self, host: &mut dyn ClientHost, _event: &mut PlayerTurnEvent<'_>) {
+        if ensure_runtime().is_err() {
+            return;
+        }
+        let _ = jni::dispatch_hook("player_turn");
+        let _ = host;
+    }
+
+    fn player_velocity(&self, host: &mut dyn ServerHost, _event: &mut PlayerVelocityEvent<'_>) {
+        if ensure_runtime().is_err() {
+            return;
+        }
+        let _ = jni::dispatch_hook("player_velocity");
+        let _ = host;
+    }
+
+    fn portal_create(&self, host: &mut dyn ServerHost, _event: &mut PortalCreateEvent<'_>) {
+        if ensure_runtime().is_err() {
+            return;
+        }
+        let _ = jni::dispatch_hook("portal_create");
+        let _ = host;
+    }
+
+    fn potion_brew_post(&self, host: &mut dyn ServerHost, _event: &mut PotionBrewPostEvent<'_>) {
+        if ensure_runtime().is_err() {
+            return;
+        }
+        let _ = jni::dispatch_hook("potion_brew_post");
+        let _ = host;
+    }
+
+    fn potion_splash(&self, host: &mut dyn ServerHost, _event: &mut PotionSplashEvent<'_>) {
+        if ensure_runtime().is_err() {
+            return;
+        }
+        let _ = jni::dispatch_hook("potion_splash");
+        let _ = host;
+    }
+
+    fn prepare_hopper_transfer(&self, host: &mut dyn ServerHost, _event: &mut PrepareHopperTransferEvent<'_>) {
+        if ensure_runtime().is_err() {
+            return;
+        }
+        let _ = jni::dispatch_hook("prepare_hopper_transfer");
+        let _ = host;
+    }
+
+    fn prepare_item_enchant(&self, host: &mut dyn ServerHost, _event: &mut PrepareItemEnchantEvent<'_>) {
+        if ensure_runtime().is_err() {
+            return;
+        }
+        let _ = jni::dispatch_hook("prepare_item_enchant");
+        let _ = host;
+    }
+
+    fn raid_spawn_wave(&self, host: &mut dyn ServerHost, _event: &mut RaidSpawnWaveEvent<'_>) {
+        if ensure_runtime().is_err() {
+            return;
+        }
+        let _ = jni::dispatch_hook("raid_spawn_wave");
+        let _ = host;
+    }
+
+    fn raid_state_change(&self, host: &mut dyn ServerHost, _event: &mut RaidStateChangeEvent<'_>) {
+        if ensure_runtime().is_err() {
+            return;
+        }
+        let _ = jni::dispatch_hook("raid_state_change");
+        let _ = host;
+    }
+
+    fn recipe_book_ghost(&self, host: &mut dyn ClientHost, _event: &mut RecipeBookGhostEvent<'_>) {
+        if ensure_runtime().is_err() {
+            return;
+        }
+        let _ = jni::dispatch_hook("recipe_book_ghost");
+        let _ = host;
+    }
+
+    fn recipe_book_place(&self, host: &mut dyn ServerHost, _event: &mut RecipeBookPlaceEvent<'_>) {
+        if ensure_runtime().is_err() {
+            return;
+        }
+        let _ = jni::dispatch_hook("recipe_book_place");
+        let _ = host;
+    }
+
+    fn recipes_received(&self, host: &mut dyn ClientHost, _event: &mut RecipesReceivedEvent<'_>) {
+        if ensure_runtime().is_err() {
+            return;
+        }
+        let _ = jni::dispatch_hook("recipes_received");
+        let _ = host;
+    }
+
+    fn register_behaviors(&self, host: &mut dyn ServerHost, _event: &mut RegisterBehaviorsEvent<'_>) {
+        if ensure_runtime().is_err() {
+            return;
+        }
+        let _ = jni::dispatch_hook("register_behaviors");
+        let _ = host;
+    }
+
+    fn register_configuration_tasks(&self, host: &mut dyn ServerHost, _event: &mut RegisterConfigurationTasksEvent<'_>) {
+        if ensure_runtime().is_err() {
+            return;
+        }
+        let _ = jni::dispatch_hook("register_configuration_tasks");
+        let _ = host;
+    }
+
+    fn register_goals(&self, host: &mut dyn ServerHost, _event: &mut RegisterGoalsEvent<'_>) {
+        if ensure_runtime().is_err() {
+            return;
+        }
+        let _ = jni::dispatch_hook("register_goals");
+        let _ = host;
+    }
+
+    fn resource_pack_status(&self, host: &mut dyn ServerHost, _event: &mut ResourcePackStatusEvent<'_>) {
+        if ensure_runtime().is_err() {
+            return;
+        }
+        let _ = jni::dispatch_hook("resource_pack_status");
+        let _ = host;
+    }
+
+    fn right_click_empty(&self, host: &mut dyn ClientHost, _event: &mut RightClickEmptyEvent<'_>) {
+        if ensure_runtime().is_err() {
+            return;
+        }
+        let _ = jni::dispatch_hook("right_click_empty");
+        let _ = host;
+    }
+
+    fn screen_char_typed_post(&self, host: &mut dyn ClientHost, _event: &mut ScreenCharTypedPostEvent<'_>) {
+        if ensure_runtime().is_err() {
+            return;
+        }
+        let _ = jni::dispatch_hook("screen_char_typed_post");
+        let _ = host;
+    }
+
+    fn screen_closing(&self, host: &mut dyn ClientHost, _event: &mut ScreenClosingEvent<'_>) {
+        if ensure_runtime().is_err() {
+            return;
+        }
+        let _ = jni::dispatch_hook("screen_closing");
+        let _ = host;
+    }
+
+    fn screen_files_dropped(&self, host: &mut dyn ClientHost, _event: &mut ScreenFilesDroppedEvent<'_>) {
+        if ensure_runtime().is_err() {
+            return;
+        }
+        let _ = jni::dispatch_hook("screen_files_dropped");
+        let _ = host;
+    }
+
+    fn screen_init_post(&self, host: &mut dyn ClientHost, _event: &mut ScreenInitPostEvent<'_>) {
+        if ensure_runtime().is_err() {
+            return;
+        }
+        let _ = jni::dispatch_hook("screen_init_post");
+        let _ = host;
+    }
+
+    fn screen_mouse_dragged_post(&self, host: &mut dyn ClientHost, _event: &mut ScreenMouseDraggedPostEvent<'_>) {
+        if ensure_runtime().is_err() {
+            return;
+        }
+        let _ = jni::dispatch_hook("screen_mouse_dragged_post");
+        let _ = host;
+    }
+
+    fn screen_mouse_scrolled_post(&self, host: &mut dyn ClientHost, _event: &mut ScreenMouseScrolledPostEvent<'_>) {
+        if ensure_runtime().is_err() {
+            return;
+        }
+        let _ = jni::dispatch_hook("screen_mouse_scrolled_post");
+        let _ = host;
+    }
+
+    fn screen_pointer_motion(&self, host: &mut dyn ClientHost, _event: &mut ScreenPointerMotionEvent<'_>) {
+        if ensure_runtime().is_err() {
+            return;
+        }
+        let _ = jni::dispatch_hook("screen_pointer_motion");
+        let _ = host;
+    }
+
+    fn screen_preedit_post(&self, host: &mut dyn ClientHost, _event: &mut ScreenPreeditPostEvent<'_>) {
+        if ensure_runtime().is_err() {
+            return;
+        }
+        let _ = jni::dispatch_hook("screen_preedit_post");
+        let _ = host;
+    }
+
+    fn sculk_bloom(&self, host: &mut dyn ServerHost, _event: &mut SculkBloomEvent<'_>) {
+        if ensure_runtime().is_err() {
+            return;
+        }
+        let _ = jni::dispatch_hook("sculk_bloom");
+        let _ = host;
+    }
+
+    fn server_about_to_start(&self, host: &mut dyn ServerHost, _event: &mut ServerAboutToStartEvent<'_>) {
+        if ensure_runtime().is_err() {
+            return;
+        }
+        let _ = jni::dispatch_hook("server_about_to_start");
+        let _ = host;
+    }
+
+    fn server_started(&self, host: &mut dyn ServerHost, _event: &mut ServerStartedEvent<'_>) {
+        if ensure_runtime().is_err() {
+            return;
+        }
+        let _ = jni::dispatch_hook("server_started");
+        let _ = host;
+    }
+
+    fn server_starting(&self, host: &mut dyn ServerHost, _event: &mut ServerStartingEvent<'_>) {
+        if ensure_runtime().is_err() {
+            return;
+        }
+        let _ = jni::dispatch_hook("server_starting");
+        let _ = host;
+    }
+
+    fn server_stopped(&self, host: &mut dyn ServerHost, _event: &mut ServerStoppedEvent<'_>) {
+        if ensure_runtime().is_err() {
+            return;
+        }
+        let _ = jni::dispatch_hook("server_stopped");
+        let _ = host;
+    }
+
+    fn server_stopping(&self, host: &mut dyn ServerHost, _event: &mut ServerStoppingEvent<'_>) {
+        if ensure_runtime().is_err() {
+            return;
+        }
+        let _ = jni::dispatch_hook("server_stopping");
+        let _ = host;
+    }
+
+    fn set_placed_by(&self, host: &mut dyn ServerHost, _event: &mut SetPlacedByEvent<'_>) {
+        if ensure_runtime().is_err() {
+            return;
+        }
+        let _ = jni::dispatch_hook("set_placed_by");
+        let _ = host;
+    }
+
+    fn shader_params(&self, host: &mut dyn ClientHost, _event: &mut ShaderParamsEvent<'_>) {
+        if ensure_runtime().is_err() {
+            return;
+        }
+        let _ = jni::dispatch_hook("shader_params");
+        let _ = host;
+    }
+
+    fn should_cause_reequip_animation(&self, host: &mut dyn ClientHost, _event: &mut ShouldCauseReequipAnimationEvent<'_>) {
+        if ensure_runtime().is_err() {
+            return;
+        }
+        let _ = jni::dispatch_hook("should_cause_reequip_animation");
+        let _ = host;
+    }
+
+    fn spawn_change(&self, host: &mut dyn ServerHost, _event: &mut SpawnChangeEvent<'_>) {
+        if ensure_runtime().is_err() {
+            return;
+        }
+        let _ = jni::dispatch_hook("spawn_change");
+        let _ = host;
+    }
+
+    fn submit_custom_geometry(&self, host: &mut dyn ClientHost, _event: &mut SubmitCustomGeometryEvent<'_>) {
+        if ensure_runtime().is_err() {
+            return;
+        }
+        let _ = jni::dispatch_hook("submit_custom_geometry");
+        let _ = host;
+    }
+
+    fn target_hit(&self, host: &mut dyn ServerHost, _event: &mut TargetHitEvent<'_>) {
+        if ensure_runtime().is_err() {
+            return;
+        }
+        let _ = jni::dispatch_hook("target_hit");
+        let _ = host;
+    }
+
+    fn texture_atlas_stitched(&self, host: &mut dyn ClientHost, _event: &mut TextureAtlasStitchedEvent<'_>) {
+        if ensure_runtime().is_err() {
+            return;
+        }
+        let _ = jni::dispatch_hook("texture_atlas_stitched");
+        let _ = host;
+    }
+
+    fn trade_select(&self, host: &mut dyn ServerHost, _event: &mut TradeSelectEvent<'_>) {
+        if ensure_runtime().is_err() {
+            return;
+        }
+        let _ = jni::dispatch_hook("trade_select");
+        let _ = host;
+    }
+
+    fn vault_change_state(&self, host: &mut dyn ServerHost, _event: &mut VaultChangeStateEvent<'_>) {
+        if ensure_runtime().is_err() {
+            return;
+        }
+        let _ = jni::dispatch_hook("vault_change_state");
+        let _ = host;
+    }
+
+    fn vault_loot(&self, host: &mut dyn ServerHost, _event: &mut VaultLootEvent<'_>) {
+        if ensure_runtime().is_err() {
+            return;
+        }
+        let _ = jni::dispatch_hook("vault_loot");
+        let _ = host;
+    }
+
+    fn vehicle_create(&self, host: &mut dyn ServerHost, _event: &mut VehicleCreateEvent<'_>) {
+        if ensure_runtime().is_err() {
+            return;
+        }
+        let _ = jni::dispatch_hook("vehicle_create");
+        let _ = host;
+    }
+
+    fn vehicle_destroy(&self, host: &mut dyn ServerHost, _event: &mut VehicleDestroyEvent<'_>) {
+        if ensure_runtime().is_err() {
+            return;
+        }
+        let _ = jni::dispatch_hook("vehicle_destroy");
+        let _ = host;
+    }
+
+    fn vehicle_moved(&self, host: &mut dyn ServerHost, _event: &mut VehicleMovedEvent<'_>) {
+        if ensure_runtime().is_err() {
+            return;
+        }
+        let _ = jni::dispatch_hook("vehicle_moved");
+        let _ = host;
+    }
+
+    fn visuals(&self, host: &mut dyn ClientHost, _event: &mut VisualsEvent<'_>) {
+        if ensure_runtime().is_err() {
+            return;
+        }
+        let _ = jni::dispatch_hook("visuals");
+        let _ = host;
+    }
+
+    fn whitelist_state_update(&self, host: &mut dyn ServerHost, _event: &mut WhitelistStateUpdateEvent<'_>) {
+        if ensure_runtime().is_err() {
+            return;
+        }
+        let _ = jni::dispatch_hook("whitelist_state_update");
+        let _ = host;
+    }
+
+    fn window_resize(&self, host: &mut dyn ClientHost, _event: &mut WindowResizeEvent<'_>) {
+        if ensure_runtime().is_err() {
+            return;
+        }
+        let _ = jni::dispatch_hook("window_resize");
+        let _ = host;
+    }
+
+    fn world_border_bounds_change_finish(&self, host: &mut dyn ServerHost, _event: &mut WorldBorderBoundsChangeFinishEvent<'_>) {
+        if ensure_runtime().is_err() {
+            return;
+        }
+        let _ = jni::dispatch_hook("world_border_bounds_change_finish");
+        let _ = host;
+    }
+
+    fn world_border_bounds_changed(&self, host: &mut dyn ServerHost, _event: &mut WorldBorderBoundsChangedEvent<'_>) {
+        if ensure_runtime().is_err() {
+            return;
+        }
+        let _ = jni::dispatch_hook("world_border_bounds_changed");
+        let _ = host;
+    }
+
+    fn world_border_center_changed(&self, host: &mut dyn ServerHost, _event: &mut WorldBorderCenterChangedEvent<'_>) {
+        if ensure_runtime().is_err() {
+            return;
+        }
+        let _ = jni::dispatch_hook("world_border_center_changed");
+        let _ = host;
+    }
+
+    fn world_save_start(&self, host: &mut dyn ServerHost, _event: &mut WorldSaveStartEvent<'_>) {
+        if ensure_runtime().is_err() {
+            return;
+        }
+        let _ = jni::dispatch_hook("world_save_start");
+        let _ = host;
+    }
+
+    fn world_saved(&self, host: &mut dyn ServerHost, _event: &mut WorldSavedEvent<'_>) {
+        if ensure_runtime().is_err() {
+            return;
+        }
+        let _ = jni::dispatch_hook("world_saved");
+        let _ = host;
+    }
+
+    fn xp_orb_targeting(&self, host: &mut dyn ServerHost, _event: &mut XpOrbTargetingEvent<'_>) {
+        if ensure_runtime().is_err() {
+            return;
+        }
+        let _ = jni::dispatch_hook("xp_orb_targeting");
+        let _ = host;
+    }
+
+
+
 }

@@ -1,0 +1,870 @@
+# Dust hooks checklist (STAINEDUST)
+
+Status dos 835 hooks Java expostos pelo catálogo, do menor grupo para o maior.
+Aplicado = chamado em `sunrise-native-mods/dust_bridge/src/lib.rs` via `jni::dispatch_hook`.
+
+Legenda: [x] aplicado, [ ] pendente.
+
+## FluidPart (1)
+
+- [ ] `fluid_rules` — side=server, contract=listen
+
+## MobEffectPart (3)
+
+- [ ] `apply_effect_tick` — side=server, contract=listen
+- [x] `on_effect_added` — side=server, contract=listen
+- [ ] `should_apply_effect_tick_this_tick` — side=server, contract=listen
+
+## EntityPart (7)
+
+- [ ] `can_rider_interact` — side=client, contract=collect
+- [ ] `general_entity_hurt` — side=server, contract=listen
+- [ ] `general_entity_tick` — side=server, contract=listen
+- [ ] `on_sheared` — side=both, contract=collect
+- [x] `register_behaviors` — side=server, contract=listen
+- [x] `register_goals` — side=server, contract=listen
+- [ ] `spawn_cluster_size` — side=server, contract=listen
+
+## MenuPart (11)
+
+- [ ] `menu_button` — side=server, contract=listen
+- [ ] `menu_button_valid` — side=server, contract=cancel
+- [ ] `menu_clicked` — side=server, contract=cancel, cancelavel
+- [ ] `menu_pick_all` — side=both, contract=listen
+- [x] `menu_removed` — side=server, contract=listen
+- [x] `menu_slot_changed` — side=server, contract=listen
+- [ ] `menu_slot_rules` — side=both, contract=listen
+- [ ] `menu_slot_take` — side=server, contract=listen
+- [ ] `menu_still_valid` — side=server, contract=listen
+- [x] `recipe_book_ghost` — side=client, contract=listen
+- [x] `recipe_book_place` — side=server, contract=listen
+
+## BlockEntityPart (13)
+
+- [ ] `block_entity_client_tick` — side=client, contract=listen
+- [ ] `block_entity_data_received` — side=client, contract=listen
+- [ ] `block_entity_load_additional` — side=server, contract=listen
+- [ ] `block_entity_on_load` — side=both, contract=listen
+- [ ] `block_entity_render_bounding_box` — side=client, contract=collect
+- [ ] `block_entity_save_additional` — side=server, contract=listen
+- [ ] `block_entity_submit` — side=client, contract=listen
+- [ ] `block_entity_tick` — side=server, contract=listen
+- [ ] `block_entity_view_distance` — side=client, contract=collect
+- [ ] `menu_quick_move` — side=server, contract=cancel, cancelavel
+- [ ] `on_chunk_unloaded` — side=both, contract=listen
+- [ ] `pre_remove_side_effects` — side=server, contract=listen
+- [ ] `stateful_block_entity` — side=both, contract=listen
+
+## ItemPart (37)
+
+- [ ] `apply_enchantments` — side=server, contract=listen
+- [ ] `can_continue_using` — side=both, contract=listen
+- [ ] `can_equip` — side=both, contract=listen
+- [ ] `can_fit_inside_container_items` — side=both, contract=listen
+- [ ] `can_grindstone_repair` — side=both, contract=listen
+- [ ] `can_perform_action` — side=both, contract=listen
+- [x] `contained_fluid` — side=client, contract=listen
+- [ ] `crafting_remainder` — side=server, contract=listen
+- [ ] `creator_mod_id` — side=both, contract=collect
+- [ ] `damage_item` — side=server, contract=cancel
+- [x] `highlight_tip` — side=client, contract=listen
+- [x] `hurt_enemy` — side=server, contract=listen
+- [ ] `inventory_tick` — side=server, contract=listen
+- [ ] `is_combine_repairable` — side=both, contract=listen
+- [ ] `is_not_replaceable_by_pick_action` — side=server, contract=listen
+- [ ] `is_piglin_currency` — side=both, contract=listen
+- [ ] `is_primary_item_for` — side=server, contract=listen
+- [x] `item_bar` — side=client, contract=listen
+- [x] `item_decorations` — side=client, contract=listen
+- [ ] `item_destroyed` — side=server, contract=collect
+- [ ] `item_name` — side=both, contract=collect
+- [ ] `item_stacked_on_other` — side=both, contract=cancel, cancelavel
+- [ ] `makes_piglins_neutral` — side=server, contract=listen
+- [ ] `on_block_placed_by` — side=server, contract=listen
+- [ ] `on_dropped_by_player` — side=server, contract=cancel
+- [ ] `on_entity_item_update` — side=server, contract=cancel
+- [ ] `on_entity_swing` — side=both, contract=cancel
+- [ ] `on_left_click_entity` — side=server, contract=cancel
+- [ ] `on_stop_using` — side=both, contract=listen
+- [ ] `on_use_tick` — side=both, contract=listen
+- [ ] `release_using` — side=both, contract=listen
+- [ ] `should_cause_block_break_reset` — side=client, contract=listen
+- [x] `should_cause_reequip_animation` — side=client, contract=listen
+- [ ] `tooltip` — side=client, contract=collect
+- [ ] `use_animation` — side=both, contract=listen
+- [ ] `use_duration` — side=both, contract=listen
+- [ ] `xp_repair_ratio` — side=server, contract=listen
+
+## BlockPart (65)
+
+- [ ] `add_destroy_effects` — side=client, contract=cancel
+- [ ] `add_hit_effects` — side=client, contract=cancel
+- [ ] `affect_neighbors_after_removal` — side=server, contract=collect
+- [ ] `analog_output` — side=server, contract=collect
+- [ ] `animate_tick` — side=client, contract=listen
+- [ ] `beacon_color_multiplier` — side=both, contract=collect
+- [ ] `block_jump_factor` — side=both, contract=listen
+- [ ] `block_render_visibility` — side=client, contract=collect
+- [ ] `block_signal` — side=server, contract=listen
+- [ ] `block_speed_factor` — side=both, contract=listen
+- [ ] `bounce_on` — side=server, contract=collect
+- [ ] `bounce_restitution` — side=both, contract=collect
+- [ ] `break_progress_positions` — side=client, contract=collect
+- [ ] `can_harvest_block` — side=both, contract=collect
+- [ ] `can_stick_to` — side=server, contract=collect
+- [ ] `collision_shape` — side=both, contract=listen
+- [ ] `connects_to` — side=server, contract=collect
+- [x] `contents_changed` — side=server, contract=listen
+- [ ] `enchant_power_bonus` — side=both, contract=collect
+- [ ] `entity_inside` — side=server, contract=collect
+- [ ] `fall_on` — side=server, contract=collect
+- [ ] `falling_tick` — side=server, contract=listen
+- [ ] `friction` — side=both, contract=listen
+- [ ] `has_analog_output` — side=server, contract=collect
+- [ ] `is_bonemeal_success` — side=server, contract=collect
+- [ ] `is_fertile` — side=server, contract=collect
+- [ ] `is_ladder` — side=both, contract=listen
+- [ ] `is_pathfindable` — side=server, contract=collect
+- [ ] `is_scaffolding` — side=both, contract=listen
+- [ ] `is_signal_source` — side=server, contract=listen
+- [ ] `is_slime_block` — side=server, contract=collect
+- [ ] `is_sticky_block` — side=server, contract=collect
+- [ ] `item_after_vertical_collision` — side=both, contract=cancel
+- [ ] `makes_open_trapdoor_above_climbable` — side=both, contract=listen
+- [ ] `map_color` — side=server, contract=collect
+- [x] `minecart_pass` — side=server, contract=listen
+- [ ] `mirror` — side=server, contract=collect
+- [ ] `neighbor_changed` — side=server, contract=listen
+- [ ] `on_block_exploded` — side=server, contract=listen
+- [ ] `on_block_state_change` — side=both, contract=listen
+- [ ] `on_caught_fire` — side=server, contract=listen
+- [ ] `on_destroyed_by_push_reaction` — side=server, contract=listen
+- [ ] `on_neighbor_change` — side=server, contract=listen
+- [ ] `on_place` — side=server, contract=listen
+- [ ] `perform_bonemeal` — side=server, contract=listen
+- [ ] `play_break_sound` — side=client, contract=cancel
+- [ ] `play_hit_sound` — side=client, contract=cancel
+- [ ] `rail_can_make_slopes` — side=server, contract=collect
+- [ ] `rail_direction` — side=both, contract=collect
+- [ ] `rail_flexible` — side=server, contract=collect
+- [ ] `rail_valid_shape` — side=server, contract=collect
+- [ ] `random_tick` — side=server, contract=cancel
+- [ ] `respawn_position` — side=server, contract=collect
+- [ ] `rotate` — side=server, contract=collect
+- [x] `set_placed_by` — side=server, contract=listen
+- [ ] `should_check_weak_power` — side=server, contract=collect
+- [ ] `should_display_fluid_overlay` — side=client, contract=collect
+- [ ] `should_hide_adjacent_fluid_face` — side=client, contract=collect
+- [ ] `should_redstone_wire_connect_to` — side=server, contract=collect
+- [ ] `sound_type` — side=both, contract=listen
+- [ ] `state_at_viewpoint` — side=client, contract=collect
+- [ ] `step_on` — side=both, contract=collect
+- [ ] `tick_block` — side=server, contract=cancel
+- [ ] `tool_modified_state` — side=both, contract=cancel
+- [ ] `weak_changes` — side=server, contract=collect
+
+## Hooks (577)
+
+- [x] `add_attribute_tooltips` — side=client, contract=listen
+- [ ] `add_client_reload_listeners` — side=client, contract=listen
+- [ ] `add_client_reload_listeners` — side=both, contract=listen
+- [ ] `add_pack_finders` — side=both, contract=listen
+- [ ] `add_section_geometry` — side=client, contract=listen
+- [ ] `add_server_reload_listeners` — side=server, contract=listen
+- [ ] `add_server_reload_listeners` — side=both, contract=listen
+- [ ] `alter_ground` — side=server, contract=collect
+- [ ] `animal_tame` — side=server, contract=cancel, cancelavel
+- [x] `anvil_craft_post` — side=server, contract=listen
+- [ ] `anvil_craft_pre` — side=server, contract=cancel, cancelavel
+- [x] `anvil_damaged` — side=server, contract=listen
+- [ ] `anvil_update` — side=both, contract=cancel, cancelavel
+- [x] `arm_pose_transform` — side=client, contract=listen
+- [ ] `armor_hurt` — side=server, contract=cancel, cancelavel
+- [ ] `armor_stand_manipulate` — side=server, contract=cancel, cancelavel
+- [ ] `arrow_loose` — side=server, contract=cancel, cancelavel
+- [ ] `arrow_nock` — side=server, contract=cancel, cancelavel
+- [ ] `attack_entity` — side=server, contract=cancel
+- [ ] `baby_entity_spawn` — side=server, contract=cancel, cancelavel
+- [x] `beacon_state_change` — side=server, contract=listen
+- [ ] `bell_ring` — side=server, contract=cancel, cancelavel
+- [x] `biome_colors` — side=client, contract=listen
+- [ ] `block_break_progress_update` — side=server, contract=listen
+- [ ] `block_burn` — side=server, contract=cancel, cancelavel
+- [ ] `block_changed` — side=server, contract=listen
+- [ ] `block_cook` — side=server, contract=listen
+- [ ] `block_damage_abort` — side=server, contract=listen
+- [ ] `block_dispense_armor` — side=server, contract=listen
+- [ ] `block_drops` — side=server, contract=cancel, cancelavel
+- [ ] `block_entity_type_add_blocks` — side=both, contract=collect
+- [ ] `block_fade` — side=server, contract=cancel, cancelavel
+- [ ] `block_failed_dispense` — side=server, contract=listen
+- [ ] `block_form` — side=server, contract=cancel, cancelavel
+- [ ] `block_grow_feature` — side=server, contract=cancel, cancelavel
+- [ ] `block_highlight` — side=client, contract=cancel, cancelavel
+- [ ] `block_ignite` — side=server, contract=cancel, cancelavel
+- [ ] `block_interaction_range` — side=server, contract=listen
+- [ ] `block_lock_check` — side=server, contract=cancel
+- [ ] `block_receive_game` — side=server, contract=cancel, cancelavel
+- [ ] `block_shear_entity` — side=server, contract=listen
+- [ ] `block_spread` — side=server, contract=cancel
+- [ ] `block_tool_modification` — side=both, contract=cancel, cancelavel
+- [ ] `blocks` — side=server, contract=collect
+- [ ] `bonemeal` — side=both, contract=cancel, cancelavel
+- [ ] `break_block` — side=server, contract=cancel
+- [x] `brewing_fuel` — side=server, contract=listen
+- [x] `brewing_start` — side=server, contract=listen
+- [ ] `broadcast_message` — side=server, contract=cancel, cancelavel
+- [ ] `bucket_empty` — side=server, contract=cancel, cancelavel
+- [ ] `build_creative_mode_tab_contents` — side=both, contract=listen
+- [x] `calculate_player_turn` — side=client, contract=listen
+- [x] `camera_distance` — side=client, contract=listen
+- [x] `camera_position` — side=client, contract=listen
+- [x] `camera_submersion` — side=client, contract=listen
+- [x] `camera_type_cycle` — side=client, contract=listen
+- [x] `campfire_start` — side=server, contract=listen
+- [x] `can_player_sleep` — side=server, contract=listen
+- [ ] `cauldron_level_changed` — side=server, contract=cancel, cancelavel
+- [ ] `chat_recipient` — side=server, contract=cancel, cancelavel
+- [x] `chat_suggestion_applied` — side=client, contract=listen
+- [ ] `chunk_data_load` — side=server, contract=listen
+- [ ] `chunk_data_save` — side=server, contract=listen
+- [ ] `chunk_load` — side=server, contract=listen
+- [ ] `chunk_sent` — side=server, contract=listen
+- [ ] `chunk_ticket_level_updated` — side=server, contract=listen
+- [ ] `chunk_unload` — side=server, contract=listen
+- [ ] `chunk_unwatch` — side=server, contract=listen
+- [ ] `chunk_watch` — side=server, contract=listen
+- [ ] `client_attack_target` — side=client, contract=cancel, cancelavel
+- [ ] `client_block_changed` — side=client, contract=listen
+- [x] `client_break_progress` — side=client, contract=listen
+- [ ] `client_chat` — side=client, contract=cancel, cancelavel
+- [ ] `client_chat_received` — side=client, contract=cancel, cancelavel
+- [ ] `client_chunk_load` — side=client, contract=listen
+- [ ] `client_chunk_unload` — side=client, contract=listen
+- [x] `client_information_updated` — side=server, contract=listen
+- [ ] `client_level_load` — side=client, contract=listen
+- [ ] `client_level_unload` — side=client, contract=listen
+- [ ] `client_mining_predict` — side=client, contract=cancel
+- [x] `client_packet` — side=client, contract=listen
+- [ ] `client_packet_send` — side=client, contract=cancel
+- [ ] `client_particle_add` — side=client, contract=cancel, cancelavel
+- [x] `client_pause_change_post` — side=client, contract=listen
+- [ ] `client_pause_change_pre` — side=client, contract=cancel, cancelavel
+- [ ] `client_pick` — side=client, contract=collect
+- [x] `client_player_change_game_type` — side=client, contract=listen
+- [x] `client_player_clone` — side=client, contract=listen
+- [x] `client_player_logging_in` — side=client, contract=listen
+- [x] `client_player_logging_out` — side=client, contract=listen
+- [ ] `client_resources_reloaded` — side=client, contract=listen
+- [ ] `client_setup` — side=client, contract=listen
+- [x] `client_stopped` — side=client, contract=listen
+- [x] `client_stopping` — side=client, contract=listen
+- [ ] `client_take_item_entity` — side=client, contract=listen
+- [x] `client_tick_post` — side=client, contract=listen
+- [x] `client_tick_pre` — side=client, contract=listen
+- [ ] `component_hover` — side=client, contract=cancel, cancelavel
+- [ ] `component_types` — side=both, contract=collect
+- [x] `compost_item` — side=server, contract=listen
+- [x] `compute_camera_angles` — side=client, contract=listen
+- [x] `compute_fog_color` — side=client, contract=listen
+- [x] `compute_fov` — side=client, contract=listen
+- [x] `compute_fov_modifier` — side=client, contract=listen
+- [x] `console_line` — side=server, contract=listen
+- [x] `consume_effect` — side=server, contract=listen
+- [ ] `container_loot_filled` — side=server, contract=collect
+- [ ] `container_opened` — side=server, contract=cancel, cancelavel
+- [x] `crafter_craft` — side=server, contract=listen
+- [ ] `create_fluid_source` — side=server, contract=listen
+- [ ] `create_skull_models` — side=client, contract=collect
+- [ ] `create_spawn_position` — side=server, contract=cancel, cancelavel
+- [ ] `creative_slot` — side=server, contract=cancel, cancelavel
+- [x] `creeper_ignite` — side=server, contract=listen
+- [x] `creeper_power` — side=server, contract=listen
+- [ ] `critical_hit` — side=both, contract=listen
+- [ ] `crop_grow_post` — side=server, contract=listen
+- [ ] `crop_grow_pre` — side=server, contract=listen
+- [ ] `custom_click_action` — side=server, contract=cancel, cancelavel
+- [ ] `customize_boss_event_progress` — side=client, contract=cancel, cancelavel
+- [x] `customize_chat_overlay` — side=client, contract=listen
+- [ ] `data_maps_updated` — side=both, contract=listen
+- [ ] `data_pack_files` — side=server, contract=collect
+- [ ] `datapack_sync` — side=server, contract=collect
+- [ ] `default_components_bound` — side=both, contract=listen
+- [x] `difficulty_changed` — side=server, contract=listen
+- [ ] `dragon_fight_tick` — side=server, contract=cancel
+- [x] `dragon_respawn_stage` — side=server, contract=listen
+- [ ] `effect_particle_modification` — side=server, contract=listen
+- [ ] `emissive` — side=client, contract=collect
+- [x] `enchant_item` — side=server, contract=listen
+- [ ] `enchanted_block_loot` — side=server, contract=listen
+- [ ] `enchanted_entity_loot` — side=server, contract=listen
+- [ ] `enchantment_level_set` — side=server, contract=listen
+- [x] `end_crystal_destroyed` — side=server, contract=listen
+- [ ] `ender_entity_teleport` — side=server, contract=cancel, cancelavel
+- [ ] `ender_pearl_teleport` — side=server, contract=cancel, cancelavel
+- [ ] `enderman_anger` — side=server, contract=cancel, cancelavel
+- [x] `entities_load` — side=server, contract=listen
+- [x] `entities_unload` — side=server, contract=listen
+- [ ] `entity_break_door` — side=server, contract=listen
+- [ ] `entity_breed` — side=server, contract=listen
+- [ ] `entity_change_block` — side=server, contract=listen
+- [ ] `entity_change_block_pre` — side=server, contract=cancel, cancelavel
+- [ ] `entity_constructing` — side=both, contract=listen
+- [ ] `entity_drop_item` — side=server, contract=listen
+- [ ] `entity_enter_block` — side=server, contract=listen
+- [ ] `entity_enter_love_mode` — side=server, contract=listen
+- [ ] `entity_entering_section` — side=both, contract=listen
+- [ ] `entity_interact_specific` — side=server, contract=cancel
+- [ ] `entity_invulnerability_check` — side=both, contract=listen
+- [ ] `entity_join_level` — side=server, contract=cancel
+- [ ] `entity_leave_level` — side=both, contract=listen
+- [ ] `entity_mob_griefing` — side=server, contract=listen
+- [ ] `entity_mount` — side=server, contract=cancel, cancelavel
+- [ ] `entity_move` — side=server, contract=cancel, cancelavel
+- [ ] `entity_outline` — side=client, contract=listen
+- [ ] `entity_place` — side=server, contract=cancel, cancelavel
+- [ ] `entity_portal` — side=server, contract=listen
+- [ ] `entity_pose_change` — side=server, contract=listen
+- [ ] `entity_size` — side=both, contract=collect
+- [ ] `entity_struck_by_lightning` — side=server, contract=cancel, cancelavel
+- [ ] `entity_tame` — side=server, contract=listen
+- [ ] `entity_teleport` — side=server, contract=listen
+- [ ] `entity_tick_post` — side=both, contract=listen
+- [ ] `entity_tick_pre` — side=both, contract=cancel, cancelavel
+- [ ] `entity_toggle_glide` — side=server, contract=listen
+- [ ] `entity_travel_to_dimension` — side=server, contract=cancel, cancelavel
+- [ ] `entity_unleash` — side=server, contract=listen
+- [x] `exp_bottle` — side=server, contract=listen
+- [x] `experience_orb_can_merge` — side=server, contract=listen
+- [ ] `experience_orb_merge` — side=server, contract=cancel, cancelavel
+- [ ] `explosion_detonate` — side=server, contract=collect
+- [ ] `explosion_knockback` — side=server, contract=collect
+- [x] `explosion_prime` — side=server, contract=listen
+- [ ] `explosion_start` — side=server, contract=cancel, cancelavel
+- [ ] `extend_poi_types` — side=server, contract=listen
+- [ ] `extract_block_screen_effect` — side=client, contract=cancel, cancelavel
+- [ ] `farmland_trample` — side=server, contract=cancel, cancelavel
+- [ ] `fill_bucket` — side=server, contract=cancel
+- [ ] `finalize_spawn` — side=server, contract=cancel, cancelavel
+- [x] `firework_explode` — side=server, contract=listen
+- [x] `flip_frame` — side=client, contract=listen
+- [ ] `fluid_flow` — side=both, contract=listen
+- [ ] `fluid_level_change` — side=server, contract=cancel, cancelavel
+- [ ] `fluid_passage` — side=server, contract=listen
+- [ ] `fluid_place_block` — side=server, contract=cancel, cancelavel
+- [ ] `fluid_tick` — side=server, contract=cancel, cancelavel
+- [x] `fluid_tooltip` — side=client, contract=listen
+- [ ] `food_level_changed` — side=server, contract=cancel
+- [ ] `frame_graph_setup` — side=client, contract=listen
+- [ ] `framerate_limit` — side=client, contract=listen
+- [x] `furnace_burn` — side=server, contract=listen
+- [x] `furnace_smelt` — side=server, contract=listen
+- [x] `furnace_start_smelt` — side=server, contract=listen
+- [x] `game_rule_changed` — side=server, contract=listen
+- [ ] `game_shutting_down` — side=both, contract=listen
+- [x] `gather_effect_screen_tooltips` — side=client, contract=listen
+- [x] `gather_skipped_attribute_tooltips` — side=client, contract=listen
+- [ ] `gaze_disguise` — side=server, contract=listen
+- [ ] `get_enchantment_level` — side=both, contract=listen
+- [x] `get_equipment_drop_chance` — side=server, contract=listen
+- [ ] `grindstone_place` — side=server, contract=cancel, cancelavel
+- [ ] `grindstone_take` — side=server, contract=cancel, cancelavel
+- [x] `gui_layer_post` — side=client, contract=listen
+- [ ] `gui_layer_pre` — side=client, contract=cancel, cancelavel
+- [ ] `hanging_break` — side=server, contract=cancel, cancelavel
+- [ ] `hanging_place` — side=server, contract=cancel, cancelavel
+- [x] `hopper_inventory_search` — side=server, contract=listen
+- [ ] `hopper_pickup_item` — side=server, contract=cancel, cancelavel
+- [x] `hotbar_attack_indicator_progress` — side=client, contract=listen
+- [x] `humanoid_setup_anim` — side=client, contract=listen
+- [ ] `ingredient` — side=both, contract=replace
+- [x] `input_key` — side=client, contract=listen
+- [ ] `interaction_key_mapping_triggered` — side=client, contract=cancel, cancelavel
+- [ ] `inventory_block_start` — side=server, contract=cancel, cancelavel
+- [ ] `inventory_move_item` — side=server, contract=cancel, cancelavel
+- [ ] `is_valid_book_shelf` — side=both, contract=collect
+- [ ] `item_attribute_modifier` — side=both, contract=listen
+- [ ] `item_consumption_teleport` — side=server, contract=cancel, cancelavel
+- [x] `item_crafted` — side=server, contract=listen
+- [x] `item_expire` — side=server, contract=listen
+- [ ] `item_fished` — side=server, contract=collect, cancelavel
+- [x] `item_model_property` — side=client, contract=listen
+- [x] `item_picked_up` — side=server, contract=listen
+- [x] `item_picked_up_post` — side=server, contract=listen
+- [ ] `item_smelted` — side=both, contract=listen
+- [x] `item_spawn` — side=server, contract=listen
+- [x] `item_tooltip` — side=client, contract=listen
+- [ ] `item_toss` — side=server, contract=cancel, cancelavel
+- [ ] `items` — side=server, contract=collect
+- [ ] `key_mapping_pre` — side=client, contract=cancel
+- [ ] `leaves_decay` — side=server, contract=cancel, cancelavel
+- [ ] `left_click_block` — side=server, contract=cancel
+- [x] `left_click_empty` — side=client, contract=listen
+- [ ] `level_load` — side=server, contract=listen
+- [ ] `level_save` — side=server, contract=listen
+- [ ] `level_tick_post` — side=both, contract=listen
+- [ ] `level_tick_pre` — side=both, contract=listen
+- [ ] `level_unload` — side=server, contract=listen
+- [ ] `lightning_strike` — side=server, contract=cancel, cancelavel
+- [x] `living_breathe` — side=server, contract=listen
+- [ ] `living_change_target` — side=server, contract=cancel, cancelavel
+- [x] `living_conversion_post` — side=server, contract=listen
+- [ ] `living_conversion_pre` — side=server, contract=cancel, cancelavel
+- [ ] `living_damage_post` — side=server, contract=listen
+- [ ] `living_damage_pre` — side=server, contract=listen
+- [ ] `living_death` — side=server, contract=cancel, cancelavel
+- [ ] `living_death_message` — side=server, contract=collect
+- [x] `living_death_post` — side=server, contract=listen
+- [ ] `living_death_protection` — side=server, contract=collect
+- [ ] `living_destroy_block` — side=server, contract=cancel, cancelavel
+- [ ] `living_drops` — side=server, contract=cancel, cancelavel
+- [ ] `living_drown` — side=server, contract=cancel
+- [ ] `living_entity_use_item_finish` — side=both, contract=listen
+- [ ] `living_entity_use_item_start` — side=both, contract=cancel, cancelavel
+- [ ] `living_entity_use_item_stop` — side=both, contract=cancel, cancelavel
+- [ ] `living_entity_use_item_tick` — side=both, contract=cancel, cancelavel
+- [x] `living_equipment_change` — side=server, contract=listen
+- [ ] `living_experience_drop` — side=server, contract=cancel, cancelavel
+- [ ] `living_fall` — side=both, contract=cancel
+- [ ] `living_flying_speed` — side=both, contract=listen
+- [ ] `living_get_projectile` — side=both, contract=collect
+- [ ] `living_heal` — side=both, contract=cancel
+- [ ] `living_incoming_damage` — side=server, contract=cancel
+- [ ] `living_jump` — side=both, contract=listen
+- [ ] `living_jump_power` — side=both, contract=listen
+- [ ] `living_knockback` — side=server, contract=cancel
+- [ ] `living_model_posed` — side=client, contract=listen
+- [ ] `living_shield_block` — side=server, contract=listen
+- [ ] `living_speed` — side=both, contract=listen
+- [ ] `living_travel` — side=server, contract=cancel, cancelavel
+- [ ] `living_travel_moved` — side=server, contract=collect
+- [ ] `living_use_totem` — side=server, contract=cancel, cancelavel
+- [ ] `living_visibility` — side=server, contract=listen
+- [ ] `loot_drops` — side=server, contract=collect
+- [ ] `loot_table_load` — side=server, contract=collect
+- [ ] `map_decoration_types` — side=both, contract=collect
+- [ ] `map_decorations` — side=client, contract=collect
+- [x] `menu_background` — side=client, contract=listen
+- [ ] `menu_links` — side=server, contract=collect
+- [ ] `mob_despawn` — side=server, contract=listen
+- [x] `mob_effect_added` — side=server, contract=listen
+- [ ] `mob_effect_expired` — side=server, contract=cancel, cancelavel
+- [ ] `mob_effect_remove` — side=server, contract=cancel, cancelavel
+- [ ] `mob_spawn_placement_check` — side=server, contract=listen
+- [ ] `mob_spawn_position_check` — side=server, contract=listen
+- [ ] `mob_split` — side=server, contract=cancel, cancelavel
+- [x] `mod_container_viewers` — side=server, contract=listen
+- [ ] `mod_mismatch` — side=both, contract=collect
+- [x] `model_baking_completed` — side=client, contract=listen
+- [ ] `modify_custom_spawners` — side=server, contract=listen
+- [ ] `modify_default_components` — side=both, contract=collect
+- [ ] `moisture_change` — side=server, contract=cancel, cancelavel
+- [x] `mouse_button_post` — side=client, contract=listen
+- [ ] `mouse_button_pre` — side=client, contract=cancel, cancelavel
+- [ ] `mouse_scrolling` — side=client, contract=cancel, cancelavel
+- [x] `movement_input_update` — side=client, contract=listen
+- [x] `music` — side=client, contract=listen
+- [ ] `music_layers` — side=client, contract=collect
+- [ ] `neighbor_notify` — side=server, contract=cancel, cancelavel
+- [ ] `note_block_change` — side=server, contract=cancel, cancelavel
+- [ ] `note_block_play` — side=server, contract=cancel, cancelavel
+- [x] `panel_event` — side=client, contract=listen
+- [ ] `permissions_changed` — side=server, contract=cancel, cancelavel
+- [ ] `pickup_xp` — side=server, contract=cancel, cancelavel
+- [ ] `piston_post` — side=server, contract=listen
+- [ ] `piston_pre` — side=server, contract=cancel
+- [ ] `play_level_sound_at_entity` — side=both, contract=cancel, cancelavel
+- [ ] `play_level_sound_at_position` — side=both, contract=cancel, cancelavel
+- [x] `play_sound` — side=client, contract=listen
+- [ ] `play_sound_source` — side=client, contract=listen
+- [ ] `play_streaming_source` — side=client, contract=listen
+- [x] `player_advancement_done` — side=server, contract=listen
+- [x] `player_advancement_progress` — side=server, contract=listen
+- [x] `player_arm_swing` — side=server, contract=listen
+- [x] `player_attack_cooldown_reset` — side=server, contract=listen
+- [ ] `player_bed_enter` — side=server, contract=cancel, cancelavel
+- [x] `player_bed_leave` — side=server, contract=listen
+- [ ] `player_break_speed` — side=both, contract=cancel, cancelavel
+- [x] `player_brewed_potion` — side=server, contract=listen
+- [ ] `player_bucket_entity` — side=server, contract=listen
+- [x] `player_bundle_item_select` — side=server, contract=listen
+- [x] `player_change_beacon_effect` — side=server, contract=listen
+- [x] `player_changed_dimension` — side=server, contract=listen
+- [x] `player_client_loaded_world` — side=server, contract=listen
+- [x] `player_clone` — side=server, contract=listen
+- [ ] `player_command` — side=server, contract=cancel, cancelavel
+- [ ] `player_commands_sent` — side=server, contract=collect
+- [x] `player_container_close` — side=server, contract=listen
+- [x] `player_container_open` — side=server, contract=listen
+- [x] `player_deep_sleep` — side=server, contract=listen
+- [ ] `player_destroy_item` — side=both, contract=listen
+- [ ] `player_destroyed_block` — side=both, contract=listen
+- [ ] `player_edit_book` — side=server, contract=cancel, cancelavel
+- [x] `player_egg_throw` — side=server, contract=listen
+- [x] `player_elytra_boost` — side=server, contract=listen
+- [x] `player_enchant_item` — side=server, contract=listen
+- [x] `player_exp_cooldown_change` — side=server, contract=listen
+- [ ] `player_fish` — side=server, contract=cancel
+- [x] `player_flower_pot_manipulate` — side=server, contract=listen
+- [x] `player_flyable_fall` — side=server, contract=listen
+- [ ] `player_game_mode_changed` — side=server, contract=cancel
+- [ ] `player_handshake` — side=server, contract=cancel
+- [ ] `player_harvest_check` — side=both, contract=collect
+- [x] `player_heart_type` — side=client, contract=listen
+- [x] `player_input` — side=server, contract=listen
+- [x] `player_insert_lectern_book` — side=server, contract=listen
+- [x] `player_inventory_changed` — side=server, contract=listen
+- [ ] `player_item_cooldown` — side=server, contract=cancel, cancelavel
+- [ ] `player_item_frame_change` — side=server, contract=listen
+- [x] `player_item_mend` — side=server, contract=listen
+- [x] `player_item_smithed` — side=server, contract=listen
+- [x] `player_kicked` — side=server, contract=listen
+- [x] `player_lectern_page_change` — side=server, contract=listen
+- [ ] `player_level_change` — side=server, contract=listen
+- [x] `player_load_from_file` — side=server, contract=listen
+- [x] `player_logged_in` — side=server, contract=listen
+- [x] `player_logged_out` — side=server, contract=listen
+- [x] `player_login` — side=server, contract=cancel, cancelavel
+- [ ] `player_login_profile` — side=server, contract=collect
+- [x] `player_loom_pattern_select` — side=server, contract=listen
+- [x] `player_map_filled` — side=server, contract=listen
+- [ ] `player_move` — side=server, contract=cancel, cancelavel
+- [ ] `player_name_entity` — side=server, contract=listen
+- [ ] `player_name_format` — side=both, contract=collect
+- [x] `player_open_sign` — side=server, contract=listen
+- [ ] `player_passage_cross` — side=server, contract=cancel
+- [ ] `player_pick_item` — side=server, contract=cancel, cancelavel
+- [x] `player_pickup_arrow` — side=server, contract=listen
+- [x] `player_pong` — side=server, contract=listen
+- [x] `player_recipe_book_click` — side=server, contract=listen
+- [x] `player_recipe_book_settings_change` — side=server, contract=listen
+- [ ] `player_recipe_discovered` — side=server, contract=cancel, cancelavel
+- [x] `player_respawn_position` — side=server, contract=listen
+- [x] `player_respawned` — side=server, contract=listen
+- [x] `player_riptide` — side=server, contract=listen
+- [x] `player_save_to_file` — side=server, contract=listen
+- [ ] `player_set_spawn` — side=server, contract=cancel, cancelavel
+- [ ] `player_shear_entity` — side=server, contract=cancel, cancelavel
+- [x] `player_shield_disable` — side=server, contract=listen
+- [x] `player_sprint` — side=server, contract=listen
+- [ ] `player_start_spectating_entity` — side=server, contract=listen
+- [x] `player_start_tracking` — side=server, contract=listen
+- [ ] `player_stat_award` — side=server, contract=cancel, cancelavel
+- [ ] `player_stays_on_ground_surface` — side=both, contract=listen
+- [x] `player_stonecutter_recipe_select` — side=server, contract=listen
+- [ ] `player_stop_spectating_entity` — side=server, contract=listen
+- [x] `player_stop_tracking` — side=server, contract=listen
+- [ ] `player_swap_hands` — side=server, contract=cancel
+- [x] `player_swap_with_equipment_slot` — side=server, contract=listen
+- [x] `player_switch_hotbar_slot_post` — side=server, contract=listen
+- [ ] `player_switch_hotbar_slot_pre` — side=server, contract=cancel, cancelavel
+- [ ] `player_tab_list_name_format` — side=server, contract=collect
+- [x] `player_take_lectern_book` — side=server, contract=listen
+- [ ] `player_teleport_end_gateway` — side=server, contract=cancel, cancelavel
+- [x] `player_teleported` — side=server, contract=listen
+- [ ] `player_tick_post` — side=both, contract=listen
+- [ ] `player_tick_pre` — side=both, contract=listen
+- [ ] `player_toggle_entity_age_lock` — side=server, contract=listen
+- [ ] `player_toggle_flight` — side=server, contract=cancel, cancelavel
+- [x] `player_toggle_sneak` — side=server, contract=listen
+- [x] `player_turn` — side=client, contract=listen
+- [ ] `player_unleash_entity` — side=server, contract=listen
+- [x] `player_velocity` — side=server, contract=listen
+- [ ] `player_xp_change` — side=server, contract=cancel, cancelavel
+- [ ] `player_xp_level_change` — side=server, contract=cancel, cancelavel
+- [x] `portal_create` — side=server, contract=listen
+- [ ] `portal_spawn` — side=server, contract=cancel, cancelavel
+- [ ] `potential_spawns` — side=server, contract=cancel, cancelavel
+- [x] `potion_brew_post` — side=server, contract=listen
+- [ ] `potion_brew_pre` — side=server, contract=cancel, cancelavel
+- [x] `potion_splash` — side=server, contract=listen
+- [x] `prepare_hopper_transfer` — side=server, contract=listen
+- [x] `prepare_item_enchant` — side=server, contract=listen
+- [ ] `prepare_render_buffers` — side=client, contract=listen
+- [ ] `projectile_impact` — side=server, contract=cancel, cancelavel
+- [x] `raid_spawn_wave` — side=server, contract=listen
+- [x] `raid_state_change` — side=server, contract=listen
+- [ ] `recipe_book_categories` — side=both, contract=listen
+- [ ] `recipe_property_sets` — side=both, contract=collect
+- [ ] `recipe_sources` — side=server, contract=collect
+- [x] `recipes_received` — side=client, contract=listen
+- [ ] `register_block_state_models` — side=client, contract=collect
+- [ ] `register_block_tint_sources` — side=client, contract=listen
+- [ ] `register_cauldron_fluid_content` — side=server, contract=listen
+- [ ] `register_cauldron_interaction` — side=both, contract=listen
+- [ ] `register_client_commands` — side=client, contract=collect
+- [ ] `register_client_item_extensions` — side=client, contract=listen
+- [ ] `register_client_tooltip_component_factories` — side=client, contract=listen
+- [ ] `register_color_resolvers` — side=client, contract=listen
+- [ ] `register_commands` — side=server, contract=collect
+- [x] `register_configuration_tasks` — side=server, contract=listen
+- [ ] `register_debug_entries` — side=client, contract=collect
+- [ ] `register_debug_renderers` — side=client, contract=collect
+- [ ] `register_dimension_transition_screen` — side=client, contract=collect
+- [ ] `register_enchantment_effects` — side=server, contract=listen
+- [ ] `register_entity_layers` — side=client, contract=listen
+- [ ] `register_entity_renderers` — side=client, contract=listen
+- [ ] `register_entity_spectator_shaders` — side=client, contract=collect
+- [ ] `register_fluid_models` — side=client, contract=collect
+- [ ] `register_game_tests` — side=server, contract=listen
+- [ ] `register_gui_layers` — side=client, contract=listen
+- [ ] `register_item_models` — side=client, contract=collect
+- [ ] `register_item_tint_sources` — side=client, contract=collect
+- [ ] `register_json_animation_types` — side=client, contract=collect
+- [ ] `register_layer_definitions` — side=client, contract=collect
+- [ ] `register_model_loaders` — side=client, contract=collect
+- [ ] `register_particle_groups` — side=client, contract=collect
+- [ ] `register_particle_providers` — side=client, contract=listen
+- [ ] `register_pipeline_modifiers` — side=client, contract=collect
+- [ ] `register_preset_editors` — side=client, contract=collect
+- [ ] `register_range_select_item_model_property` — side=client, contract=collect
+- [ ] `register_render_controls` — side=client, contract=collect
+- [ ] `register_render_pipelines` — side=client, contract=collect
+- [ ] `register_render_state_modifiers` — side=client, contract=listen
+- [ ] `register_select_item_model_property` — side=client, contract=collect
+- [ ] `register_special_model_renderer` — side=client, contract=listen
+- [ ] `register_sprite_sources` — side=client, contract=collect
+- [ ] `register_texture_atlases` — side=client, contract=collect
+- [ ] `register_villager_professions` — side=server, contract=listen
+- [ ] `render_arm` — side=client, contract=cancel, cancelavel
+- [ ] `render_fog` — side=client, contract=listen
+- [ ] `render_frame_post` — side=client, contract=listen
+- [ ] `render_frame_pre` — side=client, contract=listen
+- [ ] `render_gui_post` — side=client, contract=listen
+- [ ] `render_gui_pre` — side=client, contract=cancel, cancelavel
+- [ ] `render_hand` — side=client, contract=cancel, cancelavel
+- [ ] `render_item_in_frame` — side=client, contract=cancel, cancelavel
+- [ ] `render_level_stage` — side=client, contract=listen
+- [ ] `render_living_post` — side=client, contract=listen
+- [ ] `render_living_pre` — side=client, contract=cancel, cancelavel
+- [ ] `render_name_tag_can_render` — side=client, contract=listen
+- [ ] `render_name_tag_do_render` — side=client, contract=cancel, cancelavel
+- [ ] `render_player_post` — side=client, contract=listen
+- [ ] `render_player_pre` — side=client, contract=cancel, cancelavel
+- [ ] `render_tooltip_gather_components` — side=client, contract=cancel, cancelavel
+- [ ] `render_tooltip_pre` — side=client, contract=cancel, cancelavel
+- [ ] `render_tooltip_texture` — side=client, contract=listen
+- [ ] `render_view_transform` — side=client, contract=listen
+- [ ] `resolve_player_skin` — side=client, contract=collect
+- [x] `resource_pack_status` — side=server, contract=listen
+- [ ] `right_click_block` — side=both, contract=cancel, cancelavel
+- [x] `right_click_empty` — side=client, contract=listen
+- [ ] `right_click_item` — side=both, contract=cancel, cancelavel
+- [x] `screen_char_typed_post` — side=client, contract=listen
+- [ ] `screen_char_typed_pre` — side=client, contract=cancel, cancelavel
+- [x] `screen_closing` — side=client, contract=listen
+- [ ] `screen_exclusion_areas` — side=client, contract=collect
+- [x] `screen_files_dropped` — side=client, contract=listen
+- [x] `screen_init_post` — side=client, contract=listen
+- [ ] `screen_init_pre` — side=client, contract=cancel, cancelavel
+- [ ] `screen_key_pressed_post` — side=client, contract=cancel, cancelavel
+- [ ] `screen_key_pressed_pre` — side=client, contract=cancel, cancelavel
+- [ ] `screen_key_released_post` — side=client, contract=cancel, cancelavel
+- [ ] `screen_key_released_pre` — side=client, contract=cancel, cancelavel
+- [ ] `screen_mouse_button_pressed_post` — side=client, contract=collect
+- [ ] `screen_mouse_button_pressed_pre` — side=client, contract=cancel, cancelavel
+- [ ] `screen_mouse_button_released_post` — side=client, contract=collect
+- [ ] `screen_mouse_button_released_pre` — side=client, contract=cancel, cancelavel
+- [x] `screen_mouse_dragged_post` — side=client, contract=listen
+- [ ] `screen_mouse_dragged_pre` — side=client, contract=cancel, cancelavel
+- [ ] `screen_mouse_moved_pre` — side=client, contract=cancel, cancelavel
+- [x] `screen_mouse_scrolled_post` — side=client, contract=listen
+- [ ] `screen_mouse_scrolled_pre` — side=client, contract=cancel, cancelavel
+- [ ] `screen_opening` — side=client, contract=replace, cancelavel
+- [x] `screen_pointer_motion` — side=client, contract=listen
+- [x] `screen_preedit_post` — side=client, contract=listen
+- [ ] `screen_preedit_pre` — side=client, contract=cancel, cancelavel
+- [ ] `screen_render_background` — side=client, contract=listen
+- [ ] `screen_render_foreground` — side=client, contract=listen
+- [ ] `screen_render_inventory_mob_effects` — side=client, contract=cancel, cancelavel
+- [ ] `screen_render_post` — side=client, contract=listen
+- [ ] `screen_render_pre` — side=client, contract=cancel, cancelavel
+- [ ] `screen_room` — side=client, contract=collect
+- [ ] `screen_transparent_background` — side=client, contract=cancel, cancelavel
+- [ ] `screenshot` — side=client, contract=cancel, cancelavel
+- [x] `sculk_bloom` — side=server, contract=listen
+- [ ] `section_visibility` — side=client, contract=collect
+- [x] `server_about_to_start` — side=server, contract=listen
+- [ ] `server_chat` — side=server, contract=cancel, cancelavel
+- [ ] `server_level_event` — side=server, contract=cancel, cancelavel
+- [x] `server_started` — side=server, contract=listen
+- [x] `server_starting` — side=server, contract=listen
+- [x] `server_stopped` — side=server, contract=listen
+- [x] `server_stopping` — side=server, contract=listen
+- [x] `server_tick` — side=server, contract=listen
+- [x] `server_tick_rate_changed` — side=server, contract=listen
+- [ ] `setting_changed` — side=both, contract=listen
+- [x] `shader_params` — side=client, contract=listen
+- [ ] `sign_changed` — side=server, contract=cancel, cancelavel
+- [ ] `sleep_finished_time` — side=server, contract=cancel, cancelavel
+- [ ] `sleep_skip_night` — side=server, contract=cancel
+- [ ] `sleep_status_announce` — side=server, contract=cancel
+- [ ] `sleepers_needed` — side=server, contract=listen
+- [ ] `sound_engine_load` — side=client, contract=listen
+- [x] `spawn_change` — side=server, contract=listen
+- [ ] `spawner_active` — side=both, contract=listen
+- [ ] `sponge_absorb` — side=server, contract=listen
+- [ ] `spread_players_teleport` — side=server, contract=cancel, cancelavel
+- [ ] `standalone_models` — side=client, contract=collect
+- [x] `submit_custom_geometry` — side=client, contract=listen
+- [ ] `substitute_inline_images` — side=client, contract=collect
+- [ ] `sweep_attack` — side=both, contract=cancel, cancelavel
+- [ ] `tab_complete` — side=server, contract=collect
+- [ ] `tags_updated` — side=both, contract=listen
+- [x] `target_hit` — side=server, contract=listen
+- [ ] `teleport_command` — side=server, contract=cancel, cancelavel
+- [x] `texture_atlas_stitched` — side=client, contract=listen
+- [ ] `tick_target_millis` — side=client, contract=listen
+- [ ] `tick_weather_effects` — side=client, contract=cancel, cancelavel
+- [ ] `time_skip` — side=server, contract=cancel, cancelavel
+- [ ] `tnt_primed` — side=server, contract=cancel, cancelavel
+- [ ] `toast_add` — side=client, contract=cancel, cancelavel
+- [x] `trade_select` — side=server, contract=listen
+- [ ] `trade_with_villager` — side=server, contract=collect
+- [ ] `use_item_on_block` — side=both, contract=cancel, cancelavel
+- [ ] `vanilla_game_event` — side=server, contract=cancel, cancelavel
+- [x] `vault_change_state` — side=server, contract=listen
+- [x] `vault_loot` — side=server, contract=listen
+- [x] `vehicle_create` — side=server, contract=listen
+- [ ] `vehicle_damage` — side=server, contract=cancel, cancelavel
+- [x] `vehicle_destroy` — side=server, contract=listen
+- [x] `vehicle_moved` — side=server, contract=listen
+- [ ] `viewed_level_sound` — side=client, contract=listen
+- [ ] `village_siege` — side=server, contract=cancel, cancelavel
+- [x] `visuals` — side=client, contract=listen
+- [ ] `weather_change` — side=server, contract=cancel, cancelavel
+- [x] `whitelist_state_update` — side=server, contract=listen
+- [ ] `wind_burst` — side=server, contract=collect
+- [x] `window_resize` — side=client, contract=listen
+- [x] `world_border_bounds_change_finish` — side=server, contract=listen
+- [x] `world_border_bounds_changed` — side=server, contract=listen
+- [x] `world_border_center_changed` — side=server, contract=listen
+- [x] `world_save_start` — side=server, contract=listen
+- [x] `world_saved` — side=server, contract=listen
+- [x] `xp_orb_targeting` — side=server, contract=listen
+
+## (geral) (121)
+
+- [ ] `add` — side=both, contract=listen
+- [ ] `adjacent_block_path_type` — side=server, contract=replace
+- [ ] `block_clone_item` — side=both, contract=listen
+- [ ] `block_entity` — side=both, contract=replace
+- [ ] `block_entity_draw_context` — side=both, contract=listen
+- [ ] `block_entity_update_tag` — side=server, contract=replace
+- [ ] `block_extra_models` — side=both, contract=listen
+- [ ] `block_path_type` — side=server, contract=replace
+- [ ] `boss_bar` — side=both, contract=listen
+- [ ] `camera_read_note0` — side=both, contract=listen
+- [ ] `can_be_connected_to` — side=server, contract=replace
+- [ ] `can_be_hydrated` — side=server, contract=replace
+- [ ] `can_continue_sleeping` — side=server, contract=replace
+- [ ] `can_drop_from_explosion` — side=server, contract=replace
+- [ ] `can_eat` — side=both, contract=replace
+- [ ] `can_entity_destroy` — side=server, contract=replace
+- [ ] `can_place_item` — side=server, contract=replace
+- [ ] `can_place_liquid` — side=both, contract=replace
+- [ ] `can_start_swimming` — side=both, contract=replace
+- [ ] `can_survive` — side=both, contract=replace
+- [ ] `can_sustain_plant` — side=both, contract=replace
+- [ ] `can_take_item_through_face` — side=server, contract=replace
+- [ ] `capabilities` — side=both, contract=listen
+- [ ] `chunk_refs_note0` — side=both, contract=listen
+- [ ] `client_fireworks` — side=both, contract=listen
+- [ ] `client_identity` — side=client, contract=replace
+- [ ] `client_options_note0` — side=both, contract=listen
+- [ ] `client_particles` — side=both, contract=listen
+- [ ] `client_server` — side=both, contract=listen
+- [ ] `clone_item_stack` — side=server, contract=replace
+- [ ] `color` — side=both, contract=listen
+- [ ] `color` — side=both, contract=listen
+- [ ] `destroy_progress` — side=both, contract=replace
+- [ ] `dispense_item` — side=server, contract=replace
+- [ ] `dispense_method` — side=server, contract=replace
+- [ ] `dragon_fight_won` — side=server, contract=replace
+- [ ] `draw_context` — side=both, contract=listen
+- [ ] `empty_contents` — side=server, contract=replace
+- [ ] `entity_interact` — side=both, contract=replace
+- [ ] `exp_drop` — side=server, contract=replace
+- [ ] `explosion_resistance` — side=server, contract=replace
+- [ ] `fence_gate_in_wall` — side=both, contract=replace
+- [ ] `fire_odds` — side=both, contract=replace
+- [ ] `fishing_medium` — side=both, contract=replace
+- [ ] `frame_graph_context` — side=both, contract=listen
+- [ ] `general` — side=both, contract=listen
+- [ ] `get_arm_pose` — side=client, contract=replace
+- [ ] `hand_drawn` — side=client, contract=listen
+- [ ] `held_item_tint` — side=client, contract=replace
+- [ ] `ignited_by_lava` — side=server, contract=replace
+- [ ] `input_options` — side=both, contract=listen
+- [ ] `is_fire_source` — side=server, contract=replace
+- [ ] `is_possible_to_respawn_in` — side=server, contract=replace
+- [ ] `is_shearable` — side=both, contract=replace
+- [ ] `is_valid_bonemeal_target` — side=both, contract=replace
+- [ ] `item_components_note0` — side=both, contract=listen
+- [ ] `item_components_note1` — side=both, contract=listen
+- [ ] `item_components_note2` — side=both, contract=listen
+- [ ] `item_components_note3` — side=both, contract=listen
+- [ ] `item_components_note4` — side=both, contract=listen
+- [ ] `item_interact_mob` — side=both, contract=replace
+- [ ] `level_block_writes_note0` — side=both, contract=listen
+- [ ] `level_block_writes_note1` — side=both, contract=listen
+- [ ] `level_reads_note0` — side=both, contract=listen
+- [ ] `level_reads_note1` — side=both, contract=listen
+- [ ] `level_reads_note2` — side=both, contract=listen
+- [ ] `level_reads_note3` — side=both, contract=listen
+- [ ] `level_reads_note4` — side=both, contract=listen
+- [ ] `level_reads_note5` — side=both, contract=listen
+- [ ] `light_emission` — side=both, contract=replace
+- [ ] `may_place_on` — side=both, contract=replace
+- [ ] `menu_extra_data` — side=server, contract=replace
+- [ ] `menu_transfer` — side=server, contract=replace
+- [ ] `mob_effect_applicable` — side=server, contract=replace
+- [ ] `muffle_sounds_note` — side=both, contract=listen
+- [ ] `must_survive` — side=both, contract=replace
+- [ ] `on_destroyed_by_player` — side=server, contract=replace
+- [ ] `on_item_use_first` — side=both, contract=replace
+- [ ] `on_tree_grow` — side=server, contract=replace
+- [ ] `open_chat` — side=both, contract=listen
+- [ ] `piston_carries_block_entity` — side=both, contract=replace
+- [ ] `piston_push_reaction` — side=both, contract=replace
+- [ ] `place_liquid` — side=server, contract=replace
+- [ ] `placement_context` — side=both, contract=replace
+- [ ] `player_bots` — side=both, contract=listen
+- [ ] `player_client_brand_note0` — side=both, contract=listen
+- [ ] `player_inventory_ops_note0` — side=both, contract=listen
+- [ ] `player_send_map` — side=both, contract=listen
+- [ ] `player_spawn_phantoms` — side=server, contract=replace
+- [ ] `player_stats_note0` — side=both, contract=listen
+- [ ] `prepare` — side=both, contract=listen
+- [ ] `prepare` — side=both, contract=listen
+- [ ] `prepare_item_craft` — side=server, contract=replace
+- [ ] `prepare_render_buffers_context` — side=both, contract=listen
+- [ ] `prepare_smithing` — side=server, contract=replace
+- [ ] `refresh_commands` — side=both, contract=listen
+- [ ] `remove_block` — side=server, contract=replace
+- [ ] `render_level_stage_context` — side=both, contract=listen
+- [ ] `render_needs` — side=client, contract=collect
+- [ ] `rider_position` — side=both, contract=replace
+- [ ] `smoke_source` — side=both, contract=replace
+- [ ] `sound_play` — side=both, contract=listen
+- [ ] `state_for_placement` — side=both, contract=replace
+- [ ] `submit` — side=both, contract=listen
+- [ ] `submit` — side=both, contract=listen
+- [ ] `supports_enchantment` — side=both, contract=replace
+- [ ] `title` — side=both, contract=listen
+- [ ] `tooltip_image` — side=client, contract=replace
+- [ ] `update_shape` — side=server, contract=replace
+- [ ] `use_item` — side=both, contract=replace
+- [ ] `use_item_on` — side=both, contract=replace
+- [ ] `use_on` — side=both, contract=replace
+- [ ] `use_without_item` — side=both, contract=replace
+- [ ] `window_focused` — side=both, contract=listen
+- [ ] `world_border` — side=both, contract=listen
+- [ ] `world_draw_context` — side=both, contract=listen
+- [ ] `world_drawn` — side=client, contract=listen
+- [ ] `world_edits` — side=both, contract=listen
+- [ ] `world_seed` — side=both, contract=listen
+- [ ] `world_view_drawn` — side=client, contract=listen
+- [ ] `world_views` — side=client, contract=collect
+
+Total: 835 hooks, aplicados: 4.
