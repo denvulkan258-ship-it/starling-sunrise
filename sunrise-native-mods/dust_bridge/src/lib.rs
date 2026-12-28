@@ -758,22 +758,6 @@ impl Hooks for DustBridge {
         let _ = host;
     }
 
-    fn contained_fluid(&self, host: &dyn ClientHost, event: &mut ContainedFluidEvent<'_>) {
-        if ensure_runtime().is_err() {
-            return;
-        }
-        let _ = jni::dispatch_hook("contained_fluid");
-        let _ = host;
-    }
-
-    fn contents_changed(&self, host: &mut dyn ServerHost, event: &mut ContentsChangedEvent) {
-        if ensure_runtime().is_err() {
-            return;
-        }
-        let _ = jni::dispatch_hook("contents_changed");
-        let _ = host;
-    }
-
     fn crafter_craft(&self, host: &mut dyn ServerHost, _event: &mut CrafterCraftEvent<'_>) {
         if ensure_runtime().is_err() {
             return;
@@ -990,14 +974,6 @@ impl Hooks for DustBridge {
         let _ = host;
     }
 
-    fn highlight_tip(&self, host: &dyn ClientHost, event: &mut HighlightTipEvent<'_>) {
-        if ensure_runtime().is_err() {
-            return;
-        }
-        let _ = jni::dispatch_hook("highlight_tip");
-        let _ = host;
-    }
-
     fn hopper_inventory_search(
         &self,
         host: &mut dyn ServerHost,
@@ -1030,14 +1006,6 @@ impl Hooks for DustBridge {
         let _ = host;
     }
 
-    fn hurt_enemy(&self, host: &mut dyn ServerHost, _event: &mut HurtEnemyEvent<'_>) {
-        if ensure_runtime().is_err() {
-            return;
-        }
-        let _ = jni::dispatch_hook("hurt_enemy");
-        let _ = host;
-    }
-
     fn input_key(&self, host: &mut dyn ClientHost, _event: &mut InputKeyEvent<'_>) {
         if ensure_runtime().is_err() {
             return;
@@ -1046,27 +1014,11 @@ impl Hooks for DustBridge {
         let _ = host;
     }
 
-    fn item_bar(&self, host: &dyn ClientHost, event: &mut ItemBarEvent<'_>) {
-        if ensure_runtime().is_err() {
-            return;
-        }
-        let _ = jni::dispatch_hook("item_bar");
-        let _ = host;
-    }
-
     fn item_crafted(&self, host: &mut dyn ServerHost, _event: &mut ItemCraftedEvent<'_>) {
         if ensure_runtime().is_err() {
             return;
         }
         let _ = jni::dispatch_hook("item_crafted");
-        let _ = host;
-    }
-
-    fn item_decorations(&self, host: &dyn ClientHost, event: &mut ItemDecorationsEvent<'_>) {
-        if ensure_runtime().is_err() {
-            return;
-        }
-        let _ = jni::dispatch_hook("item_decorations");
         let _ = host;
     }
 
@@ -1170,30 +1122,6 @@ impl Hooks for DustBridge {
         let _ = host;
     }
 
-    fn menu_removed(&self, host: &mut dyn ServerHost, _event: &mut MenuRemovedEvent<'_>) {
-        if ensure_runtime().is_err() {
-            return;
-        }
-        let _ = jni::dispatch_hook("menu_removed");
-        let _ = host;
-    }
-
-    fn menu_slot_changed(&self, host: &mut dyn ServerHost, _event: &mut MenuSlotChangedEvent<'_>) {
-        if ensure_runtime().is_err() {
-            return;
-        }
-        let _ = jni::dispatch_hook("menu_slot_changed");
-        let _ = host;
-    }
-
-    fn minecart_pass(&self, host: &mut dyn ServerHost, event: &mut MinecartPassEvent) {
-        if ensure_runtime().is_err() {
-            return;
-        }
-        let _ = jni::dispatch_hook("minecart_pass");
-        let _ = host;
-    }
-
     fn mob_effect_added(&self, host: &mut dyn ServerHost, _event: &mut MobEffectAddedEvent<'_>) {
         if ensure_runtime().is_err() {
             return;
@@ -1239,14 +1167,6 @@ impl Hooks for DustBridge {
             return;
         }
         let _ = jni::dispatch_hook("music");
-        let _ = host;
-    }
-
-    fn on_effect_added(&self, host: &mut dyn ServerHost, event: &mut OnEffectAddedEvent) {
-        if ensure_runtime().is_err() {
-            return;
-        }
-        let _ = jni::dispatch_hook("on_effect_added");
         let _ = host;
     }
 
@@ -1802,39 +1722,11 @@ impl Hooks for DustBridge {
         let _ = host;
     }
 
-    fn recipe_book_ghost(&self, host: &dyn ClientHost, event: &mut RecipeBookGhostEvent<'_>) {
-        if ensure_runtime().is_err() {
-            return;
-        }
-        let _ = jni::dispatch_hook("recipe_book_ghost");
-        let _ = host;
-    }
-
-    fn recipe_book_place(&self, host: &mut dyn ServerHost, _event: &mut RecipeBookPlaceEvent<'_>) {
-        if ensure_runtime().is_err() {
-            return;
-        }
-        let _ = jni::dispatch_hook("recipe_book_place");
-        let _ = host;
-    }
-
     fn recipes_received(&self, host: &mut dyn ClientHost, _event: &mut RecipesReceivedEvent<'_>) {
         if ensure_runtime().is_err() {
             return;
         }
         let _ = jni::dispatch_hook("recipes_received");
-        let _ = host;
-    }
-
-    fn register_behaviors(
-        &self,
-        host: &mut dyn ServerHost,
-        event: &mut RegisterBehaviorsEvent<'_, '_>,
-    ) {
-        if ensure_runtime().is_err() {
-            return;
-        }
-        let _ = jni::dispatch_hook("register_behaviors");
         let _ = host;
     }
 
@@ -1847,14 +1739,6 @@ impl Hooks for DustBridge {
             return;
         }
         let _ = jni::dispatch_hook("register_configuration_tasks");
-        let _ = host;
-    }
-
-    fn register_goals(&self, host: &mut dyn ServerHost, event: &mut RegisterGoalsEvent<'_, '_>) {
-        if ensure_runtime().is_err() {
-            return;
-        }
-        let _ = jni::dispatch_hook("register_goals");
         let _ = host;
     }
 
@@ -2010,31 +1894,11 @@ impl Hooks for DustBridge {
         let _ = host;
     }
 
-    fn set_placed_by(&self, host: &mut dyn ServerHost, _event: &mut SetPlacedByEvent<'_>) {
-        if ensure_runtime().is_err() {
-            return;
-        }
-        let _ = jni::dispatch_hook("set_placed_by");
-        let _ = host;
-    }
-
     fn shader_params(&self, host: &dyn ClientHost, event: &mut ShaderParamsEvent<'_>) {
         if ensure_runtime().is_err() {
             return;
         }
         let _ = jni::dispatch_hook("shader_params");
-        let _ = host;
-    }
-
-    fn should_cause_reequip_animation(
-        &self,
-        host: &dyn ClientHost,
-        event: &mut ShouldCauseReequipAnimationEvent<'_>,
-    ) {
-        if ensure_runtime().is_err() {
-            return;
-        }
-        let _ = jni::dispatch_hook("should_cause_reequip_animation");
         let _ = host;
     }
 
