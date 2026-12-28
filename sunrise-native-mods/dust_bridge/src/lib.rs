@@ -120,7 +120,7 @@ fn shared_storage_dir() -> Option<String> {
 /// armazenamento compartilhado antes de cair no padrão do Termux.
 fn default_classpath() -> String {
     // 1. Variável de ambiente sempre vence.
-    if let Ok(cp) = std::env::var("DUST_CLASSPATH")
+    if let Some(cp) = std::env::var("DUST_CLASSPATH")
         .into_iter()
         .filter(|s| !s.is_empty())
         .next()
@@ -155,7 +155,7 @@ fn default_classpath() -> String {
 
 fn default_mods_dir() -> String {
     // Variável de ambiente sempre vence.
-    if let Ok(dir) = std::env::var("DUST_MODS_DIR")
+    if let Some(dir) = std::env::var("DUST_MODS_DIR")
         .into_iter()
         .filter(|s| !s.is_empty())
         .next()
