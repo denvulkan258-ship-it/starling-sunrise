@@ -96,7 +96,7 @@ const DEFAULT_MODS_DIR: &str = "dustmods";
 /// usuário pode colocar `Dustapi.jar`, `Stardustloader.jar` e `dustmods/`
 /// sem precisar definir variáveis de ambiente. O bridge tenta cada um em
 /// ordem e usa o primeiro que existir.
-const SHARED_STORAGE_CANDIDATES: &[&str] = &[
+pub(crate) const SHARED_STORAGE_CANDIDATES: &[&str] = &[
     "/storage/emulated/0/StarlingPreview",
     "/storage/emulated/0/Starling",
     "/sdcard/StarlingPreview",
@@ -105,7 +105,7 @@ const SHARED_STORAGE_CANDIDATES: &[&str] = &[
 
 /// Primeira pasta de armazenamento compartilhado que existe no aparelho,
 /// ou `None` se nenhum candidato for encontrado.
-fn shared_storage_dir() -> Option<String> {
+pub(crate) fn shared_storage_dir() -> Option<String> {
     for cand in SHARED_STORAGE_CANDIDATES {
         if std::path::Path::new(cand).exists() {
             return Some(cand.to_string());

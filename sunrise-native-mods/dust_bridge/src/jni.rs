@@ -242,8 +242,12 @@ unsafe fn call_static_object_method_a(
     method: *mut c_void,
     args: *const JValue,
 ) -> *mut c_void {
-    let f: unsafe extern "C" fn(*mut c_void, *mut c_void, *mut c_void, *const JValue) -> *mut c_void =
-        slot(env, IDX_CALL_STATIC_OBJECT_METHOD_A);
+    let f: unsafe extern "C" fn(
+        *mut c_void,
+        *mut c_void,
+        *mut c_void,
+        *const JValue,
+    ) -> *mut c_void = slot(env, IDX_CALL_STATIC_OBJECT_METHOD_A);
     f(env, class, method, args)
 }
 
@@ -484,22 +488,19 @@ unsafe fn start_jvm(classpath: &str, mods_dir: &str) -> Result<JvmHandle, String
         exception_clear(env);
         return Err("StardustLoader.init(String) não encontrado".to_string());
     }
-    let tick_mid =
-        get_static_method_id(env, loader_cls, c"dispatchPlayerTick", c"(DDDJ)V");
+    let tick_mid = get_static_method_id(env, loader_cls, c"dispatchPlayerTick", c"(DDDJ)V");
     if tick_mid.is_null() {
         exception_describe(env);
         exception_clear(env);
         return Err("StardustLoader.dispatchPlayerTick(DDDJ) não encontrado".to_string());
     }
-    let hook_mid =
-        get_static_method_id(env, loader_cls, c"dispatchHook", c"(Ljava/lang/String;)Z");
+    let hook_mid = get_static_method_id(env, loader_cls, c"dispatchHook", c"(Ljava/lang/String;)Z");
     if hook_mid.is_null() {
         exception_describe(env);
         exception_clear(env);
         return Err("StardustLoader.dispatchHook(Ljava/lang/String;)Z não encontrado".to_string());
     }
-    let mods_mid =
-        get_static_method_id(env, loader_cls, c"getLoadedMods", c"()Ljava/lang/String;");
+    let mods_mid = get_static_method_id(env, loader_cls, c"getLoadedMods", c"()Ljava/lang/String;");
     if mods_mid.is_null() {
         exception_describe(env);
         exception_clear(env);
@@ -642,7 +643,8 @@ pub fn loaded_mods() -> Vec<String> {
         let Some(env) = env_for(handle.jvm) else {
             return Vec::new();
         };
-        let jstr = call_static_object_method_a(env, handle.loader_cls, handle.mods_mid, std::ptr::null());
+        let jstr =
+            call_static_object_method_a(env, handle.loader_cls, handle.mods_mid, std::ptr::null());
         if jstr.is_null() || exception_check(env) {
             exception_clear(env);
             return Vec::new();
@@ -657,7 +659,10 @@ pub fn loaded_mods() -> Vec<String> {
             release_string_utf_chars(env, jstr, chars);
         }
         delete_local_ref(env, jstr);
-        text.lines().map(str::to_owned).filter(|s| !s.is_empty()).collect()
+        text.lines()
+            .map(str::to_owned)
+            .filter(|s| !s.is_empty())
+            .collect()
     }
 }
 
@@ -667,7 +672,8 @@ pub fn shutdown() {
         return;
     };
     unsafe {
-        let destroy: unsafe extern "C" fn(*mut c_void) -> c_int = slot(handle.jvm, IDX_DESTROY_JAVA_VM);
+        let destroy: unsafe extern "C" fn(*mut c_void) -> c_int =
+            slot(handle.jvm, IDX_DESTROY_JAVA_VM);
         destroy(handle.jvm);
     }
 }
@@ -676,18 +682,50 @@ pub fn shutdown() {
 const DEFAULT_LIBJVM: &str =
     "/data/data/com.termux/files/usr/lib/jvm/java-25-openjdk/lib/server/libjvm.so";
 
-/// Resolve o caminho do `libjvm.so`: `SUNRISE_PRIVATE` no Android, senão Termux.
+/// Resolve o caminho do `libjvm.so`: `DUST_LIBJVM` (variável), `SUNRISE_PRIVATE`
+/// (privado do app no Android), armazenamento compartilhado (sem variável) ou
+/// fallback do Termux.
 fn default_libjvm() -> String {
+    // 1. Variável de ambiente sempre vence.
+    if let Ok(p) = std::env::var("DUST_LIBJVM").filter(|s| !s.is_empty()) {
+        return p;
+    }
+    // 2. SUNRISE_PRIVATE/jre25 (privado do app no Android).
     if let Some(private) = std::env::var_os("SUNRISE_PRIVATE").filter(|s| !s.is_empty()) {
-        let p = std::path::Path::new(&private).join("jre25").join("lib").join("server").join("libjvm.so");
+        let p = std::path::Path::new(&private)
+            .join("jre25")
+            .join("lib")
+            .join("server")
+            .join("libjvm.so");
         if p.is_file() {
             return p.to_string_lossy().into_owned();
         }
-        // Algumas extrações colocam a libjvm direto em lib/.
-        let p2 = std::path::Path::new(&private).join("jre25").join("lib").join("libjvm.so");
+        let p2 = std::path::Path::new(&private)
+            .join("jre25")
+            .join("lib")
+            .join("libjvm.so");
         if p2.is_file() {
             return p2.to_string_lossy().into_owned();
         }
     }
+    // 3. Armazenamento compartilhado (sem precisar de variável de ambiente).
+    if let Some(shared) = crate::shared_storage_dir() {
+        let p = std::path::Path::new(&shared)
+            .join("jre25")
+            .join("lib")
+            .join("server")
+            .join("libjvm.so");
+        if p.is_file() {
+            return p.to_string_lossy().into_owned();
+        }
+        let p2 = std::path::Path::new(&shared)
+            .join("jre25")
+            .join("lib")
+            .join("libjvm.so");
+        if p2.is_file() {
+            return p2.to_string_lossy().into_owned();
+        }
+    }
+    // 4. Padrão do Termux.
     DEFAULT_LIBJVM.to_string()
 }
