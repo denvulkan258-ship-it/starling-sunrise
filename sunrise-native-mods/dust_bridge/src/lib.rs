@@ -26,8 +26,60 @@ mod jni;
 use std::sync::atomic::{AtomicBool, Ordering};
 
 use mod_api::{
-    ClientHost, ClientTickPostEvent, ClientTickPreEvent, Flow, Hooks, PlayerLoggedInEvent,
-    PlayerLoginEvent, ServerHost, ServerTickEvent, ServerTickPhase, Text,
+    AddAttributeTooltipsEvent, AnvilCraftPostEvent, AnvilDamagedEvent, ArmPoseTransformEvent,
+    BeaconStateChangeEvent, BiomeColorsEvent, BrewingFuelEvent, BrewingStartEvent,
+    CalculatePlayerTurnEvent, CameraDistanceEvent, CameraPositionEvent, CameraSubmersionEvent,
+    CameraTypeCycleEvent, CampfireStartEvent, CanPlayerSleepEvent, ChatSuggestionAppliedEvent,
+    ClientBreakProgressEvent, ClientHost, ClientInformationUpdatedEvent, ClientPacketEvent,
+    ClientPauseChangePostEvent, ClientPlayerChangeGameTypeEvent, ClientPlayerCloneEvent,
+    ClientPlayerLoggingInEvent, ClientPlayerLoggingOutEvent, ClientStoppedEvent,
+    ClientStoppingEvent, ClientTickPostEvent, ClientTickPreEvent, CompostItemEvent,
+    ComputeCameraAnglesEvent, ComputeFogColorEvent, ComputeFovEvent, ComputeFovModifierEvent,
+    ConsoleLineEvent, ConsumeEffectEvent, ContainedFluidEvent, ContentsChangedEvent,
+    CrafterCraftEvent, CreeperIgniteEvent, CreeperPowerEvent, CustomizeChatOverlayEvent,
+    DifficultyChangedEvent, DragonRespawnStageEvent, EnchantItemEvent, EndCrystalDestroyedEvent,
+    EntitiesLoadEvent, EntitiesUnloadEvent, ExpBottleEvent, ExperienceOrbCanMergeEvent,
+    ExplosionPrimeEvent, FireworkExplodeEvent, Flow, FluidTooltipEvent, FurnaceBurnEvent,
+    FurnaceSmeltEvent, FurnaceStartSmeltEvent, GameRuleChangedEvent,
+    GatherEffectScreenTooltipsEvent, GatherSkippedAttributeTooltipsEvent,
+    GetEquipmentDropChanceEvent, GuiLayerPostEvent, HighlightTipEvent, Hooks,
+    HopperInventorySearchEvent, HotbarAttackIndicatorProgressEvent, HumanoidSetupAnimEvent,
+    HurtEnemyEvent, InputKeyEvent, ItemBarEvent, ItemCraftedEvent, ItemDecorationsEvent,
+    ItemExpireEvent, ItemModelPropertyEvent, ItemPickedUpEvent, ItemPickedUpPostEvent,
+    ItemSpawnEvent, ItemTooltipEvent, LeftClickEmptyEvent, LivingBreatheEvent,
+    LivingConversionPostEvent, LivingDeathPostEvent, LivingEquipmentChangeEvent,
+    MenuBackgroundEvent, MenuRemovedEvent, MenuSlotChangedEvent, MinecartPassEvent,
+    MobEffectAddedEvent, ModContainerViewersEvent, ModelBakingCompletedEvent, MouseButtonPostEvent,
+    MovementInputUpdateEvent, MusicEvent, OnEffectAddedEvent, PanelEvent, PlaySoundEvent,
+    PlayerAdvancementDoneEvent, PlayerAdvancementProgressEvent, PlayerBedLeaveEvent,
+    PlayerBrewedPotionEvent, PlayerBundleItemSelectEvent, PlayerChangeBeaconEffectEvent,
+    PlayerChangedDimensionEvent, PlayerClientLoadedWorldEvent, PlayerCloneEvent,
+    PlayerContainerCloseEvent, PlayerContainerOpenEvent, PlayerDeepSleepEvent, PlayerEggThrowEvent,
+    PlayerElytraBoostEvent, PlayerEnchantItemEvent, PlayerFlowerPotManipulateEvent,
+    PlayerFlyableFallEvent, PlayerInsertLecternBookEvent, PlayerInventoryChangedEvent,
+    PlayerItemMendEvent, PlayerItemSmithedEvent, PlayerKickedEvent, PlayerLecternPageChangeEvent,
+    PlayerLoadFromFileEvent, PlayerLoggedInEvent, PlayerLoggedOutEvent, PlayerLoginEvent,
+    PlayerLoomPatternSelectEvent, PlayerMapFilledEvent, PlayerOpenSignEvent,
+    PlayerPickupArrowEvent, PlayerPongEvent, PlayerRecipeBookClickEvent,
+    PlayerRecipeBookSettingsChangeEvent, PlayerRespawnPositionEvent, PlayerRespawnedEvent,
+    PlayerRiptideEvent, PlayerSaveToFileEvent, PlayerShieldDisableEvent, PlayerSprintEvent,
+    PlayerStonecutterRecipeSelectEvent, PlayerSwapWithEquipmentSlotEvent,
+    PlayerSwitchHotbarSlotPostEvent, PlayerTakeLecternBookEvent, PlayerTeleportedEvent,
+    PlayerToggleSneakEvent, PortalCreateEvent, PotionBrewPostEvent, PotionSplashEvent,
+    PrepareHopperTransferEvent, PrepareItemEnchantEvent, RaidSpawnWaveEvent, RaidStateChangeEvent,
+    RecipeBookGhostEvent, RecipeBookPlaceEvent, RecipesReceivedEvent, RegisterBehaviorsEvent,
+    RegisterConfigurationTasksEvent, RegisterGoalsEvent, ResourcePackStatusEvent,
+    RightClickEmptyEvent, ScreenCharTypedPostEvent, ScreenClosingEvent, ScreenFilesDroppedEvent,
+    ScreenInitPostEvent, ScreenMouseDraggedPostEvent, ScreenMouseScrolledPostEvent,
+    ScreenPointerMotionEvent, ScreenPreeditPostEvent, SculkBloomEvent, ServerAboutToStartEvent,
+    ServerHost, ServerStartedEvent, ServerStartingEvent, ServerStoppedEvent, ServerStoppingEvent,
+    ServerTickEvent, ServerTickPhase, ServerTickRateChangedEvent, SetPlacedByEvent,
+    ShaderParamsEvent, ShouldCauseReequipAnimationEvent, SpawnChangeEvent,
+    SubmitCustomGeometryEvent, TargetHitEvent, Text, TextureAtlasStitchedEvent, TradeSelectEvent,
+    VaultChangeStateEvent, VaultLootEvent, VehicleCreateEvent, VehicleDestroyEvent,
+    VehicleMovedEvent, VisualsEvent, WhitelistStateUpdateEvent, WindowResizeEvent,
+    WorldBorderBoundsChangeFinishEvent, WorldBorderBoundsChangedEvent,
+    WorldBorderCenterChangedEvent, WorldSaveStartEvent, WorldSavedEvent, XpOrbTargetingEvent,
 };
 
 /// Caminho padrão dos JARs de runtime (`Dustapi.jar` e `Stardustloader.jar`)
@@ -1141,7 +1193,7 @@ impl Hooks for DustBridge {
         let _ = host;
     }
 
-    fn panel_event(&self, host: &mut dyn ClientHost, _event: &mut PanelEventEvent<'_>) {
+    fn panel_event(&self, host: &mut dyn ClientHost, _event: &mut PanelEvent<'_>) {
         if ensure_runtime().is_err() {
             return;
         }
