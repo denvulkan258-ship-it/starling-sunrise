@@ -35,7 +35,7 @@ unsafe extern "C" {
 // JNI constants and table indices (JDK 25 jni.h)
 // ============================================================================
 
-pub const JNI_VERSION_10: c_int = 0x000a_0000;
+pub const JNI_VERSION_10: c_int = 0x0001_0008;
 const JNI_OK: c_int = 0;
 const JNI_EDETACHED: c_int = -2;
 
