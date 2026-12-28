@@ -383,7 +383,8 @@ unsafe fn start_jvm(classpath: &str, mods_dir: &str) -> Result<JvmHandle, String
     // No APK o JRE vem de `SUNRISE_PRIVATE/jre25` (extraído do jre25.tar.xz do APK).
     // No desenvolvimento (Termux) usa o caminho padrão do OpenJDK 25.
     let libjvm_path = std::env::var("DUST_LIBJVM").unwrap_or_else(|_| default_libjvm());
-    let c_lib = CString::new(libjvm_path.clone()).map_err(|e| e.to_string())?;
+    eprintln!("[DustBridge][Java] dlopen libjvm: {libjvm_path}");
+    let c_lib = CString::new(libjvm_path.clone()).map_err(|e| format!("CString falhou: {e}"))?;
     let lib = dlopen(c_lib.as_ptr(), RTLD_NOW | RTLD_GLOBAL);
     if lib.is_null() {
         let err = dlerror();
@@ -392,16 +393,22 @@ unsafe fn start_jvm(classpath: &str, mods_dir: &str) -> Result<JvmHandle, String
         } else {
             CStr::from_ptr(err).to_string_lossy().into_owned()
         };
+        eprintln!("[DustBridge][Java] dlopen FALHOU para {libjvm_path}: {msg}");
         return Err(format!("Falha ao abrir {libjvm_path}: {msg}"));
     }
+    eprintln!("[DustBridge][Java] dlopen OK para {libjvm_path}");
 
     let sym = dlsym(lib, c"JNI_CreateJavaVM".as_ptr());
     if sym.is_null() {
+        eprintln!("[DustBridge][Java] dlsym JNI_CreateJavaVM FALHOU");
         return Err("Símbolo JNI_CreateJavaVM não encontrado em libjvm.so".to_string());
     }
+    eprintln!("[DustBridge][Java] dlsym JNI_CreateJavaVM OK");
     let create_vm: CreateJavaVmFn = std::mem::transmute(sym);
 
-    let cp = CString::new(format!("-Djava.class.path={classpath}")).map_err(|e| e.to_string())?;
+    let cp = CString::new(format!("-Djava.class.path={classpath}"))
+        .map_err(|e| format!("CString falhou: {e}"))?;
+    eprintln!("[DustBridge][Java] classpath: {cp}");
     let mut options = [JavaVMOption {
         option_string: cp.as_ptr() as *mut c_char,
         extra_info: std::ptr::null_mut(),
@@ -417,8 +424,16 @@ unsafe fn start_jvm(classpath: &str, mods_dir: &str) -> Result<JvmHandle, String
     let mut env: *mut c_void = std::ptr::null_mut();
     let rc = create_vm(&mut jvm, &mut env, &mut args);
     if rc != JNI_OK || jvm.is_null() || env.is_null() {
+        eprintln!(
+            "[DustBridge][Java] JNI_CreateJavaVM FALHOU rc={rc} jvm={:p} env={:p}",
+            jvm, env
+        );
         return Err(format!("JNI_CreateJavaVM falhou com código {rc}"));
     }
+    eprintln!(
+        "[DustBridge][Java] JNI_CreateJavaVM OK jvm={:p} env={:p}",
+        jvm, env
+    );
 
     // Register the native methods declared by io.stainedust.api.Host.
     let host_cls = find_class(env, c"io/stainedust/api/Host");
@@ -532,6 +547,7 @@ unsafe fn start_jvm(classpath: &str, mods_dir: &str) -> Result<JvmHandle, String
 
 /// Initialise the JVM once (thread-safe) and return how many Java mods loaded.
 pub fn ensure_runtime(classpath: &str, mods_dir: &str) -> Result<i32, String> {
+    eprintln!("[DustBridge][Java] ensure_runtime classpath={classpath} mods_dir={mods_dir}");
     let res = JVM.get_or_init(|| unsafe { start_jvm(classpath, mods_dir) });
     match res {
         Ok(handle) => Ok(handle.loaded),
@@ -608,11 +624,18 @@ pub fn dispatch_tick(x: f64, y: f64, z: f64, health: i32, tick: i64) {
 /// a ausência da ponte não deve travar o jogo. Se a chamada Java lançar
 /// exceção, devolvemos `false` (Cancel): na dúvida, não seguimos.
 pub fn dispatch_hook(name: &str) -> bool {
+    eprintln!("[DustBridge][Java] dispatch_hook(\"{name}\")");
     let Some(Ok(handle)) = JVM.get() else {
+        eprintln!(
+            "[DustBridge][Java] dispatch_hook(\"{name}\"): JVM não está pronta, retornando Continue"
+        );
         return true;
     };
     unsafe {
         let Some(env) = env_for(handle.jvm) else {
+            eprintln!(
+                "[DustBridge][Java] dispatch_hook(\"{name}\"): env não disponível, retornando Continue"
+            );
             return true;
         };
         let cname = match CString::new(name) {
@@ -627,9 +650,13 @@ pub fn dispatch_hook(name: &str) -> bool {
         if exception_check(env) {
             exception_describe(env);
             exception_clear(env);
+            eprintln!(
+                "[DustBridge][Java] dispatch_hook(\"{name}\"): exceção Java, retornando Cancel"
+            );
             return false;
         }
         // Java `true` (cancelado) → aqui `false` (Cancel); Java `false` → `true`.
+        eprintln!("[DustBridge][Java] dispatch_hook(\"{name}\"): resultado={result}");
         result == 0
     }
 }
@@ -692,6 +719,7 @@ fn default_libjvm() -> String {
         .filter(|s| !s.is_empty())
         .next()
     {
+        eprintln!("[DustBridge][Java] DUST_LIBJVM={p}");
         return p;
     }
     // 2. SUNRISE_PRIVATE/jre25 (privado do app no Android).
@@ -706,6 +734,10 @@ fn default_libjvm() -> String {
             .join("server")
             .join("libjvm.so");
         if p.is_file() {
+            eprintln!(
+                "[DustBridge][Java] libjvm found at SUNRISE_PRIVATE: {}",
+                p.display()
+            );
             return p.to_string_lossy().into_owned();
         }
         let p2 = std::path::Path::new(&private)
@@ -713,8 +745,16 @@ fn default_libjvm() -> String {
             .join("lib")
             .join("libjvm.so");
         if p2.is_file() {
+            eprintln!(
+                "[DustBridge][Java] libjvm found at SUNRISE_PRIVATE/lib: {}",
+                p2.display()
+            );
             return p2.to_string_lossy().into_owned();
         }
+        eprintln!(
+            "[DustBridge][Java] SUNRISE_PRIVATE={} but no libjvm.so found in jre25/",
+            private.to_string_lossy()
+        );
     }
     // 3. Armazenamento compartilhado (sem precisar de variável de ambiente).
     if let Some(shared) = crate::shared_storage_dir() {
@@ -724,6 +764,7 @@ fn default_libjvm() -> String {
             .join("server")
             .join("libjvm.so");
         if p.is_file() {
+            eprintln!("[DustBridge][Java] libjvm found at shared: {}", p.display());
             return p.to_string_lossy().into_owned();
         }
         let p2 = std::path::Path::new(&shared)
@@ -731,9 +772,18 @@ fn default_libjvm() -> String {
             .join("lib")
             .join("libjvm.so");
         if p2.is_file() {
+            eprintln!(
+                "[DustBridge][Java] libjvm found at shared/lib: {}",
+                p2.display()
+            );
             return p2.to_string_lossy().into_owned();
         }
+        eprintln!(
+            "[DustBridge][Java] shared={} but no libjvm.so found in jre25/",
+            shared
+        );
     }
+    eprintln!("[DustBridge][Java] No libjvm.so found anywhere, falling back to Termux default");
     // 4. Padrão do Termux.
     DEFAULT_LIBJVM.to_string()
 }
