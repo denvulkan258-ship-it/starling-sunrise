@@ -26,8 +26,8 @@ mod jni;
 use std::sync::atomic::{AtomicBool, Ordering};
 
 use mod_api::{
-    ClientHost, ClientTickPostEvent, ClientTickPreEvent, Hooks, PlayerLoggedInEvent, ServerHost,
-    ServerTickEvent, ServerTickPhase, Text,
+    ClientHost, ClientTickPostEvent, ClientTickPreEvent, Flow, Hooks, PlayerLoggedInEvent,
+    PlayerLoginEvent, ServerHost, ServerTickEvent, ServerTickPhase, Text,
 };
 
 /// Caminho padrão dos JARs de runtime (`Dustapi.jar` e `Stardustloader.jar`)
@@ -209,6 +209,50 @@ impl Hooks for DustBridge {
         // sem argumentos — `player` (UUID) e `name` ainda não atravessam para
         // o Java; mods leem o estado pelos métodos nativos de `Host`.
         let _ = jni::dispatch_hook("player_logged_in");
+    }
+
+    /// `player` (`name`) foi admitido pelo servidor, mas ainda não foi colocado
+    /// no mundo: nome, whitelist, ban e servidor cheio já passaram e o jogador
+    /// tem lugar garantido, mas o estado salvo dele ainda não foi carregado
+    /// (NeoForge `PlayerNegotiationEvent`; no Bukkit, `PlayerLoginEvent`).
+    ///
+    /// Dispara **uma vez por entrada de jogador**, no servidor, antes do
+    /// `player_logged_in`: não é caminho quente, então a chamada JNI aqui não
+    /// custa nada por tick.
+    ///
+    /// Contrato do catálogo: `cancel`, `cancellable = true`. É o primeiro hook
+    /// da ponte que exercita o `Flow::Cancel` de verdade: se um mod Java
+    /// cancelar, devolvemos `Flow::Cancel` e o jogo recusa a entrada — o jogador
+    /// é desconectado e nada mais do join acontece (nem a mensagem de entrada
+    /// do `player_logged_in`). Como o evento já pode estar cancelado por um mod
+    /// nativo quando este listener roda, `Flow::Continue` aqui apenas mantém a
+    /// decisão anterior: nunca limpamos um cancelamento alheio.
+    ///
+    /// A chave `"player_login"` é o nome canônico do hook (o campo `name` do
+    /// catálogo): a mesma string que `io.stainedust.api.hook.PlayerLogin.fire()`
+    /// usa no Java (`DustApi.dispatch("player_login")`) e que um mod registra
+    /// com `@DustHook("player_login")`.
+    ///
+    /// Limitações atuais da ponte, as mesmas do `player_logged_in`:
+    /// `dispatchHook` só recebe o nome do hook, então `player` (UUID) e `name`
+    /// não atravessam para o Java (mods leem o estado pelos métodos nativos de
+    /// `Host`), e o `reason` da recusa fica `None` — quem cancela produz a
+    /// desconexão genérica ("Disconnected"). Uma exceção lançada por um listener
+    /// Java é limpa e contada como cancelamento, como em todos os outros hooks
+    /// desta ponte.
+    fn player_login(&self, _host: &mut dyn ServerHost, _event: &mut PlayerLoginEvent<'_>) -> Flow {
+        // Sem JVM não há mods Java para ouvir o login. Quem tenta subir a JVM e
+        // avisa quando ela não está disponível é o `server_tick` (roda a cada
+        // tick); aqui seguimos em frente para não recusar uma entrada só porque
+        // o ambiente não tem JVM.
+        if ensure_runtime().is_err() {
+            return Flow::Continue;
+        }
+        // Java `true` (cancelado) → `dispatch_hook` devolve `false` → Cancel.
+        if !jni::dispatch_hook("player_login") {
+            return Flow::Cancel;
+        }
+        Flow::Continue
     }
 
     /// Hook do lado do cliente executado antes do tick: permite que mods Java
