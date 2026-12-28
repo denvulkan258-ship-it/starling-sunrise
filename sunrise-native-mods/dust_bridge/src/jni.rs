@@ -19,6 +19,37 @@ use std::sync::atomic::{AtomicI32, Ordering};
 use std::sync::{Mutex, OnceLock};
 
 // ============================================================================
+// Logger (stderr + arquivo logs/dust_bridge.log)
+// ============================================================================
+
+/// Grava a mensagem no stderr (`eprintln!`) e também no arquivo
+/// `<logs>/dust_bridge.log` (procurando em `SUNRISE_PRIVATE/logs` ou no
+/// armazenamento compartilhado `<shared>/logs`), para que tudo apareça nos
+/// logs do jogo sem precisar de `adb logcat`.
+pub(crate) fn dust_log(msg: &str) {
+    eprintln!("{msg}");
+    use std::io::Write;
+    let base = std::env::var_os("SUNRISE_PRIVATE")
+        .into_iter()
+        .filter(|s| !s.is_empty())
+        .next()
+        .map(|p| std::path::PathBuf::from(p))
+        .or_else(|| crate::shared_storage_dir().map(std::path::PathBuf::from));
+    if let Some(dir) = base {
+        let log_dir = dir.join("logs");
+        let _ = std::fs::create_dir_all(&log_dir);
+        let log_path = log_dir.join("dust_bridge.log");
+        if let Ok(mut f) = std::fs::OpenOptions::new()
+            .create(true)
+            .append(true)
+            .open(&log_path)
+        {
+            let _ = writeln!(f, "{msg}");
+        }
+    }
+}
+
+// ============================================================================
 // libc FFI (dlopen / dlsym)
 // ============================================================================
 
@@ -314,7 +345,7 @@ unsafe extern "C" fn host_send_message(env: *mut c_void, _class: *mut c_void, ms
     let text = CStr::from_ptr(chars).to_string_lossy().into_owned();
     release_string_utf_chars(env, msg, chars);
     // Item 2: a mensagem vai para a barra de ação do jogo (HUD), não só ao terminal.
-    eprintln!("[DustBridge][Java] {text}");
+    dust_log(&format!("[DustBridge][Java] {text}"));
     queue_message(text);
 }
 
@@ -383,7 +414,7 @@ unsafe fn update_ld_library_path(ld_path: &str) {
     type UpdateLdPathFn = unsafe extern "C" fn(*const c_char);
     let libdl = dlopen(c"libdl.so".as_ptr(), RTLD_LAZY);
     if libdl.is_null() {
-        eprintln!("[DustBridge][Java] dlopen libdl.so falhou");
+        dust_log("[DustBridge][Java] dlopen libdl.so falhou");
         return;
     }
     let mut sym = dlsym(libdl, c"android_update_LD_LIBRARY_PATH".as_ptr());
@@ -391,13 +422,13 @@ unsafe fn update_ld_library_path(ld_path: &str) {
         sym = dlsym(libdl, c"__loader_android_update_LD_LIBRARY_PATH".as_ptr());
     }
     if sym.is_null() {
-        eprintln!("[DustBridge][Java] símbolo android_update_LD_LIBRARY_PATH não encontrado (ignorado)");
+        dust_log("[DustBridge][Java] símbolo android_update_LD_LIBRARY_PATH não encontrado (ignorado)");
         return;
     }
     if let Ok(c_path) = CString::new(ld_path) {
         let update: UpdateLdPathFn = std::mem::transmute(sym);
         update(c_path.as_ptr());
-        eprintln!("[DustBridge][Java] android_update_LD_LIBRARY_PATH OK: {ld_path}");
+        dust_log(&format!("[DustBridge][Java] android_update_LD_LIBRARY_PATH OK: {ld_path}"));
     }
 }
 
@@ -412,10 +443,10 @@ unsafe fn dlopen_lazy_global(path: &str) -> Result<*mut c_void, String> {
         } else {
             CStr::from_ptr(err).to_string_lossy().into_owned()
         };
-        eprintln!("[DustBridge][Java] dlopen FALHOU para {path}: {msg}");
+        dust_log(&format!("[DustBridge][Java] dlopen FALHOU para {path}: {msg}"));
         return Err(format!("Falha ao abrir {path}: {msg}"));
     }
-    eprintln!("[DustBridge][Java] dlopen OK para {path}");
+    dust_log(&format!("[DustBridge][Java] dlopen OK para {path}"));
     Ok(lib)
 }
 
@@ -470,7 +501,7 @@ unsafe fn start_jvm(classpath: &str, mods_dir: &str) -> Result<JvmHandle, String
         }
     }
 
-    eprintln!("[DustBridge][Java] dlopen libjvm: {libjvm_path}");
+    dust_log(&format!("[DustBridge][Java] dlopen libjvm: {libjvm_path}"));
     let lib = dlopen_lazy_global(&libjvm_path)?;
 
     // Pré-carrega as bibliotecas base da JVM (como no ZalithLauncher2).
@@ -495,18 +526,18 @@ unsafe fn start_jvm(classpath: &str, mods_dir: &str) -> Result<JvmHandle, String
 
     let sym = dlsym(lib, c"JNI_CreateJavaVM".as_ptr());
     if sym.is_null() {
-        eprintln!("[DustBridge][Java] dlsym JNI_CreateJavaVM FALHOU");
+        dust_log("[DustBridge][Java] dlsym JNI_CreateJavaVM FALHOU");
         return Err("Símbolo JNI_CreateJavaVM não encontrado em libjvm.so".to_string());
     }
-    eprintln!("[DustBridge][Java] dlsym JNI_CreateJavaVM OK");
+    dust_log("[DustBridge][Java] dlsym JNI_CreateJavaVM OK");
     let create_vm: CreateJavaVmFn = std::mem::transmute(sym);
 
     let cp_str = format!("-Djava.class.path={classpath}");
     let cp = CString::new(cp_str.clone()).map_err(|e| format!("CString falhou: {e}"))?;
-    eprintln!("[DustBridge][Java] classpath: {cp_str}");
+    dust_log(&format!("[DustBridge][Java] classpath: {cp_str}"));
     let java_home_c = jre_home.as_ref().and_then(|home| {
         let s = format!("-Djava.home={}", home.display());
-        eprintln!("[DustBridge][Java] java.home: {s}");
+        dust_log(&format!("[DustBridge][Java] java.home: {s}"));
         CString::new(s).ok()
     });
     let mut options = vec![JavaVMOption {
@@ -530,16 +561,16 @@ unsafe fn start_jvm(classpath: &str, mods_dir: &str) -> Result<JvmHandle, String
     let mut env: *mut c_void = std::ptr::null_mut();
     let rc = create_vm(&mut jvm, &mut env, &mut args);
     if rc != JNI_OK || jvm.is_null() || env.is_null() {
-        eprintln!(
+        dust_log(&format!(
             "[DustBridge][Java] JNI_CreateJavaVM FALHOU rc={rc} jvm={:p} env={:p}",
             jvm, env
-        );
+        ));
         return Err(format!("JNI_CreateJavaVM falhou com código {rc}"));
     }
-    eprintln!(
+    dust_log(&format!(
         "[DustBridge][Java] JNI_CreateJavaVM OK jvm={:p} env={:p}",
         jvm, env
-    );
+    ));
 
     // Register the native methods declared by io.stainedust.api.Host.
     let host_cls = find_class(env, c"io/stainedust/api/Host");
@@ -653,7 +684,7 @@ unsafe fn start_jvm(classpath: &str, mods_dir: &str) -> Result<JvmHandle, String
 
 /// Initialise the JVM once (thread-safe) and return how many Java mods loaded.
 pub fn ensure_runtime(classpath: &str, mods_dir: &str) -> Result<i32, String> {
-    eprintln!("[DustBridge][Java] ensure_runtime classpath={classpath} mods_dir={mods_dir}");
+    dust_log(&format!("[DustBridge][Java] ensure_runtime classpath={classpath} mods_dir={mods_dir}"));
     let res = JVM.get_or_init(|| unsafe { start_jvm(classpath, mods_dir) });
     match res {
         Ok(handle) => Ok(handle.loaded),

@@ -209,9 +209,9 @@ fn mods_dir() -> String {
 fn ensure_runtime() -> Result<i32, String> {
     let loaded = jni::ensure_runtime(&classpath(), &mods_dir())?;
     if !LOGGED.swap(true, Ordering::Relaxed) {
-        eprintln!("[DustBridge] JVM iniciada; mods Java carregados: {loaded}");
+        jni::dust_log(&format!("[DustBridge] JVM iniciada; mods Java carregados: {loaded}"));
         for m in jni::loaded_mods() {
-            eprintln!("[DustBridge]   mod: {m}");
+            jni::dust_log(&format!("[DustBridge]   mod: {m}"));
         }
     }
     Ok(loaded)
