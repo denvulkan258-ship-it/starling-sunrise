@@ -406,9 +406,9 @@ unsafe fn start_jvm(classpath: &str, mods_dir: &str) -> Result<JvmHandle, String
     eprintln!("[DustBridge][Java] dlsym JNI_CreateJavaVM OK");
     let create_vm: CreateJavaVmFn = std::mem::transmute(sym);
 
-    let cp = CString::new(format!("-Djava.class.path={classpath}"))
-        .map_err(|e| format!("CString falhou: {e}"))?;
-    eprintln!("[DustBridge][Java] classpath: {cp}");
+    let cp_str = format!("-Djava.class.path={classpath}");
+    let cp = CString::new(cp_str.clone()).map_err(|e| format!("CString falhou: {e}"))?;
+    eprintln!("[DustBridge][Java] classpath: {cp_str}");
     let mut options = [JavaVMOption {
         option_string: cp.as_ptr() as *mut c_char,
         extra_info: std::ptr::null_mut(),
