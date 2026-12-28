@@ -591,14 +591,28 @@ pub fn dispatch_tick(x: f64, y: f64, z: f64, health: i32, tick: i64) {
     }
 }
 
-/// Fire a named Java hook and return whether it was cancelled.
+/// Fire a named Java hook and say whether the game may continue.
+///
+/// `name` é o nome canônico do hook no catálogo (snake_case, ex.:
+/// `server_tick`) — a mesma chave que `io.stainedust.api.hook.<Hook>.fire()`
+/// despacha no Java (`DustApi.dispatch("<nome>")`) e que um mod registra com
+/// `@DustHook("<nome>")`.
+///
+/// No Java, `StardustLoader.dispatchHook` devolve `CallbackInfo.isCancelled()`:
+/// `true` quando algum mod cancelou. Aqui invertemos para o contrato da ponte:
+/// **`true` = Continue** (ninguém cancelou), **`false` = Cancel** — é o que os
+/// call sites esperam (`if !jni::dispatch_hook(...) { ... }`).
+///
+/// Sem JVM não há mod que possa cancelar, então devolvemos `true` (Continue):
+/// a ausência da ponte não deve travar o jogo. Se a chamada Java lançar
+/// exceção, devolvemos `false` (Cancel): na dúvida, não seguimos.
 pub fn dispatch_hook(name: &str) -> bool {
     let Some(Ok(handle)) = JVM.get() else {
-        return false;
+        return true;
     };
     unsafe {
         let Some(env) = env_for(handle.jvm) else {
-            return false;
+            return true;
         };
         let cname = match CString::new(name) {
             Ok(s) => s,
@@ -606,14 +620,16 @@ pub fn dispatch_hook(name: &str) -> bool {
         };
         let jname = new_string_utf(env, &cname);
         let args = [JValue { l: jname }];
-        let result = call_static_boolean_method_a(env, handle.loader_cls, handle.hook_mid, args.as_ptr());
+        let result =
+            call_static_boolean_method_a(env, handle.loader_cls, handle.hook_mid, args.as_ptr());
         delete_local_ref(env, jname);
         if exception_check(env) {
             exception_describe(env);
             exception_clear(env);
             return false;
         }
-        result != 0
+        // Java `true` (cancelado) → aqui `false` (Cancel); Java `false` → `true`.
+        result == 0
     }
 }
 

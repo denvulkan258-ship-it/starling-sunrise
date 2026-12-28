@@ -127,9 +127,15 @@ impl Hooks for DustBridge {
             return;
         }
 
-        // Flow::Cancel/Continue: se um mod Java cancelar o ServerTick, não
-        // repassamos o tick ao Java neste ciclo.
-        if !jni::dispatch_hook("ServerTick") {
+        // Chave do dispatch = nome canônico do hook no catálogo (snake_case),
+        // a mesma que `io.stainedust.api.hook.ServerTick.fire()` despacha no
+        // Java (`DustApi.dispatch("server_tick")`) e que um mod registra com
+        // `@DustHook("server_tick")`.
+        //
+        // Continue/Cancel: `dispatch_hook` devolve `true` = Continue (nenhum
+        // mod cancelou) e `false` = Cancel. Se um mod cancelar o ServerTick,
+        // não repassamos o tick ao Java neste ciclo.
+        if !jni::dispatch_hook("server_tick") {
             return;
         }
 
@@ -141,7 +147,16 @@ impl Hooks for DustBridge {
         let entity = player.entity();
 
         // Nome do jogador, exposto ao Java via Host.getPlayerName().
-        jni::set_player_name(host.player_name(player).unwrap_or_default().to_string());
+        // A fonte do vanilla para o nome é o perfil de login do jogador:
+        // `Players::profile_by_uuid` devolve o `GameProfile` e `GameProfile.name`
+        // é o nome registrado. Sem perfil (ex.: registro offline não guardado)
+        // o nome fica vazio, em vez de inventar um.
+        let player_name = host
+            .players()
+            .profile_by_uuid(player.uuid())
+            .map(|profile| profile.name.to_string())
+            .unwrap_or_default();
+        jni::set_player_name(player_name);
 
         // Posição atual do jogador (pés) lida pelo host do Sunrise.
         let Some([x, y, z]) = entity.position(host) else {
@@ -205,7 +220,10 @@ impl Hooks for DustBridge {
             }
             return;
         }
-        if !jni::dispatch_hook("ClientTickPre") {
+        // Chave canônica do hook (snake_case): `ClientTickPre.fire()` no Java
+        // despacha `client_tick_pre`. `true` = Continue, `false` = Cancel —
+        // cancelado, não seguimos processando o tick no cliente.
+        if !jni::dispatch_hook("client_tick_pre") {
             return;
         }
         let _ = host;
@@ -225,9 +243,11 @@ impl Hooks for DustBridge {
             return;
         }
 
-        // Flow::Cancel/Continue: se um mod Java cancelar o ClientTickPost,
-        // não drenamos as mensagens neste ciclo.
-        if !jni::dispatch_hook("ClientTickPost") {
+        // Chave canônica do hook (snake_case): `ClientTickPost.fire()` no Java
+        // despacha `client_tick_post`. `true` = Continue, `false` = Cancel: se
+        // um mod cancelar o ClientTickPost, não drenamos as mensagens neste
+        // ciclo.
+        if !jni::dispatch_hook("client_tick_post") {
             return;
         }
 
