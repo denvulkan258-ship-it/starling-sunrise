@@ -22,7 +22,8 @@
     "accepted_asset_index_note": "The asset indexes (id 34) of those republished version JSONs: a launcher keeps one 34.json, the last it downloaded, whichever version JSON it reads.",
     "client_sha1": "e877b6a07acd633fb3bb475002175cec036e7b87",
     "server_sha1": "33680f5f2ac32864d6d7cf5e56a705fdb3e05f4c",
-    "java_major": 25
+    "java_major": 25,
+    "libraries_sha256": "979d985b42c6e76bfe9fa94f471ff157f7f68ea2bc0f0cb3991846bf8bb1567b"
   },
   "vineflower": {
     "version": "1.12.0",
