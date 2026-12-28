@@ -120,7 +120,11 @@ fn shared_storage_dir() -> Option<String> {
 /// armazenamento compartilhado antes de cair no padrão do Termux.
 fn default_classpath() -> String {
     // 1. Variável de ambiente sempre vence.
-    if let Ok(cp) = std::env::var("DUST_CLASSPATH").filter(|s| !s.is_empty()) {
+    if let Ok(cp) = std::env::var("DUST_CLASSPATH")
+        .into_iter()
+        .filter(|s| !s.is_empty())
+        .next()
+    {
         return cp;
     }
     // 2. SUNRISE_PRIVATE (privado do app no Android).
@@ -151,7 +155,11 @@ fn default_classpath() -> String {
 
 fn default_mods_dir() -> String {
     // Variável de ambiente sempre vence.
-    if let Ok(dir) = std::env::var("DUST_MODS_DIR").filter(|s| !s.is_empty()) {
+    if let Ok(dir) = std::env::var("DUST_MODS_DIR")
+        .into_iter()
+        .filter(|s| !s.is_empty())
+        .next()
+    {
         return dir;
     }
     // SUNRISE_PRIVATE/dustmods (privado do app no Android).
@@ -1170,7 +1178,7 @@ impl Hooks for DustBridge {
         let _ = host;
     }
 
-    fn panel_event(&self, host: &mut dyn ClientHost, _event: &mut PanelEvent<'_>) {
+    fn panel_event(&self, host: &mut dyn ClientHost, _event: &mut PanelEventEvent<'_>) {
         if ensure_runtime().is_err() {
             return;
         }
