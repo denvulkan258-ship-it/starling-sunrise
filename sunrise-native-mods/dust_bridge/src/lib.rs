@@ -26,8 +26,8 @@ mod jni;
 use std::sync::atomic::{AtomicBool, Ordering};
 
 use mod_api::{
-    ClientHost, ClientTickPostEvent, ClientTickPreEvent, Hooks, ServerHost, ServerTickEvent,
-    ServerTickPhase, Text,
+    ClientHost, ClientTickPostEvent, ClientTickPreEvent, Hooks, PlayerLoggedInEvent, ServerHost,
+    ServerTickEvent, ServerTickPhase, Text,
 };
 
 /// Caminho padrão dos JARs de runtime (`Dustapi.jar` e `Stardustloader.jar`)
@@ -140,6 +140,9 @@ impl Hooks for DustBridge {
         };
         let entity = player.entity();
 
+        // Nome do jogador, exposto ao Java via Host.getPlayerName().
+        jni::set_player_name(host.player_name(player).unwrap_or_default().to_string());
+
         // Posição atual do jogador (pés) lida pelo host do Sunrise.
         let Some([x, y, z]) = entity.position(host) else {
             return;
@@ -156,6 +159,41 @@ impl Hooks for DustBridge {
 
         // Atualiza o estado lido pelos métodos nativos e chama o Java.
         jni::dispatch_tick(x, y, z, health, tick);
+    }
+
+    /// Um jogador foi colocado no mundo e já está em
+    /// `host.players().server_players()` — o "join message" do vanilla
+    /// (NeoForge `PlayerEvent.PlayerLoggedInEvent`, hook `player_logged_in`).
+    ///
+    /// Dispara **uma vez por entrada de jogador**, no servidor, depois de o
+    /// estado dele estar carregado: não é caminho quente, então a chamada JNI
+    /// aqui não custa nada por tick.
+    ///
+    /// Contrato do catálogo: `listen`, `cancellable = false`. Mods Java podem
+    /// ouvir o login, mas não cancelá-lo, por isso o retorno de
+    /// `jni::dispatch_hook` é ignorado de propósito (`let _ =`).
+    ///
+    /// A chave `"player_logged_in"` é o nome canônico do hook (o campo `name`
+    /// do catálogo, `hook:player_logged_in`): é a mesma string que
+    /// `io.stainedust.api.hook.PlayerLoggedIn.fire()` usa no Java
+    /// (`DustApi.dispatch("player_logged_in")`) e que um mod registra com
+    /// `@DustHook("player_logged_in")`.
+    fn player_logged_in(&self, _host: &mut dyn ServerHost, _event: &mut PlayerLoggedInEvent<'_>) {
+        // Sem JVM não há mods Java para ouvir o login. Quem tenta subir a JVM
+        // e avisa quando ela não está disponível é o `server_tick` (roda a
+        // cada tick); aqui só nos calamos para não duplicar esse aviso.
+        if ensure_runtime().is_err() {
+            return;
+        }
+        // No Java, `StardustLoader.dispatchHook(String)` devolve
+        // `CallbackInfo.isCancelled()`. Como `player_logged_in` não é
+        // cancelável, o valor é irrelevante: o que importa é a chamada em si,
+        // que percorre `DustApi.dispatch` e executa os listeners registrados
+        // em `@DustHook("player_logged_in")`.
+        // Limitação atual da ponte: `dispatchHook` só recebe o nome do hook,
+        // sem argumentos — `player` (UUID) e `name` ainda não atravessam para
+        // o Java; mods leem o estado pelos métodos nativos de `Host`.
+        let _ = jni::dispatch_hook("player_logged_in");
     }
 
     /// Hook do lado do cliente executado antes do tick: permite que mods Java

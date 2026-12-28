@@ -124,8 +124,23 @@ static STATE: Mutex<PlayerState> = Mutex::new(PlayerState {
     tick: 0,
 });
 
+/// Nome do jogador atual, lido pelo host Java via `Host.getPlayerName()`.
+static PLAYER_NAME: Mutex<String> = Mutex::new(String::new());
+
 fn state() -> std::sync::MutexGuard<'static, PlayerState> {
     STATE.lock().unwrap_or_else(|e| e.into_inner())
+}
+
+/// Atualiza o nome do jogador atual (chamado a cada tick do servidor).
+pub fn set_player_name(name: String) {
+    if let Ok(mut n) = PLAYER_NAME.lock() {
+        *n = name;
+    }
+}
+
+/// Lê o nome do jogador atual.
+pub fn player_name() -> String {
+    PLAYER_NAME.lock().map(|n| n.clone()).unwrap_or_default()
 }
 
 // ============================================================================
@@ -319,6 +334,15 @@ unsafe extern "C" fn host_get_tick(_env: *mut c_void, _class: *mut c_void) -> c_
     state().tick
 }
 
+unsafe extern "C" fn host_get_player_name(env: *mut c_void, _class: *mut c_void) -> *mut c_void {
+    let name = player_name();
+    let cname = match CString::new(name) {
+        Ok(s) => s,
+        Err(_) => return std::ptr::null_mut(),
+    };
+    new_string_utf(env, &cname)
+}
+
 // ============================================================================
 // JVM lifecycle
 // ============================================================================
@@ -429,6 +453,11 @@ unsafe fn start_jvm(classpath: &str, mods_dir: &str) -> Result<JvmHandle, String
             name: c"getTickCount".as_ptr(),
             signature: c"()J".as_ptr(),
             fn_ptr: host_get_tick as *const () as *mut c_void,
+        },
+        JniNativeMethod {
+            name: c"getPlayerName".as_ptr(),
+            signature: c"()Ljava/lang/String;".as_ptr(),
+            fn_ptr: host_get_player_name as *const () as *mut c_void,
         },
     ];
     let rc = register_natives(env, host_cls, methods.as_ptr(), methods.len() as c_int);
