@@ -128,7 +128,11 @@ fn default_classpath() -> String {
         return cp;
     }
     // 2. SUNRISE_PRIVATE (privado do app no Android).
-    if let Some(private) = std::env::var_os("SUNRISE_PRIVATE").filter(|s| !s.is_empty()) {
+    if let Some(private) = std::env::var_os("SUNRISE_PRIVATE")
+        .into_iter()
+        .filter(|s| !s.is_empty())
+        .next()
+    {
         let p = std::path::Path::new(&private);
         if p.join("Dustapi.jar").exists() || p.join("Stardustloader.jar").exists() {
             return format!(
@@ -163,7 +167,11 @@ fn default_mods_dir() -> String {
         return dir;
     }
     // SUNRISE_PRIVATE/dustmods (privado do app no Android).
-    if let Some(private) = std::env::var_os("SUNRISE_PRIVATE").filter(|s| !s.is_empty()) {
+    if let Some(private) = std::env::var_os("SUNRISE_PRIVATE")
+        .into_iter()
+        .filter(|s| !s.is_empty())
+        .next()
+    {
         let dir = format!("{}/dustmods", private.to_string_lossy());
         if std::path::Path::new(&dir).exists() {
             return dir;

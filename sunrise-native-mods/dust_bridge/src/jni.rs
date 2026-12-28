@@ -687,11 +687,19 @@ const DEFAULT_LIBJVM: &str =
 /// fallback do Termux.
 fn default_libjvm() -> String {
     // 1. Variável de ambiente sempre vence.
-    if let Ok(p) = std::env::var("DUST_LIBJVM").filter(|s| !s.is_empty()) {
+    if let Some(p) = std::env::var("DUST_LIBJVM")
+        .into_iter()
+        .filter(|s| !s.is_empty())
+        .next()
+    {
         return p;
     }
     // 2. SUNRISE_PRIVATE/jre25 (privado do app no Android).
-    if let Some(private) = std::env::var_os("SUNRISE_PRIVATE").filter(|s| !s.is_empty()) {
+    if let Some(private) = std::env::var_os("SUNRISE_PRIVATE")
+        .into_iter()
+        .filter(|s| !s.is_empty())
+        .next()
+    {
         let p = std::path::Path::new(&private)
             .join("jre25")
             .join("lib")
