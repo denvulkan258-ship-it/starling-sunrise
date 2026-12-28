@@ -503,7 +503,12 @@ def import_server(lock, directory, server_jar=None):
 
 def rule_system(system=None):
     """The launcher's os.name for this machine: linux, osx or windows."""
-    return system or {"Darwin": "osx", "Linux": "linux", "Windows": "windows"}[platform.system()]
+    # Android (Termux) reports its own name from platform.system(), but its
+    # manifest rules are the Linux ones: the same jars the launcher installs
+    # on Linux, which is also what a launcher on Android asks the manifest
+    # for. Without this entry the lookup raised KeyError('Android').
+    systems = {"Darwin": "osx", "Linux": "linux", "Windows": "windows", "Android": "linux"}
+    return system or systems[platform.system()]
 
 
 ARCHITECTURE_ALIASES = [{"x86_64", "amd64", "x64"}, {"arm64", "aarch64"}]
