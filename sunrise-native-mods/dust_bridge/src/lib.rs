@@ -126,6 +126,12 @@ impl Hooks for DustBridge {
             return;
         }
 
+        // Flow::Cancel/Continue: se um mod Java cancelar o ServerTick, não
+        // repassamos o tick ao Java neste ciclo.
+        if !jni::dispatch_hook("ServerTick") {
+            return;
+        }
+
         // O primeiro jogador real do servidor (em singleplayer é o dono do mundo).
         let players = host.players().server_players();
         let Some(player) = players.first().copied() else {
@@ -162,6 +168,12 @@ impl Hooks for DustBridge {
             if !LOGGED.load(Ordering::Relaxed) {
                 eprintln!("[DustBridge] Aviso: JVM indisponível no cliente: {err}");
             }
+            return;
+        }
+
+        // Flow::Cancel/Continue: se um mod Java cancelar o ClientTickPost,
+        // não drenamos as mensagens neste ciclo.
+        if !jni::dispatch_hook("ClientTickPost") {
             return;
         }
 
