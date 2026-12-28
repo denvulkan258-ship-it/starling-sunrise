@@ -22,7 +22,7 @@ use std::sync::{Mutex, OnceLock};
 // libc FFI (dlopen / dlsym)
 // ============================================================================
 
-const RTLD_NOW: c_int = 2;
+const RTLD_LAZY: c_int = 1;
 const RTLD_GLOBAL: c_int = 0x100;
 
 unsafe extern "C" {
@@ -377,15 +377,34 @@ pub fn forwarded_ticks() -> i32 {
     TICK_FORWARDED.load(Ordering::Relaxed)
 }
 
-/// Create the JVM once: load `libjvm.so`, register the `Host` natives, resolve
-/// `StardustLoader` and call `StardustLoader.init(mods_dir)`.
-unsafe fn start_jvm(classpath: &str, mods_dir: &str) -> Result<JvmHandle, String> {
-    // No APK o JRE vem de `SUNRISE_PRIVATE/jre25` (extraído do jre25.tar.xz do APK).
-    // No desenvolvimento (Termux) usa o caminho padrão do OpenJDK 25.
-    let libjvm_path = std::env::var("DUST_LIBJVM").unwrap_or_else(|_| default_libjvm());
-    eprintln!("[DustBridge][Java] dlopen libjvm: {libjvm_path}");
-    let c_lib = CString::new(libjvm_path.clone()).map_err(|e| format!("CString falhou: {e}"))?;
-    let lib = dlopen(c_lib.as_ptr(), RTLD_NOW | RTLD_GLOBAL);
+/// Atualiza o `LD_LIBRARY_PATH` do linker dinâmico do Android antes do `dlopen`
+/// (mesma técnica do ZalithLauncher2/PojavLauncher via `libdl.so`).
+unsafe fn update_ld_library_path(ld_path: &str) {
+    type UpdateLdPathFn = unsafe extern "C" fn(*const c_char);
+    let libdl = dlopen(c"libdl.so".as_ptr(), RTLD_LAZY);
+    if libdl.is_null() {
+        eprintln!("[DustBridge][Java] dlopen libdl.so falhou");
+        return;
+    }
+    let mut sym = dlsym(libdl, c"android_update_LD_LIBRARY_PATH".as_ptr());
+    if sym.is_null() {
+        sym = dlsym(libdl, c"__loader_android_update_LD_LIBRARY_PATH".as_ptr());
+    }
+    if sym.is_null() {
+        eprintln!("[DustBridge][Java] símbolo android_update_LD_LIBRARY_PATH não encontrado (ignorado)");
+        return;
+    }
+    if let Ok(c_path) = CString::new(ld_path) {
+        let update: UpdateLdPathFn = std::mem::transmute(sym);
+        update(c_path.as_ptr());
+        eprintln!("[DustBridge][Java] android_update_LD_LIBRARY_PATH OK: {ld_path}");
+    }
+}
+
+/// Abre uma biblioteca nativa com `RTLD_LAZY | RTLD_GLOBAL`, logando sucesso ou erro.
+unsafe fn dlopen_lazy_global(path: &str) -> Result<*mut c_void, String> {
+    let c_lib = CString::new(path).map_err(|e| format!("CString falhou: {e}"))?;
+    let lib = dlopen(c_lib.as_ptr(), RTLD_LAZY | RTLD_GLOBAL);
     if lib.is_null() {
         let err = dlerror();
         let msg = if err.is_null() {
@@ -393,10 +412,86 @@ unsafe fn start_jvm(classpath: &str, mods_dir: &str) -> Result<JvmHandle, String
         } else {
             CStr::from_ptr(err).to_string_lossy().into_owned()
         };
-        eprintln!("[DustBridge][Java] dlopen FALHOU para {libjvm_path}: {msg}");
-        return Err(format!("Falha ao abrir {libjvm_path}: {msg}"));
+        eprintln!("[DustBridge][Java] dlopen FALHOU para {path}: {msg}");
+        return Err(format!("Falha ao abrir {path}: {msg}"));
     }
-    eprintln!("[DustBridge][Java] dlopen OK para {libjvm_path}");
+    eprintln!("[DustBridge][Java] dlopen OK para {path}");
+    Ok(lib)
+}
+
+/// Infere o diretório `JAVA_HOME` a partir do caminho de `libjvm.so`
+/// (`<jre>/lib/server/libjvm.so` ou `<jre>/lib/libjvm.so`).
+fn infer_jre_home(libjvm_path: &str) -> Option<std::path::PathBuf> {
+    let p = std::path::Path::new(libjvm_path);
+    let parent = p.parent()?;
+    if parent.file_name().and_then(|n| n.to_str()) == Some("server") {
+        parent.parent()?.parent().map(|d| d.to_path_buf())
+    } else if parent.file_name().and_then(|n| n.to_str()) == Some("lib") {
+        parent.parent().map(|d| d.to_path_buf())
+    } else {
+        Some(parent.to_path_buf())
+    }
+}
+
+/// Create the JVM once: load `libjvm.so`, register the `Host` natives, resolve
+/// `StardustLoader` and call `StardustLoader.init(mods_dir)`.
+unsafe fn start_jvm(classpath: &str, mods_dir: &str) -> Result<JvmHandle, String> {
+    // No APK o JRE vem de `SUNRISE_PRIVATE/jre25` (extraído do jre25.tar.xz do APK).
+    // No desenvolvimento (Termux) usa o caminho padrão do OpenJDK 25.
+    let libjvm_path = std::env::var("DUST_LIBJVM").unwrap_or_else(|_| default_libjvm());
+    let jre_home = infer_jre_home(&libjvm_path);
+
+    if let Some(ref home) = jre_home {
+        let lib_dir = home.join("lib");
+        let jli_dir = lib_dir.join("jli");
+        let server_dir = lib_dir.join("server");
+        let mut ld_paths = vec![
+            jli_dir.to_string_lossy().into_owned(),
+            server_dir.to_string_lossy().into_owned(),
+            lib_dir.to_string_lossy().into_owned(),
+            "/system/lib64".to_string(),
+            "/vendor/lib64".to_string(),
+            "/vendor/lib64/hw".to_string(),
+            "/system_ext/lib64".to_string(),
+        ];
+        if let Ok(existing) = std::env::var("LD_LIBRARY_PATH") {
+            if !existing.is_empty() {
+                ld_paths.push(existing);
+            }
+        }
+        update_ld_library_path(&ld_paths.join(":"));
+
+        // Pré-carrega libjli.so antes de libjvm.so (como no ZalithLauncher2).
+        for cand in [jli_dir.join("libjli.so"), lib_dir.join("libjli.so")] {
+            if cand.is_file() {
+                let _ = dlopen_lazy_global(&cand.to_string_lossy());
+                break;
+            }
+        }
+    }
+
+    eprintln!("[DustBridge][Java] dlopen libjvm: {libjvm_path}");
+    let lib = dlopen_lazy_global(&libjvm_path)?;
+
+    // Pré-carrega as bibliotecas base da JVM (como no ZalithLauncher2).
+    if let Some(ref home) = jre_home {
+        let lib_dir = home.join("lib");
+        for so in [
+            "libfreetype.so",
+            "libverify.so",
+            "libjava.so",
+            "libnet.so",
+            "libnio.so",
+            "libawt.so",
+            "libawt_headless.so",
+            "libfontmanager.so",
+        ] {
+            let cand = lib_dir.join(so);
+            if cand.is_file() {
+                let _ = dlopen_lazy_global(&cand.to_string_lossy());
+            }
+        }
+    }
 
     let sym = dlsym(lib, c"JNI_CreateJavaVM".as_ptr());
     if sym.is_null() {
@@ -409,13 +504,24 @@ unsafe fn start_jvm(classpath: &str, mods_dir: &str) -> Result<JvmHandle, String
     let cp_str = format!("-Djava.class.path={classpath}");
     let cp = CString::new(cp_str.clone()).map_err(|e| format!("CString falhou: {e}"))?;
     eprintln!("[DustBridge][Java] classpath: {cp_str}");
-    let mut options = [JavaVMOption {
+    let java_home_c = jre_home.as_ref().and_then(|home| {
+        let s = format!("-Djava.home={}", home.display());
+        eprintln!("[DustBridge][Java] java.home: {s}");
+        CString::new(s).ok()
+    });
+    let mut options = vec![JavaVMOption {
         option_string: cp.as_ptr() as *mut c_char,
         extra_info: std::ptr::null_mut(),
     }];
+    if let Some(ref jh) = java_home_c {
+        options.push(JavaVMOption {
+            option_string: jh.as_ptr() as *mut c_char,
+            extra_info: std::ptr::null_mut(),
+        });
+    }
     let mut args = JavaVMInitArgs {
         version: JNI_VERSION_10,
-        n_options: 1,
+        n_options: options.len() as c_int,
         options: options.as_mut_ptr(),
         ignore_unrecognized: 0,
     };
