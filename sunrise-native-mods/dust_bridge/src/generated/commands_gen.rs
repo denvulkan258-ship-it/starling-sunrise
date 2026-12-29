@@ -14891,8 +14891,7 @@ pub fn dispatch_server(cmd: HostCommand, host: &mut dyn mod_api::ServerHost) {
             let _ = reply.send(crate::handles::format_opt(host.server_max_players()));
         }
         HostCommand::PlayersServerHostServerSetMaxPlayers { max_players, reply } => {
-            // TODO: bind to real host.server_set_max_players(...) [fn server_set_max_players(&mut self, max_players: u32) -> Result<(), PlayerLimitRefusal>;]
-            let _ = reply.send(Default::default());
+            let _ = reply.send(match host.server_set_max_players(max_players) { Ok(()) => "ok".to_string(), Err(e) => format!("err:{e:?}") });
         }
         HostCommand::ProjectilesServerHostSpawnProjectileFromRotation { owner, entity_type, stack, offset, power, inaccuracy, reply } => {
             // TODO: bind to real host.spawn_projectile_from_rotation(...) [fn spawn_projectile_from_rotation( &mut self, owner: LivingRef, entity_type: &Identifier, stack: &ItemStack, offset: f32, power: f32, inaccuracy: f32, ) -> Option<ProjectileRef>;]
@@ -15459,8 +15458,7 @@ pub fn dispatch_client(cmd: HostCommand, host: &mut dyn mod_api::ClientHost) {
             let _ = reply.send(host.set_clipboard_text(&text));
         }
         HostCommand::ClientInputClientHostConfirmLink { uri, trusted, reply } => {
-            // TODO: bind to real host.confirm_link(...) [fn confirm_link(&mut self, uri: &str, trusted: bool) -> Result<(), OpenLinkError>;]
-            let _ = reply.send(Default::default());
+            let _ = reply.send(match host.confirm_link(&uri, trusted) { Ok(()) => "ok".to_string(), Err(e) => format!("err:{e:?}") });
         }
         HostCommand::ClientInputClientHostOpenPath { path, reply } => {
             // TODO: bind to real host.open_path(...) [fn open_path(&self, path: &std::path::Path) -> Result<(), OpenPathError>;]
@@ -15780,8 +15778,7 @@ pub fn dispatch_client(cmd: HostCommand, host: &mut dyn mod_api::ClientHost) {
             let _ = reply.send(Default::default());
         }
         HostCommand::ClientViewClientHostSetLocalRotation { yaw, pitch, reply } => {
-            // TODO: bind to real host.set_local_rotation(...) [fn set_local_rotation(&mut self, yaw: f32, pitch: f32) -> Result<(), LocalRotationError>;]
-            let _ = reply.send(Default::default());
+            let _ = reply.send(match host.set_local_rotation(yaw, pitch) { Ok(()) => "ok".to_string(), Err(e) => format!("err:{e:?}") });
         }
         HostCommand::ClientViewClientHostTurnPlayer { dx, dy, reply } => {
             let _ = reply.send(host.turn_player(dx, dy));
@@ -16013,8 +16010,7 @@ pub fn dispatch_client(cmd: HostCommand, host: &mut dyn mod_api::ClientHost) {
             let _ = reply.send(Default::default());
         }
         HostCommand::NetworkClientHostOpenChat { text, reply } => {
-            // TODO: bind to real host.open_chat(...) [fn open_chat(&mut self, text: &str) -> Result<(), String>;]
-            let _ = reply.send(Default::default());
+            let _ = reply.send(match host.open_chat(&text) { Ok(()) => "ok".to_string(), Err(e) => format!("err:{e:?}") });
         }
         HostCommand::NetworkClientHostChatLine { line, reply } => {
             // TODO: bind to real host.chat_line(...) [fn chat_line(&mut self, line: Text) -> Result<(), TextFormError>;]
@@ -16034,8 +16030,7 @@ pub fn dispatch_client(cmd: HostCommand, host: &mut dyn mod_api::ClientHost) {
             host.set_chat_history_limit(limit);
         }
         HostCommand::NetworkClientHostSendChat { message, reply } => {
-            // TODO: bind to real host.send_chat(...) [fn send_chat(&mut self, message: &str) -> Result<(), String>;]
-            let _ = reply.send(Default::default());
+            let _ = reply.send(match host.send_chat(&message) { Ok(()) => "ok".to_string(), Err(e) => format!("err:{e:?}") });
         }
         HostCommand::NetworkClientHostBuildPlayPacket { request, reply } => {
             // TODO: bind to real host.build_play_packet(...) [fn build_play_packet( &self, request: &PlayPacketRequest, ) -> Result<ServerboundPlayPacket, PacketBuildError>;]
@@ -16089,8 +16084,7 @@ pub fn dispatch_client(cmd: HostCommand, host: &mut dyn mod_api::ClientHost) {
             let _ = reply.send(host.start_local_player_gliding());
         }
         HostCommand::PlayersClientHostSelectHotbarSlot { slot, reply } => {
-            // TODO: bind to real host.select_hotbar_slot(...) [fn select_hotbar_slot(&mut self, slot: u8) -> Result<(), HotbarSlotError>;]
-            let _ = reply.send(Default::default());
+            let _ = reply.send(match host.select_hotbar_slot(slot) { Ok(()) => "ok".to_string(), Err(e) => format!("err:{e:?}") });
         }
         HostCommand::PlayersClientHostSetCollisionExclusions { boxes, reply } => {
             // TODO: bind to real host.set_collision_exclusions(...) [fn set_collision_exclusions( &mut self, boxes: &[[f64; 6]], ) -> Result<(), CollisionExclusionsError>;]
@@ -16144,8 +16138,7 @@ pub fn dispatch_client(cmd: HostCommand, host: &mut dyn mod_api::ClientHost) {
             let _ = reply.send(Default::default());
         }
         HostCommand::RecipesClientHostPlaceRecipe { book_id, all, reply } => {
-            // TODO: bind to real host.place_recipe(...) [fn place_recipe(&mut self, book_id: i32, all: bool) -> Result<(), String>;]
-            let _ = reply.send(Default::default());
+            let _ = reply.send(match host.place_recipe(book_id, all) { Ok(()) => "ok".to_string(), Err(e) => format!("err:{e:?}") });
         }
         HostCommand::RecipesClientHostTransferRecipe { book_id } => {
             host.transfer_recipe(book_id);

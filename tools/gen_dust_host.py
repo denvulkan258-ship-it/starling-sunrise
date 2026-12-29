@@ -211,7 +211,7 @@ def main():
         res_inner = None
         if r_clean.startswith("Result<") and r_clean.endswith(">") and "," in r_clean:
             inner = r_clean[7:].split(",", 1)[0].strip()
-            if inner in ("bool", "i8", "i16", "i32", "i64", "u8", "u16", "u32", "u64", "f32", "f64", "usize", "isize", "String", "&str"):
+            if inner in ("()", "bool", "i8", "i16", "i32", "i64", "u8", "u16", "u32", "u64", "f32", "f64", "usize", "isize", "String", "&str"):
                 res_inner = inner
 
         can_wire = (
@@ -235,6 +235,8 @@ def main():
             call_expr = f"host.{method}({', '.join(call_args)})"
             if opt_inner is not None:
                 body = f"            let _ = reply.send(crate::handles::format_opt({call_expr}));"
+            elif res_inner == "()":
+                body = f"            let _ = reply.send(match {call_expr} {{ Ok(()) => \"ok\".to_string(), Err(e) => format!(\"err:{{e:?}}\") }});"
             elif res_inner is not None:
                 body = f"            let _ = reply.send(crate::handles::format_result({call_expr}));"
             elif ret_cat == "unit":
