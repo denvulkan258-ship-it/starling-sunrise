@@ -23,6 +23,7 @@
 
 mod jni;
 mod commands;
+mod generated;
 
 use std::sync::atomic::{AtomicBool, Ordering};
 

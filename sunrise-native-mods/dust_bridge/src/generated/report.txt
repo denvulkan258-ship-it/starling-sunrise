@@ -1,0 +1,7 @@
+Total host methods: 1534
+Direct (prim/string/unit): 81
+Opaque (complex/trait-obj): 1453
+By side: {'server': 931, 'client': 243, 'both': 360}
+By public trait: {'ServerHost': 57, 'ClientHost': 184, 'Host': 1293}
+Server dispatcher arms: 1276
+Client dispatcher arms: 258

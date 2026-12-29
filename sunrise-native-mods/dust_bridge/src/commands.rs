@@ -4,14 +4,7 @@
 
 use std::sync::Mutex;
 
-#[derive(Debug)]
-pub enum HostCommand {
-    // Example: read player X. Add one variant per host method (codegen).
-    GetPlayerX {
-        reply: std::sync::mpsc::Sender<f64>,
-    },
-    // TODO: 1533 more variants, one per host method.
-}
+pub use crate::generated::commands_gen::HostCommand;
 
 static QUEUE: Mutex<Vec<HostCommand>> = Mutex::new(Vec::new());
 

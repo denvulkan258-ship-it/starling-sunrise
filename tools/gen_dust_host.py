@@ -1,0 +1,307 @@
+#!/usr/bin/env python3
+"""
+Generator for dust_bridge HostCommand enum, dispatchers, and JNI stubs.
+
+Reads a Sunrise mod-mappings JSONL file (e.g. sunrise-8eb271b3.map.jsonl)
+and emits:
+  - commands_gen.rs: HostCommand enum (1534 variants) + server/client dispatchers
+  - jni_gen.rs: JNI entrypoints that enqueue HostCommand and wait for reply
+  - report.txt: coverage breakdown (direct primitive/string vs opaque/handle)
+
+Usage:
+  python3 tools/gen_dust_host.py \
+      --map /storage/emulated/0/mappings/sunrise-8eb271b3.map.jsonl \
+      --out sunrise-native-mods/dust_bridge/src/generated
+"""
+
+import argparse
+import json
+import os
+import re
+from collections import Counter
+
+
+def to_pascal(name: str) -> str:
+    parts = re.split(r"[^a-zA-Z0-9]+", name)
+    return "".join(p[:1].upper() + p[1:] for p in parts if p)
+
+
+def to_camel(name: str) -> str:
+    p = to_pascal(name)
+    return p[:1].lower() + p[1:] if p else name
+
+
+def jni_escape(name: str) -> str:
+    return name.replace("_", "_1")
+
+
+def parse_sig(sig: str):
+    """Extract (params, return_type) from a Rust fn signature string."""
+    sig_clean = " ".join(sig.split())
+    m = re.match(r"fn\s+([a-zA-Z0-9_]+)\s*\((.*)\)\s*(?:->\s*(.+?))?\s*;?\s*$", sig_clean)
+    if not m:
+        return [], "()"
+    params_raw = m.group(2).strip()
+    ret = (m.group(3) or "()").strip().rstrip(";").strip()
+
+    params = []
+    if params_raw:
+        # Split on top-level commas (ignore commas inside <> or () or [])
+        depth = 0
+        buf = []
+        for ch in params_raw:
+            if ch in "<([":
+                depth += 1
+                buf.append(ch)
+            elif ch in ">)]":
+                depth = max(0, depth - 1)
+                buf.append(ch)
+            elif ch == "," and depth == 0:
+                params.append("".join(buf).strip())
+                buf = []
+            else:
+                buf.append(ch)
+        if buf:
+            tail = "".join(buf).strip()
+            if tail:
+                params.append(tail)
+
+    parsed_params = []
+    for p in params:
+        if p in ("self", "&self", "&mut self"):
+            continue
+        if ":" in p:
+            pname, ptype = p.split(":", 1)
+            pname = pname.strip().lstrip("_")
+            if not pname:
+                pname = "arg"
+            ptype = ptype.strip()
+            parsed_params.append((pname, ptype))
+    return parsed_params, ret
+
+
+# Map Rust types to (owned_rust_type, jni_type, category)
+def map_type(rust_ty: str):
+    t = rust_ty.strip()
+    if t.startswith("&"):
+        inner = t[1:].strip()
+        if inner.startswith("mut "):
+            inner = inner[4:].strip()
+        t = inner
+
+    if t in ("()", ""):
+        return ("()", "()", "unit")
+    if t == "bool":
+        return ("bool", "jboolean", "prim")
+    if t in ("i8", "u8"):
+        return (t, "jbyte", "prim")
+    if t in ("i16", "u16"):
+        return (t, "jshort", "prim")
+    if t in ("i32", "u32"):
+        return (t, "jint", "prim")
+    if t in ("i64", "u64", "isize", "usize"):
+        return (t, "jlong", "prim")
+    if t == "f32":
+        return ("f32", "jfloat", "prim")
+    if t == "f64":
+        return ("f64", "jdouble", "prim")
+    if t in ("str", "String", "Identifier"):
+        return ("String", "jstring", "string")
+
+    # Complex / domain / trait-object types are transported as JSON or opaque handle string
+    return ("String", "jstring", "opaque")
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--map", required=True, help="Path to sunrise-*.map.jsonl")
+    ap.add_argument("--out", required=True, help="Output directory for generated files")
+    ap.add_argument("--java-pkg", default="io/stainedust/api/Host", help="JNI class path")
+    args = ap.parse_args()
+
+    os.makedirs(args.out, exist_ok=True)
+
+    hosts = []
+    with open(args.map, "r", encoding="utf-8") as f:
+        for line in f:
+            line = line.strip()
+            if not line:
+                continue
+            obj = json.loads(line)
+            if obj.get("k") == "host":
+                hosts.append(obj)
+
+    by_side = Counter(h.get("side", "unknown") for h in hosts)
+    by_public = Counter(h.get("public", "unknown") for h in hosts)
+    direct_count = 0
+    opaque_count = 0
+
+    cmd_variants = []
+    server_arms = []
+    client_arms = []
+    jni_fns = []
+
+    seen_variants = set()
+    java_prefix = "Java_" + "_".join(jni_escape(p) for p in args.java_pkg.split("/"))
+
+    for h in hosts:
+        trait = h.get("trait", "UnknownTrait")
+        method = h.get("method", "unknown")
+        side = h.get("side", "both")
+        public = h.get("public", "Host")
+        sig = h.get("sig", "")
+        params, ret = parse_sig(sig)
+
+        variant = f"{to_pascal(trait)}{to_pascal(method)}"
+        if variant in seen_variants:
+            i = 2
+            while f"{variant}{i}" in seen_variants:
+                i += 1
+            variant = f"{variant}{i}"
+        seen_variants.add(variant)
+
+        ret_owned, ret_jni, ret_cat = map_type(ret)
+        mapped_params = []
+        all_direct = ret_cat != "opaque"
+        for idx, (pname, ptype) in enumerate(params):
+            safe_name = re.sub(r"[^a-zA-Z0-9_]", "_", pname)
+            if safe_name in ("type", "match", "ref", "self", "in", "mod", "fn", "move", "loop", "use"):
+                safe_name = f"arg_{safe_name}"
+            p_owned, p_jni, p_cat = map_type(ptype)
+            if p_cat == "opaque":
+                all_direct = False
+            mapped_params.append((safe_name, ptype, p_owned, p_jni, p_cat))
+
+        if all_direct:
+            direct_count += 1
+        else:
+            opaque_count += 1
+
+        # Build HostCommand variant
+        fields = [f"        {sn}: {po}," for sn, _, po, _, _ in mapped_params]
+        if ret_cat != "unit":
+            fields.append(f"        reply: std::sync::mpsc::Sender<{ret_owned}>,")
+        if fields:
+            cmd_variants.append(f"    /// `{trait}::{method}` ({side}, {public})\n    /// `{sig}`\n    {variant} {{\n" + "\n".join(fields) + "\n    },")
+        else:
+            cmd_variants.append(f"    /// `{trait}::{method}` ({side}, {public})\n    /// `{sig}`\n    {variant},")
+
+        # Build dispatcher arm
+        pat_fields = [sn for sn, _, _, _, _ in mapped_params]
+        if ret_cat != "unit":
+            pat_fields.append("reply")
+        pat = f"HostCommand::{variant} {{ " + ", ".join(pat_fields) + " }" if pat_fields else f"HostCommand::{variant}"
+        reply_stmt = (
+            f"let _ = reply.send(Default::default());"
+            if ret_cat != "unit"
+            else ""
+        )
+        arm = (
+            f"        {pat} => {{\n"
+            f"            // TODO: bind to real host.{method}(...) [{sig}]\n"
+            f"            {reply_stmt}\n"
+            f"        }}"
+        )
+        if public == "ClientHost" or side == "client":
+            client_arms.append(arm)
+        else:
+            server_arms.append(arm)
+
+        # Build JNI stub
+        jni_name = f"{java_prefix}_{jni_escape(variant[:1].lower() + variant[1:])}"
+        jni_params = ["_env: *mut std::ffi::c_void", "_cls: *mut std::ffi::c_void"]
+        init_fields = []
+        for sn, _, po, pj, pcat in mapped_params:
+            if pcat == "prim":
+                jni_params.append(f"{sn}: {pj}")
+                init_fields.append(f"{sn}: {sn} as {po}")
+            else:
+                jni_params.append(f"_{sn}: *mut std::ffi::c_void")
+                init_fields.append(f"{sn}: String::new()")
+
+        if ret_cat == "unit":
+            ret_sig = ""
+            send_block = ""
+        else:
+            ret_sig = f" -> {ret_jni}"
+            init_fields.append("reply: tx")
+            if ret_cat == "prim":
+                send_block = f"    let _ = rx.recv().unwrap_or_default();\n    0 as {ret_jni}\n"
+            else:
+                send_block = "    let _ = rx.recv().unwrap_or_default();\n    std::ptr::null_mut()\n"
+
+        jni_ret_type = ret_sig if ret_cat != "string" and ret_cat != "opaque" else " -> *mut std::ffi::c_void"
+        if ret_cat == "unit":
+            jni_ret_type = ""
+
+        tx_rx = "    let (tx, rx) = std::sync::mpsc::channel();\n" if ret_cat != "unit" else ""
+        struct_init = "{ " + ", ".join(init_fields) + " }" if init_fields else ""
+        jni_fns.append(
+            f"/// `{trait}::{method}` ({side})\n"
+            f"#[no_mangle]\n"
+            f"pub extern \"system\" fn {jni_name}({', '.join(jni_params)}){jni_ret_type} {{\n"
+            f"{tx_rx}"
+            f"    crate::commands::enqueue(crate::generated::commands_gen::HostCommand::{variant} {struct_init});\n"
+            f"{send_block}"
+            f"}}"
+        )
+
+    commands_path = os.path.join(args.out, "commands_gen.rs")
+    with open(commands_path, "w", encoding="utf-8") as f:
+        f.write("// AUTO-GENERATED by tools/gen_dust_host.py — do not edit by hand.\n")
+        f.write(f"// Total host methods: {len(hosts)}\n")
+        f.write(f"// Direct primitive/string signatures: {direct_count}\n")
+        f.write(f"// Complex/opaque signatures (JSON/handle bridge): {opaque_count}\n\n")
+        f.write("#[derive(Debug)]\n")
+        f.write("#[allow(dead_code)]\n")
+        f.write("pub enum HostCommand {\n")
+        f.write("\n".join(cmd_variants))
+        f.write("\n}\n\n")
+        f.write("/// Dispatch server/both host commands during `server_tick`.\n")
+        f.write("#[allow(unused_variables)]\n")
+        f.write("pub fn dispatch_server(cmd: HostCommand) {\n")
+        f.write("    match cmd {\n")
+        f.write("\n".join(server_arms))
+        f.write("\n        _ => {}\n")
+        f.write("    }\n")
+        f.write("}\n\n")
+        f.write("/// Dispatch client-only host commands on the client thread.\n")
+        f.write("#[allow(unused_variables)]\n")
+        f.write("pub fn dispatch_client(cmd: HostCommand) {\n")
+        f.write("    match cmd {\n")
+        f.write("\n".join(client_arms))
+        f.write("\n        _ => {}\n")
+        f.write("    }\n")
+        f.write("}\n")
+
+    jni_path = os.path.join(args.out, "jni_gen.rs")
+    with open(jni_path, "w", encoding="utf-8") as f:
+        f.write("// AUTO-GENERATED by tools/gen_dust_host.py — do not edit by hand.\n")
+        f.write(f"// Total JNI stubs: {len(jni_fns)}\n\n")
+        f.write("#[allow(non_snake_case, unused_variables)]\n")
+        f.write("\n\n".join(jni_fns))
+        f.write("\n")
+
+    report_path = os.path.join(args.out, "report.txt")
+    with open(report_path, "w", encoding="utf-8") as f:
+        f.write(f"Total host methods: {len(hosts)}\n")
+        f.write(f"Direct (prim/string/unit): {direct_count}\n")
+        f.write(f"Opaque (complex/trait-obj): {opaque_count}\n")
+        f.write(f"By side: {dict(by_side)}\n")
+        f.write(f"By public trait: {dict(by_public)}\n")
+        f.write(f"Server dispatcher arms: {len(server_arms)}\n")
+        f.write(f"Client dispatcher arms: {len(client_arms)}\n")
+
+    mod_path = os.path.join(args.out, "mod.rs")
+    with open(mod_path, "w", encoding="utf-8") as f:
+        f.write("// AUTO-GENERATED by tools/gen_dust_host.py\n")
+        f.write("pub mod commands_gen;\n")
+        f.write("pub mod jni_gen;\n")
+
+    print(f"Generated {len(hosts)} host commands -> {commands_path}")
+    print(f"Generated {len(jni_fns)} JNI stubs -> {jni_path}")
+    print(f"Report -> {report_path}")
+
+
+if __name__ == "__main__":
+    main()
