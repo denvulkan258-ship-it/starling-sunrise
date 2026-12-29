@@ -11,7 +11,7 @@
 
 #[allow(non_snake_case, unused_variables)]
 /// `AdvancementsServerHost::advancement` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_advancementsServerHostAdvancement(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _id: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::AdvancementsServerHostAdvancement { id: String::new(), reply: tx });
@@ -20,7 +20,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_advancementsServerHostAdvance
 }
 
 /// `AudioClientHost::open_audio_stream` (client)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_audioClientHostOpenAudioStream(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _spec: *mut std::ffi::c_void, _source: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::AudioClientHostOpenAudioStream { spec: String::new(), source: String::new(), reply: tx });
@@ -29,7 +29,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_audioClientHostOpenAudioStrea
 }
 
 /// `AudioClientHost::microphone_devices` (client)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_audioClientHostMicrophoneDevices(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::AudioClientHostMicrophoneDevices { reply: tx });
@@ -38,7 +38,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_audioClientHostMicrophoneDevi
 }
 
 /// `AudioClientHost::open_microphone` (client)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_audioClientHostOpenMicrophone(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _spec: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::AudioClientHostOpenMicrophone { spec: String::new(), reply: tx });
@@ -47,7 +47,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_audioClientHostOpenMicrophone
 }
 
 /// `BlockEntitiesHost::block_entity` (both)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_blockEntitiesHostBlockEntity(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _level: *mut std::ffi::c_void, _pos: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::BlockEntitiesHostBlockEntity { level: String::new(), pos: String::new(), reply: tx });
@@ -56,7 +56,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_blockEntitiesHostBlockEntity(
 }
 
 /// `BlockEntitiesHost::block_entity_identity` (both)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_blockEntitiesHostBlockEntityIdentity(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _level: *mut std::ffi::c_void, _pos: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::BlockEntitiesHostBlockEntityIdentity { level: String::new(), pos: String::new(), reply: tx });
@@ -65,7 +65,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_blockEntitiesHostBlockEntityI
 }
 
 /// `BlockEntitiesBackend::block_entity_kind` (both)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_blockEntitiesBackendBlockEntityKind(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _entity: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::BlockEntitiesBackendBlockEntityKind { entity: String::new(), reply: tx });
@@ -74,7 +74,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_blockEntitiesBackendBlockEnti
 }
 
 /// `BlockEntitiesBackend::block_entity_position` (both)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_blockEntitiesBackendBlockEntityPosition(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _entity: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::BlockEntitiesBackendBlockEntityPosition { entity: String::new(), reply: tx });
@@ -83,7 +83,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_blockEntitiesBackendBlockEnti
 }
 
 /// `BlockEntitiesBackend::level_block_entities` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_blockEntitiesBackendLevelBlockEntities(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _level: *mut std::ffi::c_void, _min: *mut std::ffi::c_void, _max: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::BlockEntitiesBackendLevelBlockEntities { level: String::new(), min: String::new(), max: String::new(), reply: tx });
@@ -92,7 +92,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_blockEntitiesBackendLevelBloc
 }
 
 /// `BlockEntitiesBackend::block_entity_data` (both)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_blockEntitiesBackendBlockEntityData(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _entity: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::BlockEntitiesBackendBlockEntityData { entity: String::new(), reply: tx });
@@ -101,7 +101,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_blockEntitiesBackendBlockEnti
 }
 
 /// `BlockEntitiesBackend::block_entity_lock` (both)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_blockEntitiesBackendBlockEntityLock(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _entity: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::BlockEntitiesBackendBlockEntityLock { entity: String::new(), reply: tx });
@@ -110,7 +110,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_blockEntitiesBackendBlockEnti
 }
 
 /// `BlockEntitiesBackend::block_entity_name` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_blockEntitiesBackendBlockEntityName(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _entity: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::BlockEntitiesBackendBlockEntityName { entity: String::new(), reply: tx });
@@ -119,7 +119,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_blockEntitiesBackendBlockEnti
 }
 
 /// `BlockEntitiesBackend::block_entity_viewers` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_blockEntitiesBackendBlockEntityViewers(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _entity: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::BlockEntitiesBackendBlockEntityViewers { entity: String::new(), reply: tx });
@@ -128,7 +128,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_blockEntitiesBackendBlockEnti
 }
 
 /// `BlockEntitiesBackend::block_entity_data_slots` (both)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_blockEntitiesBackendBlockEntityDataSlots(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _entity: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::BlockEntitiesBackendBlockEntityDataSlots { entity: String::new(), reply: tx });
@@ -137,7 +137,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_blockEntitiesBackendBlockEnti
 }
 
 /// `BlockEntitiesBackend::block_entity_item_slot` (both)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_blockEntitiesBackendBlockEntityItemSlot(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _entity: *mut std::ffi::c_void, slot: jint) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::BlockEntitiesBackendBlockEntityItemSlot { entity: String::new(), slot: slot as u32, reply: tx });
@@ -146,7 +146,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_blockEntitiesBackendBlockEnti
 }
 
 /// `BlockEntitiesBackendMut::block_entity_sync` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_blockEntitiesBackendMutBlockEntitySync(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _entity: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::BlockEntitiesBackendMutBlockEntitySync { entity: String::new(), reply: tx });
@@ -155,7 +155,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_blockEntitiesBackendMutBlockE
 }
 
 /// `BlockEntitiesBackendMut::block_entity_set_lock` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_blockEntitiesBackendMutBlockEntitySetLock(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _entity: *mut std::ffi::c_void, _lock: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::BlockEntitiesBackendMutBlockEntitySetLock { entity: String::new(), lock: String::new(), reply: tx });
@@ -164,7 +164,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_blockEntitiesBackendMutBlockE
 }
 
 /// `BlockEntitiesBackendMut::block_entity_merge_data` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_blockEntitiesBackendMutBlockEntityMergeData(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _entity: *mut std::ffi::c_void, _data: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::BlockEntitiesBackendMutBlockEntityMergeData { entity: String::new(), data: String::new(), reply: tx });
@@ -173,7 +173,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_blockEntitiesBackendMutBlockE
 }
 
 /// `BlockEntitiesBackendMut::block_entity_replace_data` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_blockEntitiesBackendMutBlockEntityReplaceData(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _entity: *mut std::ffi::c_void, _data: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::BlockEntitiesBackendMutBlockEntityReplaceData { entity: String::new(), data: String::new(), reply: tx });
@@ -182,7 +182,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_blockEntitiesBackendMutBlockE
 }
 
 /// `BlockEntitiesBackendMut::block_entity_set_loot_table` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_blockEntitiesBackendMutBlockEntitySetLootTable(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _entity: *mut std::ffi::c_void, _table: *mut std::ffi::c_void, seed: jlong) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::BlockEntitiesBackendMutBlockEntitySetLootTable { entity: String::new(), table: String::new(), seed: seed as i64, reply: tx });
@@ -191,7 +191,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_blockEntitiesBackendMutBlockE
 }
 
 /// `BlockEntitiesBackendMut::block_entity_unpack_loot_table` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_blockEntitiesBackendMutBlockEntityUnpackLootTable(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _entity: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::BlockEntitiesBackendMutBlockEntityUnpackLootTable { entity: String::new(), reply: tx });
@@ -200,7 +200,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_blockEntitiesBackendMutBlockE
 }
 
 /// `BlockEntitiesBackendMut::block_entity_merge_data_quiet` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_blockEntitiesBackendMutBlockEntityMergeDataQuiet(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _entity: *mut std::ffi::c_void, _data: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::BlockEntitiesBackendMutBlockEntityMergeDataQuiet { entity: String::new(), data: String::new(), reply: tx });
@@ -209,7 +209,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_blockEntitiesBackendMutBlockE
 }
 
 /// `BlockEntitiesBackendMut::block_entity_replace_data_quiet` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_blockEntitiesBackendMutBlockEntityReplaceDataQuiet(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _entity: *mut std::ffi::c_void, _data: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::BlockEntitiesBackendMutBlockEntityReplaceDataQuiet { entity: String::new(), data: String::new(), reply: tx });
@@ -218,7 +218,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_blockEntitiesBackendMutBlockE
 }
 
 /// `BlockEntitiesBackendMut::block_entity_set_changed` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_blockEntitiesBackendMutBlockEntitySetChanged(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _entity: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::BlockEntitiesBackendMutBlockEntitySetChanged { entity: String::new(), reply: tx });
@@ -227,16 +227,16 @@ pub extern "system" fn Java_io_stainedust_api_Host_blockEntitiesBackendMutBlockE
 }
 
 /// `BlockEntitiesBackendMut::block_entity_watch_contents` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_blockEntitiesBackendMutBlockEntityWatchContents(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _entity: *mut std::ffi::c_void, _source: *mut std::ffi::c_void, enabled: jboolean) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
-    crate::commands::enqueue(crate::generated::commands_gen::HostCommand::BlockEntitiesBackendMutBlockEntityWatchContents { entity: String::new(), source: String::new(), enabled: enabled as bool, reply: tx });
+    crate::commands::enqueue(crate::generated::commands_gen::HostCommand::BlockEntitiesBackendMutBlockEntityWatchContents { entity: String::new(), source: String::new(), enabled: enabled != 0, reply: tx });
     let _ = rx.recv().unwrap_or_default();
     std::ptr::null_mut()
 }
 
 /// `BlockEntitiesBackendMut::block_entity_set_name` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_blockEntitiesBackendMutBlockEntitySetName(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _entity: *mut std::ffi::c_void, _name: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::BlockEntitiesBackendMutBlockEntitySetName { entity: String::new(), name: String::new(), reply: tx });
@@ -245,7 +245,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_blockEntitiesBackendMutBlockE
 }
 
 /// `BlockEntitiesBackendMut::block_entity_set_shapes` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_blockEntitiesBackendMutBlockEntitySetShapes(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _entity: *mut std::ffi::c_void, _shapes: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::BlockEntitiesBackendMutBlockEntitySetShapes { entity: String::new(), shapes: String::new(), reply: tx });
@@ -254,7 +254,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_blockEntitiesBackendMutBlockE
 }
 
 /// `BlockEntitiesBackendMut::block_entity_set_data_slot` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_blockEntitiesBackendMutBlockEntitySetDataSlot(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _entity: *mut std::ffi::c_void, slot: jint, value: jint) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::BlockEntitiesBackendMutBlockEntitySetDataSlot { entity: String::new(), slot: slot as u32, value: value as i32, reply: tx });
@@ -263,7 +263,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_blockEntitiesBackendMutBlockE
 }
 
 /// `BlockEntitiesBackendMut::block_entity_set_data_slots` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_blockEntitiesBackendMutBlockEntitySetDataSlots(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _entity: *mut std::ffi::c_void, _values: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::BlockEntitiesBackendMutBlockEntitySetDataSlots { entity: String::new(), values: String::new(), reply: tx });
@@ -272,7 +272,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_blockEntitiesBackendMutBlockE
 }
 
 /// `BlockEntitiesBackendMut::block_entity_set_item_slot` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_blockEntitiesBackendMutBlockEntitySetItemSlot(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _entity: *mut std::ffi::c_void, _tx: *mut std::ffi::c_void, slot: jint, _stack: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::BlockEntitiesBackendMutBlockEntitySetItemSlot { entity: String::new(), tx: String::new(), slot: slot as u32, stack: String::new(), reply: tx });
@@ -281,7 +281,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_blockEntitiesBackendMutBlockE
 }
 
 /// `BlockEntitiesBackendMut::block_entity_remove` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_blockEntitiesBackendMutBlockEntityRemove(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _entity: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::BlockEntitiesBackendMutBlockEntityRemove { entity: String::new(), reply: tx });
@@ -290,7 +290,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_blockEntitiesBackendMutBlockE
 }
 
 /// `BlockStatesHost::fluid_key` (both)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_blockStatesHostFluidKey(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _id: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::BlockStatesHostFluidKey { id: String::new(), reply: tx });
@@ -299,7 +299,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_blockStatesHostFluidKey(_env:
 }
 
 /// `BlockStatesHost::block_state_id` (both)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_blockStatesHostBlockStateId(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _name: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::BlockStatesHostBlockStateId { name: String::new(), reply: tx });
@@ -308,7 +308,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_blockStatesHostBlockStateId(_
 }
 
 /// `BlockStatesHost::block_state_string` (both)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_blockStatesHostBlockStateString(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _state: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::BlockStatesHostBlockStateString { state: String::new(), reply: tx });
@@ -317,7 +317,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_blockStatesHostBlockStateStri
 }
 
 /// `BlockStatesHost::block_state_default` (both)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_blockStatesHostBlockStateDefault(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _block: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::BlockStatesHostBlockStateDefault { block: String::new(), reply: tx });
@@ -326,7 +326,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_blockStatesHostBlockStateDefa
 }
 
 /// `BlockStatesHost::item_crafting_remainder` (both)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_blockStatesHostItemCraftingRemainder(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _stack: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::BlockStatesHostItemCraftingRemainder { stack: String::new(), reply: tx });
@@ -335,7 +335,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_blockStatesHostItemCraftingRe
 }
 
 /// `BlockStatesHost::block_item` (both)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_blockStatesHostBlockItem(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _block: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::BlockStatesHostBlockItem { block: String::new(), reply: tx });
@@ -344,7 +344,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_blockStatesHostBlockItem(_env
 }
 
 /// `BlockStatesHost::item_block` (both)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_blockStatesHostItemBlock(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _item: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::BlockStatesHostItemBlock { item: String::new(), reply: tx });
@@ -353,7 +353,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_blockStatesHostItemBlock(_env
 }
 
 /// `BlockStatesBackend::block_weathering_age` (both)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_blockStatesBackendBlockWeatheringAge(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _state: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::BlockStatesBackendBlockWeatheringAge { state: String::new(), reply: tx });
@@ -362,7 +362,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_blockStatesBackendBlockWeathe
 }
 
 /// `BlockStatesBackend::block_next_weathering_stage` (both)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_blockStatesBackendBlockNextWeatheringStage(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _state: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::BlockStatesBackendBlockNextWeatheringStage { state: String::new(), reply: tx });
@@ -371,7 +371,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_blockStatesBackendBlockNextWe
 }
 
 /// `BlockStatesBackend::block_previous_weathering_stage` (both)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_blockStatesBackendBlockPreviousWeatheringStage(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _state: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::BlockStatesBackendBlockPreviousWeatheringStage { state: String::new(), reply: tx });
@@ -380,7 +380,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_blockStatesBackendBlockPrevio
 }
 
 /// `BlockStatesBackend::block_state_waxed` (both)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_blockStatesBackendBlockStateWaxed(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _state: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::BlockStatesBackendBlockStateWaxed { state: String::new(), reply: tx });
@@ -389,7 +389,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_blockStatesBackendBlockStateW
 }
 
 /// `BlockStatesBackend::block_state_unwaxed` (both)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_blockStatesBackendBlockStateUnwaxed(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _state: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::BlockStatesBackendBlockStateUnwaxed { state: String::new(), reply: tx });
@@ -398,7 +398,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_blockStatesBackendBlockStateU
 }
 
 /// `BlockStatesBackend::block_metadata_name` (both)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_blockStatesBackendBlockMetadataName(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _block: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::BlockStatesBackendBlockMetadataName { block: String::new(), reply: tx });
@@ -407,7 +407,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_blockStatesBackendBlockMetada
 }
 
 /// `BlockStatesBackend::block_metadata_property` (both)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_blockStatesBackendBlockMetadataProperty(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _state: *mut std::ffi::c_void, _name: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::BlockStatesBackendBlockMetadataProperty { state: String::new(), name: String::new(), reply: tx });
@@ -416,7 +416,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_blockStatesBackendBlockMetada
 }
 
 /// `BlockStatesBackend::block_metadata_visit_properties` (both)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_blockStatesBackendBlockMetadataVisitProperties(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _state: *mut std::ffi::c_void, _visit: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::BlockStatesBackendBlockMetadataVisitProperties { state: String::new(), visit: String::new(), reply: tx });
@@ -425,7 +425,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_blockStatesBackendBlockMetada
 }
 
 /// `BlockStatesBackend::block_metadata_with` (both)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_blockStatesBackendBlockMetadataWith(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _state: *mut std::ffi::c_void, _name: *mut std::ffi::c_void, _value: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::BlockStatesBackendBlockMetadataWith { state: String::new(), name: String::new(), value: String::new(), reply: tx });
@@ -434,7 +434,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_blockStatesBackendBlockMetada
 }
 
 /// `BlockStatesBackend::block_metadata_of` (both)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_blockStatesBackendBlockMetadataOf(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _block: *mut std::ffi::c_void, _properties: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::BlockStatesBackendBlockMetadataOf { block: String::new(), properties: String::new(), reply: tx });
@@ -443,7 +443,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_blockStatesBackendBlockMetada
 }
 
 /// `BlockStatesBackend::block_metadata_key` (both)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_blockStatesBackendBlockMetadataKey(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _id: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::BlockStatesBackendBlockMetadataKey { id: String::new(), reply: tx });
@@ -452,7 +452,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_blockStatesBackendBlockMetada
 }
 
 /// `BlockStatesBackend::block_metadata_state_definition` (both)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_blockStatesBackendBlockMetadataStateDefinition(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _block: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::BlockStatesBackendBlockMetadataStateDefinition { block: String::new(), reply: tx });
@@ -461,7 +461,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_blockStatesBackendBlockMetada
 }
 
 /// `BlockStatesBackend::block_metadata_snapshot` (both)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_blockStatesBackendBlockMetadataSnapshot(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::BlockStatesBackendBlockMetadataSnapshot { reply: tx });
@@ -470,7 +470,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_blockStatesBackendBlockMetada
 }
 
 /// `BlockStatesBackend::block_state_replaceable` (both)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_blockStatesBackendBlockStateReplaceable(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _state: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::BlockStatesBackendBlockStateReplaceable { state: String::new(), reply: tx });
@@ -479,7 +479,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_blockStatesBackendBlockStateR
 }
 
 /// `BlockStatesBackend::block_state_destroy_speed` (both)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_blockStatesBackendBlockStateDestroySpeed(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _state: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::BlockStatesBackendBlockStateDestroySpeed { state: String::new(), reply: tx });
@@ -488,7 +488,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_blockStatesBackendBlockStateD
 }
 
 /// `BlockStatesBackend::block_state_correct_tool_for_drops` (both)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_blockStatesBackendBlockStateCorrectToolForDrops(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _stack: *mut std::ffi::c_void, _state: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::BlockStatesBackendBlockStateCorrectToolForDrops { stack: String::new(), state: String::new(), reply: tx });
@@ -497,7 +497,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_blockStatesBackendBlockStateC
 }
 
 /// `BlockStatesBackend::block_state_requires_correct_tool` (both)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_blockStatesBackendBlockStateRequiresCorrectTool(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _state: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::BlockStatesBackendBlockStateRequiresCorrectTool { state: String::new(), reply: tx });
@@ -506,7 +506,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_blockStatesBackendBlockStateR
 }
 
 /// `BlockStatesBackend::block_state_explosion_resistance` (both)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_blockStatesBackendBlockStateExplosionResistance(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _state: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::BlockStatesBackendBlockStateExplosionResistance { state: String::new(), reply: tx });
@@ -515,7 +515,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_blockStatesBackendBlockStateE
 }
 
 /// `BlockStatesBackend::block_state_sound` (both)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_blockStatesBackendBlockStateSound(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _state: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::BlockStatesBackendBlockStateSound { state: String::new(), reply: tx });
@@ -524,7 +524,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_blockStatesBackendBlockStateS
 }
 
 /// `BlockStatesBackend::block_state_has_block_entity` (both)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_blockStatesBackendBlockStateHasBlockEntity(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _state: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::BlockStatesBackendBlockStateHasBlockEntity { state: String::new(), reply: tx });
@@ -533,7 +533,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_blockStatesBackendBlockStateH
 }
 
 /// `BlockStatesBackend::block_state_map_color` (both)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_blockStatesBackendBlockStateMapColor(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _state: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::BlockStatesBackendBlockStateMapColor { state: String::new(), reply: tx });
@@ -542,7 +542,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_blockStatesBackendBlockStateM
 }
 
 /// `BlockStatesBackend::block_state_map_color_rgba` (both)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_blockStatesBackendBlockStateMapColorRgba(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _packed: *mut std::ffi::c_void, _arg1: *mut std::ffi::c_void, _arg2: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::BlockStatesBackendBlockStateMapColorRgba { packed: String::new(), arg1: String::new(), arg2: String::new(), reply: tx });
@@ -551,7 +551,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_blockStatesBackendBlockStateM
 }
 
 /// `BlockStatesBackend::block_state_friction` (both)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_blockStatesBackendBlockStateFriction(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _state: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::BlockStatesBackendBlockStateFriction { state: String::new(), reply: tx });
@@ -560,7 +560,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_blockStatesBackendBlockStateF
 }
 
 /// `BlockStatesBackend::block_state_speed_factor` (both)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_blockStatesBackendBlockStateSpeedFactor(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _state: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::BlockStatesBackendBlockStateSpeedFactor { state: String::new(), reply: tx });
@@ -569,7 +569,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_blockStatesBackendBlockStateS
 }
 
 /// `BlockStatesBackend::block_state_jump_factor` (both)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_blockStatesBackendBlockStateJumpFactor(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _state: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::BlockStatesBackendBlockStateJumpFactor { state: String::new(), reply: tx });
@@ -578,7 +578,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_blockStatesBackendBlockStateJ
 }
 
 /// `BlockStatesBackend::block_state_collision` (both)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_blockStatesBackendBlockStateCollision(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _state: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::BlockStatesBackendBlockStateCollision { state: String::new(), reply: tx });
@@ -587,7 +587,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_blockStatesBackendBlockStateC
 }
 
 /// `BlockStatesBackend::block_state_landing` (both)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_blockStatesBackendBlockStateLanding(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _state: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::BlockStatesBackendBlockStateLanding { state: String::new(), reply: tx });
@@ -596,7 +596,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_blockStatesBackendBlockStateL
 }
 
 /// `BlockStatesBackend::block_state_path_type` (both)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_blockStatesBackendBlockStatePathType(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _state: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::BlockStatesBackendBlockStatePathType { state: String::new(), reply: tx });
@@ -605,7 +605,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_blockStatesBackendBlockStateP
 }
 
 /// `BlockStatesBackend::block_state_is_solid_render` (both)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_blockStatesBackendBlockStateIsSolidRender(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _state: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::BlockStatesBackendBlockStateIsSolidRender { state: String::new(), reply: tx });
@@ -614,7 +614,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_blockStatesBackendBlockStateI
 }
 
 /// `BlockStatesBackend::block_state_is_solid` (both)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_blockStatesBackendBlockStateIsSolid(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _state: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::BlockStatesBackendBlockStateIsSolid { state: String::new(), reply: tx });
@@ -623,7 +623,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_blockStatesBackendBlockStateI
 }
 
 /// `BlockStatesBackend::block_state_collision_is_full_block` (both)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_blockStatesBackendBlockStateCollisionIsFullBlock(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _state: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::BlockStatesBackendBlockStateCollisionIsFullBlock { state: String::new(), reply: tx });
@@ -632,7 +632,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_blockStatesBackendBlockStateC
 }
 
 /// `BlockStatesBackend::block_state_poi_type` (both)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_blockStatesBackendBlockStatePoiType(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _state: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::BlockStatesBackendBlockStatePoiType { state: String::new(), reply: tx });
@@ -641,7 +641,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_blockStatesBackendBlockStateP
 }
 
 /// `BlockStatesBackend::block_state_propagates_skylight_down` (both)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_blockStatesBackendBlockStatePropagatesSkylightDown(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _state: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::BlockStatesBackendBlockStatePropagatesSkylightDown { state: String::new(), reply: tx });
@@ -650,7 +650,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_blockStatesBackendBlockStateP
 }
 
 /// `BlockStatesBackend::block_state_is_air` (both)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_blockStatesBackendBlockStateIsAir(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _state: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::BlockStatesBackendBlockStateIsAir { state: String::new(), reply: tx });
@@ -659,7 +659,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_blockStatesBackendBlockStateI
 }
 
 /// `BlockStatesBackend::block_state_is_fire` (both)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_blockStatesBackendBlockStateIsFire(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _state: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::BlockStatesBackendBlockStateIsFire { state: String::new(), reply: tx });
@@ -668,7 +668,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_blockStatesBackendBlockStateI
 }
 
 /// `BlockStatesBackend::block_state_is_redstone_conductor` (both)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_blockStatesBackendBlockStateIsRedstoneConductor(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _state: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::BlockStatesBackendBlockStateIsRedstoneConductor { state: String::new(), reply: tx });
@@ -677,7 +677,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_blockStatesBackendBlockStateI
 }
 
 /// `BlockStatesBackend::block_state_light_dampening` (both)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_blockStatesBackendBlockStateLightDampening(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _state: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::BlockStatesBackendBlockStateLightDampening { state: String::new(), reply: tx });
@@ -686,7 +686,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_blockStatesBackendBlockStateL
 }
 
 /// `BlockStatesBackend::block_state_is_suffocating` (both)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_blockStatesBackendBlockStateIsSuffocating(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _state: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::BlockStatesBackendBlockStateIsSuffocating { state: String::new(), reply: tx });
@@ -695,7 +695,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_blockStatesBackendBlockStateI
 }
 
 /// `BlockStatesBackend::block_state_is_valid_spawn` (both)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_blockStatesBackendBlockStateIsValidSpawn(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _state: *mut std::ffi::c_void, _entity_type: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::BlockStatesBackendBlockStateIsValidSpawn { state: String::new(), entity_type: String::new(), reply: tx });
@@ -704,7 +704,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_blockStatesBackendBlockStateI
 }
 
 /// `BlockStatesBackend::block_state_class` (both)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_blockStatesBackendBlockStateClass(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _state: *mut std::ffi::c_void, _class: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::BlockStatesBackendBlockStateClass { state: String::new(), class: String::new(), reply: tx });
@@ -713,7 +713,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_blockStatesBackendBlockStateC
 }
 
 /// `BlockStatesBackend::block_state_is_liquid_block_container` (both)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_blockStatesBackendBlockStateIsLiquidBlockContainer(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _state: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::BlockStatesBackendBlockStateIsLiquidBlockContainer { state: String::new(), reply: tx });
@@ -722,7 +722,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_blockStatesBackendBlockStateI
 }
 
 /// `BlockStatesBackend::block_state_is_simple_waterlogged` (both)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_blockStatesBackendBlockStateIsSimpleWaterlogged(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _state: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::BlockStatesBackendBlockStateIsSimpleWaterlogged { state: String::new(), reply: tx });
@@ -731,7 +731,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_blockStatesBackendBlockStateI
 }
 
 /// `BlockStatesBackend::block_state_piston_push_reaction` (both)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_blockStatesBackendBlockStatePistonPushReaction(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _state: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::BlockStatesBackendBlockStatePistonPushReaction { state: String::new(), reply: tx });
@@ -740,7 +740,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_blockStatesBackendBlockStateP
 }
 
 /// `BlockStatesBackend::block_states_of` (both)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_blockStatesBackendBlockStatesOf(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _block: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::BlockStatesBackendBlockStatesOf { block: String::new(), reply: tx });
@@ -749,7 +749,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_blockStatesBackendBlockStates
 }
 
 /// `BlockStatesBackend::block_state_definition` (both)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_blockStatesBackendBlockStateDefinition(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _block: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::BlockStatesBackendBlockStateDefinition { block: String::new(), reply: tx });
@@ -758,7 +758,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_blockStatesBackendBlockStateD
 }
 
 /// `BlockStatesBackend::block_state_matches` (both)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_blockStatesBackendBlockStateMatches(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _state: *mut std::ffi::c_void, _block: *mut std::ffi::c_void, _constraints: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::BlockStatesBackendBlockStateMatches { state: String::new(), block: String::new(), constraints: String::new(), reply: tx });
@@ -767,7 +767,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_blockStatesBackendBlockStateM
 }
 
 /// `BlockStatesBackend::fluid_state_definition` (both)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_blockStatesBackendFluidStateDefinition(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _fluid: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::BlockStatesBackendFluidStateDefinition { fluid: String::new(), reply: tx });
@@ -776,7 +776,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_blockStatesBackendFluidStateD
 }
 
 /// `BlockStatesBackend::fluid_type_properties` (both)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_blockStatesBackendFluidTypeProperties(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _fluid: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::BlockStatesBackendFluidTypeProperties { fluid: String::new(), reply: tx });
@@ -785,7 +785,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_blockStatesBackendFluidTypePr
 }
 
 /// `BlockStatesBackend::fluid_legacy_block` (both)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_blockStatesBackendFluidLegacyBlock(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _state: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::BlockStatesBackendFluidLegacyBlock { state: String::new(), reply: tx });
@@ -794,7 +794,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_blockStatesBackendFluidLegacy
 }
 
 /// `BlockStatesBackend::block_state_outline` (both)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_blockStatesBackendBlockStateOutline(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _state: *mut std::ffi::c_void, _arg1: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::BlockStatesBackendBlockStateOutline { state: String::new(), arg1: String::new(), reply: tx });
@@ -803,7 +803,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_blockStatesBackendBlockStateO
 }
 
 /// `BlockStatesBackend::fluid_is_same` (both)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_blockStatesBackendFluidIsSame(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _fluid: *mut std::ffi::c_void, _other: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::BlockStatesBackendFluidIsSame { fluid: String::new(), other: String::new(), reply: tx });
@@ -812,7 +812,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_blockStatesBackendFluidIsSame
 }
 
 /// `BlockStatesBackend::fluid_bucket` (both)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_blockStatesBackendFluidBucket(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _fluid: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::BlockStatesBackendFluidBucket { fluid: String::new(), reply: tx });
@@ -821,7 +821,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_blockStatesBackendFluidBucket
 }
 
 /// `BlockStatesBackend::bucket_fluid` (both)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_blockStatesBackendBucketFluid(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _bucket: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::BlockStatesBackendBucketFluid { bucket: String::new(), reply: tx });
@@ -830,7 +830,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_blockStatesBackendBucketFluid
 }
 
 /// `BlockStatesBackend::fluid_pickup_sound` (both)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_blockStatesBackendFluidPickupSound(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _fluid: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::BlockStatesBackendFluidPickupSound { fluid: String::new(), reply: tx });
@@ -839,7 +839,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_blockStatesBackendFluidPickup
 }
 
 /// `BlockStatesBackend::fluid_empty_sound` (both)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_blockStatesBackendFluidEmptySound(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _fluid: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::BlockStatesBackendFluidEmptySound { fluid: String::new(), reply: tx });
@@ -848,7 +848,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_blockStatesBackendFluidEmptyS
 }
 
 /// `BlockStatesBackend::fluid_state_validate` (both)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_blockStatesBackendFluidStateValidate(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _fluid: *mut std::ffi::c_void, _constraints: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::BlockStatesBackendFluidStateValidate { fluid: String::new(), constraints: String::new(), reply: tx });
@@ -857,7 +857,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_blockStatesBackendFluidStateV
 }
 
 /// `BossBarsServerHost::boss_bar` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_bossBarsServerHostBossBar(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _id: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::BossBarsServerHostBossBar { id: String::new(), reply: tx });
@@ -866,7 +866,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_bossBarsServerHostBossBar(_en
 }
 
 /// `BossBarsServerHost::boss_bars` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_bossBarsServerHostBossBars(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::BossBarsServerHostBossBars { reply: tx });
@@ -875,7 +875,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_bossBarsServerHostBossBars(_e
 }
 
 /// `BossBarsServerHost::create_boss_bar` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_bossBarsServerHostCreateBossBar(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _id: *mut std::ffi::c_void, _name: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::BossBarsServerHostCreateBossBar { id: String::new(), name: String::new(), reply: tx });
@@ -884,7 +884,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_bossBarsServerHostCreateBossB
 }
 
 /// `BossBarsBackend::boss_bar_id` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_bossBarsBackendBossBarId(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _bar: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::BossBarsBackendBossBarId { bar: String::new(), reply: tx });
@@ -893,7 +893,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_bossBarsBackendBossBarId(_env
 }
 
 /// `BossBarsBackend::boss_bar_name` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_bossBarsBackendBossBarName(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _bar: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::BossBarsBackendBossBarName { bar: String::new(), reply: tx });
@@ -902,7 +902,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_bossBarsBackendBossBarName(_e
 }
 
 /// `BossBarsBackend::boss_bar_color` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_bossBarsBackendBossBarColor(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _bar: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::BossBarsBackendBossBarColor { bar: String::new(), reply: tx });
@@ -911,7 +911,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_bossBarsBackendBossBarColor(_
 }
 
 /// `BossBarsBackend::boss_bar_overlay` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_bossBarsBackendBossBarOverlay(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _bar: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::BossBarsBackendBossBarOverlay { bar: String::new(), reply: tx });
@@ -920,7 +920,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_bossBarsBackendBossBarOverlay
 }
 
 /// `BossBarsBackend::boss_bar_darken_screen` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_bossBarsBackendBossBarDarkenScreen(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _bar: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::BossBarsBackendBossBarDarkenScreen { bar: String::new(), reply: tx });
@@ -929,7 +929,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_bossBarsBackendBossBarDarkenS
 }
 
 /// `BossBarsBackend::boss_bar_play_boss_music` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_bossBarsBackendBossBarPlayBossMusic(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _bar: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::BossBarsBackendBossBarPlayBossMusic { bar: String::new(), reply: tx });
@@ -938,7 +938,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_bossBarsBackendBossBarPlayBos
 }
 
 /// `BossBarsBackend::boss_bar_create_world_fog` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_bossBarsBackendBossBarCreateWorldFog(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _bar: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::BossBarsBackendBossBarCreateWorldFog { bar: String::new(), reply: tx });
@@ -947,7 +947,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_bossBarsBackendBossBarCreateW
 }
 
 /// `BossBarsBackend::boss_bar_value` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_bossBarsBackendBossBarValue(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _bar: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::BossBarsBackendBossBarValue { bar: String::new(), reply: tx });
@@ -956,7 +956,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_bossBarsBackendBossBarValue(_
 }
 
 /// `BossBarsBackend::boss_bar_max` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_bossBarsBackendBossBarMax(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _bar: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::BossBarsBackendBossBarMax { bar: String::new(), reply: tx });
@@ -965,7 +965,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_bossBarsBackendBossBarMax(_en
 }
 
 /// `BossBarsBackend::boss_bar_visible` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_bossBarsBackendBossBarVisible(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _bar: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::BossBarsBackendBossBarVisible { bar: String::new(), reply: tx });
@@ -974,7 +974,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_bossBarsBackendBossBarVisible
 }
 
 /// `BossBarsBackend::boss_bar_players` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_bossBarsBackendBossBarPlayers(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _bar: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::BossBarsBackendBossBarPlayers { bar: String::new(), reply: tx });
@@ -983,7 +983,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_bossBarsBackendBossBarPlayers
 }
 
 /// `BossBarsBackendMut::boss_bar_set_name` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_bossBarsBackendMutBossBarSetName(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _bar: *mut std::ffi::c_void, _name: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::BossBarsBackendMutBossBarSetName { bar: String::new(), name: String::new(), reply: tx });
@@ -992,7 +992,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_bossBarsBackendMutBossBarSetN
 }
 
 /// `BossBarsBackendMut::boss_bar_set_color` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_bossBarsBackendMutBossBarSetColor(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _bar: *mut std::ffi::c_void, _color: *mut std::ffi::c_void) -> jboolean {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::BossBarsBackendMutBossBarSetColor { bar: String::new(), color: String::new(), reply: tx });
@@ -1001,7 +1001,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_bossBarsBackendMutBossBarSetC
 }
 
 /// `BossBarsBackendMut::boss_bar_set_overlay` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_bossBarsBackendMutBossBarSetOverlay(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _bar: *mut std::ffi::c_void, _overlay: *mut std::ffi::c_void) -> jboolean {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::BossBarsBackendMutBossBarSetOverlay { bar: String::new(), overlay: String::new(), reply: tx });
@@ -1010,34 +1010,34 @@ pub extern "system" fn Java_io_stainedust_api_Host_bossBarsBackendMutBossBarSetO
 }
 
 /// `BossBarsBackendMut::boss_bar_set_darken_screen` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_bossBarsBackendMutBossBarSetDarkenScreen(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _bar: *mut std::ffi::c_void, darken: jboolean) -> jboolean {
     let (tx, rx) = std::sync::mpsc::channel();
-    crate::commands::enqueue(crate::generated::commands_gen::HostCommand::BossBarsBackendMutBossBarSetDarkenScreen { bar: String::new(), darken: darken as bool, reply: tx });
+    crate::commands::enqueue(crate::generated::commands_gen::HostCommand::BossBarsBackendMutBossBarSetDarkenScreen { bar: String::new(), darken: darken != 0, reply: tx });
     let _ = rx.recv().unwrap_or_default();
     0 as jboolean
 }
 
 /// `BossBarsBackendMut::boss_bar_set_play_boss_music` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_bossBarsBackendMutBossBarSetPlayBossMusic(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _bar: *mut std::ffi::c_void, music: jboolean) -> jboolean {
     let (tx, rx) = std::sync::mpsc::channel();
-    crate::commands::enqueue(crate::generated::commands_gen::HostCommand::BossBarsBackendMutBossBarSetPlayBossMusic { bar: String::new(), music: music as bool, reply: tx });
+    crate::commands::enqueue(crate::generated::commands_gen::HostCommand::BossBarsBackendMutBossBarSetPlayBossMusic { bar: String::new(), music: music != 0, reply: tx });
     let _ = rx.recv().unwrap_or_default();
     0 as jboolean
 }
 
 /// `BossBarsBackendMut::boss_bar_set_create_world_fog` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_bossBarsBackendMutBossBarSetCreateWorldFog(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _bar: *mut std::ffi::c_void, fog: jboolean) -> jboolean {
     let (tx, rx) = std::sync::mpsc::channel();
-    crate::commands::enqueue(crate::generated::commands_gen::HostCommand::BossBarsBackendMutBossBarSetCreateWorldFog { bar: String::new(), fog: fog as bool, reply: tx });
+    crate::commands::enqueue(crate::generated::commands_gen::HostCommand::BossBarsBackendMutBossBarSetCreateWorldFog { bar: String::new(), fog: fog != 0, reply: tx });
     let _ = rx.recv().unwrap_or_default();
     0 as jboolean
 }
 
 /// `BossBarsBackendMut::boss_bar_set_value` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_bossBarsBackendMutBossBarSetValue(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _bar: *mut std::ffi::c_void, value: jint) -> jboolean {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::BossBarsBackendMutBossBarSetValue { bar: String::new(), value: value as i32, reply: tx });
@@ -1046,7 +1046,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_bossBarsBackendMutBossBarSetV
 }
 
 /// `BossBarsBackendMut::boss_bar_set_max` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_bossBarsBackendMutBossBarSetMax(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _bar: *mut std::ffi::c_void, max: jint) -> jboolean {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::BossBarsBackendMutBossBarSetMax { bar: String::new(), max: max as i32, reply: tx });
@@ -1055,16 +1055,16 @@ pub extern "system" fn Java_io_stainedust_api_Host_bossBarsBackendMutBossBarSetM
 }
 
 /// `BossBarsBackendMut::boss_bar_set_visible` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_bossBarsBackendMutBossBarSetVisible(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _bar: *mut std::ffi::c_void, visible: jboolean) -> jboolean {
     let (tx, rx) = std::sync::mpsc::channel();
-    crate::commands::enqueue(crate::generated::commands_gen::HostCommand::BossBarsBackendMutBossBarSetVisible { bar: String::new(), visible: visible as bool, reply: tx });
+    crate::commands::enqueue(crate::generated::commands_gen::HostCommand::BossBarsBackendMutBossBarSetVisible { bar: String::new(), visible: visible != 0, reply: tx });
     let _ = rx.recv().unwrap_or_default();
     0 as jboolean
 }
 
 /// `BossBarsBackendMut::boss_bar_add_player` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_bossBarsBackendMutBossBarAddPlayer(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _bar: *mut std::ffi::c_void, _player: *mut std::ffi::c_void) -> jboolean {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::BossBarsBackendMutBossBarAddPlayer { bar: String::new(), player: String::new(), reply: tx });
@@ -1073,7 +1073,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_bossBarsBackendMutBossBarAddP
 }
 
 /// `BossBarsBackendMut::boss_bar_remove_player` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_bossBarsBackendMutBossBarRemovePlayer(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _bar: *mut std::ffi::c_void, _player: *mut std::ffi::c_void) -> jboolean {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::BossBarsBackendMutBossBarRemovePlayer { bar: String::new(), player: String::new(), reply: tx });
@@ -1082,7 +1082,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_bossBarsBackendMutBossBarRemo
 }
 
 /// `BossBarsBackendMut::boss_bar_remove` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_bossBarsBackendMutBossBarRemove(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _bar: *mut std::ffi::c_void) -> jboolean {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::BossBarsBackendMutBossBarRemove { bar: String::new(), reply: tx });
@@ -1091,7 +1091,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_bossBarsBackendMutBossBarRemo
 }
 
 /// `ClientInputClientHost::cursor` (client)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_clientInputClientHostCursor(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _self______f32__2_______Side: *mut std::ffi::c_void, _arg1: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::ClientInputClientHostCursor { self______f32__2_______Side: String::new(), arg1: String::new(), reply: tx });
@@ -1100,7 +1100,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_clientInputClientHostCursor(_
 }
 
 /// `ClientInputClientHost::playing` (client)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_clientInputClientHostPlaying(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void) -> jboolean {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::ClientInputClientHostPlaying { reply: tx });
@@ -1109,7 +1109,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_clientInputClientHostPlaying(
 }
 
 /// `ClientInputClientHost::vanilla_key_mapping` (client)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_clientInputClientHostVanillaKeyMapping(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _name: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::ClientInputClientHostVanillaKeyMapping { name: String::new(), reply: tx });
@@ -1118,7 +1118,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_clientInputClientHostVanillaK
 }
 
 /// `ClientInputClientHost::millis` (client)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_clientInputClientHostMillis(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void) -> jlong {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::ClientInputClientHostMillis { reply: tx });
@@ -1127,7 +1127,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_clientInputClientHostMillis(_
 }
 
 /// `ClientInputClientHost::modifiers` (client)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_clientInputClientHostModifiers(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::ClientInputClientHostModifiers { reply: tx });
@@ -1136,7 +1136,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_clientInputClientHostModifier
 }
 
 /// `ClientInputClientHost::clipboard_text` (client)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_clientInputClientHostClipboardText(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::ClientInputClientHostClipboardText { reply: tx });
@@ -1145,7 +1145,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_clientInputClientHostClipboar
 }
 
 /// `ClientInputClientHost::set_clipboard_text` (client)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_clientInputClientHostSetClipboardText(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _text: *mut std::ffi::c_void) -> jboolean {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::ClientInputClientHostSetClipboardText { text: String::new(), reply: tx });
@@ -1154,16 +1154,16 @@ pub extern "system" fn Java_io_stainedust_api_Host_clientInputClientHostSetClipb
 }
 
 /// `ClientInputClientHost::confirm_link` (client)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_clientInputClientHostConfirmLink(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _uri: *mut std::ffi::c_void, trusted: jboolean) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
-    crate::commands::enqueue(crate::generated::commands_gen::HostCommand::ClientInputClientHostConfirmLink { uri: String::new(), trusted: trusted as bool, reply: tx });
+    crate::commands::enqueue(crate::generated::commands_gen::HostCommand::ClientInputClientHostConfirmLink { uri: String::new(), trusted: trusted != 0, reply: tx });
     let _ = rx.recv().unwrap_or_default();
     std::ptr::null_mut()
 }
 
 /// `ClientInputClientHost::open_path` (client)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_clientInputClientHostOpenPath(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _path: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::ClientInputClientHostOpenPath { path: String::new(), reply: tx });
@@ -1172,7 +1172,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_clientInputClientHostOpenPath
 }
 
 /// `ClientInputClientHost::is_mouse_grabbed` (client)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_clientInputClientHostIsMouseGrabbed(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void) -> jboolean {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::ClientInputClientHostIsMouseGrabbed { reply: tx });
@@ -1181,13 +1181,13 @@ pub extern "system" fn Java_io_stainedust_api_Host_clientInputClientHostIsMouseG
 }
 
 /// `ClientInputClientHost::set_mouse_grabbed` (client)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_clientInputClientHostSetMouseGrabbed(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, grabbed: jboolean) {
-    crate::commands::enqueue(crate::generated::commands_gen::HostCommand::ClientInputClientHostSetMouseGrabbed { grabbed: grabbed as bool });
+    crate::commands::enqueue(crate::generated::commands_gen::HostCommand::ClientInputClientHostSetMouseGrabbed { grabbed: grabbed != 0 });
 }
 
 /// `ClientInputClientHost::right_click_delay` (client)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_clientInputClientHostRightClickDelay(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::ClientInputClientHostRightClickDelay { reply: tx });
@@ -1196,7 +1196,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_clientInputClientHostRightCli
 }
 
 /// `ClientInputClientHost::set_right_click_delay` (client)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_clientInputClientHostSetRightClickDelay(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, ticks: jint) -> jboolean {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::ClientInputClientHostSetRightClickDelay { ticks: ticks as u32, reply: tx });
@@ -1205,7 +1205,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_clientInputClientHostSetRight
 }
 
 /// `ClientInputClientHost::inject_key` (client)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_clientInputClientHostInjectKey(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _key: *mut std::ffi::c_void, _action: *mut std::ffi::c_void, _modifiers: *mut std::ffi::c_void) -> jboolean {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::ClientInputClientHostInjectKey { key: String::new(), action: String::new(), modifiers: String::new(), reply: tx });
@@ -1214,7 +1214,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_clientInputClientHostInjectKe
 }
 
 /// `ClientInputClientHost::inject_char` (client)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_clientInputClientHostInjectChar(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _ch: *mut std::ffi::c_void) -> jboolean {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::ClientInputClientHostInjectChar { ch: String::new(), reply: tx });
@@ -1223,7 +1223,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_clientInputClientHostInjectCh
 }
 
 /// `ClientInputClientHost::inject_pointer_move` (client)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_clientInputClientHostInjectPointerMove(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, x: jfloat, y: jfloat) -> jboolean {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::ClientInputClientHostInjectPointerMove { x: x as f32, y: y as f32, reply: tx });
@@ -1232,16 +1232,16 @@ pub extern "system" fn Java_io_stainedust_api_Host_clientInputClientHostInjectPo
 }
 
 /// `ClientInputClientHost::inject_pointer_button` (client)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_clientInputClientHostInjectPointerButton(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, button: jint, pressed: jboolean, _modifiers: *mut std::ffi::c_void) -> jboolean {
     let (tx, rx) = std::sync::mpsc::channel();
-    crate::commands::enqueue(crate::generated::commands_gen::HostCommand::ClientInputClientHostInjectPointerButton { button: button as i32, pressed: pressed as bool, modifiers: String::new(), reply: tx });
+    crate::commands::enqueue(crate::generated::commands_gen::HostCommand::ClientInputClientHostInjectPointerButton { button: button as i32, pressed: pressed != 0, modifiers: String::new(), reply: tx });
     let _ = rx.recv().unwrap_or_default();
     0 as jboolean
 }
 
 /// `ClientInputClientHost::inject_scroll` (client)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_clientInputClientHostInjectScroll(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, x: jfloat, y: jfloat, dx: jfloat, dy: jfloat) -> jboolean {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::ClientInputClientHostInjectScroll { x: x as f32, y: y as f32, dx: dx as f32, dy: dy as f32, reply: tx });
@@ -1250,16 +1250,16 @@ pub extern "system" fn Java_io_stainedust_api_Host_clientInputClientHostInjectSc
 }
 
 /// `ClientInputClientHost::set_os_cursor_hidden` (client)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_clientInputClientHostSetOsCursorHidden(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, hidden: jboolean) -> jboolean {
     let (tx, rx) = std::sync::mpsc::channel();
-    crate::commands::enqueue(crate::generated::commands_gen::HostCommand::ClientInputClientHostSetOsCursorHidden { hidden: hidden as bool, reply: tx });
+    crate::commands::enqueue(crate::generated::commands_gen::HostCommand::ClientInputClientHostSetOsCursorHidden { hidden: hidden != 0, reply: tx });
     let _ = rx.recv().unwrap_or_default();
     0 as jboolean
 }
 
 /// `ClientInputClientHost::last_input_type` (client)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_clientInputClientHostLastInputType(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::ClientInputClientHostLastInputType { reply: tx });
@@ -1268,7 +1268,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_clientInputClientHostLastInpu
 }
 
 /// `ClientInputClientBackend::vanilla_key_mapping_binding` (client)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_clientInputClientBackendVanillaKeyMappingBinding(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _mapping: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::ClientInputClientBackendVanillaKeyMappingBinding { mapping: String::new(), reply: tx });
@@ -1277,7 +1277,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_clientInputClientBackendVanil
 }
 
 /// `ClientInputClientBackend::vanilla_key_mapping_is_down` (client)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_clientInputClientBackendVanillaKeyMappingIsDown(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _mapping: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::ClientInputClientBackendVanillaKeyMappingIsDown { mapping: String::new(), reply: tx });
@@ -1286,7 +1286,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_clientInputClientBackendVanil
 }
 
 /// `ClientInputClientBackend::vanilla_key_mapping_physical_down` (client)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_clientInputClientBackendVanillaKeyMappingPhysicalDown(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _mapping: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::ClientInputClientBackendVanillaKeyMappingPhysicalDown { mapping: String::new(), reply: tx });
@@ -1295,7 +1295,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_clientInputClientBackendVanil
 }
 
 /// `ClientInputClientBackend::vanilla_key_mapping_translated_key_message` (client)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_clientInputClientBackendVanillaKeyMappingTranslatedKeyMessage(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _mapping: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::ClientInputClientBackendVanillaKeyMappingTranslatedKeyMessage { mapping: String::new(), reply: tx });
@@ -1304,7 +1304,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_clientInputClientBackendVanil
 }
 
 /// `ClientInputClientBackend::mod_key_mapping_binding` (client)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_clientInputClientBackendModKeyMappingBinding(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _mapping: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::ClientInputClientBackendModKeyMappingBinding { mapping: String::new(), reply: tx });
@@ -1313,7 +1313,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_clientInputClientBackendModKe
 }
 
 /// `ClientInputClientBackend::mod_key_mapping_is_down` (client)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_clientInputClientBackendModKeyMappingIsDown(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _mapping: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::ClientInputClientBackendModKeyMappingIsDown { mapping: String::new(), reply: tx });
@@ -1322,7 +1322,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_clientInputClientBackendModKe
 }
 
 /// `ClientInputClientBackend::mod_key_mapping_translated_key_message` (client)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_clientInputClientBackendModKeyMappingTranslatedKeyMessage(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _mapping: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::ClientInputClientBackendModKeyMappingTranslatedKeyMessage { mapping: String::new(), reply: tx });
@@ -1331,16 +1331,16 @@ pub extern "system" fn Java_io_stainedust_api_Host_clientInputClientBackendModKe
 }
 
 /// `ClientInputClientBackendMut::vanilla_key_mapping_set_down` (client)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_clientInputClientBackendMutVanillaKeyMappingSetDown(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _mapping: *mut std::ffi::c_void, down: jboolean) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
-    crate::commands::enqueue(crate::generated::commands_gen::HostCommand::ClientInputClientBackendMutVanillaKeyMappingSetDown { mapping: String::new(), down: down as bool, reply: tx });
+    crate::commands::enqueue(crate::generated::commands_gen::HostCommand::ClientInputClientBackendMutVanillaKeyMappingSetDown { mapping: String::new(), down: down != 0, reply: tx });
     let _ = rx.recv().unwrap_or_default();
     std::ptr::null_mut()
 }
 
 /// `ClientInputClientBackendMut::vanilla_key_mapping_click` (client)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_clientInputClientBackendMutVanillaKeyMappingClick(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _mapping: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::ClientInputClientBackendMutVanillaKeyMappingClick { mapping: String::new(), reply: tx });
@@ -1349,7 +1349,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_clientInputClientBackendMutVa
 }
 
 /// `ClientInputClientBackendMut::mod_key_mapping_consume_click` (client)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_clientInputClientBackendMutModKeyMappingConsumeClick(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _mapping: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::ClientInputClientBackendMutModKeyMappingConsumeClick { mapping: String::new(), reply: tx });
@@ -1358,7 +1358,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_clientInputClientBackendMutMo
 }
 
 /// `ClientInputClientBackendMut::mod_key_mapping_set_binding` (client)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_clientInputClientBackendMutModKeyMappingSetBinding(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _mapping: *mut std::ffi::c_void, _key: *mut std::ffi::c_void, _modifiers: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::ClientInputClientBackendMutModKeyMappingSetBinding { mapping: String::new(), key: String::new(), modifiers: String::new(), reply: tx });
@@ -1367,7 +1367,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_clientInputClientBackendMutMo
 }
 
 /// `ClientInputClientBackendMut::mod_key_mapping_reset_binding` (client)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_clientInputClientBackendMutModKeyMappingResetBinding(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _mapping: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::ClientInputClientBackendMutModKeyMappingResetBinding { mapping: String::new(), reply: tx });
@@ -1376,7 +1376,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_clientInputClientBackendMutMo
 }
 
 /// `ClientNarratorClientHost::narrate` (client)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_clientNarratorClientHostNarrate(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _text: *mut std::ffi::c_void, _when: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::ClientNarratorClientHostNarrate { text: String::new(), when: String::new(), reply: tx });
@@ -1385,7 +1385,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_clientNarratorClientHostNarra
 }
 
 /// `ClientOptionsClientHost::input_options` (client)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_clientOptionsClientHostInputOptions(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::ClientOptionsClientHostInputOptions { reply: tx });
@@ -1394,7 +1394,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_clientOptionsClientHostInputO
 }
 
 /// `ClientOptionsClientHost::graphics_options` (client)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_clientOptionsClientHostGraphicsOptions(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::ClientOptionsClientHostGraphicsOptions { reply: tx });
@@ -1403,25 +1403,25 @@ pub extern "system" fn Java_io_stainedust_api_Host_clientOptionsClientHostGraphi
 }
 
 /// `ClientOptionsClientHost::set_session_vsync` (client)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_clientOptionsClientHostSetSessionVsync(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _vsync: *mut std::ffi::c_void) {
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::ClientOptionsClientHostSetSessionVsync { vsync: String::new() });
 }
 
 /// `ClientOptionsClientHost::set_session_clouds` (client)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_clientOptionsClientHostSetSessionClouds(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _clouds: *mut std::ffi::c_void) {
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::ClientOptionsClientHostSetSessionClouds { clouds: String::new() });
 }
 
 /// `ClientOptionsClientHost::set_session_view_bobbing` (client)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_clientOptionsClientHostSetSessionViewBobbing(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _view_bobbing: *mut std::ffi::c_void) {
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::ClientOptionsClientHostSetSessionViewBobbing { view_bobbing: String::new() });
 }
 
 /// `ClientOptionsClientHost::cloud_status` (client)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_clientOptionsClientHostCloudStatus(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::ClientOptionsClientHostCloudStatus { reply: tx });
@@ -1430,7 +1430,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_clientOptionsClientHostCloudS
 }
 
 /// `ClientOptionsClientHost::gui_options` (client)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_clientOptionsClientHostGuiOptions(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::ClientOptionsClientHostGuiOptions { reply: tx });
@@ -1439,7 +1439,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_clientOptionsClientHostGuiOpt
 }
 
 /// `ClientOptionsClientHost::gui_scale` (client)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_clientOptionsClientHostGuiScale(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::ClientOptionsClientHostGuiScale { reply: tx });
@@ -1448,7 +1448,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_clientOptionsClientHostGuiSca
 }
 
 /// `ClientOptionsClientHost::window_size` (client)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_clientOptionsClientHostWindowSize(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _self_____Option__u32__2________Side: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::ClientOptionsClientHostWindowSize { self_____Option__u32__2________Side: String::new(), reply: tx });
@@ -1457,7 +1457,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_clientOptionsClientHostWindow
 }
 
 /// `ClientOptionsClientHost::audio_options` (client)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_clientOptionsClientHostAudioOptions(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::ClientOptionsClientHostAudioOptions { reply: tx });
@@ -1466,7 +1466,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_clientOptionsClientHostAudioO
 }
 
 /// `ClientOptionsClientHost::shader_pack_active` (client)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_clientOptionsClientHostShaderPackActive(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void) -> jboolean {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::ClientOptionsClientHostShaderPackActive { reply: tx });
@@ -1475,7 +1475,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_clientOptionsClientHostShader
 }
 
 /// `ClientOptionsClientHost::shader_pack_state` (client)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_clientOptionsClientHostShaderPackState(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::ClientOptionsClientHostShaderPackState { reply: tx });
@@ -1484,7 +1484,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_clientOptionsClientHostShader
 }
 
 /// `ClientOptionsClientHost::render_controls` (client)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_clientOptionsClientHostRenderControls(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::ClientOptionsClientHostRenderControls { reply: tx });
@@ -1493,7 +1493,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_clientOptionsClientHostRender
 }
 
 /// `ClientOptionsClientHost::render_control_capabilities` (client)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_clientOptionsClientHostRenderControlCapabilities(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::ClientOptionsClientHostRenderControlCapabilities { reply: tx });
@@ -1502,19 +1502,19 @@ pub extern "system" fn Java_io_stainedust_api_Host_clientOptionsClientHostRender
 }
 
 /// `ClientOptionsClientHost::apply_render_controls` (client)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_clientOptionsClientHostApplyRenderControls(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _change: *mut std::ffi::c_void) {
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::ClientOptionsClientHostApplyRenderControls { change: String::new() });
 }
 
 /// `ClientOptionsClientHost::apply_vanilla_video_options` (client)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_clientOptionsClientHostApplyVanillaVideoOptions(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _change: *mut std::ffi::c_void) {
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::ClientOptionsClientHostApplyVanillaVideoOptions { change: String::new() });
 }
 
 /// `ClientRenderClientHost::item_uses_block_light` (client)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_clientRenderClientHostItemUsesBlockLight(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _stack: *mut std::ffi::c_void, _context: *mut std::ffi::c_void) -> jboolean {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::ClientRenderClientHostItemUsesBlockLight { stack: String::new(), context: String::new(), reply: tx });
@@ -1523,7 +1523,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_clientRenderClientHostItemUse
 }
 
 /// `ClientRenderClientHost::prepare_item` (client)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_clientRenderClientHostPrepareItem(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _stack: *mut std::ffi::c_void, _display: *mut std::ffi::c_void, seed: jint) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::ClientRenderClientHostPrepareItem { stack: String::new(), display: String::new(), seed: seed as i32, reply: tx });
@@ -1532,28 +1532,28 @@ pub extern "system" fn Java_io_stainedust_api_Host_clientRenderClientHostPrepare
 }
 
 /// `ClientRenderClientHost::refresh_render_visibility` (client)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_clientRenderClientHostRefreshRenderVisibility(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void) {
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::ClientRenderClientHostRefreshRenderVisibility );
 }
 
 /// `ClientRenderClientHost::set_section_dirty` (client)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_clientRenderClientHostSetSectionDirty(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _section: *mut std::ffi::c_void, with_neighbors: jboolean) -> jboolean {
     let (tx, rx) = std::sync::mpsc::channel();
-    crate::commands::enqueue(crate::generated::commands_gen::HostCommand::ClientRenderClientHostSetSectionDirty { section: String::new(), with_neighbors: with_neighbors as bool, reply: tx });
+    crate::commands::enqueue(crate::generated::commands_gen::HostCommand::ClientRenderClientHostSetSectionDirty { section: String::new(), with_neighbors: with_neighbors != 0, reply: tx });
     let _ = rx.recv().unwrap_or_default();
     0 as jboolean
 }
 
 /// `ClientRenderClientHost::set_blocks_dirty` (client)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_clientRenderClientHostSetBlocksDirty(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _min: *mut std::ffi::c_void, _max: *mut std::ffi::c_void) {
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::ClientRenderClientHostSetBlocksDirty { min: String::new(), max: String::new() });
 }
 
 /// `ClientRenderClientHost::visit_rendered_chunk_columns` (client)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_clientRenderClientHostVisitRenderedChunkColumns(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _visit: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::ClientRenderClientHostVisitRenderedChunkColumns { visit: String::new(), reply: tx });
@@ -1562,13 +1562,13 @@ pub extern "system" fn Java_io_stainedust_api_Host_clientRenderClientHostVisitRe
 }
 
 /// `ClientRenderClientHost::refresh_biome_colors` (client)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_clientRenderClientHostRefreshBiomeColors(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void) {
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::ClientRenderClientHostRefreshBiomeColors );
 }
 
 /// `ClientRenderClientHost::create_dynamic_texture` (client)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_clientRenderClientHostCreateDynamicTexture(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _id: *mut std::ffi::c_void, width: jint, height: jint, mip_levels: jint, _rgba: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::ClientRenderClientHostCreateDynamicTexture { id: String::new(), width: width as u32, height: height as u32, mip_levels: mip_levels as u32, rgba: String::new(), reply: tx });
@@ -1577,7 +1577,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_clientRenderClientHostCreateD
 }
 
 /// `ClientRenderClientHost::update_dynamic_texture` (client)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_clientRenderClientHostUpdateDynamicTexture(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _id: *mut std::ffi::c_void, width: jint, height: jint, _rgba: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::ClientRenderClientHostUpdateDynamicTexture { id: String::new(), width: width as u32, height: height as u32, rgba: String::new(), reply: tx });
@@ -1586,7 +1586,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_clientRenderClientHostUpdateD
 }
 
 /// `ClientRenderClientHost::update_dynamic_texture_region` (client)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_clientRenderClientHostUpdateDynamicTextureRegion(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _id: *mut std::ffi::c_void, mip_level: jint, _origin: *mut std::ffi::c_void, _size: *mut std::ffi::c_void, _rgba: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::ClientRenderClientHostUpdateDynamicTextureRegion { id: String::new(), mip_level: mip_level as u32, origin: String::new(), size: String::new(), rgba: String::new(), reply: tx });
@@ -1595,7 +1595,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_clientRenderClientHostUpdateD
 }
 
 /// `ClientRenderClientHost::release_dynamic_texture` (client)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_clientRenderClientHostReleaseDynamicTexture(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _id: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::ClientRenderClientHostReleaseDynamicTexture { id: String::new(), reply: tx });
@@ -1604,7 +1604,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_clientRenderClientHostRelease
 }
 
 /// `ClientRenderClientHost::biome_tint` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_clientRenderClientHostBiomeTint(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _pos: *mut std::ffi::c_void, _resolver: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::ClientRenderClientHostBiomeTint { pos: String::new(), resolver: String::new(), reply: tx });
@@ -1613,7 +1613,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_clientRenderClientHostBiomeTi
 }
 
 /// `ClientRenderClientHost::block_tint_color` (client)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_clientRenderClientHostBlockTintColor(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _state: *mut std::ffi::c_void, tint_index: jint, _pos: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::ClientRenderClientHostBlockTintColor { state: String::new(), tint_index: tint_index as i32, pos: String::new(), reply: tx });
@@ -1622,7 +1622,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_clientRenderClientHostBlockTi
 }
 
 /// `ClientRenderClientHost::set_block_extra_models` (client)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_clientRenderClientHostSetBlockExtraModels(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _pos: *mut std::ffi::c_void, _models: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::ClientRenderClientHostSetBlockExtraModels { pos: String::new(), models: String::new(), reply: tx });
@@ -1631,7 +1631,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_clientRenderClientHostSetBloc
 }
 
 /// `ClientRenderClientHost::block_sprites` (client)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_clientRenderClientHostBlockSprites(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _blocks: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::ClientRenderClientHostBlockSprites { blocks: String::new(), reply: tx });
@@ -1640,7 +1640,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_clientRenderClientHostBlockSp
 }
 
 /// `ClientRenderClientHost::texture_sprites` (client)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_clientRenderClientHostTextureSprites(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _textures: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::ClientRenderClientHostTextureSprites { textures: String::new(), reply: tx });
@@ -1649,7 +1649,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_clientRenderClientHostTexture
 }
 
 /// `ClientRenderClientHost::gui_sprite` (client)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_clientRenderClientHostGuiSprite(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _sprite: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::ClientRenderClientHostGuiSprite { sprite: String::new(), reply: tx });
@@ -1658,7 +1658,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_clientRenderClientHostGuiSpri
 }
 
 /// `ClientRenderClientHost::block_sprites_version` (client)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_clientRenderClientHostBlockSpritesVersion(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void) -> jlong {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::ClientRenderClientHostBlockSpritesVersion { reply: tx });
@@ -1667,7 +1667,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_clientRenderClientHostBlockSp
 }
 
 /// `ClientRenderClientHost::create_mesh` (client)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_clientRenderClientHostCreateMesh(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _desc: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::ClientRenderClientHostCreateMesh { desc: String::new(), reply: tx });
@@ -1676,7 +1676,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_clientRenderClientHostCreateM
 }
 
 /// `ClientRenderClientHost::create_uniform_buffer` (client)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_clientRenderClientHostCreateUniformBuffer(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _bytes: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::ClientRenderClientHostCreateUniformBuffer { bytes: String::new(), reply: tx });
@@ -1685,7 +1685,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_clientRenderClientHostCreateU
 }
 
 /// `ClientRenderClientHost::create_storage_buffer` (client)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_clientRenderClientHostCreateStorageBuffer(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _desc: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::ClientRenderClientHostCreateStorageBuffer { desc: String::new(), reply: tx });
@@ -1694,7 +1694,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_clientRenderClientHostCreateS
 }
 
 /// `ClientRenderClientHost::create_render_target` (client)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_clientRenderClientHostCreateRenderTarget(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _desc: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::ClientRenderClientHostCreateRenderTarget { desc: String::new(), reply: tx });
@@ -1703,7 +1703,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_clientRenderClientHostCreateR
 }
 
 /// `ClientRenderClientHost::render_capabilities` (client)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_clientRenderClientHostRenderCapabilities(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::ClientRenderClientHostRenderCapabilities { reply: tx });
@@ -1712,7 +1712,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_clientRenderClientHostRenderC
 }
 
 /// `ClientRenderClientBackend::instance_group_write` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_clientRenderClientBackendInstanceGroupWrite(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _group: *mut std::ffi::c_void, first: jint, _instances: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::ClientRenderClientBackendInstanceGroupWrite { group: String::new(), first: first as u32, instances: String::new(), reply: tx });
@@ -1721,7 +1721,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_clientRenderClientBackendInst
 }
 
 /// `ClientRenderClientBackend::instance_group_set_len` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_clientRenderClientBackendInstanceGroupSetLen(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _group: *mut std::ffi::c_void, len: jint) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::ClientRenderClientBackendInstanceGroupSetLen { group: String::new(), len: len as u32, reply: tx });
@@ -1730,7 +1730,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_clientRenderClientBackendInst
 }
 
 /// `ClientRenderClientBackend::instance_group_set_transform` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_clientRenderClientBackendInstanceGroupSetTransform(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _group: *mut std::ffi::c_void, _transform: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::ClientRenderClientBackendInstanceGroupSetTransform { group: String::new(), transform: String::new(), reply: tx });
@@ -1739,7 +1739,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_clientRenderClientBackendInst
 }
 
 /// `ClientRenderClientBackend::instance_group_destroy` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_clientRenderClientBackendInstanceGroupDestroy(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _group: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::ClientRenderClientBackendInstanceGroupDestroy { group: String::new(), reply: tx });
@@ -1748,7 +1748,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_clientRenderClientBackendInst
 }
 
 /// `ClientRenderClientBackend::prepared_item_destroy` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_clientRenderClientBackendPreparedItemDestroy(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _item: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::ClientRenderClientBackendPreparedItemDestroy { item: String::new(), reply: tx });
@@ -1757,7 +1757,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_clientRenderClientBackendPrep
 }
 
 /// `ClientRenderClientBackend::text_mesh_destroy` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_clientRenderClientBackendTextMeshDestroy(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _mesh: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::ClientRenderClientBackendTextMeshDestroy { mesh: String::new(), reply: tx });
@@ -1766,7 +1766,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_clientRenderClientBackendText
 }
 
 /// `ClientRenderClientBackend::mesh_write_vertices` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_clientRenderClientBackendMeshWriteVertices(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _mesh: *mut std::ffi::c_void, binding: jbyte, byte_offset: jlong, _data: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::ClientRenderClientBackendMeshWriteVertices { mesh: String::new(), binding: binding as u8, byte_offset: byte_offset as u64, data: String::new(), reply: tx });
@@ -1775,7 +1775,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_clientRenderClientBackendMesh
 }
 
 /// `ClientRenderClientBackend::mesh_write_indices` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_clientRenderClientBackendMeshWriteIndices(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _mesh: *mut std::ffi::c_void, byte_offset: jlong, _data: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::ClientRenderClientBackendMeshWriteIndices { mesh: String::new(), byte_offset: byte_offset as u64, data: String::new(), reply: tx });
@@ -1784,7 +1784,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_clientRenderClientBackendMesh
 }
 
 /// `ClientRenderClientBackend::mesh_replace` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_clientRenderClientBackendMeshReplace(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _mesh: *mut std::ffi::c_void, _desc: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::ClientRenderClientBackendMeshReplace { mesh: String::new(), desc: String::new(), reply: tx });
@@ -1793,7 +1793,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_clientRenderClientBackendMesh
 }
 
 /// `ClientRenderClientBackend::mesh_release` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_clientRenderClientBackendMeshRelease(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _mesh: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::ClientRenderClientBackendMeshRelease { mesh: String::new(), reply: tx });
@@ -1802,7 +1802,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_clientRenderClientBackendMesh
 }
 
 /// `ClientRenderClientBackend::uniform_buffer_write` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_clientRenderClientBackendUniformBufferWrite(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _buffer: *mut std::ffi::c_void, byte_offset: jint, _bytes: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::ClientRenderClientBackendUniformBufferWrite { buffer: String::new(), byte_offset: byte_offset as u32, bytes: String::new(), reply: tx });
@@ -1811,7 +1811,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_clientRenderClientBackendUnif
 }
 
 /// `ClientRenderClientBackend::uniform_buffer_release` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_clientRenderClientBackendUniformBufferRelease(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _buffer: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::ClientRenderClientBackendUniformBufferRelease { buffer: String::new(), reply: tx });
@@ -1820,7 +1820,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_clientRenderClientBackendUnif
 }
 
 /// `ClientRenderClientBackend::storage_buffer_write_range` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_clientRenderClientBackendStorageBufferWriteRange(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _buffer: *mut std::ffi::c_void, offset: jlong, _data: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::ClientRenderClientBackendStorageBufferWriteRange { buffer: String::new(), offset: offset as u64, data: String::new(), reply: tx });
@@ -1829,7 +1829,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_clientRenderClientBackendStor
 }
 
 /// `ClientRenderClientBackend::storage_buffer_size` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_clientRenderClientBackendStorageBufferSize(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _buffer: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::ClientRenderClientBackendStorageBufferSize { buffer: String::new(), reply: tx });
@@ -1838,7 +1838,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_clientRenderClientBackendStor
 }
 
 /// `ClientRenderClientBackend::storage_buffer_release` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_clientRenderClientBackendStorageBufferRelease(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _buffer: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::ClientRenderClientBackendStorageBufferRelease { buffer: String::new(), reply: tx });
@@ -1847,7 +1847,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_clientRenderClientBackendStor
 }
 
 /// `ClientRenderClientBackend::storage_buffer_request_readback` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_clientRenderClientBackendStorageBufferRequestReadback(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _buffer: *mut std::ffi::c_void, offset: jlong, len: jlong) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::ClientRenderClientBackendStorageBufferRequestReadback { buffer: String::new(), offset: offset as u64, len: len as u64, reply: tx });
@@ -1856,7 +1856,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_clientRenderClientBackendStor
 }
 
 /// `ClientRenderClientBackend::readback_poll` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_clientRenderClientBackendReadbackPoll(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _ticket: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::ClientRenderClientBackendReadbackPoll { ticket: String::new(), reply: tx });
@@ -1865,7 +1865,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_clientRenderClientBackendRead
 }
 
 /// `ClientRenderClientBackend::readback_release` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_clientRenderClientBackendReadbackRelease(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _ticket: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::ClientRenderClientBackendReadbackRelease { ticket: String::new(), reply: tx });
@@ -1874,7 +1874,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_clientRenderClientBackendRead
 }
 
 /// `ClientRenderClientBackend::render_target_resize` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_clientRenderClientBackendRenderTargetResize(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _target: *mut std::ffi::c_void, _size: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::ClientRenderClientBackendRenderTargetResize { target: String::new(), size: String::new(), reply: tx });
@@ -1883,7 +1883,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_clientRenderClientBackendRend
 }
 
 /// `ClientRenderClientBackend::render_target_size` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_clientRenderClientBackendRenderTargetSize(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _target: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::ClientRenderClientBackendRenderTargetSize { target: String::new(), reply: tx });
@@ -1892,7 +1892,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_clientRenderClientBackendRend
 }
 
 /// `ClientTextClientHost::visit_text_visual_order` (client)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_clientTextClientHostVisitTextVisualOrder(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _text: *mut std::ffi::c_void, _visit: *mut std::ffi::c_void) -> jboolean {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::ClientTextClientHostVisitTextVisualOrder { text: String::new(), visit: String::new(), reply: tx });
@@ -1901,7 +1901,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_clientTextClientHostVisitText
 }
 
 /// `ClientTextClientHost::visit_text_lines` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_clientTextClientHostVisitTextLines(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _text: *mut std::ffi::c_void, _spec: *mut std::ffi::c_void, _visit: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::ClientTextClientHostVisitTextLines { text: String::new(), spec: String::new(), visit: String::new(), reply: tx });
@@ -1910,7 +1910,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_clientTextClientHostVisitText
 }
 
 /// `ClientTextClientHost::text_width` (client)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_clientTextClientHostTextWidth(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _text: *mut std::ffi::c_void) -> jint {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::ClientTextClientHostTextWidth { text: String::new(), reply: tx });
@@ -1919,7 +1919,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_clientTextClientHostTextWidth
 }
 
 /// `ClientTextClientHost::text_split` (client)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_clientTextClientHostTextSplit(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _text: *mut std::ffi::c_void, width: jint) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::ClientTextClientHostTextSplit { text: String::new(), width: width as i32, reply: tx });
@@ -1928,7 +1928,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_clientTextClientHostTextSplit
 }
 
 /// `ClientTextClientHost::language_right_to_left` (client)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_clientTextClientHostLanguageRightToLeft(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void) -> jboolean {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::ClientTextClientHostLanguageRightToLeft { reply: tx });
@@ -1937,7 +1937,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_clientTextClientHostLanguageR
 }
 
 /// `ClientTextClientHost::prepare_text` (client)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_clientTextClientHostPrepareText(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _text: *mut std::ffi::c_void, _options: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::ClientTextClientHostPrepareText { text: String::new(), options: String::new(), reply: tx });
@@ -1946,7 +1946,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_clientTextClientHostPrepareTe
 }
 
 /// `ClientViewClientHost::gui_ticks` (client)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_clientViewClientHostGuiTicks(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void) -> jint {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::ClientViewClientHostGuiTicks { reply: tx });
@@ -1955,7 +1955,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_clientViewClientHostGuiTicks(
 }
 
 /// `ClientViewClientHost::gui_status_heights` (client)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_clientViewClientHostGuiStatusHeights(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _self_____Option__i32__2________Side: *mut std::ffi::c_void, _arg1: *mut std::ffi::c_void, _arg2: *mut std::ffi::c_void, _arg3: *mut std::ffi::c_void) -> jboolean {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::ClientViewClientHostGuiStatusHeights { self_____Option__i32__2________Side: String::new(), arg1: String::new(), arg2: String::new(), arg3: String::new(), reply: tx });
@@ -1964,7 +1964,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_clientViewClientHostGuiStatus
 }
 
 /// `ClientViewClientHost::hud_mode` (client)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_clientViewClientHostHudMode(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::ClientViewClientHostHudMode { reply: tx });
@@ -1973,13 +1973,13 @@ pub extern "system" fn Java_io_stainedust_api_Host_clientViewClientHostHudMode(_
 }
 
 /// `ClientViewClientHost::set_hud_mode` (client)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_clientViewClientHostSetHudMode(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _mode: *mut std::ffi::c_void) {
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::ClientViewClientHostSetHudMode { mode: String::new() });
 }
 
 /// `ClientViewClientHost::set_overlay_message` (client)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_clientViewClientHostSetOverlayMessage(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _line: *mut std::ffi::c_void, _animate_color: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::ClientViewClientHostSetOverlayMessage { line: String::new(), animate_color: String::new(), reply: tx });
@@ -1988,13 +1988,13 @@ pub extern "system" fn Java_io_stainedust_api_Host_clientViewClientHostSetOverla
 }
 
 /// `ClientViewClientHost::set_camera_type` (client)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_clientViewClientHostSetCameraType(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _camera_type: *mut std::ffi::c_void) {
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::ClientViewClientHostSetCameraType { camera_type: String::new() });
 }
 
 /// `ClientViewClientHost::is_paused` (client)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_clientViewClientHostIsPaused(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void) -> jboolean {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::ClientViewClientHostIsPaused { reply: tx });
@@ -2003,7 +2003,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_clientViewClientHostIsPaused(
 }
 
 /// `ClientViewClientHost::clock` (client)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_clientViewClientHostClock(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::ClientViewClientHostClock { reply: tx });
@@ -2012,7 +2012,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_clientViewClientHostClock(_en
 }
 
 /// `ClientViewClientHost::tick_rate` (client)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_clientViewClientHostTickRate(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::ClientViewClientHostTickRate { reply: tx });
@@ -2021,7 +2021,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_clientViewClientHostTickRate(
 }
 
 /// `ClientViewClientHost::raycast` (client)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_clientViewClientHostRaycast(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, distance: jfloat) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::ClientViewClientHostRaycast { distance: distance as f32, reply: tx });
@@ -2030,7 +2030,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_clientViewClientHostRaycast(_
 }
 
 /// `ClientViewClientHost::view_hit` (client)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_clientViewClientHostViewHit(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::ClientViewClientHostViewHit { reply: tx });
@@ -2039,7 +2039,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_clientViewClientHostViewHit(_
 }
 
 /// `ClientViewClientHost::camera` (client)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_clientViewClientHostCamera(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::ClientViewClientHostCamera { reply: tx });
@@ -2048,7 +2048,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_clientViewClientHostCamera(_e
 }
 
 /// `ClientViewClientHost::project` (client)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_clientViewClientHostProject(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _at: *mut std::ffi::c_void, _arg1: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::ClientViewClientHostProject { at: String::new(), arg1: String::new(), reply: tx });
@@ -2057,7 +2057,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_clientViewClientHostProject(_
 }
 
 /// `ClientViewClientHost::set_local_rotation` (client)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_clientViewClientHostSetLocalRotation(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, yaw: jfloat, pitch: jfloat) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::ClientViewClientHostSetLocalRotation { yaw: yaw as f32, pitch: pitch as f32, reply: tx });
@@ -2066,7 +2066,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_clientViewClientHostSetLocalR
 }
 
 /// `ClientViewClientHost::turn_player` (client)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_clientViewClientHostTurnPlayer(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, dx: jdouble, dy: jdouble) -> jboolean {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::ClientViewClientHostTurnPlayer { dx: dx as f64, dy: dy as f64, reply: tx });
@@ -2075,7 +2075,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_clientViewClientHostTurnPlaye
 }
 
 /// `ClientViewClientHost::camera_entity` (client)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_clientViewClientHostCameraEntity(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::ClientViewClientHostCameraEntity { reply: tx });
@@ -2084,7 +2084,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_clientViewClientHostCameraEnt
 }
 
 /// `ClientViewClientHost::set_camera_entity` (client)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_clientViewClientHostSetCameraEntity(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _entity: *mut std::ffi::c_void) -> jboolean {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::ClientViewClientHostSetCameraEntity { entity: String::new(), reply: tx });
@@ -2093,7 +2093,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_clientViewClientHostSetCamera
 }
 
 /// `ClientViewClientHost::crosshair_target` (client)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_clientViewClientHostCrosshairTarget(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::ClientViewClientHostCrosshairTarget { reply: tx });
@@ -2102,7 +2102,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_clientViewClientHostCrosshair
 }
 
 /// `ClientViewClientHost::jumpable_vehicle` (client)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_clientViewClientHostJumpableVehicle(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::ClientViewClientHostJumpableVehicle { reply: tx });
@@ -2111,7 +2111,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_clientViewClientHostJumpableV
 }
 
 /// `ClientViewClientHost::jump_riding_scale` (client)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_clientViewClientHostJumpRidingScale(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void) -> jfloat {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::ClientViewClientHostJumpRidingScale { reply: tx });
@@ -2120,7 +2120,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_clientViewClientHostJumpRidin
 }
 
 /// `ClientViewClientHost::has_waypoints` (client)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_clientViewClientHostHasWaypoints(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void) -> jboolean {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::ClientViewClientHostHasWaypoints { reply: tx });
@@ -2129,7 +2129,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_clientViewClientHostHasWaypoi
 }
 
 /// `ClientViewClientHost::mining_destroy_delay` (client)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_clientViewClientHostMiningDestroyDelay(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void) -> jint {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::ClientViewClientHostMiningDestroyDelay { reply: tx });
@@ -2138,7 +2138,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_clientViewClientHostMiningDes
 }
 
 /// `ConfigHost::dist` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_configHostDist(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::ConfigHostDist { reply: tx });
@@ -2147,7 +2147,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_configHostDist(_env: *mut std
 }
 
 /// `ConfigHost::game_version` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_configHostGameVersion(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::ConfigHostGameVersion { reply: tx });
@@ -2156,7 +2156,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_configHostGameVersion(_env: *
 }
 
 /// `ConfigHost::server_data_version` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_configHostServerDataVersion(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void) -> jint {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::ConfigHostServerDataVersion { reply: tx });
@@ -2165,7 +2165,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_configHostServerDataVersion(_
 }
 
 /// `ConfigHost::sunrise_version` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_configHostSunriseVersion(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::ConfigHostSunriseVersion { reply: tx });
@@ -2174,7 +2174,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_configHostSunriseVersion(_env
 }
 
 /// `ConfigHost::on` (both)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_configHostOn(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _mod_id: *mut std::ffi::c_void) -> jboolean {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::ConfigHostOn { mod_id: String::new(), reply: tx });
@@ -2183,7 +2183,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_configHostOn(_env: *mut std::
 }
 
 /// `ConfigHost::config_dir` (both)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_configHostConfigDir(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::ConfigHostConfigDir { reply: tx });
@@ -2192,7 +2192,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_configHostConfigDir(_env: *mu
 }
 
 /// `ConfigHost::dimension` (both)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_configHostDimension(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::ConfigHostDimension { reply: tx });
@@ -2201,7 +2201,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_configHostDimension(_env: *mu
 }
 
 /// `ConfigHost::server_has_time` (both)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_configHostServerHasTime(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void) -> jboolean {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::ConfigHostServerHasTime { reply: tx });
@@ -2210,7 +2210,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_configHostServerHasTime(_env:
 }
 
 /// `ConfigHost::instance_dir` (both)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_configHostInstanceDir(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::ConfigHostInstanceDir { reply: tx });
@@ -2219,7 +2219,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_configHostInstanceDir(_env: *
 }
 
 /// `ConfigHost::setting` (both)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_configHostSetting(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _key: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::ConfigHostSetting { key: String::new(), reply: tx });
@@ -2228,7 +2228,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_configHostSetting(_env: *mut 
 }
 
 /// `ConfigHost::setting_bool` (both)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_configHostSettingBool(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _key: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::ConfigHostSettingBool { key: String::new(), reply: tx });
@@ -2237,7 +2237,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_configHostSettingBool(_env: *
 }
 
 /// `ConfigHost::setting_choice` (both)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_configHostSettingChoice(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _key: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::ConfigHostSettingChoice { key: String::new(), reply: tx });
@@ -2246,7 +2246,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_configHostSettingChoice(_env:
 }
 
 /// `ConfigHost::setting_f64` (both)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_configHostSettingF64(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _key: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::ConfigHostSettingF64 { key: String::new(), reply: tx });
@@ -2255,7 +2255,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_configHostSettingF64(_env: *m
 }
 
 /// `ConfigHost::setting_color` (both)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_configHostSettingColor(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _key: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::ConfigHostSettingColor { key: String::new(), reply: tx });
@@ -2264,7 +2264,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_configHostSettingColor(_env: 
 }
 
 /// `ConfigHost::mods` (both)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_configHostMods(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::ConfigHostMods { reply: tx });
@@ -2273,7 +2273,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_configHostMods(_env: *mut std
 }
 
 /// `ConfigServerHost::set_setting` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_configServerHostSetSetting(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _key: *mut std::ffi::c_void, _value: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::ConfigServerHostSetSetting { key: String::new(), value: String::new(), reply: tx });
@@ -2282,7 +2282,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_configServerHostSetSetting(_e
 }
 
 /// `ConfigServerHost::game_tests_enabled` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_configServerHostGameTestsEnabled(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void) -> jboolean {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::ConfigServerHostGameTestsEnabled { reply: tx });
@@ -2291,13 +2291,13 @@ pub extern "system" fn Java_io_stainedust_api_Host_configServerHostGameTestsEnab
 }
 
 /// `ConfigServerHost::tick_stats` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_configServerHostTickStats(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void) {
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::ConfigServerHostTickStats );
 }
 
 /// `ConfigServerHost::visit_tick_times` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_configServerHostVisitTickTimes(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _visit: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::ConfigServerHostVisitTickTimes { visit: String::new(), reply: tx });
@@ -2306,7 +2306,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_configServerHostVisitTickTime
 }
 
 /// `ConfigServerHost::server_view_distance` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_configServerHostServerViewDistance(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::ConfigServerHostServerViewDistance { reply: tx });
@@ -2315,7 +2315,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_configServerHostServerViewDis
 }
 
 /// `ConfigServerHost::server_simulation_distance` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_configServerHostServerSimulationDistance(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::ConfigServerHostServerSimulationDistance { reply: tx });
@@ -2324,7 +2324,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_configServerHostServerSimulat
 }
 
 /// `ConfigServerHost::server_is_published` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_configServerHostServerIsPublished(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void) -> jboolean {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::ConfigServerHostServerIsPublished { reply: tx });
@@ -2333,7 +2333,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_configServerHostServerIsPubli
 }
 
 /// `ConfigServerHost::server_set_view_distance` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_configServerHostServerSetViewDistance(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, distance: jint) -> jboolean {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::ConfigServerHostServerSetViewDistance { distance: distance as i32, reply: tx });
@@ -2342,7 +2342,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_configServerHostServerSetView
 }
 
 /// `ConfigServerHost::server_set_simulation_distance` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_configServerHostServerSetSimulationDistance(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, distance: jint) -> jboolean {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::ConfigServerHostServerSetSimulationDistance { distance: distance as i32, reply: tx });
@@ -2351,7 +2351,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_configServerHostServerSetSimu
 }
 
 /// `ConfigServerHost::set_tick_rate` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_configServerHostSetTickRate(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, rate: jfloat) -> jboolean {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::ConfigServerHostSetTickRate { rate: rate as f32, reply: tx });
@@ -2360,7 +2360,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_configServerHostSetTickRate(_
 }
 
 /// `ConfigServerHost::tick_rate_is_frozen` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_configServerHostTickRateIsFrozen(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::ConfigServerHostTickRateIsFrozen { reply: tx });
@@ -2369,7 +2369,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_configServerHostTickRateIsFro
 }
 
 /// `ConfigServerHost::world_dir` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_configServerHostWorldDir(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::ConfigServerHostWorldDir { reply: tx });
@@ -2378,7 +2378,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_configServerHostWorldDir(_env
 }
 
 /// `ConfigServerHost::visit_game_rules` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_configServerHostVisitGameRules(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _visit: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::ConfigServerHostVisitGameRules { visit: String::new(), reply: tx });
@@ -2387,7 +2387,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_configServerHostVisitGameRule
 }
 
 /// `ConfigServerHost::game_rule` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_configServerHostGameRule(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _id: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::ConfigServerHostGameRule { id: String::new(), reply: tx });
@@ -2396,7 +2396,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_configServerHostGameRule(_env
 }
 
 /// `ConfigServerHost::reload_resources` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_configServerHostReloadResources(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::ConfigServerHostReloadResources { reply: tx });
@@ -2405,7 +2405,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_configServerHostReloadResourc
 }
 
 /// `ConfigClientHost::set_setting` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_configClientHostSetSetting(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _key: *mut std::ffi::c_void, _value: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::ConfigClientHostSetSetting { key: String::new(), value: String::new(), reply: tx });
@@ -2414,7 +2414,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_configClientHostSetSetting(_e
 }
 
 /// `ConfigClientHost::translate` (client)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_configClientHostTranslate(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _key: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::ConfigClientHostTranslate { key: String::new(), reply: tx });
@@ -2423,7 +2423,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_configClientHostTranslate(_en
 }
 
 /// `ConfigClientHost::set_translations` (client)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_configClientHostSetTranslations(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _code: *mut std::ffi::c_void, _entries: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::ConfigClientHostSetTranslations { code: String::new(), entries: String::new(), reply: tx });
@@ -2432,13 +2432,13 @@ pub extern "system" fn Java_io_stainedust_api_Host_configClientHostSetTranslatio
 }
 
 /// `ConfigClientHost::clear_translations` (client)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_configClientHostClearTranslations(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void) {
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::ConfigClientHostClearTranslations );
 }
 
 /// `ConfigurationTasksServerHost::configuration_has_channel` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_configurationTasksServerHostConfigurationHasChannel(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _connection: *mut std::ffi::c_void, _channel: *mut std::ffi::c_void) -> jboolean {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::ConfigurationTasksServerHostConfigurationHasChannel { connection: String::new(), channel: String::new(), reply: tx });
@@ -2447,7 +2447,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_configurationTasksServerHostC
 }
 
 /// `ConfigurationTasksServerHost::configuration_send_payload` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_configurationTasksServerHostConfigurationSendPayload(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _connection: *mut std::ffi::c_void, _channel: *mut std::ffi::c_void, _bytes: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::ConfigurationTasksServerHostConfigurationSendPayload { connection: String::new(), channel: String::new(), bytes: String::new(), reply: tx });
@@ -2456,7 +2456,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_configurationTasksServerHostC
 }
 
 /// `DataMapsBackend::data_map_value` (both)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_dataMapsBackendDataMapValue(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _registry: *mut std::ffi::c_void, _entry: *mut std::ffi::c_void, _map: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::DataMapsBackendDataMapValue { registry: String::new(), entry: String::new(), map: String::new(), reply: tx });
@@ -2465,7 +2465,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_dataMapsBackendDataMapValue(_
 }
 
 /// `DataMapsBackend::data_map_entries` (both)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_dataMapsBackendDataMapEntries(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _registry: *mut std::ffi::c_void, _map: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::DataMapsBackendDataMapEntries { registry: String::new(), map: String::new(), reply: tx });
@@ -2474,7 +2474,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_dataMapsBackendDataMapEntries
 }
 
 /// `DatafixHost::upgrade_nbt` (both)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_datafixHostUpgradeNbt(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _kind: *mut std::ffi::c_void, data_version: jint, _nbt: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::DatafixHostUpgradeNbt { kind: String::new(), data_version: data_version as i32, nbt: String::new(), reply: tx });
@@ -2483,7 +2483,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_datafixHostUpgradeNbt(_env: *
 }
 
 /// `DisplaysServerHost::display` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_displaysServerHostDisplay(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _entity: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::DisplaysServerHostDisplay { entity: String::new(), reply: tx });
@@ -2492,7 +2492,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_displaysServerHostDisplay(_en
 }
 
 /// `DisplaysBackend::display_kind` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_displaysBackendDisplayKind(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _display: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::DisplaysBackendDisplayKind { display: String::new(), reply: tx });
@@ -2501,7 +2501,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_displaysBackendDisplayKind(_e
 }
 
 /// `DisplaysBackend::display_transformation` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_displaysBackendDisplayTransformation(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _display: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::DisplaysBackendDisplayTransformation { display: String::new(), reply: tx });
@@ -2510,7 +2510,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_displaysBackendDisplayTransfo
 }
 
 /// `DisplaysBackend::display_billboard` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_displaysBackendDisplayBillboard(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _display: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::DisplaysBackendDisplayBillboard { display: String::new(), reply: tx });
@@ -2519,7 +2519,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_displaysBackendDisplayBillboa
 }
 
 /// `DisplaysBackend::display_brightness` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_displaysBackendDisplayBrightness(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _display: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::DisplaysBackendDisplayBrightness { display: String::new(), reply: tx });
@@ -2528,7 +2528,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_displaysBackendDisplayBrightn
 }
 
 /// `DisplaysBackend::display_view_range` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_displaysBackendDisplayViewRange(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _display: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::DisplaysBackendDisplayViewRange { display: String::new(), reply: tx });
@@ -2537,7 +2537,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_displaysBackendDisplayViewRan
 }
 
 /// `DisplaysBackend::display_shadow_radius` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_displaysBackendDisplayShadowRadius(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _display: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::DisplaysBackendDisplayShadowRadius { display: String::new(), reply: tx });
@@ -2546,7 +2546,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_displaysBackendDisplayShadowR
 }
 
 /// `DisplaysBackend::display_shadow_strength` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_displaysBackendDisplayShadowStrength(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _display: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::DisplaysBackendDisplayShadowStrength { display: String::new(), reply: tx });
@@ -2555,7 +2555,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_displaysBackendDisplayShadowS
 }
 
 /// `DisplaysBackend::display_width` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_displaysBackendDisplayWidth(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _display: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::DisplaysBackendDisplayWidth { display: String::new(), reply: tx });
@@ -2564,7 +2564,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_displaysBackendDisplayWidth(_
 }
 
 /// `DisplaysBackend::display_height` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_displaysBackendDisplayHeight(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _display: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::DisplaysBackendDisplayHeight { display: String::new(), reply: tx });
@@ -2573,7 +2573,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_displaysBackendDisplayHeight(
 }
 
 /// `DisplaysBackend::display_glow_color_override` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_displaysBackendDisplayGlowColorOverride(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _display: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::DisplaysBackendDisplayGlowColorOverride { display: String::new(), reply: tx });
@@ -2582,7 +2582,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_displaysBackendDisplayGlowCol
 }
 
 /// `DisplaysBackend::display_interpolation_duration` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_displaysBackendDisplayInterpolationDuration(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _display: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::DisplaysBackendDisplayInterpolationDuration { display: String::new(), reply: tx });
@@ -2591,7 +2591,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_displaysBackendDisplayInterpo
 }
 
 /// `DisplaysBackend::display_start_interpolation` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_displaysBackendDisplayStartInterpolation(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _display: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::DisplaysBackendDisplayStartInterpolation { display: String::new(), reply: tx });
@@ -2600,7 +2600,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_displaysBackendDisplayStartIn
 }
 
 /// `DisplaysBackend::display_teleport_duration` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_displaysBackendDisplayTeleportDuration(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _display: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::DisplaysBackendDisplayTeleportDuration { display: String::new(), reply: tx });
@@ -2609,7 +2609,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_displaysBackendDisplayTelepor
 }
 
 /// `DisplaysBackend::display_text` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_displaysBackendDisplayText(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _display: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::DisplaysBackendDisplayText { display: String::new(), reply: tx });
@@ -2618,7 +2618,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_displaysBackendDisplayText(_e
 }
 
 /// `DisplaysBackend::display_line_width` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_displaysBackendDisplayLineWidth(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _display: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::DisplaysBackendDisplayLineWidth { display: String::new(), reply: tx });
@@ -2627,7 +2627,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_displaysBackendDisplayLineWid
 }
 
 /// `DisplaysBackend::display_background` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_displaysBackendDisplayBackground(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _display: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::DisplaysBackendDisplayBackground { display: String::new(), reply: tx });
@@ -2636,7 +2636,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_displaysBackendDisplayBackgro
 }
 
 /// `DisplaysBackend::display_text_opacity` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_displaysBackendDisplayTextOpacity(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _display: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::DisplaysBackendDisplayTextOpacity { display: String::new(), reply: tx });
@@ -2645,7 +2645,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_displaysBackendDisplayTextOpa
 }
 
 /// `DisplaysBackend::display_text_shadow` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_displaysBackendDisplayTextShadow(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _display: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::DisplaysBackendDisplayTextShadow { display: String::new(), reply: tx });
@@ -2654,7 +2654,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_displaysBackendDisplayTextSha
 }
 
 /// `DisplaysBackend::display_see_through` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_displaysBackendDisplaySeeThrough(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _display: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::DisplaysBackendDisplaySeeThrough { display: String::new(), reply: tx });
@@ -2663,7 +2663,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_displaysBackendDisplaySeeThro
 }
 
 /// `DisplaysBackend::display_default_background` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_displaysBackendDisplayDefaultBackground(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _display: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::DisplaysBackendDisplayDefaultBackground { display: String::new(), reply: tx });
@@ -2672,7 +2672,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_displaysBackendDisplayDefault
 }
 
 /// `DisplaysBackend::display_alignment` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_displaysBackendDisplayAlignment(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _display: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::DisplaysBackendDisplayAlignment { display: String::new(), reply: tx });
@@ -2681,7 +2681,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_displaysBackendDisplayAlignme
 }
 
 /// `DisplaysBackend::display_block_state` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_displaysBackendDisplayBlockState(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _display: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::DisplaysBackendDisplayBlockState { display: String::new(), reply: tx });
@@ -2690,7 +2690,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_displaysBackendDisplayBlockSt
 }
 
 /// `DisplaysBackend::display_item_stack` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_displaysBackendDisplayItemStack(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _display: *mut std::ffi::c_void, _read: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::DisplaysBackendDisplayItemStack { display: String::new(), read: String::new(), reply: tx });
@@ -2699,7 +2699,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_displaysBackendDisplayItemSta
 }
 
 /// `DisplaysBackend::display_item_context` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_displaysBackendDisplayItemContext(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _display: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::DisplaysBackendDisplayItemContext { display: String::new(), reply: tx });
@@ -2708,7 +2708,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_displaysBackendDisplayItemCon
 }
 
 /// `DisplaysBackendMut::display_set_transformation` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_displaysBackendMutDisplaySetTransformation(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _display: *mut std::ffi::c_void, _transformation: *mut std::ffi::c_void) -> jboolean {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::DisplaysBackendMutDisplaySetTransformation { display: String::new(), transformation: String::new(), reply: tx });
@@ -2717,7 +2717,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_displaysBackendMutDisplaySetT
 }
 
 /// `DisplaysBackendMut::display_set_billboard` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_displaysBackendMutDisplaySetBillboard(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _display: *mut std::ffi::c_void, _billboard: *mut std::ffi::c_void) -> jboolean {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::DisplaysBackendMutDisplaySetBillboard { display: String::new(), billboard: String::new(), reply: tx });
@@ -2726,7 +2726,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_displaysBackendMutDisplaySetB
 }
 
 /// `DisplaysBackendMut::display_set_brightness` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_displaysBackendMutDisplaySetBrightness(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _display: *mut std::ffi::c_void, _brightness: *mut std::ffi::c_void) -> jboolean {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::DisplaysBackendMutDisplaySetBrightness { display: String::new(), brightness: String::new(), reply: tx });
@@ -2735,7 +2735,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_displaysBackendMutDisplaySetB
 }
 
 /// `DisplaysBackendMut::display_set_shadow_radius` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_displaysBackendMutDisplaySetShadowRadius(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _display: *mut std::ffi::c_void, radius: jfloat) -> jboolean {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::DisplaysBackendMutDisplaySetShadowRadius { display: String::new(), radius: radius as f32, reply: tx });
@@ -2744,7 +2744,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_displaysBackendMutDisplaySetS
 }
 
 /// `DisplaysBackendMut::display_set_shadow_strength` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_displaysBackendMutDisplaySetShadowStrength(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _display: *mut std::ffi::c_void, strength: jfloat) -> jboolean {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::DisplaysBackendMutDisplaySetShadowStrength { display: String::new(), strength: strength as f32, reply: tx });
@@ -2753,7 +2753,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_displaysBackendMutDisplaySetS
 }
 
 /// `DisplaysBackendMut::display_set_width` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_displaysBackendMutDisplaySetWidth(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _display: *mut std::ffi::c_void, width: jfloat) -> jboolean {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::DisplaysBackendMutDisplaySetWidth { display: String::new(), width: width as f32, reply: tx });
@@ -2762,7 +2762,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_displaysBackendMutDisplaySetW
 }
 
 /// `DisplaysBackendMut::display_set_height` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_displaysBackendMutDisplaySetHeight(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _display: *mut std::ffi::c_void, height: jfloat) -> jboolean {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::DisplaysBackendMutDisplaySetHeight { display: String::new(), height: height as f32, reply: tx });
@@ -2771,7 +2771,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_displaysBackendMutDisplaySetH
 }
 
 /// `DisplaysBackendMut::display_set_glow_color_override` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_displaysBackendMutDisplaySetGlowColorOverride(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _display: *mut std::ffi::c_void, color: jint) -> jboolean {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::DisplaysBackendMutDisplaySetGlowColorOverride { display: String::new(), color: color as i32, reply: tx });
@@ -2780,7 +2780,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_displaysBackendMutDisplaySetG
 }
 
 /// `DisplaysBackendMut::display_set_interpolation_duration` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_displaysBackendMutDisplaySetInterpolationDuration(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _display: *mut std::ffi::c_void, ticks: jint) -> jboolean {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::DisplaysBackendMutDisplaySetInterpolationDuration { display: String::new(), ticks: ticks as i32, reply: tx });
@@ -2789,7 +2789,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_displaysBackendMutDisplaySetI
 }
 
 /// `DisplaysBackendMut::display_set_start_interpolation` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_displaysBackendMutDisplaySetStartInterpolation(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _display: *mut std::ffi::c_void, ticks: jint) -> jboolean {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::DisplaysBackendMutDisplaySetStartInterpolation { display: String::new(), ticks: ticks as i32, reply: tx });
@@ -2798,7 +2798,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_displaysBackendMutDisplaySetS
 }
 
 /// `DisplaysBackendMut::display_set_teleport_duration` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_displaysBackendMutDisplaySetTeleportDuration(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _display: *mut std::ffi::c_void, ticks: jint) -> jboolean {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::DisplaysBackendMutDisplaySetTeleportDuration { display: String::new(), ticks: ticks as i32, reply: tx });
@@ -2807,7 +2807,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_displaysBackendMutDisplaySetT
 }
 
 /// `DisplaysBackendMut::display_set_text` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_displaysBackendMutDisplaySetText(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _display: *mut std::ffi::c_void, _text: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::DisplaysBackendMutDisplaySetText { display: String::new(), text: String::new(), reply: tx });
@@ -2816,7 +2816,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_displaysBackendMutDisplaySetT
 }
 
 /// `DisplaysBackendMut::display_set_line_width` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_displaysBackendMutDisplaySetLineWidth(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _display: *mut std::ffi::c_void, width: jint) -> jboolean {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::DisplaysBackendMutDisplaySetLineWidth { display: String::new(), width: width as i32, reply: tx });
@@ -2825,7 +2825,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_displaysBackendMutDisplaySetL
 }
 
 /// `DisplaysBackendMut::display_set_background` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_displaysBackendMutDisplaySetBackground(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _display: *mut std::ffi::c_void, argb: jint) -> jboolean {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::DisplaysBackendMutDisplaySetBackground { display: String::new(), argb: argb as i32, reply: tx });
@@ -2834,7 +2834,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_displaysBackendMutDisplaySetB
 }
 
 /// `DisplaysBackendMut::display_set_text_opacity` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_displaysBackendMutDisplaySetTextOpacity(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _display: *mut std::ffi::c_void, opacity: jbyte) -> jboolean {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::DisplaysBackendMutDisplaySetTextOpacity { display: String::new(), opacity: opacity as i8, reply: tx });
@@ -2843,34 +2843,34 @@ pub extern "system" fn Java_io_stainedust_api_Host_displaysBackendMutDisplaySetT
 }
 
 /// `DisplaysBackendMut::display_set_text_shadow` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_displaysBackendMutDisplaySetTextShadow(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _display: *mut std::ffi::c_void, on: jboolean) -> jboolean {
     let (tx, rx) = std::sync::mpsc::channel();
-    crate::commands::enqueue(crate::generated::commands_gen::HostCommand::DisplaysBackendMutDisplaySetTextShadow { display: String::new(), on: on as bool, reply: tx });
+    crate::commands::enqueue(crate::generated::commands_gen::HostCommand::DisplaysBackendMutDisplaySetTextShadow { display: String::new(), on: on != 0, reply: tx });
     let _ = rx.recv().unwrap_or_default();
     0 as jboolean
 }
 
 /// `DisplaysBackendMut::display_set_see_through` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_displaysBackendMutDisplaySetSeeThrough(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _display: *mut std::ffi::c_void, on: jboolean) -> jboolean {
     let (tx, rx) = std::sync::mpsc::channel();
-    crate::commands::enqueue(crate::generated::commands_gen::HostCommand::DisplaysBackendMutDisplaySetSeeThrough { display: String::new(), on: on as bool, reply: tx });
+    crate::commands::enqueue(crate::generated::commands_gen::HostCommand::DisplaysBackendMutDisplaySetSeeThrough { display: String::new(), on: on != 0, reply: tx });
     let _ = rx.recv().unwrap_or_default();
     0 as jboolean
 }
 
 /// `DisplaysBackendMut::display_set_default_background` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_displaysBackendMutDisplaySetDefaultBackground(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _display: *mut std::ffi::c_void, on: jboolean) -> jboolean {
     let (tx, rx) = std::sync::mpsc::channel();
-    crate::commands::enqueue(crate::generated::commands_gen::HostCommand::DisplaysBackendMutDisplaySetDefaultBackground { display: String::new(), on: on as bool, reply: tx });
+    crate::commands::enqueue(crate::generated::commands_gen::HostCommand::DisplaysBackendMutDisplaySetDefaultBackground { display: String::new(), on: on != 0, reply: tx });
     let _ = rx.recv().unwrap_or_default();
     0 as jboolean
 }
 
 /// `DisplaysBackendMut::display_set_alignment` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_displaysBackendMutDisplaySetAlignment(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _display: *mut std::ffi::c_void, _alignment: *mut std::ffi::c_void) -> jboolean {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::DisplaysBackendMutDisplaySetAlignment { display: String::new(), alignment: String::new(), reply: tx });
@@ -2879,7 +2879,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_displaysBackendMutDisplaySetA
 }
 
 /// `DisplaysBackendMut::display_set_block_state` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_displaysBackendMutDisplaySetBlockState(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _display: *mut std::ffi::c_void, _state: *mut std::ffi::c_void) -> jboolean {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::DisplaysBackendMutDisplaySetBlockState { display: String::new(), state: String::new(), reply: tx });
@@ -2888,7 +2888,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_displaysBackendMutDisplaySetB
 }
 
 /// `DisplaysBackendMut::display_set_item` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_displaysBackendMutDisplaySetItem(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _display: *mut std::ffi::c_void, _stack: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::DisplaysBackendMutDisplaySetItem { display: String::new(), stack: String::new(), reply: tx });
@@ -2897,7 +2897,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_displaysBackendMutDisplaySetI
 }
 
 /// `DisplaysBackendMut::display_set_item_context` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_displaysBackendMutDisplaySetItemContext(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _display: *mut std::ffi::c_void, _context: *mut std::ffi::c_void) -> jboolean {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::DisplaysBackendMutDisplaySetItemContext { display: String::new(), context: String::new(), reply: tx });
@@ -2906,7 +2906,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_displaysBackendMutDisplaySetI
 }
 
 /// `DrawClientHost::fluid_name` (client)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_drawClientHostFluidName(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _fluid: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::DrawClientHostFluidName { fluid: String::new(), reply: tx });
@@ -2915,7 +2915,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_drawClientHostFluidName(_env:
 }
 
 /// `DrawClientHost::bake_layer` (client)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_drawClientHostBakeLayer(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _layer: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::DrawClientHostBakeLayer { layer: String::new(), reply: tx });
@@ -2924,7 +2924,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_drawClientHostBakeLayer(_env:
 }
 
 /// `DrawContext::size` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_drawContextSize(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _arg0: *mut std::ffi::c_void, _as___Self: *mut std::ffi::c_void) -> jboolean {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::DrawContextSize { arg0: String::new(), as___Self: String::new(), reply: tx });
@@ -2933,25 +2933,25 @@ pub extern "system" fn Java_io_stainedust_api_Host_drawContextSize(_env: *mut st
 }
 
 /// `DrawContext::quad` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_drawContextQuad(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _points: *mut std::ffi::c_void, argb: jint) {
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::DrawContextQuad { points: String::new(), argb: argb as u32 });
 }
 
 /// `DrawContext::fill` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_drawContextFill(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _rect: *mut std::ffi::c_void, argb: jint) {
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::DrawContextFill { rect: String::new(), argb: argb as u32 });
 }
 
 /// `DrawContext::fill_gradient` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_drawContextFillGradient(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _rect: *mut std::ffi::c_void, top: jint, bottom: jint) {
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::DrawContextFillGradient { rect: String::new(), top: top as u32, bottom: bottom as u32 });
 }
 
 /// `DrawContext::sprite` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_drawContextSprite(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _name: *mut std::ffi::c_void, _src: *mut std::ffi::c_void, _dst: *mut std::ffi::c_void, _tint: *mut std::ffi::c_void) -> jboolean {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::DrawContextSprite { name: String::new(), src: String::new(), dst: String::new(), tint: String::new(), reply: tx });
@@ -2960,7 +2960,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_drawContextSprite(_env: *mut 
 }
 
 /// `DrawContext::item` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_drawContextItem(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _item: *mut std::ffi::c_void, _at: *mut std::ffi::c_void, size: jfloat) -> jboolean {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::DrawContextItem { item: String::new(), at: String::new(), size: size as f32, reply: tx });
@@ -2969,34 +2969,34 @@ pub extern "system" fn Java_io_stainedust_api_Host_drawContextItem(_env: *mut st
 }
 
 /// `DrawContext::text` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_drawContextText(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _text: *mut std::ffi::c_void, _at: *mut std::ffi::c_void, argb: jint, shadow: jboolean) {
-    crate::commands::enqueue(crate::generated::commands_gen::HostCommand::DrawContextText { text: String::new(), at: String::new(), argb: argb as u32, shadow: shadow as bool });
+    crate::commands::enqueue(crate::generated::commands_gen::HostCommand::DrawContextText { text: String::new(), at: String::new(), argb: argb as u32, shadow: shadow != 0 });
 }
 
 /// `DrawContext::text_with_font` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_drawContextTextWithFont(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _font: *mut std::ffi::c_void, _text: *mut std::ffi::c_void, _at: *mut std::ffi::c_void, argb: jint, shadow: jboolean) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
-    crate::commands::enqueue(crate::generated::commands_gen::HostCommand::DrawContextTextWithFont { font: String::new(), text: String::new(), at: String::new(), argb: argb as u32, shadow: shadow as bool, reply: tx });
+    crate::commands::enqueue(crate::generated::commands_gen::HostCommand::DrawContextTextWithFont { font: String::new(), text: String::new(), at: String::new(), argb: argb as u32, shadow: shadow != 0, reply: tx });
     let _ = rx.recv().unwrap_or_default();
     std::ptr::null_mut()
 }
 
 /// `DrawContext::with_tooltip_font_raw` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_drawContextWithTooltipFontRaw(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _font: *mut std::ffi::c_void, _f: *mut std::ffi::c_void) {
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::DrawContextWithTooltipFontRaw { font: String::new(), f: String::new() });
 }
 
 /// `DrawContext::text_scaled` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_drawContextTextScaled(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _text: *mut std::ffi::c_void, _at: *mut std::ffi::c_void, scale: jfloat, argb: jint, shadow: jboolean) {
-    crate::commands::enqueue(crate::generated::commands_gen::HostCommand::DrawContextTextScaled { text: String::new(), at: String::new(), scale: scale as f32, argb: argb as u32, shadow: shadow as bool });
+    crate::commands::enqueue(crate::generated::commands_gen::HostCommand::DrawContextTextScaled { text: String::new(), at: String::new(), scale: scale as f32, argb: argb as u32, shadow: shadow != 0 });
 }
 
 /// `DrawContext::item_stack` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_drawContextItemStack(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _stack: *mut std::ffi::c_void, _at: *mut std::ffi::c_void, size: jfloat) -> jboolean {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::DrawContextItemStack { stack: String::new(), at: String::new(), size: size as f32, reply: tx });
@@ -3005,7 +3005,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_drawContextItemStack(_env: *m
 }
 
 /// `DrawContext::draw_gui` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_drawContextDrawGui(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _draw: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::DrawContextDrawGui { draw: String::new(), reply: tx });
@@ -3014,13 +3014,13 @@ pub extern "system" fn Java_io_stainedust_api_Host_drawContextDrawGui(_env: *mut
 }
 
 /// `DrawContext::gui_nine_slice` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_drawContextGuiNineSlice(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _sprite: *mut std::ffi::c_void, _rect: *mut std::ffi::c_void, color: jint) {
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::DrawContextGuiNineSlice { sprite: String::new(), rect: String::new(), color: color as u32 });
 }
 
 /// `DrawContext::gui_tooltip` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_drawContextGuiTooltip(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _lines: *mut std::ffi::c_void, _at: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::DrawContextGuiTooltip { lines: String::new(), at: String::new(), reply: tx });
@@ -3029,7 +3029,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_drawContextGuiTooltip(_env: *
 }
 
 /// `DrawContext::text_width` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_drawContextTextWidth(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _text: *mut std::ffi::c_void) -> jfloat {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::DrawContextTextWidth { text: String::new(), reply: tx });
@@ -3038,13 +3038,13 @@ pub extern "system" fn Java_io_stainedust_api_Host_drawContextTextWidth(_env: *m
 }
 
 /// `DrawContext::fluid` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_drawContextFluid(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _fluid: *mut std::ffi::c_void, _at: *mut std::ffi::c_void, size: jfloat) {
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::DrawContextFluid { fluid: String::new(), at: String::new(), size: size as f32 });
 }
 
 /// `DrawContext::draw_scene` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_drawContextDrawScene(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _rect: *mut std::ffi::c_void, _scene: *mut std::ffi::c_void, _view: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::DrawContextDrawScene { rect: String::new(), scene: String::new(), view: String::new(), reply: tx });
@@ -3053,7 +3053,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_drawContextDrawScene(_env: *m
 }
 
 /// `DrawContext::with_scissor` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_drawContextWithScissor(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _rect: *mut std::ffi::c_void, _draw: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::DrawContextWithScissor { rect: String::new(), draw: String::new(), reply: tx });
@@ -3062,7 +3062,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_drawContextWithScissor(_env: 
 }
 
 /// `DrawContext::entity` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_drawContextEntity(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _entity: *mut std::ffi::c_void, _view: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::DrawContextEntity { entity: String::new(), view: String::new(), reply: tx });
@@ -3071,7 +3071,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_drawContextEntity(_env: *mut 
 }
 
 /// `DrawContext::model_3d` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_drawContextModel3d(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _subject: *mut std::ffi::c_void, _view: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::DrawContextModel3d { subject: String::new(), view: String::new(), reply: tx });
@@ -3080,19 +3080,19 @@ pub extern "system" fn Java_io_stainedust_api_Host_drawContextModel3d(_env: *mut
 }
 
 /// `DrawContext::draw_menu_background` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_drawContextDrawMenuBackground(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _rect: *mut std::ffi::c_void, in_world: jboolean) {
-    crate::commands::enqueue(crate::generated::commands_gen::HostCommand::DrawContextDrawMenuBackground { rect: String::new(), in_world: in_world as bool });
+    crate::commands::enqueue(crate::generated::commands_gen::HostCommand::DrawContextDrawMenuBackground { rect: String::new(), in_world: in_world != 0 });
 }
 
 /// `DrawContext::draw_menu_background_with_piping` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_drawContextDrawMenuBackgroundWithPiping(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _rect: *mut std::ffi::c_void, in_world: jboolean, piping: jboolean) {
-    crate::commands::enqueue(crate::generated::commands_gen::HostCommand::DrawContextDrawMenuBackgroundWithPiping { rect: String::new(), in_world: in_world as bool, piping: piping as bool });
+    crate::commands::enqueue(crate::generated::commands_gen::HostCommand::DrawContextDrawMenuBackgroundWithPiping { rect: String::new(), in_world: in_world != 0, piping: piping != 0 });
 }
 
 /// `DrawContext::scrolling_text` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_drawContextScrollingText(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _text: *mut std::ffi::c_void, _rect: *mut std::ffi::c_void, argb: jint) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::DrawContextScrollingText { text: String::new(), rect: String::new(), argb: argb as u32, reply: tx });
@@ -3101,7 +3101,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_drawContextScrollingText(_env
 }
 
 /// `DrawContext::ellipsize` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_drawContextEllipsize(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _text: *mut std::ffi::c_void, width: jfloat) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::DrawContextEllipsize { text: String::new(), width: width as f32, reply: tx });
@@ -3110,7 +3110,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_drawContextEllipsize(_env: *m
 }
 
 /// `DrawContext::wrap_text` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_drawContextWrapText(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _text: *mut std::ffi::c_void, width: jfloat) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::DrawContextWrapText { text: String::new(), width: width as f32, reply: tx });
@@ -3119,7 +3119,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_drawContextWrapText(_env: *mu
 }
 
 /// `DrawContext::text_width_styled` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_drawContextTextWidthStyled(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _text: *mut std::ffi::c_void) -> jfloat {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::DrawContextTextWidthStyled { text: String::new(), reply: tx });
@@ -3128,7 +3128,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_drawContextTextWidthStyled(_e
 }
 
 /// `DrawContext::sprite_inscribed` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_drawContextSpriteInscribed(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _name: *mut std::ffi::c_void, _rect: *mut std::ffi::c_void) -> jboolean {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::DrawContextSpriteInscribed { name: String::new(), rect: String::new(), reply: tx });
@@ -3137,7 +3137,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_drawContextSpriteInscribed(_e
 }
 
 /// `DrawContext::sprite_whole` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_drawContextSpriteWhole(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _name: *mut std::ffi::c_void, _dst: *mut std::ffi::c_void, _tint: *mut std::ffi::c_void) -> jboolean {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::DrawContextSpriteWhole { name: String::new(), dst: String::new(), tint: String::new(), reply: tx });
@@ -3146,7 +3146,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_drawContextSpriteWhole(_env: 
 }
 
 /// `DrawContext::sprite_region` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_drawContextSpriteRegion(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _name: *mut std::ffi::c_void, _src: *mut std::ffi::c_void, _dst: *mut std::ffi::c_void, _tint: *mut std::ffi::c_void) -> jboolean {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::DrawContextSpriteRegion { name: String::new(), src: String::new(), dst: String::new(), tint: String::new(), reply: tx });
@@ -3155,7 +3155,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_drawContextSpriteRegion(_env:
 }
 
 /// `DrawContext::tiled_sprite` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_drawContextTiledSprite(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _sprite: *mut std::ffi::c_void, _rect: *mut std::ffi::c_void, size: jfloat, argb: jint) -> jboolean {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::DrawContextTiledSprite { sprite: String::new(), rect: String::new(), size: size as f32, argb: argb as u32, reply: tx });
@@ -3164,49 +3164,49 @@ pub extern "system" fn Java_io_stainedust_api_Host_drawContextTiledSprite(_env: 
 }
 
 /// `DrawContext::gui_draw_item_with` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_drawContextGuiDrawItemWith(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _stack: *mut std::ffi::c_void, _at: *mut std::ffi::c_void, _text: *mut std::ffi::c_void) {
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::DrawContextGuiDrawItemWith { stack: String::new(), at: String::new(), text: String::new() });
 }
 
 /// `BlockEntityDrawContext::push` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_blockEntityDrawContextPush(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void) {
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::BlockEntityDrawContextPush );
 }
 
 /// `BlockEntityDrawContext::pop` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_blockEntityDrawContextPop(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void) {
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::BlockEntityDrawContextPop );
 }
 
 /// `BlockEntityDrawContext::translate` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_blockEntityDrawContextTranslate(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _by: *mut std::ffi::c_void) {
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::BlockEntityDrawContextTranslate { by: String::new() });
 }
 
 /// `BlockEntityDrawContext::rotate_about` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_blockEntityDrawContextRotateAbout(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _axis: *mut std::ffi::c_void, degrees: jfloat, _pivot: *mut std::ffi::c_void) {
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::BlockEntityDrawContextRotateAbout { axis: String::new(), degrees: degrees as f32, pivot: String::new() });
 }
 
 /// `BlockEntityDrawContext::scale` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_blockEntityDrawContextScale(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _by: *mut std::ffi::c_void) {
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::BlockEntityDrawContextScale { by: String::new() });
 }
 
 /// `BlockEntityDrawContext::keep` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_blockEntityDrawContextKeep(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void) {
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::BlockEntityDrawContextKeep );
 }
 
 /// `BlockEntityDrawContext::view` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_blockEntityDrawContextView(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::BlockEntityDrawContextView { reply: tx });
@@ -3215,7 +3215,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_blockEntityDrawContextView(_e
 }
 
 /// `BlockEntityDrawContext::partial` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_blockEntityDrawContextPartial(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void) -> jfloat {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::BlockEntityDrawContextPartial { reply: tx });
@@ -3224,7 +3224,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_blockEntityDrawContextPartial
 }
 
 /// `BlockEntityDrawContext::game_time` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_blockEntityDrawContextGameTime(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void) -> jlong {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::BlockEntityDrawContextGameTime { reply: tx });
@@ -3233,7 +3233,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_blockEntityDrawContextGameTim
 }
 
 /// `BlockEntityDrawContext::animation_time` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_blockEntityDrawContextAnimationTime(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void) -> jdouble {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::BlockEntityDrawContextAnimationTime { reply: tx });
@@ -3242,7 +3242,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_blockEntityDrawContextAnimati
 }
 
 /// `BlockEntityDrawContext::light` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_blockEntityDrawContextLight(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void) -> jint {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::BlockEntityDrawContextLight { reply: tx });
@@ -3251,25 +3251,25 @@ pub extern "system" fn Java_io_stainedust_api_Host_blockEntityDrawContextLight(_
 }
 
 /// `BlockEntityDrawContext::set_light` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_blockEntityDrawContextSetLight(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, light: jint) {
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::BlockEntityDrawContextSetLight { light: light as u32 });
 }
 
 /// `BlockEntityDrawContext::level_light` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_blockEntityDrawContextLevelLight(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void) {
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::BlockEntityDrawContextLevelLight );
 }
 
 /// `BlockEntityDrawContext::unlit` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_blockEntityDrawContextUnlit(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, on: jboolean) {
-    crate::commands::enqueue(crate::generated::commands_gen::HostCommand::BlockEntityDrawContextUnlit { on: on as bool });
+    crate::commands::enqueue(crate::generated::commands_gen::HostCommand::BlockEntityDrawContextUnlit { on: on != 0 });
 }
 
 /// `BlockEntityDrawContext::crumbling_stage` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_blockEntityDrawContextCrumblingStage(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::BlockEntityDrawContextCrumblingStage { reply: tx });
@@ -3278,13 +3278,13 @@ pub extern "system" fn Java_io_stainedust_api_Host_blockEntityDrawContextCrumbli
 }
 
 /// `BlockEntityDrawContext::crumbling` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_blockEntityDrawContextCrumbling(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, on: jboolean) {
-    crate::commands::enqueue(crate::generated::commands_gen::HostCommand::BlockEntityDrawContextCrumbling { on: on as bool });
+    crate::commands::enqueue(crate::generated::commands_gen::HostCommand::BlockEntityDrawContextCrumbling { on: on != 0 });
 }
 
 /// `BlockEntityDrawContext::quad` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_blockEntityDrawContextQuad(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _sprite: *mut std::ffi::c_void, _corners: *mut std::ffi::c_void, _uv: *mut std::ffi::c_void, tint: jint) -> jboolean {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::BlockEntityDrawContextQuad { sprite: String::new(), corners: String::new(), uv: String::new(), tint: tint as u32, reply: tx });
@@ -3293,7 +3293,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_blockEntityDrawContextQuad(_e
 }
 
 /// `BlockEntityDrawContext::textured_quad` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_blockEntityDrawContextTexturedQuad(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _render_type: *mut std::ffi::c_void, _corners: *mut std::ffi::c_void, _uv: *mut std::ffi::c_void, tint: jint) -> jboolean {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::BlockEntityDrawContextTexturedQuad { render_type: String::new(), corners: String::new(), uv: String::new(), tint: tint as u32, reply: tx });
@@ -3302,7 +3302,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_blockEntityDrawContextTexture
 }
 
 /// `BlockEntityDrawContext::cube` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_blockEntityDrawContextCube(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _from: *mut std::ffi::c_void, _to: *mut std::ffi::c_void, _faces: *mut std::ffi::c_void, tint: jint) -> jboolean {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::BlockEntityDrawContextCube { from: String::new(), to: String::new(), faces: String::new(), tint: tint as u32, reply: tx });
@@ -3311,7 +3311,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_blockEntityDrawContextCube(_e
 }
 
 /// `BlockEntityDrawContext::block` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_blockEntityDrawContextBlock(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _state: *mut std::ffi::c_void) -> jboolean {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::BlockEntityDrawContextBlock { state: String::new(), reply: tx });
@@ -3320,7 +3320,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_blockEntityDrawContextBlock(_
 }
 
 /// `BlockEntityDrawContext::item` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_blockEntityDrawContextItem(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _stack: *mut std::ffi::c_void, _display: *mut std::ffi::c_void, _owner_yaw: *mut std::ffi::c_void, seed: jint) -> jboolean {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::BlockEntityDrawContextItem { stack: String::new(), display: String::new(), owner_yaw: String::new(), seed: seed as i32, reply: tx });
@@ -3329,7 +3329,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_blockEntityDrawContextItem(_e
 }
 
 /// `BlockEntityDrawContext::item_tinted` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_blockEntityDrawContextItemTinted(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _stack: *mut std::ffi::c_void, _display: *mut std::ffi::c_void, _owner_yaw: *mut std::ffi::c_void, seed: jint, argb: jint) -> jboolean {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::BlockEntityDrawContextItemTinted { stack: String::new(), display: String::new(), owner_yaw: String::new(), seed: seed as i32, argb: argb as u32, reply: tx });
@@ -3338,19 +3338,19 @@ pub extern "system" fn Java_io_stainedust_api_Host_blockEntityDrawContextItemTin
 }
 
 /// `BlockEntityDrawContext::spin` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_blockEntityDrawContextSpin(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _axis: *mut std::ffi::c_void, _pivot: *mut std::ffi::c_void, degrees_per_tick: jfloat, phase: jfloat) {
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::BlockEntityDrawContextSpin { axis: String::new(), pivot: String::new(), degrees_per_tick: degrees_per_tick as f32, phase: phase as f32 });
 }
 
 /// `BlockEntityDrawContext::still` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_blockEntityDrawContextStill(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void) {
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::BlockEntityDrawContextStill );
 }
 
 /// `BlockEntityDrawContext::model` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_blockEntityDrawContextModel(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _model: *mut std::ffi::c_void, tint: jint) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::BlockEntityDrawContextModel { model: String::new(), tint: tint as u32, reply: tx });
@@ -3359,7 +3359,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_blockEntityDrawContextModel(_
 }
 
 /// `BlockEntityDrawContext::terrain_model` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_blockEntityDrawContextTerrainModel(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _model: *mut std::ffi::c_void, _options: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::BlockEntityDrawContextTerrainModel { model: String::new(), options: String::new(), reply: tx });
@@ -3368,16 +3368,16 @@ pub extern "system" fn Java_io_stainedust_api_Host_blockEntityDrawContextTerrain
 }
 
 /// `BlockEntityDrawContext::text` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_blockEntityDrawContextText(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _text: *mut std::ffi::c_void, _at: *mut std::ffi::c_void, color: jint, glowing: jboolean, _outline: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
-    crate::commands::enqueue(crate::generated::commands_gen::HostCommand::BlockEntityDrawContextText { text: String::new(), at: String::new(), color: color as u32, glowing: glowing as bool, outline: String::new(), reply: tx });
+    crate::commands::enqueue(crate::generated::commands_gen::HostCommand::BlockEntityDrawContextText { text: String::new(), at: String::new(), color: color as u32, glowing: glowing != 0, outline: String::new(), reply: tx });
     let _ = rx.recv().unwrap_or_default();
     std::ptr::null_mut()
 }
 
 /// `BlockEntityDrawContext::text_width` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_blockEntityDrawContextTextWidth(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _text: *mut std::ffi::c_void) -> jfloat {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::BlockEntityDrawContextTextWidth { text: String::new(), reply: tx });
@@ -3386,7 +3386,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_blockEntityDrawContextTextWid
 }
 
 /// `BlockEntityDrawContext::model_part` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_blockEntityDrawContextModelPart(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _part: *mut std::ffi::c_void, _sprite: *mut std::ffi::c_void, tint: jint) -> jboolean {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::BlockEntityDrawContextModelPart { part: String::new(), sprite: String::new(), tint: tint as u32, reply: tx });
@@ -3395,7 +3395,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_blockEntityDrawContextModelPa
 }
 
 /// `BlockEntityDrawContext::instance_group` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_blockEntityDrawContextInstanceGroup(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _group: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::BlockEntityDrawContextInstanceGroup { group: String::new(), reply: tx });
@@ -3404,7 +3404,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_blockEntityDrawContextInstanc
 }
 
 /// `BlockEntityDrawContext::prepared_item` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_blockEntityDrawContextPreparedItem(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _item: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::BlockEntityDrawContextPreparedItem { item: String::new(), reply: tx });
@@ -3413,13 +3413,13 @@ pub extern "system" fn Java_io_stainedust_api_Host_blockEntityDrawContextPrepare
 }
 
 /// `BlockEntityDrawContext::fluid_box` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_blockEntityDrawContextFluidBox(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _stack: *mut std::ffi::c_void, _bounds: *mut std::ffi::c_void, _options: *mut std::ffi::c_void) {
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::BlockEntityDrawContextFluidBox { stack: String::new(), bounds: String::new(), options: String::new() });
 }
 
 /// `BlockEntityDrawContext::block_entity` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_blockEntityDrawContextBlockEntity(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _entity: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::BlockEntityDrawContextBlockEntity { entity: String::new(), reply: tx });
@@ -3428,7 +3428,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_blockEntityDrawContextBlockEn
 }
 
 /// `CameraDrawContext::quad` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_cameraDrawContextQuad(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _corners: *mut std::ffi::c_void, argb: jint) -> jboolean {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::CameraDrawContextQuad { corners: String::new(), argb: argb as u32, reply: tx });
@@ -3437,7 +3437,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_cameraDrawContextQuad(_env: *
 }
 
 /// `CameraDrawContext::sprite` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_cameraDrawContextSprite(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _name: *mut std::ffi::c_void, _corners: *mut std::ffi::c_void, _uv: *mut std::ffi::c_void, argb: jint) -> jboolean {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::CameraDrawContextSprite { name: String::new(), corners: String::new(), uv: String::new(), argb: argb as u32, reply: tx });
@@ -3446,7 +3446,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_cameraDrawContextSprite(_env:
 }
 
 /// `WorldDrawContext::draw_instance_group` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_worldDrawContextDrawInstanceGroup(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _group: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::WorldDrawContextDrawInstanceGroup { group: String::new(), reply: tx });
@@ -3455,7 +3455,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_worldDrawContextDrawInstanceG
 }
 
 /// `WorldDrawContext::lines` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_worldDrawContextLines(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _lines: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::WorldDrawContextLines { lines: String::new(), reply: tx });
@@ -3464,7 +3464,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_worldDrawContextLines(_env: *
 }
 
 /// `WorldDrawContext::quads` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_worldDrawContextQuads(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _quads: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::WorldDrawContextQuads { quads: String::new(), reply: tx });
@@ -3473,7 +3473,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_worldDrawContextQuads(_env: *
 }
 
 /// `WorldDrawContext::pipeline_quads` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_worldDrawContextPipelineQuads(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _pipeline: *mut std::ffi::c_void, _quads: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::WorldDrawContextPipelineQuads { pipeline: String::new(), quads: String::new(), reply: tx });
@@ -3482,7 +3482,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_worldDrawContextPipelineQuads
 }
 
 /// `WorldDrawContext::draw_mesh` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_worldDrawContextDrawMesh(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _pipeline: *mut std::ffi::c_void, _mesh: *mut std::ffi::c_void, _draw: *mut std::ffi::c_void, _bindings: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::WorldDrawContextDrawMesh { pipeline: String::new(), mesh: String::new(), draw: String::new(), bindings: String::new(), reply: tx });
@@ -3491,7 +3491,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_worldDrawContextDrawMesh(_env
 }
 
 /// `WorldDrawContext::draw_vertices` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_worldDrawContextDrawVertices(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _pipeline: *mut std::ffi::c_void, _vertices: *mut std::ffi::c_void, _indices: *mut std::ffi::c_void, _draw: *mut std::ffi::c_void, _bindings: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::WorldDrawContextDrawVertices { pipeline: String::new(), vertices: String::new(), indices: String::new(), draw: String::new(), bindings: String::new(), reply: tx });
@@ -3500,7 +3500,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_worldDrawContextDrawVertices(
 }
 
 /// `WorldDrawContext::draw_indirect` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_worldDrawContextDrawIndirect(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _draw: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::WorldDrawContextDrawIndirect { draw: String::new(), reply: tx });
@@ -3509,7 +3509,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_worldDrawContextDrawIndirect(
 }
 
 /// `WorldDrawContext::name_tag` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_worldDrawContextNameTag(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _at: *mut std::ffi::c_void, _text: *mut std::ffi::c_void, _options: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::WorldDrawContextNameTag { at: String::new(), text: String::new(), options: String::new(), reply: tx });
@@ -3518,7 +3518,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_worldDrawContextNameTag(_env:
 }
 
 /// `WorldDrawContext::text` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_worldDrawContextText(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _origin: *mut std::ffi::c_void, _pose: *mut std::ffi::c_void, _text: *mut std::ffi::c_void, _options: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::WorldDrawContextText { origin: String::new(), pose: String::new(), text: String::new(), options: String::new(), reply: tx });
@@ -3527,7 +3527,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_worldDrawContextText(_env: *m
 }
 
 /// `WorldDrawContext::text_width` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_worldDrawContextTextWidth(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _text: *mut std::ffi::c_void) -> jfloat {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::WorldDrawContextTextWidth { text: String::new(), reply: tx });
@@ -3536,7 +3536,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_worldDrawContextTextWidth(_en
 }
 
 /// `WorldDrawContext::draw_text_mesh` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_worldDrawContextDrawTextMesh(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _mesh: *mut std::ffi::c_void, _origin: *mut std::ffi::c_void, _pose: *mut std::ffi::c_void, argb: jint) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::WorldDrawContextDrawTextMesh { mesh: String::new(), origin: String::new(), pose: String::new(), argb: argb as u32, reply: tx });
@@ -3545,7 +3545,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_worldDrawContextDrawTextMesh(
 }
 
 /// `WorldDrawContext::draw_model_instances` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_worldDrawContextDrawModelInstances(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _model: *mut std::ffi::c_void, _instances: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::WorldDrawContextDrawModelInstances { model: String::new(), instances: String::new(), reply: tx });
@@ -3554,13 +3554,13 @@ pub extern "system" fn Java_io_stainedust_api_Host_worldDrawContextDrawModelInst
 }
 
 /// `WorldDrawContext::with_pipeline_modifier` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_worldDrawContextWithPipelineModifier(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _modifier: *mut std::ffi::c_void, _draw: *mut std::ffi::c_void) {
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::WorldDrawContextWithPipelineModifier { modifier: String::new(), draw: String::new() });
 }
 
 /// `WorldDrawContext::set_pack_uniform` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_worldDrawContextSetPackUniform(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _name: *mut std::ffi::c_void, _value: *mut std::ffi::c_void) -> jboolean {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::WorldDrawContextSetPackUniform { name: String::new(), value: String::new(), reply: tx });
@@ -3569,7 +3569,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_worldDrawContextSetPackUnifor
 }
 
 /// `WorldDrawContext::pack_override_state` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_worldDrawContextPackOverrideState(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _pipeline: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::WorldDrawContextPackOverrideState { pipeline: String::new(), reply: tx });
@@ -3578,7 +3578,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_worldDrawContextPackOverrideS
 }
 
 /// `PrepareRenderBuffersContext::lines` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_prepareRenderBuffersContextLines(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _stage: *mut std::ffi::c_void, _lines: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::PrepareRenderBuffersContextLines { stage: String::new(), lines: String::new(), reply: tx });
@@ -3587,7 +3587,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_prepareRenderBuffersContextLi
 }
 
 /// `PrepareRenderBuffersContext::quads` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_prepareRenderBuffersContextQuads(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _stage: *mut std::ffi::c_void, _quads: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::PrepareRenderBuffersContextQuads { stage: String::new(), quads: String::new(), reply: tx });
@@ -3596,7 +3596,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_prepareRenderBuffersContextQu
 }
 
 /// `PrepareRenderBuffersContext::pipeline_quads` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_prepareRenderBuffersContextPipelineQuads(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _stage: *mut std::ffi::c_void, _pipeline: *mut std::ffi::c_void, _quads: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::PrepareRenderBuffersContextPipelineQuads { stage: String::new(), pipeline: String::new(), quads: String::new(), reply: tx });
@@ -3605,7 +3605,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_prepareRenderBuffersContextPi
 }
 
 /// `PrepareRenderBuffersContext::draw_mesh` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_prepareRenderBuffersContextDrawMesh(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _stage: *mut std::ffi::c_void, _pipeline: *mut std::ffi::c_void, _mesh: *mut std::ffi::c_void, _draw: *mut std::ffi::c_void, _bindings: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::PrepareRenderBuffersContextDrawMesh { stage: String::new(), pipeline: String::new(), mesh: String::new(), draw: String::new(), bindings: String::new(), reply: tx });
@@ -3614,7 +3614,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_prepareRenderBuffersContextDr
 }
 
 /// `PrepareRenderBuffersContext::draw_vertices` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_prepareRenderBuffersContextDrawVertices(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _stage: *mut std::ffi::c_void, _pipeline: *mut std::ffi::c_void, _vertices: *mut std::ffi::c_void, _indices: *mut std::ffi::c_void, _draw: *mut std::ffi::c_void, _bindings: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::PrepareRenderBuffersContextDrawVertices { stage: String::new(), pipeline: String::new(), vertices: String::new(), indices: String::new(), draw: String::new(), bindings: String::new(), reply: tx });
@@ -3623,7 +3623,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_prepareRenderBuffersContextDr
 }
 
 /// `PrepareRenderBuffersContext::draw_indirect` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_prepareRenderBuffersContextDrawIndirect(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _stage: *mut std::ffi::c_void, _draw: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::PrepareRenderBuffersContextDrawIndirect { stage: String::new(), draw: String::new(), reply: tx });
@@ -3632,7 +3632,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_prepareRenderBuffersContextDr
 }
 
 /// `WorldPassDrawContext::draw` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_worldPassDrawContextDraw(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _batch: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::WorldPassDrawContextDraw { batch: String::new(), reply: tx });
@@ -3641,7 +3641,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_worldPassDrawContextDraw(_env
 }
 
 /// `WorldOitPassDrawContext::oit_stage` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_worldOitPassDrawContextOitStage(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::WorldOitPassDrawContextOitStage { reply: tx });
@@ -3650,7 +3650,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_worldOitPassDrawContextOitSta
 }
 
 /// `WorldOitPassDrawContext::draw` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_worldOitPassDrawContextDraw(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _batch: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::WorldOitPassDrawContextDraw { batch: String::new(), reply: tx });
@@ -3659,7 +3659,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_worldOitPassDrawContextDraw(_
 }
 
 /// `RenderLevelStageContext::pass` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_renderLevelStageContextPass(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::RenderLevelStageContextPass { reply: tx });
@@ -3668,7 +3668,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_renderLevelStageContextPass(_
 }
 
 /// `RenderLevelStageContext::has_render_pass` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_renderLevelStageContextHasRenderPass(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void) -> jboolean {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::RenderLevelStageContextHasRenderPass { reply: tx });
@@ -3677,7 +3677,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_renderLevelStageContextHasRen
 }
 
 /// `RenderLevelStageContext::world_pass` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_renderLevelStageContextWorldPass(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::RenderLevelStageContextWorldPass { reply: tx });
@@ -3686,7 +3686,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_renderLevelStageContextWorldP
 }
 
 /// `RenderLevelStageContext::oit_pass` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_renderLevelStageContextOitPass(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::RenderLevelStageContextOitPass { reply: tx });
@@ -3695,7 +3695,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_renderLevelStageContextOitPas
 }
 
 /// `OffscreenDrawContext::draw_mesh` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_offscreenDrawContextDrawMesh(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _pipeline: *mut std::ffi::c_void, _mesh: *mut std::ffi::c_void, _draw: *mut std::ffi::c_void, _bindings: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::OffscreenDrawContextDrawMesh { pipeline: String::new(), mesh: String::new(), draw: String::new(), bindings: String::new(), reply: tx });
@@ -3704,7 +3704,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_offscreenDrawContextDrawMesh(
 }
 
 /// `OffscreenDrawContext::draw_vertices` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_offscreenDrawContextDrawVertices(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _pipeline: *mut std::ffi::c_void, _vertices: *mut std::ffi::c_void, _indices: *mut std::ffi::c_void, _draw: *mut std::ffi::c_void, _bindings: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::OffscreenDrawContextDrawVertices { pipeline: String::new(), vertices: String::new(), indices: String::new(), draw: String::new(), bindings: String::new(), reply: tx });
@@ -3713,7 +3713,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_offscreenDrawContextDrawVerti
 }
 
 /// `OffscreenDrawContext::draw_indirect` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_offscreenDrawContextDrawIndirect(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _draw: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::OffscreenDrawContextDrawIndirect { draw: String::new(), reply: tx });
@@ -3722,7 +3722,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_offscreenDrawContextDrawIndir
 }
 
 /// `OffscreenDrawContext::pipeline_quads` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_offscreenDrawContextPipelineQuads(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _pipeline: *mut std::ffi::c_void, _quads: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::OffscreenDrawContextPipelineQuads { pipeline: String::new(), quads: String::new(), reply: tx });
@@ -3731,7 +3731,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_offscreenDrawContextPipelineQ
 }
 
 /// `FrameGraphContext::create_transient` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_frameGraphContextCreateTransient(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _desc: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::FrameGraphContextCreateTransient { desc: String::new(), reply: tx });
@@ -3740,7 +3740,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_frameGraphContextCreateTransi
 }
 
 /// `FrameGraphContext::add_pass` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_frameGraphContextAddPass(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _desc: *mut std::ffi::c_void, _record: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::FrameGraphContextAddPass { desc: String::new(), record: String::new(), reply: tx });
@@ -3749,7 +3749,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_frameGraphContextAddPass(_env
 }
 
 /// `FrameGraphContext::add_compute_pass` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_frameGraphContextAddComputePass(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _desc: *mut std::ffi::c_void, _record: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::FrameGraphContextAddComputePass { desc: String::new(), record: String::new(), reply: tx });
@@ -3758,7 +3758,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_frameGraphContextAddComputePa
 }
 
 /// `EffectsClientHost::muffle_sounds` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_effectsClientHostMuffleSounds(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, amount: jfloat, lowpass: jfloat, ticks: jint, _exempt: *mut std::ffi::c_void) -> jboolean {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::EffectsClientHostMuffleSounds { amount: amount as f32, lowpass: lowpass as f32, ticks: ticks as u32, exempt: String::new(), reply: tx });
@@ -3767,13 +3767,13 @@ pub extern "system" fn Java_io_stainedust_api_Host_effectsClientHostMuffleSounds
 }
 
 /// `EffectsClientHost::set_sound_source_scale` (client)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_effectsClientHostSetSoundSourceScale(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _source: *mut std::ffi::c_void, scale: jfloat) {
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::EffectsClientHostSetSoundSourceScale { source: String::new(), scale: scale as f32 });
 }
 
 /// `EffectsClientHost::sound_source_scale` (client)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_effectsClientHostSoundSourceScale(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _source: *mut std::ffi::c_void) -> jfloat {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::EffectsClientHostSoundSourceScale { source: String::new(), reply: tx });
@@ -3782,13 +3782,13 @@ pub extern "system" fn Java_io_stainedust_api_Host_effectsClientHostSoundSourceS
 }
 
 /// `EffectsClientHost::set_sounds_paused` (client)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_effectsClientHostSetSoundsPaused(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, paused: jboolean) {
-    crate::commands::enqueue(crate::generated::commands_gen::HostCommand::EffectsClientHostSetSoundsPaused { paused: paused as bool });
+    crate::commands::enqueue(crate::generated::commands_gen::HostCommand::EffectsClientHostSetSoundsPaused { paused: paused != 0 });
 }
 
 /// `EffectsClientHost::play_local_sound` (client)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_effectsClientHostPlayLocalSound(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _sound: *mut std::ffi::c_void, after: jint) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::EffectsClientHostPlayLocalSound { sound: String::new(), after: after as u32, reply: tx });
@@ -3797,7 +3797,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_effectsClientHostPlayLocalSou
 }
 
 /// `EffectsClientHost::particle_count` (client)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_effectsClientHostParticleCount(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void) -> jint {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::EffectsClientHostParticleCount { reply: tx });
@@ -3806,7 +3806,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_effectsClientHostParticleCoun
 }
 
 /// `EffectsClientHost::clear_particles` (client)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_effectsClientHostClearParticles(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void) -> jboolean {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::EffectsClientHostClearParticles { reply: tx });
@@ -3815,7 +3815,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_effectsClientHostClearParticl
 }
 
 /// `EffectsClientHost::add_particle` (client)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_effectsClientHostAddParticle(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _options: *mut std::ffi::c_void, _at: *mut std::ffi::c_void, _velocity: *mut std::ffi::c_void, _arg3: *mut std::ffi::c_void, _or_for_non_finite_input______API__API: *mut std::ffi::c_void) -> jboolean {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::EffectsClientHostAddParticle { options: String::new(), at: String::new(), velocity: String::new(), arg3: String::new(), or_for_non_finite_input______API__API: String::new(), reply: tx });
@@ -3824,7 +3824,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_effectsClientHostAddParticle(
 }
 
 /// `EffectsClientHost::sound_events` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_effectsClientHostSoundEvents(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::EffectsClientHostSoundEvents { reply: tx });
@@ -3833,7 +3833,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_effectsClientHostSoundEvents(
 }
 
 /// `EffectsClientHost::audio_devices` (client)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_effectsClientHostAudioDevices(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::EffectsClientHostAudioDevices { reply: tx });
@@ -3842,7 +3842,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_effectsClientHostAudioDevices
 }
 
 /// `EffectsClientHost::audio_device` (client)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_effectsClientHostAudioDevice(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::EffectsClientHostAudioDevice { reply: tx });
@@ -3851,7 +3851,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_effectsClientHostAudioDevice(
 }
 
 /// `EffectsClientBackend::sound_state` (client)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_effectsClientBackendSoundState(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _sound: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::EffectsClientBackendSoundState { sound: String::new(), reply: tx });
@@ -3860,7 +3860,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_effectsClientBackendSoundStat
 }
 
 /// `EffectsClientBackend::sound_stop` (client)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_effectsClientBackendSoundStop(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _sound: *mut std::ffi::c_void) -> jboolean {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::EffectsClientBackendSoundStop { sound: String::new(), reply: tx });
@@ -3869,7 +3869,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_effectsClientBackendSoundStop
 }
 
 /// `EffectsClientBackend::sound_fade` (client)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_effectsClientBackendSoundFade(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _sound: *mut std::ffi::c_void, volume: jfloat, ticks: jint) -> jboolean {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::EffectsClientBackendSoundFade { sound: String::new(), volume: volume as f32, ticks: ticks as u32, reply: tx });
@@ -3878,7 +3878,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_effectsClientBackendSoundFade
 }
 
 /// `EffectsClientBackend::sound_move_to` (client)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_effectsClientBackendSoundMoveTo(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _sound: *mut std::ffi::c_void, _position: *mut std::ffi::c_void) -> jboolean {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::EffectsClientBackendSoundMoveTo { sound: String::new(), position: String::new(), reply: tx });
@@ -3887,7 +3887,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_effectsClientBackendSoundMove
 }
 
 /// `EffectsClientBackend::sound_set_pitch` (client)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_effectsClientBackendSoundSetPitch(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _sound: *mut std::ffi::c_void, pitch: jfloat) -> jboolean {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::EffectsClientBackendSoundSetPitch { sound: String::new(), pitch: pitch as f32, reply: tx });
@@ -3896,7 +3896,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_effectsClientBackendSoundSetP
 }
 
 /// `EntitiesHost::entity` (both)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_entitiesHostEntity(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, id: jint) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::EntitiesHostEntity { id: id as u32, reply: tx });
@@ -3905,7 +3905,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_entitiesHostEntity(_env: *mut
 }
 
 /// `EntitiesHost::level` (both)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_entitiesHostLevel(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _dimension: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::EntitiesHostLevel { dimension: String::new(), reply: tx });
@@ -3914,7 +3914,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_entitiesHostLevel(_env: *mut 
 }
 
 /// `EntitiesServerHost::experience_orb` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_entitiesServerHostExperienceOrb(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _entity: *mut std::ffi::c_void, _arg1: *mut std::ffi::c_void, _arg2: *mut std::ffi::c_void, _and______Err_LevelReadError: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::EntitiesServerHostExperienceOrb { entity: String::new(), arg1: String::new(), arg2: String::new(), and______Err_LevelReadError: String::new(), reply: tx });
@@ -3923,7 +3923,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_entitiesServerHostExperienceO
 }
 
 /// `EntitiesServerHost::experience_orb_count` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_entitiesServerHostExperienceOrbCount(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _orb: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::EntitiesServerHostExperienceOrbCount { orb: String::new(), reply: tx });
@@ -3932,7 +3932,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_entitiesServerHostExperienceO
 }
 
 /// `EntitiesServerHost::experience_orb_age` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_entitiesServerHostExperienceOrbAge(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _orb: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::EntitiesServerHostExperienceOrbAge { orb: String::new(), reply: tx });
@@ -3941,7 +3941,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_entitiesServerHostExperienceO
 }
 
 /// `EntitiesServerHost::entity_residency` (both)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_entitiesServerHostEntityResidency(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _entity: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::EntitiesServerHostEntityResidency { entity: String::new(), reply: tx });
@@ -3950,7 +3950,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_entitiesServerHostEntityResid
 }
 
 /// `EntitiesBackendMut::experience_orb_set_value` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_entitiesBackendMutExperienceOrbSetValue(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _orb: *mut std::ffi::c_void, value: jint) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::EntitiesBackendMutExperienceOrbSetValue { orb: String::new(), value: value as i32, reply: tx });
@@ -3959,7 +3959,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_entitiesBackendMutExperienceO
 }
 
 /// `EntitiesBackendMut::experience_orb_set_count` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_entitiesBackendMutExperienceOrbSetCount(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _orb: *mut std::ffi::c_void, count: jint) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::EntitiesBackendMutExperienceOrbSetCount { orb: String::new(), count: count as u32, reply: tx });
@@ -3968,7 +3968,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_entitiesBackendMutExperienceO
 }
 
 /// `EntitiesBackendMut::experience_orb_set_age` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_entitiesBackendMutExperienceOrbSetAge(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _orb: *mut std::ffi::c_void, age: jint) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::EntitiesBackendMutExperienceOrbSetAge { orb: String::new(), age: age as i32, reply: tx });
@@ -3977,7 +3977,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_entitiesBackendMutExperienceO
 }
 
 /// `EntitiesClientBackendMut::entity_sprint_particles` (client)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_entitiesClientBackendMutEntitySprintParticles(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _entity: *mut std::ffi::c_void) -> jboolean {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::EntitiesClientBackendMutEntitySprintParticles { entity: String::new(), reply: tx });
@@ -3986,25 +3986,25 @@ pub extern "system" fn Java_io_stainedust_api_Host_entitiesClientBackendMutEntit
 }
 
 /// `EntityActionsBackendMut::entity_run_command` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_entityActionsBackendMutEntityRunCommand(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _entity: *mut std::ffi::c_void, _line: *mut std::ffi::c_void, _level: *mut std::ffi::c_void, suppress_output: jboolean) -> jboolean {
     let (tx, rx) = std::sync::mpsc::channel();
-    crate::commands::enqueue(crate::generated::commands_gen::HostCommand::EntityActionsBackendMutEntityRunCommand { entity: String::new(), line: String::new(), level: String::new(), suppress_output: suppress_output as bool, reply: tx });
+    crate::commands::enqueue(crate::generated::commands_gen::HostCommand::EntityActionsBackendMutEntityRunCommand { entity: String::new(), line: String::new(), level: String::new(), suppress_output: suppress_output != 0, reply: tx });
     let _ = rx.recv().unwrap_or_default();
     0 as jboolean
 }
 
 /// `EntityActionsBackendMut::entity_run_command_with_output` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_entityActionsBackendMutEntityRunCommandWithOutput(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _entity: *mut std::ffi::c_void, _line: *mut std::ffi::c_void, _level: *mut std::ffi::c_void, suppress_output: jboolean) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
-    crate::commands::enqueue(crate::generated::commands_gen::HostCommand::EntityActionsBackendMutEntityRunCommandWithOutput { entity: String::new(), line: String::new(), level: String::new(), suppress_output: suppress_output as bool, reply: tx });
+    crate::commands::enqueue(crate::generated::commands_gen::HostCommand::EntityActionsBackendMutEntityRunCommandWithOutput { entity: String::new(), line: String::new(), level: String::new(), suppress_output: suppress_output != 0, reply: tx });
     let _ = rx.recv().unwrap_or_default();
     std::ptr::null_mut()
 }
 
 /// `EntityActionsBackendMut::entity_spawn_at_location` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_entityActionsBackendMutEntitySpawnAtLocation(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _entity: *mut std::ffi::c_void, _stack: *mut std::ffi::c_void, y_offset: jfloat) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::EntityActionsBackendMutEntitySpawnAtLocation { entity: String::new(), stack: String::new(), y_offset: y_offset as f32, reply: tx });
@@ -4013,7 +4013,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_entityActionsBackendMutEntity
 }
 
 /// `EntityActionsBackendMut::entity_play_sound` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_entityActionsBackendMutEntityPlaySound(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _entity: *mut std::ffi::c_void, _sound: *mut std::ffi::c_void, volume: jfloat, pitch: jfloat) -> jboolean {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::EntityActionsBackendMutEntityPlaySound { entity: String::new(), sound: String::new(), volume: volume as f32, pitch: pitch as f32, reply: tx });
@@ -4022,7 +4022,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_entityActionsBackendMutEntity
 }
 
 /// `EntityActionsBackendMut::entity_game_event` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_entityActionsBackendMutEntityGameEvent(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _entity: *mut std::ffi::c_void, _event: *mut std::ffi::c_void) -> jboolean {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::EntityActionsBackendMutEntityGameEvent { entity: String::new(), event: String::new(), reply: tx });
@@ -4031,7 +4031,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_entityActionsBackendMutEntity
 }
 
 /// `EntityActionsBackendMut::entity_broadcast_event` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_entityActionsBackendMutEntityBroadcastEvent(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _entity: *mut std::ffi::c_void, id: jbyte) -> jboolean {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::EntityActionsBackendMutEntityBroadcastEvent { entity: String::new(), id: id as u8, reply: tx });
@@ -4040,7 +4040,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_entityActionsBackendMutEntity
 }
 
 /// `EntityActionsBackendMut::entity_play_bound_sound` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_entityActionsBackendMutEntityPlayBoundSound(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _entity: *mut std::ffi::c_void, _sound: *mut std::ffi::c_void, _source: *mut std::ffi::c_void, volume: jfloat, pitch: jfloat) -> jboolean {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::EntityActionsBackendMutEntityPlayBoundSound { entity: String::new(), sound: String::new(), source: String::new(), volume: volume as f32, pitch: pitch as f32, reply: tx });
@@ -4049,7 +4049,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_entityActionsBackendMutEntity
 }
 
 /// `EntityActionsBackendMut::entity_play_seeded_bound_sound` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_entityActionsBackendMutEntityPlaySeededBoundSound(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _entity: *mut std::ffi::c_void, _sound: *mut std::ffi::c_void, _source: *mut std::ffi::c_void, volume: jfloat, pitch: jfloat, _except: *mut std::ffi::c_void, seed: jlong) -> jboolean {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::EntityActionsBackendMutEntityPlaySeededBoundSound { entity: String::new(), sound: String::new(), source: String::new(), volume: volume as f32, pitch: pitch as f32, except: String::new(), seed: seed as i64, reply: tx });
@@ -4058,7 +4058,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_entityActionsBackendMutEntity
 }
 
 /// `EntityAirFluidsBackend::entity_visit_fluid_heights` (both)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_entityAirFluidsBackendEntityVisitFluidHeights(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _entity: *mut std::ffi::c_void, _visit: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::EntityAirFluidsBackendEntityVisitFluidHeights { entity: String::new(), visit: String::new(), reply: tx });
@@ -4067,7 +4067,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_entityAirFluidsBackendEntityV
 }
 
 /// `EntityAirFluidsBackend::entity_eye_fluid` (both)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_entityAirFluidsBackendEntityEyeFluid(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _entity: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::EntityAirFluidsBackendEntityEyeFluid { entity: String::new(), reply: tx });
@@ -4076,7 +4076,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_entityAirFluidsBackendEntityE
 }
 
 /// `EntityAirFluidsBackend::entity_is_in_water` (both)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_entityAirFluidsBackendEntityIsInWater(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _entity: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::EntityAirFluidsBackendEntityIsInWater { entity: String::new(), reply: tx });
@@ -4085,7 +4085,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_entityAirFluidsBackendEntityI
 }
 
 /// `EntityAirFluidsBackend::entity_is_in_lava` (both)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_entityAirFluidsBackendEntityIsInLava(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _entity: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::EntityAirFluidsBackendEntityIsInLava { entity: String::new(), reply: tx });
@@ -4094,7 +4094,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_entityAirFluidsBackendEntityI
 }
 
 /// `EntityAirFluidsBackend::entity_is_under_water` (both)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_entityAirFluidsBackendEntityIsUnderWater(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _entity: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::EntityAirFluidsBackendEntityIsUnderWater { entity: String::new(), reply: tx });
@@ -4103,7 +4103,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_entityAirFluidsBackendEntityI
 }
 
 /// `EntityAirFluidsBackend::entity_air_supply` (both)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_entityAirFluidsBackendEntityAirSupply(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _entity: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::EntityAirFluidsBackendEntityAirSupply { entity: String::new(), reply: tx });
@@ -4112,7 +4112,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_entityAirFluidsBackendEntityA
 }
 
 /// `EntityAirFluidsBackend::entity_max_air_supply` (both)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_entityAirFluidsBackendEntityMaxAirSupply(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _entity: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::EntityAirFluidsBackendEntityMaxAirSupply { entity: String::new(), reply: tx });
@@ -4121,7 +4121,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_entityAirFluidsBackendEntityM
 }
 
 /// `EntityAirFluidsBackendMut::entity_set_air_supply` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_entityAirFluidsBackendMutEntitySetAirSupply(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _entity: *mut std::ffi::c_void, air: jint) -> jboolean {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::EntityAirFluidsBackendMutEntitySetAirSupply { entity: String::new(), air: air as i32, reply: tx });
@@ -4130,7 +4130,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_entityAirFluidsBackendMutEnti
 }
 
 /// `EntityDamageBackend::entity_permanently_invulnerable` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_entityDamageBackendEntityPermanentlyInvulnerable(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _entity: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::EntityDamageBackendEntityPermanentlyInvulnerable { entity: String::new(), reply: tx });
@@ -4139,7 +4139,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_entityDamageBackendEntityPerm
 }
 
 /// `EntityDamageBackend::entity_invulnerable_time` (both)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_entityDamageBackendEntityInvulnerableTime(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _entity: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::EntityDamageBackendEntityInvulnerableTime { entity: String::new(), reply: tx });
@@ -4148,7 +4148,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_entityDamageBackendEntityInvu
 }
 
 /// `EntityDamageBackend::entity_damage_cooldown_time` (both)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_entityDamageBackendEntityDamageCooldownTime(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _entity: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::EntityDamageBackendEntityDamageCooldownTime { entity: String::new(), reply: tx });
@@ -4157,7 +4157,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_entityDamageBackendEntityDama
 }
 
 /// `EntityDamageBackend::entity_invulnerable_to_damage` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_entityDamageBackendEntityInvulnerableToDamage(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _entity: *mut std::ffi::c_void, _damage_type: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::EntityDamageBackendEntityInvulnerableToDamage { entity: String::new(), damage_type: String::new(), reply: tx });
@@ -4166,7 +4166,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_entityDamageBackendEntityInvu
 }
 
 /// `EntityDamageBackend::entity_entities_team_damage_allowed` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_entityDamageBackendEntityEntitiesTeamDamageAllowed(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _entity: *mut std::ffi::c_void, _source: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::EntityDamageBackendEntityEntitiesTeamDamageAllowed { entity: String::new(), source: String::new(), reply: tx });
@@ -4175,7 +4175,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_entityDamageBackendEntityEnti
 }
 
 /// `EntityDamageBackend::entity_invulnerable_to_piercing_weapon` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_entityDamageBackendEntityInvulnerableToPiercingWeapon(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _entity: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::EntityDamageBackendEntityInvulnerableToPiercingWeapon { entity: String::new(), reply: tx });
@@ -4184,7 +4184,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_entityDamageBackendEntityInvu
 }
 
 /// `EntityDamageBackendMut::entity_roll_death_loot` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_entityDamageBackendMutEntityRollDeathLoot(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _entity: *mut std::ffi::c_void, _table: *mut std::ffi::c_void, _source: *mut std::ffi::c_void, _last_damage_player: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::EntityDamageBackendMutEntityRollDeathLoot { entity: String::new(), table: String::new(), source: String::new(), last_damage_player: String::new(), reply: tx });
@@ -4193,16 +4193,16 @@ pub extern "system" fn Java_io_stainedust_api_Host_entityDamageBackendMutEntityR
 }
 
 /// `EntityDamageBackendMut::entity_set_invulnerable` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_entityDamageBackendMutEntitySetInvulnerable(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _entity: *mut std::ffi::c_void, invulnerable: jboolean) -> jboolean {
     let (tx, rx) = std::sync::mpsc::channel();
-    crate::commands::enqueue(crate::generated::commands_gen::HostCommand::EntityDamageBackendMutEntitySetInvulnerable { entity: String::new(), invulnerable: invulnerable as bool, reply: tx });
+    crate::commands::enqueue(crate::generated::commands_gen::HostCommand::EntityDamageBackendMutEntitySetInvulnerable { entity: String::new(), invulnerable: invulnerable != 0, reply: tx });
     let _ = rx.recv().unwrap_or_default();
     0 as jboolean
 }
 
 /// `EntityDamageBackendMut::entity_set_damage_cooldown_time` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_entityDamageBackendMutEntitySetDamageCooldownTime(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _entity: *mut std::ffi::c_void, ticks: jint) -> jboolean {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::EntityDamageBackendMutEntitySetDamageCooldownTime { entity: String::new(), ticks: ticks as i32, reply: tx });
@@ -4211,7 +4211,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_entityDamageBackendMutEntityS
 }
 
 /// `EntityDamageBackendMut::entity_set_invulnerable_time` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_entityDamageBackendMutEntitySetInvulnerableTime(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _entity: *mut std::ffi::c_void, ticks: jint) -> jboolean {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::EntityDamageBackendMutEntitySetInvulnerableTime { entity: String::new(), ticks: ticks as i32, reply: tx });
@@ -4220,7 +4220,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_entityDamageBackendMutEntityS
 }
 
 /// `EntityDamageBackendMut::entity_hurt` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_entityDamageBackendMutEntityHurt(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _entity: *mut std::ffi::c_void, _damage_type: *mut std::ffi::c_void, amount: jfloat, _direct: *mut std::ffi::c_void, _causing: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::EntityDamageBackendMutEntityHurt { entity: String::new(), damage_type: String::new(), amount: amount as f32, direct: String::new(), causing: String::new(), reply: tx });
@@ -4229,7 +4229,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_entityDamageBackendMutEntityH
 }
 
 /// `EntityDataBackend::entity_tags` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_entityDataBackendEntityTags(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _entity: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::EntityDataBackendEntityTags { entity: String::new(), reply: tx });
@@ -4238,7 +4238,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_entityDataBackendEntityTags(_
 }
 
 /// `EntityDataClientBackend::entity_client_nbt` (client)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_entityDataClientBackendEntityClientNbt(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _entity: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::EntityDataClientBackendEntityClientNbt { entity: String::new(), reply: tx });
@@ -4247,7 +4247,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_entityDataClientBackendEntity
 }
 
 /// `EntityDataBackendMut::entity_nbt` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_entityDataBackendMutEntityNbt(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _entity: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::EntityDataBackendMutEntityNbt { entity: String::new(), reply: tx });
@@ -4256,7 +4256,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_entityDataBackendMutEntityNbt
 }
 
 /// `EntityDataBackendMut::entity_merge_nbt` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_entityDataBackendMutEntityMergeNbt(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _entity: *mut std::ffi::c_void, _nbt: *mut std::ffi::c_void) -> jboolean {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::EntityDataBackendMutEntityMergeNbt { entity: String::new(), nbt: String::new(), reply: tx });
@@ -4265,7 +4265,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_entityDataBackendMutEntityMer
 }
 
 /// `EntityDataBackendMut::entity_add_tag` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_entityDataBackendMutEntityAddTag(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _entity: *mut std::ffi::c_void, _tag: *mut std::ffi::c_void) -> jboolean {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::EntityDataBackendMutEntityAddTag { entity: String::new(), tag: String::new(), reply: tx });
@@ -4274,7 +4274,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_entityDataBackendMutEntityAdd
 }
 
 /// `EntityDataBackendMut::entity_remove_tag` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_entityDataBackendMutEntityRemoveTag(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _entity: *mut std::ffi::c_void, _tag: *mut std::ffi::c_void) -> jboolean {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::EntityDataBackendMutEntityRemoveTag { entity: String::new(), tag: String::new(), reply: tx });
@@ -4283,7 +4283,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_entityDataBackendMutEntityRem
 }
 
 /// `EntityFireFrostBackend::entity_is_on_fire` (both)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_entityFireFrostBackendEntityIsOnFire(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _entity: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::EntityFireFrostBackendEntityIsOnFire { entity: String::new(), reply: tx });
@@ -4292,7 +4292,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_entityFireFrostBackendEntityI
 }
 
 /// `EntityFireFrostBackend::entity_fire_immune` (both)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_entityFireFrostBackendEntityFireImmune(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _entity: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::EntityFireFrostBackendEntityFireImmune { entity: String::new(), reply: tx });
@@ -4301,7 +4301,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_entityFireFrostBackendEntityF
 }
 
 /// `EntityFireFrostBackend::entity_fire_ticks` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_entityFireFrostBackendEntityFireTicks(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _entity: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::EntityFireFrostBackendEntityFireTicks { entity: String::new(), reply: tx });
@@ -4310,7 +4310,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_entityFireFrostBackendEntityF
 }
 
 /// `EntityFireFrostBackend::entity_ticks_frozen` (both)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_entityFireFrostBackendEntityTicksFrozen(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _entity: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::EntityFireFrostBackendEntityTicksFrozen { entity: String::new(), reply: tx });
@@ -4319,16 +4319,16 @@ pub extern "system" fn Java_io_stainedust_api_Host_entityFireFrostBackendEntityT
 }
 
 /// `EntityFireFrostBackendMut::entity_set_fire_immunity` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_entityFireFrostBackendMutEntitySetFireImmunity(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _entity: *mut std::ffi::c_void, immune: jboolean) -> jboolean {
     let (tx, rx) = std::sync::mpsc::channel();
-    crate::commands::enqueue(crate::generated::commands_gen::HostCommand::EntityFireFrostBackendMutEntitySetFireImmunity { entity: String::new(), immune: immune as bool, reply: tx });
+    crate::commands::enqueue(crate::generated::commands_gen::HostCommand::EntityFireFrostBackendMutEntitySetFireImmunity { entity: String::new(), immune: immune != 0, reply: tx });
     let _ = rx.recv().unwrap_or_default();
     0 as jboolean
 }
 
 /// `EntityFireFrostBackendMut::entity_set_remaining_fire_ticks` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_entityFireFrostBackendMutEntitySetRemainingFireTicks(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _entity: *mut std::ffi::c_void, ticks: jint) -> jboolean {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::EntityFireFrostBackendMutEntitySetRemainingFireTicks { entity: String::new(), ticks: ticks as i32, reply: tx });
@@ -4337,7 +4337,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_entityFireFrostBackendMutEnti
 }
 
 /// `EntityFireFrostBackendMut::entity_clear_fire` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_entityFireFrostBackendMutEntityClearFire(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _entity: *mut std::ffi::c_void) -> jboolean {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::EntityFireFrostBackendMutEntityClearFire { entity: String::new(), reply: tx });
@@ -4346,7 +4346,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_entityFireFrostBackendMutEnti
 }
 
 /// `EntityFireFrostBackendMut::entity_extinguish_fire` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_entityFireFrostBackendMutEntityExtinguishFire(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _entity: *mut std::ffi::c_void) -> jboolean {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::EntityFireFrostBackendMutEntityExtinguishFire { entity: String::new(), reply: tx });
@@ -4355,7 +4355,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_entityFireFrostBackendMutEnti
 }
 
 /// `EntityFireFrostBackendMut::entity_set_ticks_frozen` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_entityFireFrostBackendMutEntitySetTicksFrozen(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _entity: *mut std::ffi::c_void, ticks: jint) -> jboolean {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::EntityFireFrostBackendMutEntitySetTicksFrozen { entity: String::new(), ticks: ticks as i32, reply: tx });
@@ -4364,16 +4364,16 @@ pub extern "system" fn Java_io_stainedust_api_Host_entityFireFrostBackendMutEnti
 }
 
 /// `EntityFireFrostClientBackendMut::entity_set_client_fire_immunity` (client)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_entityFireFrostClientBackendMutEntitySetClientFireImmunity(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _entity: *mut std::ffi::c_void, immune: jboolean) -> jboolean {
     let (tx, rx) = std::sync::mpsc::channel();
-    crate::commands::enqueue(crate::generated::commands_gen::HostCommand::EntityFireFrostClientBackendMutEntitySetClientFireImmunity { entity: String::new(), immune: immune as bool, reply: tx });
+    crate::commands::enqueue(crate::generated::commands_gen::HostCommand::EntityFireFrostClientBackendMutEntitySetClientFireImmunity { entity: String::new(), immune: immune != 0, reply: tx });
     let _ = rx.recv().unwrap_or_default();
     0 as jboolean
 }
 
 /// `EntityFlagsBackend::entity_is_silent` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_entityFlagsBackendEntityIsSilent(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _entity: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::EntityFlagsBackendEntityIsSilent { entity: String::new(), reply: tx });
@@ -4382,7 +4382,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_entityFlagsBackendEntityIsSil
 }
 
 /// `EntityFlagsBackend::entity_glowing` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_entityFlagsBackendEntityGlowing(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _entity: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::EntityFlagsBackendEntityGlowing { entity: String::new(), reply: tx });
@@ -4391,7 +4391,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_entityFlagsBackendEntityGlowi
 }
 
 /// `EntityFlagsBackend::entity_no_gravity` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_entityFlagsBackendEntityNoGravity(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _entity: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::EntityFlagsBackendEntityNoGravity { entity: String::new(), reply: tx });
@@ -4400,7 +4400,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_entityFlagsBackendEntityNoGra
 }
 
 /// `EntityFlagsBackend::entity_is_invisible` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_entityFlagsBackendEntityIsInvisible(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _entity: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::EntityFlagsBackendEntityIsInvisible { entity: String::new(), reply: tx });
@@ -4409,43 +4409,43 @@ pub extern "system" fn Java_io_stainedust_api_Host_entityFlagsBackendEntityIsInv
 }
 
 /// `EntityFlagsBackendMut::entity_set_silent` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_entityFlagsBackendMutEntitySetSilent(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _entity: *mut std::ffi::c_void, silent: jboolean) -> jboolean {
     let (tx, rx) = std::sync::mpsc::channel();
-    crate::commands::enqueue(crate::generated::commands_gen::HostCommand::EntityFlagsBackendMutEntitySetSilent { entity: String::new(), silent: silent as bool, reply: tx });
+    crate::commands::enqueue(crate::generated::commands_gen::HostCommand::EntityFlagsBackendMutEntitySetSilent { entity: String::new(), silent: silent != 0, reply: tx });
     let _ = rx.recv().unwrap_or_default();
     0 as jboolean
 }
 
 /// `EntityFlagsBackendMut::entity_set_glowing` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_entityFlagsBackendMutEntitySetGlowing(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _entity: *mut std::ffi::c_void, glowing: jboolean) -> jboolean {
     let (tx, rx) = std::sync::mpsc::channel();
-    crate::commands::enqueue(crate::generated::commands_gen::HostCommand::EntityFlagsBackendMutEntitySetGlowing { entity: String::new(), glowing: glowing as bool, reply: tx });
+    crate::commands::enqueue(crate::generated::commands_gen::HostCommand::EntityFlagsBackendMutEntitySetGlowing { entity: String::new(), glowing: glowing != 0, reply: tx });
     let _ = rx.recv().unwrap_or_default();
     0 as jboolean
 }
 
 /// `EntityFlagsBackendMut::entity_set_no_gravity` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_entityFlagsBackendMutEntitySetNoGravity(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _entity: *mut std::ffi::c_void, no_gravity: jboolean) -> jboolean {
     let (tx, rx) = std::sync::mpsc::channel();
-    crate::commands::enqueue(crate::generated::commands_gen::HostCommand::EntityFlagsBackendMutEntitySetNoGravity { entity: String::new(), no_gravity: no_gravity as bool, reply: tx });
+    crate::commands::enqueue(crate::generated::commands_gen::HostCommand::EntityFlagsBackendMutEntitySetNoGravity { entity: String::new(), no_gravity: no_gravity != 0, reply: tx });
     let _ = rx.recv().unwrap_or_default();
     0 as jboolean
 }
 
 /// `EntityFlagsBackendMut::entity_set_invisible` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_entityFlagsBackendMutEntitySetInvisible(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _entity: *mut std::ffi::c_void, invisible: jboolean) -> jboolean {
     let (tx, rx) = std::sync::mpsc::channel();
-    crate::commands::enqueue(crate::generated::commands_gen::HostCommand::EntityFlagsBackendMutEntitySetInvisible { entity: String::new(), invisible: invisible as bool, reply: tx });
+    crate::commands::enqueue(crate::generated::commands_gen::HostCommand::EntityFlagsBackendMutEntitySetInvisible { entity: String::new(), invisible: invisible != 0, reply: tx });
     let _ = rx.recv().unwrap_or_default();
     0 as jboolean
 }
 
 /// `EntityIdentityBackend::entity_name` (both)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_entityIdentityBackendEntityName(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _entity: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::EntityIdentityBackendEntityName { entity: String::new(), reply: tx });
@@ -4454,7 +4454,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_entityIdentityBackendEntityNa
 }
 
 /// `EntityIdentityBackend::entity_custom_name` (both)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_entityIdentityBackendEntityCustomName(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _entity: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::EntityIdentityBackendEntityCustomName { entity: String::new(), reply: tx });
@@ -4463,7 +4463,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_entityIdentityBackendEntityCu
 }
 
 /// `EntityIdentityBackend::entity_custom_name_visible` (both)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_entityIdentityBackendEntityCustomNameVisible(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _entity: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::EntityIdentityBackendEntityCustomNameVisible { entity: String::new(), reply: tx });
@@ -4472,7 +4472,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_entityIdentityBackendEntityCu
 }
 
 /// `EntityIdentityBackend::entity_classification` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_entityIdentityBackendEntityClassification(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _entity: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::EntityIdentityBackendEntityClassification { entity: String::new(), reply: tx });
@@ -4481,7 +4481,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_entityIdentityBackendEntityCl
 }
 
 /// `EntityIdentityBackend::entity_visit_trackers` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_entityIdentityBackendEntityVisitTrackers(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _entity: *mut std::ffi::c_void, _visit: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::EntityIdentityBackendEntityVisitTrackers { entity: String::new(), visit: String::new(), reply: tx });
@@ -4490,7 +4490,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_entityIdentityBackendEntityVi
 }
 
 /// `EntityIdentityBackend::entity_kind` (both)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_entityIdentityBackendEntityKind(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _entity: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::EntityIdentityBackendEntityKind { entity: String::new(), reply: tx });
@@ -4499,7 +4499,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_entityIdentityBackendEntityKi
 }
 
 /// `EntityIdentityBackend::entity_level` (both)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_entityIdentityBackendEntityLevel(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _entity: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::EntityIdentityBackendEntityLevel { entity: String::new(), reply: tx });
@@ -4508,7 +4508,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_entityIdentityBackendEntityLe
 }
 
 /// `EntityIdentityBackend::entity_owner` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_entityIdentityBackendEntityOwner(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _entity: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::EntityIdentityBackendEntityOwner { entity: String::new(), reply: tx });
@@ -4517,7 +4517,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_entityIdentityBackendEntityOw
 }
 
 /// `EntityIdentityBackend::entity_is_multipart` (both)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_entityIdentityBackendEntityIsMultipart(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _entity: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::EntityIdentityBackendEntityIsMultipart { entity: String::new(), reply: tx });
@@ -4526,7 +4526,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_entityIdentityBackendEntityIs
 }
 
 /// `EntityIdentityBackend::entity_pick_result` (both)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_entityIdentityBackendEntityPickResult(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _entity: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::EntityIdentityBackendEntityPickResult { entity: String::new(), reply: tx });
@@ -4535,7 +4535,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_entityIdentityBackendEntityPi
 }
 
 /// `EntityIdentityBackend::entity_visit_parts` (both)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_entityIdentityBackendEntityVisitParts(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _entity: *mut std::ffi::c_void, _visit: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::EntityIdentityBackendEntityVisitParts { entity: String::new(), visit: String::new(), reply: tx });
@@ -4544,7 +4544,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_entityIdentityBackendEntityVi
 }
 
 /// `EntityIdentityBackend::entity_sound_source` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_entityIdentityBackendEntitySoundSource(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _entity: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::EntityIdentityBackendEntitySoundSource { entity: String::new(), reply: tx });
@@ -4553,7 +4553,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_entityIdentityBackendEntitySo
 }
 
 /// `EntityIdentityBackendMut::entity_set_custom_name` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_entityIdentityBackendMutEntitySetCustomName(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _entity: *mut std::ffi::c_void, _name: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::EntityIdentityBackendMutEntitySetCustomName { entity: String::new(), name: String::new(), reply: tx });
@@ -4562,16 +4562,16 @@ pub extern "system" fn Java_io_stainedust_api_Host_entityIdentityBackendMutEntit
 }
 
 /// `EntityIdentityBackendMut::entity_set_custom_name_visible` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_entityIdentityBackendMutEntitySetCustomNameVisible(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _entity: *mut std::ffi::c_void, visible: jboolean) -> jboolean {
     let (tx, rx) = std::sync::mpsc::channel();
-    crate::commands::enqueue(crate::generated::commands_gen::HostCommand::EntityIdentityBackendMutEntitySetCustomNameVisible { entity: String::new(), visible: visible as bool, reply: tx });
+    crate::commands::enqueue(crate::generated::commands_gen::HostCommand::EntityIdentityBackendMutEntitySetCustomNameVisible { entity: String::new(), visible: visible != 0, reply: tx });
     let _ = rx.recv().unwrap_or_default();
     0 as jboolean
 }
 
 /// `EntityIdentityBackendMut::entity_uuid` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_entityIdentityBackendMutEntityUuid(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _entity: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::EntityIdentityBackendMutEntityUuid { entity: String::new(), reply: tx });
@@ -4580,7 +4580,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_entityIdentityBackendMutEntit
 }
 
 /// `EntityLeashBackend::entity_leash_holder` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_entityLeashBackendEntityLeashHolder(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _entity: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::EntityLeashBackendEntityLeashHolder { entity: String::new(), reply: tx });
@@ -4589,7 +4589,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_entityLeashBackendEntityLeash
 }
 
 /// `EntityLeashBackendMut::entity_leash_to` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_entityLeashBackendMutEntityLeashTo(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _entity: *mut std::ffi::c_void, _holder: *mut std::ffi::c_void) -> jboolean {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::EntityLeashBackendMutEntityLeashTo { entity: String::new(), holder: String::new(), reply: tx });
@@ -4598,7 +4598,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_entityLeashBackendMutEntityLe
 }
 
 /// `EntityLeashBackendMut::entity_leash_to_knot` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_entityLeashBackendMutEntityLeashToKnot(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _entity: *mut std::ffi::c_void, _pos: *mut std::ffi::c_void) -> jboolean {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::EntityLeashBackendMutEntityLeashToKnot { entity: String::new(), pos: String::new(), reply: tx });
@@ -4607,16 +4607,16 @@ pub extern "system" fn Java_io_stainedust_api_Host_entityLeashBackendMutEntityLe
 }
 
 /// `EntityLeashBackendMut::entity_detach_leash` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_entityLeashBackendMutEntityDetachLeash(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _entity: *mut std::ffi::c_void, drop_lead: jboolean) -> jboolean {
     let (tx, rx) = std::sync::mpsc::channel();
-    crate::commands::enqueue(crate::generated::commands_gen::HostCommand::EntityLeashBackendMutEntityDetachLeash { entity: String::new(), drop_lead: drop_lead as bool, reply: tx });
+    crate::commands::enqueue(crate::generated::commands_gen::HostCommand::EntityLeashBackendMutEntityDetachLeash { entity: String::new(), drop_lead: drop_lead != 0, reply: tx });
     let _ = rx.recv().unwrap_or_default();
     0 as jboolean
 }
 
 /// `EntityLifetimeBackend::entity_added_to_level` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_entityLifetimeBackendEntityAddedToLevel(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _entity: *mut std::ffi::c_void) -> jboolean {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::EntityLifetimeBackendEntityAddedToLevel { entity: String::new(), reply: tx });
@@ -4625,7 +4625,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_entityLifetimeBackendEntityAd
 }
 
 /// `EntityLifetimeBackend::entity_portal_cooldown` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_entityLifetimeBackendEntityPortalCooldown(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _entity: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::EntityLifetimeBackendEntityPortalCooldown { entity: String::new(), reply: tx });
@@ -4634,7 +4634,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_entityLifetimeBackendEntityPo
 }
 
 /// `EntityLifetimeBackend::entity_tick_count` (both)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_entityLifetimeBackendEntityTickCount(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _entity: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::EntityLifetimeBackendEntityTickCount { entity: String::new(), reply: tx });
@@ -4643,7 +4643,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_entityLifetimeBackendEntityTi
 }
 
 /// `EntityLifetimeBackend::entity_is_alive` (both)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_entityLifetimeBackendEntityIsAlive(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _entity: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::EntityLifetimeBackendEntityIsAlive { entity: String::new(), reply: tx });
@@ -4652,7 +4652,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_entityLifetimeBackendEntityIs
 }
 
 /// `EntityLifetimeBackendMut::entity_discard` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_entityLifetimeBackendMutEntityDiscard(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _entity: *mut std::ffi::c_void) -> jboolean {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::EntityLifetimeBackendMutEntityDiscard { entity: String::new(), reply: tx });
@@ -4661,7 +4661,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_entityLifetimeBackendMutEntit
 }
 
 /// `EntityLifetimeBackendMut::entity_remove` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_entityLifetimeBackendMutEntityRemove(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _entity: *mut std::ffi::c_void, _reason: *mut std::ffi::c_void) -> jboolean {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::EntityLifetimeBackendMutEntityRemove { entity: String::new(), reason: String::new(), reply: tx });
@@ -4670,7 +4670,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_entityLifetimeBackendMutEntit
 }
 
 /// `EntityLifetimeBackendMut::entity_kill` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_entityLifetimeBackendMutEntityKill(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _entity: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::EntityLifetimeBackendMutEntityKill { entity: String::new(), reply: tx });
@@ -4679,16 +4679,16 @@ pub extern "system" fn Java_io_stainedust_api_Host_entityLifetimeBackendMutEntit
 }
 
 /// `EntityLifetimeBackendMut::entity_set_persistent` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_entityLifetimeBackendMutEntitySetPersistent(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _entity: *mut std::ffi::c_void, persistent: jboolean) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
-    crate::commands::enqueue(crate::generated::commands_gen::HostCommand::EntityLifetimeBackendMutEntitySetPersistent { entity: String::new(), persistent: persistent as bool, reply: tx });
+    crate::commands::enqueue(crate::generated::commands_gen::HostCommand::EntityLifetimeBackendMutEntitySetPersistent { entity: String::new(), persistent: persistent != 0, reply: tx });
     let _ = rx.recv().unwrap_or_default();
     std::ptr::null_mut()
 }
 
 /// `EntityLifetimeBackendMut::entity_set_portal_cooldown` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_entityLifetimeBackendMutEntitySetPortalCooldown(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _entity: *mut std::ffi::c_void, ticks: jint) -> jboolean {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::EntityLifetimeBackendMutEntitySetPortalCooldown { entity: String::new(), ticks: ticks as i32, reply: tx });
@@ -4697,7 +4697,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_entityLifetimeBackendMutEntit
 }
 
 /// `EntityPhysicsBackend::entity_delta_movement` (both)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_entityPhysicsBackendEntityDeltaMovement(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _entity: *mut std::ffi::c_void, _arg1: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::EntityPhysicsBackendEntityDeltaMovement { entity: String::new(), arg1: String::new(), reply: tx });
@@ -4706,7 +4706,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_entityPhysicsBackendEntityDel
 }
 
 /// `EntityPhysicsBackend::entity_piston_push_reaction` (both)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_entityPhysicsBackendEntityPistonPushReaction(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _entity: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::EntityPhysicsBackendEntityPistonPushReaction { entity: String::new(), reply: tx });
@@ -4715,7 +4715,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_entityPhysicsBackendEntityPis
 }
 
 /// `EntityPhysicsBackend::entity_is_hanging` (both)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_entityPhysicsBackendEntityIsHanging(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _entity: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::EntityPhysicsBackendEntityIsHanging { entity: String::new(), reply: tx });
@@ -4724,7 +4724,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_entityPhysicsBackendEntityIsH
 }
 
 /// `EntityPhysicsBackend::entity_bounding_box` (both)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_entityPhysicsBackendEntityBoundingBox(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _entity: *mut std::ffi::c_void, _arg1: *mut std::ffi::c_void, _arg2: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::EntityPhysicsBackendEntityBoundingBox { entity: String::new(), arg1: String::new(), arg2: String::new(), reply: tx });
@@ -4733,7 +4733,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_entityPhysicsBackendEntityBou
 }
 
 /// `EntityPhysicsBackend::entity_collider` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_entityPhysicsBackendEntityCollider(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _entity: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::EntityPhysicsBackendEntityCollider { entity: String::new(), reply: tx });
@@ -4742,7 +4742,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_entityPhysicsBackendEntityCol
 }
 
 /// `EntityPhysicsBackendMut::entity_reset_fall_distance` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_entityPhysicsBackendMutEntityResetFallDistance(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _entity: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::EntityPhysicsBackendMutEntityResetFallDistance { entity: String::new(), reply: tx });
@@ -4751,7 +4751,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_entityPhysicsBackendMutEntity
 }
 
 /// `EntityPhysicsBackendMut::entity_set_delta_movement` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_entityPhysicsBackendMutEntitySetDeltaMovement(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _entity: *mut std::ffi::c_void, _velocity: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::EntityPhysicsBackendMutEntitySetDeltaMovement { entity: String::new(), velocity: String::new(), reply: tx });
@@ -4760,7 +4760,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_entityPhysicsBackendMutEntity
 }
 
 /// `EntityPhysicsBackendMut::entity_push` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_entityPhysicsBackendMutEntityPush(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _entity: *mut std::ffi::c_void, _delta: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::EntityPhysicsBackendMutEntityPush { entity: String::new(), delta: String::new(), reply: tx });
@@ -4769,7 +4769,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_entityPhysicsBackendMutEntity
 }
 
 /// `EntityPhysicsBackendMut::entity_sync_velocity` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_entityPhysicsBackendMutEntitySyncVelocity(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _entity: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::EntityPhysicsBackendMutEntitySyncVelocity { entity: String::new(), reply: tx });
@@ -4778,7 +4778,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_entityPhysicsBackendMutEntity
 }
 
 /// `EntityPhysicsBackendMut::entity_set_collision_exclusions` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_entityPhysicsBackendMutEntitySetCollisionExclusions(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _entity: *mut std::ffi::c_void, _boxes: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::EntityPhysicsBackendMutEntitySetCollisionExclusions { entity: String::new(), boxes: String::new(), reply: tx });
@@ -4787,7 +4787,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_entityPhysicsBackendMutEntity
 }
 
 /// `EntityPhysicsBackendMut::entity_set_collider` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_entityPhysicsBackendMutEntitySetCollider(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _entity: *mut std::ffi::c_void, _collider: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::EntityPhysicsBackendMutEntitySetCollider { entity: String::new(), collider: String::new(), reply: tx });
@@ -4796,7 +4796,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_entityPhysicsBackendMutEntity
 }
 
 /// `EntityPhysicsBackendMut::entity_set_collider_pose` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_entityPhysicsBackendMutEntitySetColliderPose(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _entity: *mut std::ffi::c_void, _pose: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::EntityPhysicsBackendMutEntitySetColliderPose { entity: String::new(), pose: String::new(), reply: tx });
@@ -4805,16 +4805,16 @@ pub extern "system" fn Java_io_stainedust_api_Host_entityPhysicsBackendMutEntity
 }
 
 /// `EntityPhysicsBackendMut::entity_set_no_physics` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_entityPhysicsBackendMutEntitySetNoPhysics(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _entity: *mut std::ffi::c_void, no_physics: jboolean) -> jboolean {
     let (tx, rx) = std::sync::mpsc::channel();
-    crate::commands::enqueue(crate::generated::commands_gen::HostCommand::EntityPhysicsBackendMutEntitySetNoPhysics { entity: String::new(), no_physics: no_physics as bool, reply: tx });
+    crate::commands::enqueue(crate::generated::commands_gen::HostCommand::EntityPhysicsBackendMutEntitySetNoPhysics { entity: String::new(), no_physics: no_physics != 0, reply: tx });
     let _ = rx.recv().unwrap_or_default();
     0 as jboolean
 }
 
 /// `EntityPhysicsClientBackendMut::entity_reset_fall_distance` (client)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_entityPhysicsClientBackendMutEntityResetFallDistance(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _entity: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::EntityPhysicsClientBackendMutEntityResetFallDistance { entity: String::new(), reply: tx });
@@ -4823,7 +4823,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_entityPhysicsClientBackendMut
 }
 
 /// `EntityPhysicsClientBackendMut::entity_set_delta_movement` (client)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_entityPhysicsClientBackendMutEntitySetDeltaMovement(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _entity: *mut std::ffi::c_void, _velocity: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::EntityPhysicsClientBackendMutEntitySetDeltaMovement { entity: String::new(), velocity: String::new(), reply: tx });
@@ -4832,7 +4832,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_entityPhysicsClientBackendMut
 }
 
 /// `EntityPhysicsClientBackendMut::entity_push` (client)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_entityPhysicsClientBackendMutEntityPush(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _entity: *mut std::ffi::c_void, _delta: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::EntityPhysicsClientBackendMutEntityPush { entity: String::new(), delta: String::new(), reply: tx });
@@ -4841,7 +4841,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_entityPhysicsClientBackendMut
 }
 
 /// `EntityPositionBackend::entity_position` (both)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_entityPositionBackendEntityPosition(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _entity: *mut std::ffi::c_void, _derived_____from__entity_position: *mut std::ffi::c_void, _arg2: *mut std::ffi::c_void, _arg3: *mut std::ffi::c_void, _arg4: *mut std::ffi::c_void, _in_the_order_of___EntityRef: *mut std::ffi::c_void, _as_for___EntityRef: *mut std::ffi::c_void, _as___EntityRef: *mut std::ffi::c_void, _arg8: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::EntityPositionBackendEntityPosition { entity: String::new(), derived_____from__entity_position: String::new(), arg2: String::new(), arg3: String::new(), arg4: String::new(), in_the_order_of___EntityRef: String::new(), as_for___EntityRef: String::new(), as___EntityRef: String::new(), arg8: String::new(), reply: tx });
@@ -4850,7 +4850,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_entityPositionBackendEntityPo
 }
 
 /// `EntityPositionBackend::entity_horizontal_collision` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_entityPositionBackendEntityHorizontalCollision(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _entity: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::EntityPositionBackendEntityHorizontalCollision { entity: String::new(), reply: tx });
@@ -4859,7 +4859,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_entityPositionBackendEntityHo
 }
 
 /// `EntityPositionBackend::entity_vertical_collision` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_entityPositionBackendEntityVerticalCollision(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _entity: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::EntityPositionBackendEntityVerticalCollision { entity: String::new(), reply: tx });
@@ -4868,7 +4868,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_entityPositionBackendEntityVe
 }
 
 /// `EntityPositionBackend::entity_on_block` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_entityPositionBackendEntityOnBlock(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _entity: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::EntityPositionBackendEntityOnBlock { entity: String::new(), reply: tx });
@@ -4877,7 +4877,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_entityPositionBackendEntityOn
 }
 
 /// `EntityPositionBackend::entity_head_yaw` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_entityPositionBackendEntityHeadYaw(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _entity: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::EntityPositionBackendEntityHeadYaw { entity: String::new(), reply: tx });
@@ -4886,7 +4886,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_entityPositionBackendEntityHe
 }
 
 /// `EntityPositionBackend::entity_body_yaw` (both)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_entityPositionBackendEntityBodyYaw(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _entity: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::EntityPositionBackendEntityBodyYaw { entity: String::new(), reply: tx });
@@ -4895,7 +4895,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_entityPositionBackendEntityBo
 }
 
 /// `EntityPositionBackend::entity_direction` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_entityPositionBackendEntityDirection(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _entity: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::EntityPositionBackendEntityDirection { entity: String::new(), reply: tx });
@@ -4904,7 +4904,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_entityPositionBackendEntityDi
 }
 
 /// `EntityPositionBackendMut::entity_set_body_yaw` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_entityPositionBackendMutEntitySetBodyYaw(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _entity: *mut std::ffi::c_void, _yaw: *mut std::ffi::c_void, _arg2: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::EntityPositionBackendMutEntitySetBodyYaw { entity: String::new(), yaw: String::new(), arg2: String::new(), reply: tx });
@@ -4913,16 +4913,16 @@ pub extern "system" fn Java_io_stainedust_api_Host_entityPositionBackendMutEntit
 }
 
 /// `EntityPositionBackendMut::entity_set_on_ground` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_entityPositionBackendMutEntitySetOnGround(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _entity: *mut std::ffi::c_void, on_ground: jboolean) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
-    crate::commands::enqueue(crate::generated::commands_gen::HostCommand::EntityPositionBackendMutEntitySetOnGround { entity: String::new(), on_ground: on_ground as bool, reply: tx });
+    crate::commands::enqueue(crate::generated::commands_gen::HostCommand::EntityPositionBackendMutEntitySetOnGround { entity: String::new(), on_ground: on_ground != 0, reply: tx });
     let _ = rx.recv().unwrap_or_default();
     std::ptr::null_mut()
 }
 
 /// `EntityPositionBackendMut::entity_teleport_to` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_entityPositionBackendMutEntityTeleportTo(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _entity: *mut std::ffi::c_void, _pos: *mut std::ffi::c_void, _rotation: *mut std::ffi::c_void) -> jboolean {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::EntityPositionBackendMutEntityTeleportTo { entity: String::new(), pos: String::new(), rotation: String::new(), reply: tx });
@@ -4931,13 +4931,13 @@ pub extern "system" fn Java_io_stainedust_api_Host_entityPositionBackendMutEntit
 }
 
 /// `EntityPositionBackendMut::entity_move_by` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_entityPositionBackendMutEntityMoveBy(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _entity: *mut std::ffi::c_void, _delta: *mut std::ffi::c_void, _cause: *mut std::ffi::c_void, _arg3: *mut std::ffi::c_void, _arg4: *mut std::ffi::c_void, _arg5: *mut std::ffi::c_void, _under_a_new_handle: *mut std::ffi::c_void, _not_a_section_____crossing: *mut std::ffi::c_void, _arg8: *mut std::ffi::c_void) {
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::EntityPositionBackendMutEntityMoveBy { entity: String::new(), delta: String::new(), cause: String::new(), arg3: String::new(), arg4: String::new(), arg5: String::new(), under_a_new_handle: String::new(), not_a_section_____crossing: String::new(), arg8: String::new() });
 }
 
 /// `EntityPositionBackendMut::entity_teleport_to_level` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_entityPositionBackendMutEntityTeleportToLevel(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _entity: *mut std::ffi::c_void, _dimension: *mut std::ffi::c_void, _pos: *mut std::ffi::c_void, _rotation: *mut std::ffi::c_void) -> jboolean {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::EntityPositionBackendMutEntityTeleportToLevel { entity: String::new(), dimension: String::new(), pos: String::new(), rotation: String::new(), reply: tx });
@@ -4946,7 +4946,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_entityPositionBackendMutEntit
 }
 
 /// `EntityPositionBackendMut::entity_set_rotation` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_entityPositionBackendMutEntitySetRotation(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _entity: *mut std::ffi::c_void, yaw: jfloat, pitch: jfloat) -> jboolean {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::EntityPositionBackendMutEntitySetRotation { entity: String::new(), yaw: yaw as f32, pitch: pitch as f32, reply: tx });
@@ -4955,7 +4955,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_entityPositionBackendMutEntit
 }
 
 /// `EntityPositionBackendMut::entity_set_head_yaw` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_entityPositionBackendMutEntitySetHeadYaw(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _entity: *mut std::ffi::c_void, yaw: jfloat) -> jboolean {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::EntityPositionBackendMutEntitySetHeadYaw { entity: String::new(), yaw: yaw as f32, reply: tx });
@@ -4964,7 +4964,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_entityPositionBackendMutEntit
 }
 
 /// `EntityPositionBackendMut::entity_set_hanging_direction` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_entityPositionBackendMutEntitySetHangingDirection(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _entity: *mut std::ffi::c_void, _direction: *mut std::ffi::c_void) -> jboolean {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::EntityPositionBackendMutEntitySetHangingDirection { entity: String::new(), direction: String::new(), reply: tx });
@@ -4973,7 +4973,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_entityPositionBackendMutEntit
 }
 
 /// `EntityPositionBackendMut::entity_set_item_frame_rotation` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_entityPositionBackendMutEntitySetItemFrameRotation(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _entity: *mut std::ffi::c_void, rotation: jbyte) -> jboolean {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::EntityPositionBackendMutEntitySetItemFrameRotation { entity: String::new(), rotation: rotation as u8, reply: tx });
@@ -4982,7 +4982,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_entityPositionBackendMutEntit
 }
 
 /// `EntityPositionClientBackendMut::entity_set_pos` (client)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_entityPositionClientBackendMutEntitySetPos(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _entity: *mut std::ffi::c_void, _pos: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::EntityPositionClientBackendMutEntitySetPos { entity: String::new(), pos: String::new(), reply: tx });
@@ -4991,16 +4991,16 @@ pub extern "system" fn Java_io_stainedust_api_Host_entityPositionClientBackendMu
 }
 
 /// `EntityPositionClientBackendMut::entity_set_on_ground` (client)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_entityPositionClientBackendMutEntitySetOnGround(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _entity: *mut std::ffi::c_void, on_ground: jboolean) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
-    crate::commands::enqueue(crate::generated::commands_gen::HostCommand::EntityPositionClientBackendMutEntitySetOnGround { entity: String::new(), on_ground: on_ground as bool, reply: tx });
+    crate::commands::enqueue(crate::generated::commands_gen::HostCommand::EntityPositionClientBackendMutEntitySetOnGround { entity: String::new(), on_ground: on_ground != 0, reply: tx });
     let _ = rx.recv().unwrap_or_default();
     std::ptr::null_mut()
 }
 
 /// `EntityPositionClientBackendMut::entity_move_by` (client)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_entityPositionClientBackendMutEntityMoveBy(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _entity: *mut std::ffi::c_void, _delta: *mut std::ffi::c_void, _cause: *mut std::ffi::c_void, _arg3: *mut std::ffi::c_void, _arg4: *mut std::ffi::c_void, _arg5: *mut std::ffi::c_void) -> jboolean {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::EntityPositionClientBackendMutEntityMoveBy { entity: String::new(), delta: String::new(), cause: String::new(), arg3: String::new(), arg4: String::new(), arg5: String::new(), reply: tx });
@@ -5009,7 +5009,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_entityPositionClientBackendMu
 }
 
 /// `EntityRidingBackend::entity_vehicle` (both)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_entityRidingBackendEntityVehicle(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _entity: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::EntityRidingBackendEntityVehicle { entity: String::new(), reply: tx });
@@ -5018,7 +5018,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_entityRidingBackendEntityVehi
 }
 
 /// `EntityRidingBackend::entity_is_passenger` (both)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_entityRidingBackendEntityIsPassenger(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _entity: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::EntityRidingBackendEntityIsPassenger { entity: String::new(), reply: tx });
@@ -5027,7 +5027,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_entityRidingBackendEntityIsPa
 }
 
 /// `EntityRidingBackend::entity_root_vehicle` (both)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_entityRidingBackendEntityRootVehicle(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _entity: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::EntityRidingBackendEntityRootVehicle { entity: String::new(), reply: tx });
@@ -5036,7 +5036,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_entityRidingBackendEntityRoot
 }
 
 /// `EntityRidingBackend::entity_visit_passengers` (both)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_entityRidingBackendEntityVisitPassengers(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _entity: *mut std::ffi::c_void, _visit: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::EntityRidingBackendEntityVisitPassengers { entity: String::new(), visit: String::new(), reply: tx });
@@ -5045,7 +5045,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_entityRidingBackendEntityVisi
 }
 
 /// `EntityRidingBackend::entity_is_vehicle` (both)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_entityRidingBackendEntityIsVehicle(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _entity: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::EntityRidingBackendEntityIsVehicle { entity: String::new(), reply: tx });
@@ -5054,7 +5054,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_entityRidingBackendEntityIsVe
 }
 
 /// `EntityRidingBackend::entity_shows_vehicle_health` (both)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_entityRidingBackendEntityShowsVehicleHealth(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _entity: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::EntityRidingBackendEntityShowsVehicleHealth { entity: String::new(), reply: tx });
@@ -5063,7 +5063,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_entityRidingBackendEntityShow
 }
 
 /// `EntityRidingBackend::entity_visit_indirect_passengers` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_entityRidingBackendEntityVisitIndirectPassengers(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _entity: *mut std::ffi::c_void, _visit: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::EntityRidingBackendEntityVisitIndirectPassengers { entity: String::new(), visit: String::new(), reply: tx });
@@ -5072,7 +5072,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_entityRidingBackendEntityVisi
 }
 
 /// `EntityRidingBackend::entity_controlling_passenger` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_entityRidingBackendEntityControllingPassenger(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _entity: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::EntityRidingBackendEntityControllingPassenger { entity: String::new(), reply: tx });
@@ -5081,7 +5081,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_entityRidingBackendEntityCont
 }
 
 /// `EntityRidingBackend::entity_is_passenger_of_same_vehicle` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_entityRidingBackendEntityIsPassengerOfSameVehicle(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _entity: *mut std::ffi::c_void, _other: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::EntityRidingBackendEntityIsPassengerOfSameVehicle { entity: String::new(), other: String::new(), reply: tx });
@@ -5090,7 +5090,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_entityRidingBackendEntityIsPa
 }
 
 /// `EntityRidingBackend::entity_dismount_location` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_entityRidingBackendEntityDismountLocation(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _vehicle: *mut std::ffi::c_void, _passenger: *mut std::ffi::c_void, _arg2: *mut std::ffi::c_void, _arg3: *mut std::ffi::c_void, _arg4: *mut std::ffi::c_void, _forced_or_not: *mut std::ffi::c_void, _arg6: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::EntityRidingBackendEntityDismountLocation { vehicle: String::new(), passenger: String::new(), arg2: String::new(), arg3: String::new(), arg4: String::new(), forced_or_not: String::new(), arg6: String::new(), reply: tx });
@@ -5099,16 +5099,16 @@ pub extern "system" fn Java_io_stainedust_api_Host_entityRidingBackendEntityDism
 }
 
 /// `EntityRidingBackend::entity_ride_player` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_entityRidingBackendEntityRidePlayer(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _entity: *mut std::ffi::c_void, _player: *mut std::ffi::c_void, force: jboolean) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
-    crate::commands::enqueue(crate::generated::commands_gen::HostCommand::EntityRidingBackendEntityRidePlayer { entity: String::new(), player: String::new(), force: force as bool, reply: tx });
+    crate::commands::enqueue(crate::generated::commands_gen::HostCommand::EntityRidingBackendEntityRidePlayer { entity: String::new(), player: String::new(), force: force != 0, reply: tx });
     let _ = rx.recv().unwrap_or_default();
     std::ptr::null_mut()
 }
 
 /// `EntityRidingBackend::entity_stop_riding` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_entityRidingBackendEntityStopRiding(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _entity: *mut std::ffi::c_void) -> jboolean {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::EntityRidingBackendEntityStopRiding { entity: String::new(), reply: tx });
@@ -5117,7 +5117,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_entityRidingBackendEntityStop
 }
 
 /// `EntityRidingBackend::entity_eject_passengers` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_entityRidingBackendEntityEjectPassengers(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _entity: *mut std::ffi::c_void) -> jboolean {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::EntityRidingBackendEntityEjectPassengers { entity: String::new(), reply: tx });
@@ -5126,7 +5126,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_entityRidingBackendEntityEjec
 }
 
 /// `EntitySightBackend::entity_eye_height` (both)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_entitySightBackendEntityEyeHeight(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _entity: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::EntitySightBackendEntityEyeHeight { entity: String::new(), reply: tx });
@@ -5135,7 +5135,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_entitySightBackendEntityEyeHe
 }
 
 /// `EntitySightBackend::entity_eye_position` (both)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_entitySightBackendEntityEyePosition(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _entity: *mut std::ffi::c_void, _arg1: *mut std::ffi::c_void, _arg2: *mut std::ffi::c_void, _use___LevelRef: *mut std::ffi::c_void, _or_when__LevelRef: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::EntitySightBackendEntityEyePosition { entity: String::new(), arg1: String::new(), arg2: String::new(), use___LevelRef: String::new(), or_when__LevelRef: String::new(), reply: tx });
@@ -5144,7 +5144,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_entitySightBackendEntityEyePo
 }
 
 /// `EntityStanceBackend::entity_spectator` (both)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_entityStanceBackendEntitySpectator(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _entity: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::EntityStanceBackendEntitySpectator { entity: String::new(), reply: tx });
@@ -5153,7 +5153,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_entityStanceBackendEntitySpec
 }
 
 /// `EntityStanceBackend::entity_is_shift_key_down` (both)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_entityStanceBackendEntityIsShiftKeyDown(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _entity: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::EntityStanceBackendEntityIsShiftKeyDown { entity: String::new(), reply: tx });
@@ -5162,7 +5162,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_entityStanceBackendEntityIsSh
 }
 
 /// `EntityStanceBackend::entity_is_crouching` (both)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_entityStanceBackendEntityIsCrouching(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _entity: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::EntityStanceBackendEntityIsCrouching { entity: String::new(), reply: tx });
@@ -5171,7 +5171,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_entityStanceBackendEntityIsCr
 }
 
 /// `EntityStanceBackend::entity_is_sprinting` (both)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_entityStanceBackendEntityIsSprinting(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _entity: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::EntityStanceBackendEntityIsSprinting { entity: String::new(), reply: tx });
@@ -5180,7 +5180,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_entityStanceBackendEntityIsSp
 }
 
 /// `EntityStanceBackend::entity_is_swimming` (both)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_entityStanceBackendEntityIsSwimming(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _entity: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::EntityStanceBackendEntityIsSwimming { entity: String::new(), reply: tx });
@@ -5189,7 +5189,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_entityStanceBackendEntityIsSw
 }
 
 /// `EntityStanceBackend::entity_armor_stand_pose` (both)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_entityStanceBackendEntityArmorStandPose(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _entity: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::EntityStanceBackendEntityArmorStandPose { entity: String::new(), reply: tx });
@@ -5198,7 +5198,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_entityStanceBackendEntityArmo
 }
 
 /// `EntityStanceBackend::entity_armor_stand_flags` (both)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_entityStanceBackendEntityArmorStandFlags(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _entity: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::EntityStanceBackendEntityArmorStandFlags { entity: String::new(), reply: tx });
@@ -5207,7 +5207,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_entityStanceBackendEntityArmo
 }
 
 /// `EntityStanceBackend::entity_pose` (both)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_entityStanceBackendEntityPose(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _entity: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::EntityStanceBackendEntityPose { entity: String::new(), reply: tx });
@@ -5216,7 +5216,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_entityStanceBackendEntityPose
 }
 
 /// `EntityStanceBackend::entity_main_arm` (both)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_entityStanceBackendEntityMainArm(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _entity: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::EntityStanceBackendEntityMainArm { entity: String::new(), reply: tx });
@@ -5225,7 +5225,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_entityStanceBackendEntityMain
 }
 
 /// `EntityStanceBackend::entity_is_sitting` (both)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_entityStanceBackendEntityIsSitting(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _entity: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::EntityStanceBackendEntityIsSitting { entity: String::new(), reply: tx });
@@ -5234,16 +5234,16 @@ pub extern "system" fn Java_io_stainedust_api_Host_entityStanceBackendEntityIsSi
 }
 
 /// `EntityStanceBackendMut::entity_set_sprinting` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_entityStanceBackendMutEntitySetSprinting(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _entity: *mut std::ffi::c_void, sprinting: jboolean) -> jboolean {
     let (tx, rx) = std::sync::mpsc::channel();
-    crate::commands::enqueue(crate::generated::commands_gen::HostCommand::EntityStanceBackendMutEntitySetSprinting { entity: String::new(), sprinting: sprinting as bool, reply: tx });
+    crate::commands::enqueue(crate::generated::commands_gen::HostCommand::EntityStanceBackendMutEntitySetSprinting { entity: String::new(), sprinting: sprinting != 0, reply: tx });
     let _ = rx.recv().unwrap_or_default();
     0 as jboolean
 }
 
 /// `FluidsHost::cauldron_content_for_block` (both)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_fluidsHostCauldronContentForBlock(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _block: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::FluidsHostCauldronContentForBlock { block: String::new(), reply: tx });
@@ -5252,7 +5252,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_fluidsHostCauldronContentForB
 }
 
 /// `FluidsHost::cauldron_content_for_fluid` (both)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_fluidsHostCauldronContentForFluid(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _fluid: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::FluidsHostCauldronContentForFluid { fluid: String::new(), reply: tx });
@@ -5261,7 +5261,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_fluidsHostCauldronContentForF
 }
 
 /// `FluidsHost::cauldron_level` (both)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_fluidsHostCauldronLevel(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _state: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::FluidsHostCauldronLevel { state: String::new(), reply: tx });
@@ -5270,7 +5270,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_fluidsHostCauldronLevel(_env:
 }
 
 /// `FluidsServerHost::fluid_interaction_result` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_fluidsServerHostFluidInteractionResult(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _source: *mut std::ffi::c_void, _neighbour: *mut std::ffi::c_void, _below: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::FluidsServerHostFluidInteractionResult { source: String::new(), neighbour: String::new(), below: String::new(), reply: tx });
@@ -5279,7 +5279,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_fluidsServerHostFluidInteract
 }
 
 /// `FluidsEnergyBackend::energy_amount` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_fluidsEnergyBackendEnergyAmount(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _at: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::FluidsEnergyBackendEnergyAmount { at: String::new(), reply: tx });
@@ -5288,7 +5288,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_fluidsEnergyBackendEnergyAmou
 }
 
 /// `FluidsEnergyBackend::energy_capacity` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_fluidsEnergyBackendEnergyCapacity(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _at: *mut std::ffi::c_void) -> jint {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::FluidsEnergyBackendEnergyCapacity { at: String::new(), reply: tx });
@@ -5297,7 +5297,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_fluidsEnergyBackendEnergyCapa
 }
 
 /// `FluidsEnergyBackend::fluid_tank_count` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_fluidsEnergyBackendFluidTankCount(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _at: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::FluidsEnergyBackendFluidTankCount { at: String::new(), reply: tx });
@@ -5306,7 +5306,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_fluidsEnergyBackendFluidTankC
 }
 
 /// `FluidsEnergyBackend::fluid_tank` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_fluidsEnergyBackendFluidTank(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _at: *mut std::ffi::c_void, tank: jlong) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::FluidsEnergyBackendFluidTank { at: String::new(), tank: tank as usize, reply: tx });
@@ -5315,7 +5315,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_fluidsEnergyBackendFluidTank(
 }
 
 /// `FluidsEnergyBackend::fluid_tank_capacity` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_fluidsEnergyBackendFluidTankCapacity(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _at: *mut std::ffi::c_void, tank: jlong, _fluid: *mut std::ffi::c_void) -> jint {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::FluidsEnergyBackendFluidTankCapacity { at: String::new(), tank: tank as usize, fluid: String::new(), reply: tx });
@@ -5324,7 +5324,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_fluidsEnergyBackendFluidTankC
 }
 
 /// `FluidsEnergyBackendMut::energy_insert` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_fluidsEnergyBackendMutEnergyInsert(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _at: *mut std::ffi::c_void, amount: jint, _tx: *mut std::ffi::c_void) -> jint {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::FluidsEnergyBackendMutEnergyInsert { at: String::new(), amount: amount as u32, tx: String::new(), reply: tx });
@@ -5333,7 +5333,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_fluidsEnergyBackendMutEnergyI
 }
 
 /// `FluidsEnergyBackendMut::energy_extract` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_fluidsEnergyBackendMutEnergyExtract(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _at: *mut std::ffi::c_void, amount: jint, _tx: *mut std::ffi::c_void) -> jint {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::FluidsEnergyBackendMutEnergyExtract { at: String::new(), amount: amount as u32, tx: String::new(), reply: tx });
@@ -5342,7 +5342,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_fluidsEnergyBackendMutEnergyE
 }
 
 /// `FluidsEnergyBackendMut::fluid_tank_insert` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_fluidsEnergyBackendMutFluidTankInsert(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _at: *mut std::ffi::c_void, tank: jlong, _fluid: *mut std::ffi::c_void, _tx: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::FluidsEnergyBackendMutFluidTankInsert { at: String::new(), tank: tank as usize, fluid: String::new(), tx: String::new(), reply: tx });
@@ -5351,7 +5351,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_fluidsEnergyBackendMutFluidTa
 }
 
 /// `FluidsEnergyBackendMut::fluid_tank_extract` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_fluidsEnergyBackendMutFluidTankExtract(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _at: *mut std::ffi::c_void, tank: jlong, max: jint, _tx: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::FluidsEnergyBackendMutFluidTankExtract { at: String::new(), tank: tank as usize, max: max as u32, tx: String::new(), reply: tx });
@@ -5360,7 +5360,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_fluidsEnergyBackendMutFluidTa
 }
 
 /// `FluidsEnergyBackendMut::level_pickup_fluid` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_fluidsEnergyBackendMutLevelPickupFluid(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _level: *mut std::ffi::c_void, _pos: *mut std::ffi::c_void, _player: *mut std::ffi::c_void, _tx: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::FluidsEnergyBackendMutLevelPickupFluid { level: String::new(), pos: String::new(), player: String::new(), tx: String::new(), reply: tx });
@@ -5369,25 +5369,25 @@ pub extern "system" fn Java_io_stainedust_api_Host_fluidsEnergyBackendMutLevelPi
 }
 
 /// `FluidsEnergyBackendMut::level_place_fluid` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_fluidsEnergyBackendMutLevelPlaceFluid(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _level: *mut std::ffi::c_void, _pos: *mut std::ffi::c_void, _fluid: *mut std::ffi::c_void, _player: *mut std::ffi::c_void, validate: jboolean, _tx: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
-    crate::commands::enqueue(crate::generated::commands_gen::HostCommand::FluidsEnergyBackendMutLevelPlaceFluid { level: String::new(), pos: String::new(), fluid: String::new(), player: String::new(), validate: validate as bool, tx: String::new(), reply: tx });
+    crate::commands::enqueue(crate::generated::commands_gen::HostCommand::FluidsEnergyBackendMutLevelPlaceFluid { level: String::new(), pos: String::new(), fluid: String::new(), player: String::new(), validate: validate != 0, tx: String::new(), reply: tx });
     let _ = rx.recv().unwrap_or_default();
     std::ptr::null_mut()
 }
 
 /// `FluidsEnergyBackendMut::level_play_fluid_effects` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_fluidsEnergyBackendMutLevelPlayFluidEffects(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _level: *mut std::ffi::c_void, _pos: *mut std::ffi::c_void, _fluid: *mut std::ffi::c_void, pickup: jboolean, _player: *mut std::ffi::c_void, _tx: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
-    crate::commands::enqueue(crate::generated::commands_gen::HostCommand::FluidsEnergyBackendMutLevelPlayFluidEffects { level: String::new(), pos: String::new(), fluid: String::new(), pickup: pickup as bool, player: String::new(), tx: String::new(), reply: tx });
+    crate::commands::enqueue(crate::generated::commands_gen::HostCommand::FluidsEnergyBackendMutLevelPlayFluidEffects { level: String::new(), pos: String::new(), fluid: String::new(), pickup: pickup != 0, player: String::new(), tx: String::new(), reply: tx });
     let _ = rx.recv().unwrap_or_default();
     std::ptr::null_mut()
 }
 
 /// `ItemEntitiesHost::item_entity` (both)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_itemEntitiesHostItemEntity(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _entity: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::ItemEntitiesHostItemEntity { entity: String::new(), reply: tx });
@@ -5396,7 +5396,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_itemEntitiesHostItemEntity(_e
 }
 
 /// `ItemEntitiesBackend::item_entity_stack` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_itemEntitiesBackendItemEntityStack(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _item: *mut std::ffi::c_void, _read: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::ItemEntitiesBackendItemEntityStack { item: String::new(), read: String::new(), reply: tx });
@@ -5405,7 +5405,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_itemEntitiesBackendItemEntity
 }
 
 /// `ItemEntitiesBackend::item_entity_pickup_delay` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_itemEntitiesBackendItemEntityPickupDelay(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _item: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::ItemEntitiesBackendItemEntityPickupDelay { item: String::new(), reply: tx });
@@ -5414,7 +5414,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_itemEntitiesBackendItemEntity
 }
 
 /// `ItemEntitiesBackend::item_entity_age` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_itemEntitiesBackendItemEntityAge(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _item: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::ItemEntitiesBackendItemEntityAge { item: String::new(), reply: tx });
@@ -5423,7 +5423,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_itemEntitiesBackendItemEntity
 }
 
 /// `ItemEntitiesBackend::item_entity_target` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_itemEntitiesBackendItemEntityTarget(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _item: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::ItemEntitiesBackendItemEntityTarget { item: String::new(), reply: tx });
@@ -5432,7 +5432,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_itemEntitiesBackendItemEntity
 }
 
 /// `ItemEntitiesBackend::item_entity_owner` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_itemEntitiesBackendItemEntityOwner(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _item: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::ItemEntitiesBackendItemEntityOwner { item: String::new(), reply: tx });
@@ -5441,7 +5441,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_itemEntitiesBackendItemEntity
 }
 
 /// `ItemEntitiesBackendMut::item_entity_set_stack` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_itemEntitiesBackendMutItemEntitySetStack(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _item: *mut std::ffi::c_void, _stack: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::ItemEntitiesBackendMutItemEntitySetStack { item: String::new(), stack: String::new(), reply: tx });
@@ -5450,7 +5450,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_itemEntitiesBackendMutItemEnt
 }
 
 /// `ItemEntitiesBackendMut::item_entity_set_pickup_delay` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_itemEntitiesBackendMutItemEntitySetPickupDelay(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _item: *mut std::ffi::c_void, ticks: jint) -> jboolean {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::ItemEntitiesBackendMutItemEntitySetPickupDelay { item: String::new(), ticks: ticks as i32, reply: tx });
@@ -5459,7 +5459,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_itemEntitiesBackendMutItemEnt
 }
 
 /// `ItemEntitiesBackendMut::item_entity_set_default_pickup_delay` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_itemEntitiesBackendMutItemEntitySetDefaultPickupDelay(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _item: *mut std::ffi::c_void) -> jboolean {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::ItemEntitiesBackendMutItemEntitySetDefaultPickupDelay { item: String::new(), reply: tx });
@@ -5468,7 +5468,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_itemEntitiesBackendMutItemEnt
 }
 
 /// `ItemEntitiesBackendMut::item_entity_set_no_pickup_delay` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_itemEntitiesBackendMutItemEntitySetNoPickupDelay(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _item: *mut std::ffi::c_void) -> jboolean {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::ItemEntitiesBackendMutItemEntitySetNoPickupDelay { item: String::new(), reply: tx });
@@ -5477,7 +5477,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_itemEntitiesBackendMutItemEnt
 }
 
 /// `ItemEntitiesBackendMut::item_entity_set_never_pickup` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_itemEntitiesBackendMutItemEntitySetNeverPickup(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _item: *mut std::ffi::c_void) -> jboolean {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::ItemEntitiesBackendMutItemEntitySetNeverPickup { item: String::new(), reply: tx });
@@ -5486,7 +5486,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_itemEntitiesBackendMutItemEnt
 }
 
 /// `ItemEntitiesBackendMut::item_entity_set_target` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_itemEntitiesBackendMutItemEntitySetTarget(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _item: *mut std::ffi::c_void, _target: *mut std::ffi::c_void) -> jboolean {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::ItemEntitiesBackendMutItemEntitySetTarget { item: String::new(), target: String::new(), reply: tx });
@@ -5495,7 +5495,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_itemEntitiesBackendMutItemEnt
 }
 
 /// `ItemEntitiesBackendMut::player_touch_item` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_itemEntitiesBackendMutPlayerTouchItem(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _player: *mut std::ffi::c_void, _item: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::ItemEntitiesBackendMutPlayerTouchItem { player: String::new(), item: String::new(), reply: tx });
@@ -5504,7 +5504,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_itemEntitiesBackendMutPlayerT
 }
 
 /// `ItemEntitiesBackendMut::player_touch_orb` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_itemEntitiesBackendMutPlayerTouchOrb(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _player: *mut std::ffi::c_void, _orb: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::ItemEntitiesBackendMutPlayerTouchOrb { player: String::new(), orb: String::new(), reply: tx });
@@ -5513,7 +5513,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_itemEntitiesBackendMutPlayerT
 }
 
 /// `ItemParticlesClientHost::item_particle_options` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_itemParticlesClientHostItemParticleOptions(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _stack: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::ItemParticlesClientHostItemParticleOptions { stack: String::new(), reply: tx });
@@ -5522,7 +5522,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_itemParticlesClientHostItemPa
 }
 
 /// `ItemsHost::enchantments` (both)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_itemsHostEnchantments(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::ItemsHostEnchantments { reply: tx });
@@ -5531,7 +5531,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_itemsHostEnchantments(_env: *
 }
 
 /// `ItemsHost::enchantment_min_cost` (both)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_itemsHostEnchantmentMinCost(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _id: *mut std::ffi::c_void, level: jint) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::ItemsHostEnchantmentMinCost { id: String::new(), level: level as u32, reply: tx });
@@ -5540,7 +5540,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_itemsHostEnchantmentMinCost(_
 }
 
 /// `ItemsHost::enchantment_supports` (both)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_itemsHostEnchantmentSupports(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _id: *mut std::ffi::c_void, _item: *mut std::ffi::c_void) -> jboolean {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::ItemsHostEnchantmentSupports { id: String::new(), item: String::new(), reply: tx });
@@ -5549,7 +5549,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_itemsHostEnchantmentSupports(
 }
 
 /// `ItemsHost::max_stack_size` (both)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_itemsHostMaxStackSize(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _item: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::ItemsHostMaxStackSize { item: String::new(), reply: tx });
@@ -5558,7 +5558,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_itemsHostMaxStackSize(_env: *
 }
 
 /// `ItemsHost::max_damage` (both)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_itemsHostMaxDamage(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _item: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::ItemsHostMaxDamage { item: String::new(), reply: tx });
@@ -5567,7 +5567,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_itemsHostMaxDamage(_env: *mut
 }
 
 /// `ItemsHost::item_key` (both)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_itemsHostItemKey(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _id: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::ItemsHostItemKey { id: String::new(), reply: tx });
@@ -5576,7 +5576,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_itemsHostItemKey(_env: *mut s
 }
 
 /// `ItemsHost::item_default_component` (both)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_itemsHostItemDefaultComponent(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _item: *mut std::ffi::c_void, _component: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::ItemsHostItemDefaultComponent { item: String::new(), component: String::new(), reply: tx });
@@ -5585,7 +5585,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_itemsHostItemDefaultComponent
 }
 
 /// `ItemsHost::hover_name` (both)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_itemsHostHoverName(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _stack: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::ItemsHostHoverName { stack: String::new(), reply: tx });
@@ -5594,7 +5594,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_itemsHostHoverName(_env: *mut
 }
 
 /// `ItemsHost::item_burn_time` (both)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_itemsHostItemBurnTime(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _item: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::ItemsHostItemBurnTime { item: String::new(), reply: tx });
@@ -5603,7 +5603,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_itemsHostItemBurnTime(_env: *
 }
 
 /// `ItemsHost::item_compost_chance` (both)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_itemsHostItemCompostChance(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _item: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::ItemsHostItemCompostChance { item: String::new(), reply: tx });
@@ -5612,7 +5612,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_itemsHostItemCompostChance(_e
 }
 
 /// `ItemsHost::enchantments_compatible` (both)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_itemsHostEnchantmentsCompatible(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _a: *mut std::ffi::c_void, _b: *mut std::ffi::c_void) -> jboolean {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::ItemsHostEnchantmentsCompatible { a: String::new(), b: String::new(), reply: tx });
@@ -5621,7 +5621,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_itemsHostEnchantmentsCompatib
 }
 
 /// `ItemsHost::item_abilities` (both)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_itemsHostItemAbilities(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::ItemsHostItemAbilities { reply: tx });
@@ -5630,7 +5630,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_itemsHostItemAbilities(_env: 
 }
 
 /// `ItemsHost::entity_type_in_tag` (both)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_itemsHostEntityTypeInTag(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _entity_type: *mut std::ffi::c_void, _tag: *mut std::ffi::c_void) -> jboolean {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::ItemsHostEntityTypeInTag { entity_type: String::new(), tag: String::new(), reply: tx });
@@ -5639,7 +5639,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_itemsHostEntityTypeInTag(_env
 }
 
 /// `ItemsHost::entity_type_default_attribute` (both)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_itemsHostEntityTypeDefaultAttribute(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _entity_type: *mut std::ffi::c_void, _attribute: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::ItemsHostEntityTypeDefaultAttribute { entity_type: String::new(), attribute: String::new(), reply: tx });
@@ -5648,7 +5648,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_itemsHostEntityTypeDefaultAtt
 }
 
 /// `ItemsHost::entity_type_dimensions` (both)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_itemsHostEntityTypeDimensions(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _entity_type: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::ItemsHostEntityTypeDimensions { entity_type: String::new(), reply: tx });
@@ -5657,7 +5657,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_itemsHostEntityTypeDimensions
 }
 
 /// `ItemsHost::item_from_snbt` (both)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_itemsHostItemFromSnbt(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _snbt: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::ItemsHostItemFromSnbt { snbt: String::new(), reply: tx });
@@ -5666,7 +5666,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_itemsHostItemFromSnbt(_env: *
 }
 
 /// `ItemsHost::item_to_json` (both)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_itemsHostItemToJson(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _stack: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::ItemsHostItemToJson { stack: String::new(), reply: tx });
@@ -5675,7 +5675,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_itemsHostItemToJson(_env: *mu
 }
 
 /// `ItemsHost::item_from_json` (both)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_itemsHostItemFromJson(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _json: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::ItemsHostItemFromJson { json: String::new(), reply: tx });
@@ -5684,7 +5684,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_itemsHostItemFromJson(_env: *
 }
 
 /// `ItemsHost::creative_tabs` (both)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_itemsHostCreativeTabs(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _permissions: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::ItemsHostCreativeTabs { permissions: String::new(), reply: tx });
@@ -5693,7 +5693,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_itemsHostCreativeTabs(_env: *
 }
 
 /// `ItemsHost::built_creative_tabs` (both)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_itemsHostBuiltCreativeTabs(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::ItemsHostBuiltCreativeTabs { reply: tx });
@@ -5702,7 +5702,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_itemsHostBuiltCreativeTabs(_e
 }
 
 /// `ItemsClientHost::creative_search_items` (client)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_itemsClientHostCreativeSearchItems(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::ItemsClientHostCreativeSearchItems { reply: tx });
@@ -5711,7 +5711,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_itemsClientHostCreativeSearch
 }
 
 /// `ItemsClientHost::potions` (client)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_itemsClientHostPotions(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::ItemsClientHostPotions { reply: tx });
@@ -5720,7 +5720,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_itemsClientHostPotions(_env: 
 }
 
 /// `ItemsBackend::creative_stack_key` (both)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_itemsBackendCreativeStackKey(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _stack: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::ItemsBackendCreativeStackKey { stack: String::new(), reply: tx });
@@ -5729,7 +5729,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_itemsBackendCreativeStackKey(
 }
 
 /// `ItemsBackend::item_resource_damageable` (both)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_itemsBackendItemResourceDamageable(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _stack: *mut std::ffi::c_void) -> jboolean {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::ItemsBackendItemResourceDamageable { stack: String::new(), reply: tx });
@@ -5738,7 +5738,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_itemsBackendItemResourceDamag
 }
 
 /// `ItemsBackend::item_resource_foil` (both)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_itemsBackendItemResourceFoil(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _stack: *mut std::ffi::c_void) -> jboolean {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::ItemsBackendItemResourceFoil { stack: String::new(), reply: tx });
@@ -5747,7 +5747,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_itemsBackendItemResourceFoil(
 }
 
 /// `ItemsBackend::item_resource_repairable` (both)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_itemsBackendItemResourceRepairable(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _stack: *mut std::ffi::c_void, _material: *mut std::ffi::c_void) -> jboolean {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::ItemsBackendItemResourceRepairable { stack: String::new(), material: String::new(), reply: tx });
@@ -5756,7 +5756,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_itemsBackendItemResourceRepai
 }
 
 /// `ItemsBackend::item_resource_use_duration` (both)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_itemsBackendItemResourceUseDuration(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _stack: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::ItemsBackendItemResourceUseDuration { stack: String::new(), reply: tx });
@@ -5765,7 +5765,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_itemsBackendItemResourceUseDu
 }
 
 /// `ItemsBackend::item_stack_use_animation` (both)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_itemsBackendItemStackUseAnimation(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _stack: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::ItemsBackendItemStackUseAnimation { stack: String::new(), reply: tx });
@@ -5774,7 +5774,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_itemsBackendItemStackUseAnima
 }
 
 /// `ItemsBackend::item_resource_creator_mod_id` (both)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_itemsBackendItemResourceCreatorModId(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _stack: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::ItemsBackendItemResourceCreatorModId { stack: String::new(), reply: tx });
@@ -5783,7 +5783,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_itemsBackendItemResourceCreat
 }
 
 /// `ItemsBackend::item_resource_bar` (both)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_itemsBackendItemResourceBar(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _stack: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::ItemsBackendItemResourceBar { stack: String::new(), reply: tx });
@@ -5792,7 +5792,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_itemsBackendItemResourceBar(_
 }
 
 /// `ItemsBackend::item_resource_entity_attack_range` (both)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_itemsBackendItemResourceEntityAttackRange(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _stack: *mut std::ffi::c_void, _attacker: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::ItemsBackendItemResourceEntityAttackRange { stack: String::new(), attacker: String::new(), reply: tx });
@@ -5801,7 +5801,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_itemsBackendItemResourceEntit
 }
 
 /// `ItemsBackend::item_resource_damage_source` (both)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_itemsBackendItemResourceDamageSource(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _stack: *mut std::ffi::c_void, _attacker: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::ItemsBackendItemResourceDamageSource { stack: String::new(), attacker: String::new(), reply: tx });
@@ -5810,7 +5810,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_itemsBackendItemResourceDamag
 }
 
 /// `ItemsBackend::item_resource_can_be_hurt_by` (both)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_itemsBackendItemResourceCanBeHurtBy(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _stack: *mut std::ffi::c_void, _source: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::ItemsBackendItemResourceCanBeHurtBy { stack: String::new(), source: String::new(), reply: tx });
@@ -5819,7 +5819,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_itemsBackendItemResourceCanBe
 }
 
 /// `ItemsBackend::item_resource_attack_damage_bonus` (both)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_itemsBackendItemResourceAttackDamageBonus(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _stack: *mut std::ffi::c_void, _attacker: *mut std::ffi::c_void, _target: *mut std::ffi::c_void, base_damage: jfloat) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::ItemsBackendItemResourceAttackDamageBonus { stack: String::new(), attacker: String::new(), target: String::new(), base_damage: base_damage as f32, reply: tx });
@@ -5828,7 +5828,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_itemsBackendItemResourceAttac
 }
 
 /// `ItemsBackend::item_resource_modify_knockback` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_itemsBackendItemResourceModifyKnockback(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _stack: *mut std::ffi::c_void, _victim: *mut std::ffi::c_void, _damage_type: *mut std::ffi::c_void, _direct: *mut std::ffi::c_void, _causing: *mut std::ffi::c_void, base: jfloat) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::ItemsBackendItemResourceModifyKnockback { stack: String::new(), victim: String::new(), damage_type: String::new(), direct: String::new(), causing: String::new(), base: base as f32, reply: tx });
@@ -5837,16 +5837,16 @@ pub extern "system" fn Java_io_stainedust_api_Host_itemsBackendItemResourceModif
 }
 
 /// `ItemsBackend::item_resource_tooltip` (client)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_itemsBackendItemResourceTooltip(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _stack: *mut std::ffi::c_void, advanced: jboolean, creative: jboolean) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
-    crate::commands::enqueue(crate::generated::commands_gen::HostCommand::ItemsBackendItemResourceTooltip { stack: String::new(), advanced: advanced as bool, creative: creative as bool, reply: tx });
+    crate::commands::enqueue(crate::generated::commands_gen::HostCommand::ItemsBackendItemResourceTooltip { stack: String::new(), advanced: advanced != 0, creative: creative != 0, reply: tx });
     let _ = rx.recv().unwrap_or_default();
     std::ptr::null_mut()
 }
 
 /// `ItemsBackend::container_size` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_itemsBackendContainerSize(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _at: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::ItemsBackendContainerSize { at: String::new(), reply: tx });
@@ -5855,13 +5855,13 @@ pub extern "system" fn Java_io_stainedust_api_Host_itemsBackendContainerSize(_en
 }
 
 /// `ItemsBackend::lend_container_stack` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_itemsBackendLendContainerStack(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _at: *mut std::ffi::c_void, slot: jlong, _read: *mut std::ffi::c_void) {
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::ItemsBackendLendContainerStack { at: String::new(), slot: slot as usize, read: String::new() });
 }
 
 /// `ItemsBackend::container_slot_backing` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_itemsBackendContainerSlotBacking(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _at: *mut std::ffi::c_void, slot: jlong) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::ItemsBackendContainerSlotBacking { at: String::new(), slot: slot as usize, reply: tx });
@@ -5870,7 +5870,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_itemsBackendContainerSlotBack
 }
 
 /// `ItemsBackend::container_capacity` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_itemsBackendContainerCapacity(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _at: *mut std::ffi::c_void, slot: jlong, _stack: *mut std::ffi::c_void) -> jint {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::ItemsBackendContainerCapacity { at: String::new(), slot: slot as usize, stack: String::new(), reply: tx });
@@ -5879,7 +5879,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_itemsBackendContainerCapacity
 }
 
 /// `ItemsBackend::container_kind_amount` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_itemsBackendContainerKindAmount(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _at: *mut std::ffi::c_void, _resource: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::ItemsBackendContainerKindAmount { at: String::new(), resource: String::new(), reply: tx });
@@ -5888,7 +5888,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_itemsBackendContainerKindAmou
 }
 
 /// `ItemsBackend::container_kind_space` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_itemsBackendContainerKindSpace(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _at: *mut std::ffi::c_void, _resource: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::ItemsBackendContainerKindSpace { at: String::new(), resource: String::new(), reply: tx });
@@ -5897,7 +5897,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_itemsBackendContainerKindSpac
 }
 
 /// `ItemsBackend::container_visit_entries` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_itemsBackendContainerVisitEntries(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _at: *mut std::ffi::c_void, _visitor: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::ItemsBackendContainerVisitEntries { at: String::new(), visitor: String::new(), reply: tx });
@@ -5906,7 +5906,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_itemsBackendContainerVisitEnt
 }
 
 /// `ItemsBackend::item_has_enchantment_effect` (both)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_itemsBackendItemHasEnchantmentEffect(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _stack: *mut std::ffi::c_void, _effect: *mut std::ffi::c_void) -> jboolean {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::ItemsBackendItemHasEnchantmentEffect { stack: String::new(), effect: String::new(), reply: tx });
@@ -5915,7 +5915,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_itemsBackendItemHasEnchantmen
 }
 
 /// `ItemsBackend::item_equippable_slot` (both)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_itemsBackendItemEquippableSlot(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _stack: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::ItemsBackendItemEquippableSlot { stack: String::new(), reply: tx });
@@ -5924,7 +5924,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_itemsBackendItemEquippableSlo
 }
 
 /// `ItemsBackend::item_container_slots` (both)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_itemsBackendItemContainerSlots(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _stack: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::ItemsBackendItemContainerSlots { stack: String::new(), reply: tx });
@@ -5933,7 +5933,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_itemsBackendItemContainerSlot
 }
 
 /// `ItemsBackend::item_container_insert` (both)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_itemsBackendItemContainerInsert(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _stack: *mut std::ffi::c_void, _item: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::ItemsBackendItemContainerInsert { stack: String::new(), item: String::new(), reply: tx });
@@ -5942,7 +5942,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_itemsBackendItemContainerInse
 }
 
 /// `ItemsBackend::item_container_extract` (both)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_itemsBackendItemContainerExtract(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _stack: *mut std::ffi::c_void, slot: jlong, max: jint) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::ItemsBackendItemContainerExtract { stack: String::new(), slot: slot as usize, max: max as u32, reply: tx });
@@ -5951,7 +5951,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_itemsBackendItemContainerExtr
 }
 
 /// `ItemsBackend::item_container_insert_slot` (both)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_itemsBackendItemContainerInsertSlot(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _stack: *mut std::ffi::c_void, slot: jlong, _item: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::ItemsBackendItemContainerInsertSlot { stack: String::new(), slot: slot as usize, item: String::new(), reply: tx });
@@ -5960,7 +5960,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_itemsBackendItemContainerInse
 }
 
 /// `ItemsBackend::item_container_capacity` (both)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_itemsBackendItemContainerCapacity(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _stack: *mut std::ffi::c_void, slot: jlong, _item: *mut std::ffi::c_void) -> jint {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::ItemsBackendItemContainerCapacity { stack: String::new(), slot: slot as usize, item: String::new(), reply: tx });
@@ -5969,7 +5969,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_itemsBackendItemContainerCapa
 }
 
 /// `ItemsBackend::bundle_slots` (both)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_itemsBackendBundleSlots(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _stack: *mut std::ffi::c_void, _config: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::ItemsBackendBundleSlots { stack: String::new(), config: String::new(), reply: tx });
@@ -5978,7 +5978,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_itemsBackendBundleSlots(_env:
 }
 
 /// `ItemsBackend::bundle_capacity` (both)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_itemsBackendBundleCapacity(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _stack: *mut std::ffi::c_void, slot: jlong, _item: *mut std::ffi::c_void, _config: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::ItemsBackendBundleCapacity { stack: String::new(), slot: slot as usize, item: String::new(), config: String::new(), reply: tx });
@@ -5987,7 +5987,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_itemsBackendBundleCapacity(_e
 }
 
 /// `ItemsBackend::bundle_insert_slot` (both)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_itemsBackendBundleInsertSlot(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _stack: *mut std::ffi::c_void, slot: jlong, _item: *mut std::ffi::c_void, _config: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::ItemsBackendBundleInsertSlot { stack: String::new(), slot: slot as usize, item: String::new(), config: String::new(), reply: tx });
@@ -5996,7 +5996,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_itemsBackendBundleInsertSlot(
 }
 
 /// `ItemsBackend::bundle_extract` (both)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_itemsBackendBundleExtract(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _stack: *mut std::ffi::c_void, slot: jlong, max: jint, _config: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::ItemsBackendBundleExtract { stack: String::new(), slot: slot as usize, max: max as u32, config: String::new(), reply: tx });
@@ -6005,7 +6005,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_itemsBackendBundleExtract(_en
 }
 
 /// `ItemsBackend::bundle_metrics` (both)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_itemsBackendBundleMetrics(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _stack: *mut std::ffi::c_void, _config: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::ItemsBackendBundleMetrics { stack: String::new(), config: String::new(), reply: tx });
@@ -6014,7 +6014,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_itemsBackendBundleMetrics(_en
 }
 
 /// `ItemsBackend::entity_container_size` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_itemsBackendEntityContainerSize(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, entity: jint) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::ItemsBackendEntityContainerSize { entity: entity as u32, reply: tx });
@@ -6023,7 +6023,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_itemsBackendEntityContainerSi
 }
 
 /// `ItemsBackend::entity_automation_size` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_itemsBackendEntityAutomationSize(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, entity: jint) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::ItemsBackendEntityAutomationSize { entity: entity as u32, reply: tx });
@@ -6032,7 +6032,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_itemsBackendEntityAutomationS
 }
 
 /// `ItemsBackend::entity_equipment_size` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_itemsBackendEntityEquipmentSize(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, entity: jint) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::ItemsBackendEntityEquipmentSize { entity: entity as u32, reply: tx });
@@ -6041,7 +6041,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_itemsBackendEntityEquipmentSi
 }
 
 /// `ItemsBackendMut::container_set_stack_limit` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_itemsBackendMutContainerSetStackLimit(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _at: *mut std::ffi::c_void, limit: jint, _tx: *mut std::ffi::c_void) -> jboolean {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::ItemsBackendMutContainerSetStackLimit { at: String::new(), limit: limit as u32, tx: String::new(), reply: tx });
@@ -6050,7 +6050,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_itemsBackendMutContainerSetSt
 }
 
 /// `ItemsBackendMut::item_stack_hurt_and_break` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_itemsBackendMutItemStackHurtAndBreak(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _stack: *mut std::ffi::c_void, _level: *mut std::ffi::c_void, amount: jint, _player: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::ItemsBackendMutItemStackHurtAndBreak { stack: String::new(), level: String::new(), amount: amount as i32, player: String::new(), reply: tx });
@@ -6059,7 +6059,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_itemsBackendMutItemStackHurtA
 }
 
 /// `ItemsBackendMut::item_resource_enchant_randomly` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_itemsBackendMutItemResourceEnchantRandomly(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _stack: *mut std::ffi::c_void, _level: *mut std::ffi::c_void, power: jint, _pool: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::ItemsBackendMutItemResourceEnchantRandomly { stack: String::new(), level: String::new(), power: power as i32, pool: String::new(), reply: tx });
@@ -6068,7 +6068,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_itemsBackendMutItemResourceEn
 }
 
 /// `ItemsBackendMut::item_resource_durability_to_repair_from_xp` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_itemsBackendMutItemResourceDurabilityToRepairFromXp(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _stack: *mut std::ffi::c_void, _points: *mut std::ffi::c_void, _arg2: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::ItemsBackendMutItemResourceDurabilityToRepairFromXp { stack: String::new(), points: String::new(), arg2: String::new(), reply: tx });
@@ -6077,7 +6077,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_itemsBackendMutItemResourceDu
 }
 
 /// `ItemsBackendMut::container_extract` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_itemsBackendMutContainerExtract(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _at: *mut std::ffi::c_void, slot: jlong, max: jint, _tx: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::ItemsBackendMutContainerExtract { at: String::new(), slot: slot as usize, max: max as u32, tx: String::new(), reply: tx });
@@ -6086,7 +6086,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_itemsBackendMutContainerExtra
 }
 
 /// `ItemsBackendMut::container_insert_kind` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_itemsBackendMutContainerInsertKind(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _at: *mut std::ffi::c_void, _resource: *mut std::ffi::c_void, amount: jlong, _tx: *mut std::ffi::c_void) -> jlong {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::ItemsBackendMutContainerInsertKind { at: String::new(), resource: String::new(), amount: amount as u64, tx: String::new(), reply: tx });
@@ -6095,7 +6095,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_itemsBackendMutContainerInser
 }
 
 /// `ItemsBackendMut::container_extract_kind` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_itemsBackendMutContainerExtractKind(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _at: *mut std::ffi::c_void, _resource: *mut std::ffi::c_void, amount: jlong, _tx: *mut std::ffi::c_void) -> jlong {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::ItemsBackendMutContainerExtractKind { at: String::new(), resource: String::new(), amount: amount as u64, tx: String::new(), reply: tx });
@@ -6104,7 +6104,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_itemsBackendMutContainerExtra
 }
 
 /// `ItemsBackendMut::game_stack` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_itemsBackendMutGameStack(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _place: *mut std::ffi::c_void, _read: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::ItemsBackendMutGameStack { place: String::new(), read: String::new(), reply: tx });
@@ -6113,7 +6113,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_itemsBackendMutGameStack(_env
 }
 
 /// `ItemsBackendMut::game_edit_stack` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_itemsBackendMutGameEditStack(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _place: *mut std::ffi::c_void, _tx: *mut std::ffi::c_void, _edit: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::ItemsBackendMutGameEditStack { place: String::new(), tx: String::new(), edit: String::new(), reply: tx });
@@ -6122,7 +6122,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_itemsBackendMutGameEditStack(
 }
 
 /// `ItemsBackendMut::game_on_crafted_by` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_itemsBackendMutGameOnCraftedBy(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _place: *mut std::ffi::c_void, _tx: *mut std::ffi::c_void, amount: jint) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::ItemsBackendMutGameOnCraftedBy { place: String::new(), tx: String::new(), amount: amount as i32, reply: tx });
@@ -6131,7 +6131,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_itemsBackendMutGameOnCraftedB
 }
 
 /// `ItemsBackendMut::game_insert` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_itemsBackendMutGameInsert(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _place: *mut std::ffi::c_void, _resource: *mut std::ffi::c_void, amount: jint, _tx: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::ItemsBackendMutGameInsert { place: String::new(), resource: String::new(), amount: amount as u32, tx: String::new(), reply: tx });
@@ -6140,7 +6140,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_itemsBackendMutGameInsert(_en
 }
 
 /// `ItemsBackendMut::game_extract` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_itemsBackendMutGameExtract(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _place: *mut std::ffi::c_void, _resource: *mut std::ffi::c_void, amount: jint, _tx: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::ItemsBackendMutGameExtract { place: String::new(), resource: String::new(), amount: amount as u32, tx: String::new(), reply: tx });
@@ -6149,7 +6149,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_itemsBackendMutGameExtract(_e
 }
 
 /// `ItemsBackendMut::drop_at` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_itemsBackendMutDropAt(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _pos: *mut std::ffi::c_void, _stack: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::ItemsBackendMutDropAt { pos: String::new(), stack: String::new(), reply: tx });
@@ -6158,7 +6158,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_itemsBackendMutDropAt(_env: *
 }
 
 /// `ItemsBackendMut::dispense_add_remainder` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_itemsBackendMutDispenseAddRemainder(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _dimension: *mut std::ffi::c_void, _pos: *mut std::ffi::c_void, _facing: *mut std::ffi::c_void, _remainder: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::ItemsBackendMutDispenseAddRemainder { dimension: String::new(), pos: String::new(), facing: String::new(), remainder: String::new(), reply: tx });
@@ -6167,7 +6167,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_itemsBackendMutDispenseAddRem
 }
 
 /// `KeysHost::biome` (both)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_keysHostBiome(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _id: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::KeysHostBiome { id: String::new(), reply: tx });
@@ -6176,7 +6176,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_keysHostBiome(_env: *mut std:
 }
 
 /// `KeysHost::game_event_key` (both)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_keysHostGameEventKey(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _id: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::KeysHostGameEventKey { id: String::new(), reply: tx });
@@ -6185,7 +6185,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_keysHostGameEventKey(_env: *m
 }
 
 /// `KeysHost::block_key` (both)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_keysHostBlockKey(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _id: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::KeysHostBlockKey { id: String::new(), reply: tx });
@@ -6194,7 +6194,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_keysHostBlockKey(_env: *mut s
 }
 
 /// `KeysHost::effect_key` (both)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_keysHostEffectKey(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _id: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::KeysHostEffectKey { id: String::new(), reply: tx });
@@ -6203,7 +6203,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_keysHostEffectKey(_env: *mut 
 }
 
 /// `KeysHost::registry_entry` (both)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_keysHostRegistryEntry(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _registry: *mut std::ffi::c_void, _id: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::KeysHostRegistryEntry { registry: String::new(), id: String::new(), reply: tx });
@@ -6212,7 +6212,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_keysHostRegistryEntry(_env: *
 }
 
 /// `KeysHost::visit_registry_entries` (both)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_keysHostVisitRegistryEntries(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _registry: *mut std::ffi::c_void, _visit: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::KeysHostVisitRegistryEntries { registry: String::new(), visit: String::new(), reply: tx });
@@ -6221,7 +6221,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_keysHostVisitRegistryEntries(
 }
 
 /// `KeysHost::registry_entry_in_tag` (both)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_keysHostRegistryEntryInTag(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _entry: *mut std::ffi::c_void, _tag: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::KeysHostRegistryEntryInTag { entry: String::new(), tag: String::new(), reply: tx });
@@ -6230,7 +6230,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_keysHostRegistryEntryInTag(_e
 }
 
 /// `KeysHost::block_keys` (both)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_keysHostBlockKeys(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::KeysHostBlockKeys { reply: tx });
@@ -6239,7 +6239,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_keysHostBlockKeys(_env: *mut 
 }
 
 /// `KeysHost::item_keys` (both)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_keysHostItemKeys(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::KeysHostItemKeys { reply: tx });
@@ -6248,7 +6248,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_keysHostItemKeys(_env: *mut s
 }
 
 /// `KeysHost::entity_type_keys` (both)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_keysHostEntityTypeKeys(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::KeysHostEntityTypeKeys { reply: tx });
@@ -6257,7 +6257,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_keysHostEntityTypeKeys(_env: 
 }
 
 /// `KeysHost::menu_keys` (both)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_keysHostMenuKeys(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::KeysHostMenuKeys { reply: tx });
@@ -6266,7 +6266,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_keysHostMenuKeys(_env: *mut s
 }
 
 /// `KeysHost::enchantment_keys` (both)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_keysHostEnchantmentKeys(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::KeysHostEnchantmentKeys { reply: tx });
@@ -6275,7 +6275,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_keysHostEnchantmentKeys(_env:
 }
 
 /// `KeysHost::registry_protocol_id` (both)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_keysHostRegistryProtocolId(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _registry: *mut std::ffi::c_void, _name: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::KeysHostRegistryProtocolId { registry: String::new(), name: String::new(), reply: tx });
@@ -6284,7 +6284,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_keysHostRegistryProtocolId(_e
 }
 
 /// `KeysBackend::biome_view` (both)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_keysBackendBiomeView(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _key: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::KeysBackendBiomeView { key: String::new(), reply: tx });
@@ -6293,7 +6293,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_keysBackendBiomeView(_env: *m
 }
 
 /// `KeysBackend::biome_view_id` (both)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_keysBackendBiomeViewId(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _view: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::KeysBackendBiomeViewId { view: String::new(), reply: tx });
@@ -6302,7 +6302,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_keysBackendBiomeViewId(_env: 
 }
 
 /// `KeysBackend::registry_entry_key_slot` (both)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_keysBackendRegistryEntryKeySlot(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _entry: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::KeysBackendRegistryEntryKeySlot { entry: String::new(), reply: tx });
@@ -6311,7 +6311,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_keysBackendRegistryEntryKeySl
 }
 
 /// `KeysBackend::game_event_key_id` (both)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_keysBackendGameEventKeyId(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _key: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::KeysBackendGameEventKeyId { key: String::new(), reply: tx });
@@ -6320,7 +6320,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_keysBackendGameEventKeyId(_en
 }
 
 /// `KeysBackend::block_key_id` (both)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_keysBackendBlockKeyId(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _key: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::KeysBackendBlockKeyId { key: String::new(), reply: tx });
@@ -6329,7 +6329,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_keysBackendBlockKeyId(_env: *
 }
 
 /// `KeysBackend::item_key_id` (both)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_keysBackendItemKeyId(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _key: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::KeysBackendItemKeyId { key: String::new(), reply: tx });
@@ -6338,7 +6338,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_keysBackendItemKeyId(_env: *m
 }
 
 /// `KeysBackend::item_registry_id` (both)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_keysBackendItemRegistryId(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _key: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::KeysBackendItemRegistryId { key: String::new(), reply: tx });
@@ -6347,7 +6347,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_keysBackendItemRegistryId(_en
 }
 
 /// `KeysBackend::effect_key_id` (both)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_keysBackendEffectKeyId(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _key: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::KeysBackendEffectKeyId { key: String::new(), reply: tx });
@@ -6356,7 +6356,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_keysBackendEffectKeyId(_env: 
 }
 
 /// `KeysBackend::effect_category` (both)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_keysBackendEffectCategory(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _key: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::KeysBackendEffectCategory { key: String::new(), reply: tx });
@@ -6365,7 +6365,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_keysBackendEffectCategory(_en
 }
 
 /// `KeysBackend::fluid_key_id` (both)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_keysBackendFluidKeyId(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _key: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::KeysBackendFluidKeyId { key: String::new(), reply: tx });
@@ -6374,7 +6374,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_keysBackendFluidKeyId(_env: *
 }
 
 /// `KeysBackend::block_entity_type_key_id` (both)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_keysBackendBlockEntityTypeKeyId(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _key: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::KeysBackendBlockEntityTypeKeyId { key: String::new(), reply: tx });
@@ -6383,7 +6383,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_keysBackendBlockEntityTypeKey
 }
 
 /// `KeysBackend::entity_type_key_id` (both)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_keysBackendEntityTypeKeyId(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _key: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::KeysBackendEntityTypeKeyId { key: String::new(), reply: tx });
@@ -6392,7 +6392,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_keysBackendEntityTypeKeyId(_e
 }
 
 /// `KeysBackend::entity_type_category` (both)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_keysBackendEntityTypeCategory(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _key: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::KeysBackendEntityTypeCategory { key: String::new(), reply: tx });
@@ -6401,7 +6401,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_keysBackendEntityTypeCategory
 }
 
 /// `KeysBackend::menu_key_id` (both)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_keysBackendMenuKeyId(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _key: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::KeysBackendMenuKeyId { key: String::new(), reply: tx });
@@ -6410,7 +6410,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_keysBackendMenuKeyId(_env: *m
 }
 
 /// `KeysBackend::enchantment_key_id` (both)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_keysBackendEnchantmentKeyId(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _key: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::KeysBackendEnchantmentKeyId { key: String::new(), reply: tx });
@@ -6419,7 +6419,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_keysBackendEnchantmentKeyId(_
 }
 
 /// `KeysBackend::profession_key_id` (both)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_keysBackendProfessionKeyId(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _key: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::KeysBackendProfessionKeyId { key: String::new(), reply: tx });
@@ -6428,7 +6428,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_keysBackendProfessionKeyId(_e
 }
 
 /// `LevelBlockUpdatesBackend::level_capability_generation` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_levelBlockUpdatesBackendLevelCapabilityGeneration(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _level: *mut std::ffi::c_void, _pos: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::LevelBlockUpdatesBackendLevelCapabilityGeneration { level: String::new(), pos: String::new(), reply: tx });
@@ -6437,7 +6437,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_levelBlockUpdatesBackendLevel
 }
 
 /// `LevelBlockUpdatesBackendMut::level_invalidate_capabilities` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_levelBlockUpdatesBackendMutLevelInvalidateCapabilities(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _level: *mut std::ffi::c_void, _pos: *mut std::ffi::c_void) -> jboolean {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::LevelBlockUpdatesBackendMutLevelInvalidateCapabilities { level: String::new(), pos: String::new(), reply: tx });
@@ -6446,7 +6446,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_levelBlockUpdatesBackendMutLe
 }
 
 /// `LevelBlockUpdatesBackendMut::level_register_capability_listener` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_levelBlockUpdatesBackendMutLevelRegisterCapabilityListener(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _at: *mut std::ffi::c_void, _Option___std: *mut std::ffi::c_void, _arg2: *mut std::ffi::c_void) -> jboolean {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::LevelBlockUpdatesBackendMutLevelRegisterCapabilityListener { at: String::new(), Option___std: String::new(), arg2: String::new(), reply: tx });
@@ -6455,7 +6455,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_levelBlockUpdatesBackendMutLe
 }
 
 /// `LevelBlockUpdatesBackendMut::level_send_block_updated` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_levelBlockUpdatesBackendMutLevelSendBlockUpdated(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _level: *mut std::ffi::c_void, _pos: *mut std::ffi::c_void) -> jboolean {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::LevelBlockUpdatesBackendMutLevelSendBlockUpdated { level: String::new(), pos: String::new(), reply: tx });
@@ -6464,7 +6464,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_levelBlockUpdatesBackendMutLe
 }
 
 /// `LevelBlockUpdatesBackendMut::level_block_event` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_levelBlockUpdatesBackendMutLevelBlockEvent(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _level: *mut std::ffi::c_void, _pos: *mut std::ffi::c_void, _block: *mut std::ffi::c_void, a: jint, b: jint) -> jboolean {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::LevelBlockUpdatesBackendMutLevelBlockEvent { level: String::new(), pos: String::new(), block: String::new(), a: a as i32, b: b as i32, reply: tx });
@@ -6473,7 +6473,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_levelBlockUpdatesBackendMutLe
 }
 
 /// `LevelBlockUpdatesBackendMut::level_update_neighbors` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_levelBlockUpdatesBackendMutLevelUpdateNeighbors(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _level: *mut std::ffi::c_void, _pos: *mut std::ffi::c_void, _source: *mut std::ffi::c_void, _update: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::LevelBlockUpdatesBackendMutLevelUpdateNeighbors { level: String::new(), pos: String::new(), source: String::new(), update: String::new(), reply: tx });
@@ -6482,7 +6482,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_levelBlockUpdatesBackendMutLe
 }
 
 /// `LevelBlockUpdatesBackendMut::level_neighbor_changed` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_levelBlockUpdatesBackendMutLevelNeighborChanged(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _level: *mut std::ffi::c_void, _pos: *mut std::ffi::c_void, _source: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::LevelBlockUpdatesBackendMutLevelNeighborChanged { level: String::new(), pos: String::new(), source: String::new(), reply: tx });
@@ -6491,7 +6491,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_levelBlockUpdatesBackendMutLe
 }
 
 /// `LevelBlocksBackend::level_with_capability_site` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_levelBlocksBackendLevelWithCapabilitySite(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _at: *mut std::ffi::c_void, _visit: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::LevelBlocksBackendLevelWithCapabilitySite { at: String::new(), visit: String::new(), reply: tx });
@@ -6500,7 +6500,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_levelBlocksBackendLevelWithCa
 }
 
 /// `LevelBlocksBackend::level_can_survive` (both)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_levelBlocksBackendLevelCanSurvive(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _level: *mut std::ffi::c_void, _pos: *mut std::ffi::c_void, _state: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::LevelBlocksBackendLevelCanSurvive { level: String::new(), pos: String::new(), state: String::new(), reply: tx });
@@ -6509,7 +6509,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_levelBlocksBackendLevelCanSur
 }
 
 /// `LevelBlocksBackend::level_state_for_placement` (both)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_levelBlocksBackendLevelStateForPlacement(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _level: *mut std::ffi::c_void, _block: *mut std::ffi::c_void, _context: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::LevelBlocksBackendLevelStateForPlacement { level: String::new(), block: String::new(), context: String::new(), reply: tx });
@@ -6518,7 +6518,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_levelBlocksBackendLevelStateF
 }
 
 /// `LevelBlocksBackend::level_fire_odds` (both)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_levelBlocksBackendLevelFireOdds(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _level: *mut std::ffi::c_void, _pos: *mut std::ffi::c_void, _state: *mut std::ffi::c_void, _face: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::LevelBlocksBackendLevelFireOdds { level: String::new(), pos: String::new(), state: String::new(), face: String::new(), reply: tx });
@@ -6527,7 +6527,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_levelBlocksBackendLevelFireOd
 }
 
 /// `LevelBlocksBackend::level_friction` (both)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_levelBlocksBackendLevelFriction(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _level: *mut std::ffi::c_void, _pos: *mut std::ffi::c_void, _state: *mut std::ffi::c_void, _entity: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::LevelBlocksBackendLevelFriction { level: String::new(), pos: String::new(), state: String::new(), entity: String::new(), reply: tx });
@@ -6536,7 +6536,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_levelBlocksBackendLevelFricti
 }
 
 /// `LevelBlocksBackend::level_get_enchant_power_bonus` (both)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_levelBlocksBackendLevelGetEnchantPowerBonus(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _level: *mut std::ffi::c_void, _pos: *mut std::ffi::c_void, _state: *mut std::ffi::c_void, _table_pos: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::LevelBlocksBackendLevelGetEnchantPowerBonus { level: String::new(), pos: String::new(), state: String::new(), table_pos: String::new(), reply: tx });
@@ -6545,7 +6545,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_levelBlocksBackendLevelGetEnc
 }
 
 /// `LevelBlocksBackend::level_block_break_speed` (both)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_levelBlocksBackendLevelBlockBreakSpeed(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _level: *mut std::ffi::c_void, _pos: *mut std::ffi::c_void, _tool: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::LevelBlocksBackendLevelBlockBreakSpeed { level: String::new(), pos: String::new(), tool: String::new(), reply: tx });
@@ -6554,7 +6554,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_levelBlocksBackendLevelBlockB
 }
 
 /// `LevelBlocksBackend::level_block_state` (both)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_levelBlocksBackendLevelBlockState(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _level: *mut std::ffi::c_void, _pos: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::LevelBlocksBackendLevelBlockState { level: String::new(), pos: String::new(), reply: tx });
@@ -6563,7 +6563,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_levelBlocksBackendLevelBlockS
 }
 
 /// `LevelBlocksBackend::level_block_transform` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_levelBlocksBackendLevelBlockTransform(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _level: *mut std::ffi::c_void, _player: *mut std::ffi::c_void, _hand: *mut std::ffi::c_void, _stack: *mut std::ffi::c_void, _pos: *mut std::ffi::c_void, _hit: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::LevelBlocksBackendLevelBlockTransform { level: String::new(), player: String::new(), hand: String::new(), stack: String::new(), pos: String::new(), hit: String::new(), reply: tx });
@@ -6572,7 +6572,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_levelBlocksBackendLevelBlockT
 }
 
 /// `LevelBlocksBackend::level_block` (both)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_levelBlocksBackendLevelBlock(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _level: *mut std::ffi::c_void, _pos: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::LevelBlocksBackendLevelBlock { level: String::new(), pos: String::new(), reply: tx });
@@ -6581,7 +6581,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_levelBlocksBackendLevelBlock(
 }
 
 /// `LevelBlocksBackend::level_block_property` (both)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_levelBlocksBackendLevelBlockProperty(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _level: *mut std::ffi::c_void, _pos: *mut std::ffi::c_void, _key: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::LevelBlocksBackendLevelBlockProperty { level: String::new(), pos: String::new(), key: String::new(), reply: tx });
@@ -6590,7 +6590,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_levelBlocksBackendLevelBlockP
 }
 
 /// `LevelBlocksBackend::level_connection_group` (both)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_levelBlocksBackendLevelConnectionGroup(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _level: *mut std::ffi::c_void, _pos: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::LevelBlocksBackendLevelConnectionGroup { level: String::new(), pos: String::new(), reply: tx });
@@ -6599,7 +6599,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_levelBlocksBackendLevelConnec
 }
 
 /// `LevelBlocksBackend::level_appearance` (both)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_levelBlocksBackendLevelAppearance(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _level: *mut std::ffi::c_void, _pos: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::LevelBlocksBackendLevelAppearance { level: String::new(), pos: String::new(), reply: tx });
@@ -6608,7 +6608,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_levelBlocksBackendLevelAppear
 }
 
 /// `LevelBlocksBackendMut::level_set_block_property` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_levelBlocksBackendMutLevelSetBlockProperty(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _level: *mut std::ffi::c_void, _pos: *mut std::ffi::c_void, _key: *mut std::ffi::c_void, _value: *mut std::ffi::c_void, _flags: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::LevelBlocksBackendMutLevelSetBlockProperty { level: String::new(), pos: String::new(), key: String::new(), value: String::new(), flags: String::new(), reply: tx });
@@ -6617,7 +6617,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_levelBlocksBackendMutLevelSet
 }
 
 /// `LevelBlocksBackendMut::level_dispense_default` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_levelBlocksBackendMutLevelDispenseDefault(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _level: *mut std::ffi::c_void, _pos: *mut std::ffi::c_void, _facing: *mut std::ffi::c_void, _stack: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::LevelBlocksBackendMutLevelDispenseDefault { level: String::new(), pos: String::new(), facing: String::new(), stack: String::new(), reply: tx });
@@ -6626,7 +6626,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_levelBlocksBackendMutLevelDis
 }
 
 /// `LevelBlocksBackendMut::level_dispense_with_remainder` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_levelBlocksBackendMutLevelDispenseWithRemainder(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _level: *mut std::ffi::c_void, _pos: *mut std::ffi::c_void, _facing: *mut std::ffi::c_void, _stack: *mut std::ffi::c_void, _remainder: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::LevelBlocksBackendMutLevelDispenseWithRemainder { level: String::new(), pos: String::new(), facing: String::new(), stack: String::new(), remainder: String::new(), reply: tx });
@@ -6635,7 +6635,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_levelBlocksBackendMutLevelDis
 }
 
 /// `LevelBlocksBackendMut::level_set_block` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_levelBlocksBackendMutLevelSetBlock(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _level: *mut std::ffi::c_void, _pos: *mut std::ffi::c_void, _state: *mut std::ffi::c_void, _flags: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::LevelBlocksBackendMutLevelSetBlock { level: String::new(), pos: String::new(), state: String::new(), flags: String::new(), reply: tx });
@@ -6644,7 +6644,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_levelBlocksBackendMutLevelSet
 }
 
 /// `LevelBlocksBackendMut::level_update_from_neighbour_shapes` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_levelBlocksBackendMutLevelUpdateFromNeighbourShapes(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _level: *mut std::ffi::c_void, _pos: *mut std::ffi::c_void, _state: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::LevelBlocksBackendMutLevelUpdateFromNeighbourShapes { level: String::new(), pos: String::new(), state: String::new(), reply: tx });
@@ -6653,16 +6653,16 @@ pub extern "system" fn Java_io_stainedust_api_Host_levelBlocksBackendMutLevelUpd
 }
 
 /// `LevelBlocksBackendMut::level_place_block` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_levelBlocksBackendMutLevelPlaceBlock(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _level: *mut std::ffi::c_void, _pos: *mut std::ffi::c_void, _state: *mut std::ffi::c_void, update_neighbour_shapes: jboolean) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
-    crate::commands::enqueue(crate::generated::commands_gen::HostCommand::LevelBlocksBackendMutLevelPlaceBlock { level: String::new(), pos: String::new(), state: String::new(), update_neighbour_shapes: update_neighbour_shapes as bool, reply: tx });
+    crate::commands::enqueue(crate::generated::commands_gen::HostCommand::LevelBlocksBackendMutLevelPlaceBlock { level: String::new(), pos: String::new(), state: String::new(), update_neighbour_shapes: update_neighbour_shapes != 0, reply: tx });
     let _ = rx.recv().unwrap_or_default();
     std::ptr::null_mut()
 }
 
 /// `LevelBlocksBackendMut::level_set_placed_by` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_levelBlocksBackendMutLevelSetPlacedBy(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _level: *mut std::ffi::c_void, _pos: *mut std::ffi::c_void, _stack: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::LevelBlocksBackendMutLevelSetPlacedBy { level: String::new(), pos: String::new(), stack: String::new(), reply: tx });
@@ -6671,34 +6671,34 @@ pub extern "system" fn Java_io_stainedust_api_Host_levelBlocksBackendMutLevelSet
 }
 
 /// `LevelBlocksBackendMut::level_remove_block` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_levelBlocksBackendMutLevelRemoveBlock(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _level: *mut std::ffi::c_void, _pos: *mut std::ffi::c_void, moved: jboolean) -> jboolean {
     let (tx, rx) = std::sync::mpsc::channel();
-    crate::commands::enqueue(crate::generated::commands_gen::HostCommand::LevelBlocksBackendMutLevelRemoveBlock { level: String::new(), pos: String::new(), moved: moved as bool, reply: tx });
+    crate::commands::enqueue(crate::generated::commands_gen::HostCommand::LevelBlocksBackendMutLevelRemoveBlock { level: String::new(), pos: String::new(), moved: moved != 0, reply: tx });
     let _ = rx.recv().unwrap_or_default();
     0 as jboolean
 }
 
 /// `LevelBlocksBackendMut::level_destroy_block` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_levelBlocksBackendMutLevelDestroyBlock(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _level: *mut std::ffi::c_void, _pos: *mut std::ffi::c_void, drop: jboolean, _tool: *mut std::ffi::c_void, _breaker: *mut std::ffi::c_void, collect: jboolean) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
-    crate::commands::enqueue(crate::generated::commands_gen::HostCommand::LevelBlocksBackendMutLevelDestroyBlock { level: String::new(), pos: String::new(), drop: drop as bool, tool: String::new(), breaker: String::new(), collect: collect as bool, reply: tx });
+    crate::commands::enqueue(crate::generated::commands_gen::HostCommand::LevelBlocksBackendMutLevelDestroyBlock { level: String::new(), pos: String::new(), drop: drop != 0, tool: String::new(), breaker: String::new(), collect: collect != 0, reply: tx });
     let _ = rx.recv().unwrap_or_default();
     std::ptr::null_mut()
 }
 
 /// `LevelBlocksBackendMut::level_drop_resources` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_levelBlocksBackendMutLevelDropResources(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _level: *mut std::ffi::c_void, _pos: *mut std::ffi::c_void, _tool: *mut std::ffi::c_void, _breaker: *mut std::ffi::c_void, collect: jboolean) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
-    crate::commands::enqueue(crate::generated::commands_gen::HostCommand::LevelBlocksBackendMutLevelDropResources { level: String::new(), pos: String::new(), tool: String::new(), breaker: String::new(), collect: collect as bool, reply: tx });
+    crate::commands::enqueue(crate::generated::commands_gen::HostCommand::LevelBlocksBackendMutLevelDropResources { level: String::new(), pos: String::new(), tool: String::new(), breaker: String::new(), collect: collect != 0, reply: tx });
     let _ = rx.recv().unwrap_or_default();
     std::ptr::null_mut()
 }
 
 /// `LevelBlocksBackendMut::level_block_drops` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_levelBlocksBackendMutLevelBlockDrops(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _level: *mut std::ffi::c_void, _pos: *mut std::ffi::c_void, _tool: *mut std::ffi::c_void, _entity: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::LevelBlocksBackendMutLevelBlockDrops { level: String::new(), pos: String::new(), tool: String::new(), entity: String::new(), reply: tx });
@@ -6707,7 +6707,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_levelBlocksBackendMutLevelBlo
 }
 
 /// `LevelBlocksBackendMut::level_bone_meal` (both)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_levelBlocksBackendMutLevelBoneMeal(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _level: *mut std::ffi::c_void, _pos: *mut std::ffi::c_void) -> jboolean {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::LevelBlocksBackendMutLevelBoneMeal { level: String::new(), pos: String::new(), reply: tx });
@@ -6716,7 +6716,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_levelBlocksBackendMutLevelBon
 }
 
 /// `LevelBlocksBackendMut::level_set_connection_group` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_levelBlocksBackendMutLevelSetConnectionGroup(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _level: *mut std::ffi::c_void, _pos: *mut std::ffi::c_void, _group: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::LevelBlocksBackendMutLevelSetConnectionGroup { level: String::new(), pos: String::new(), group: String::new(), reply: tx });
@@ -6725,7 +6725,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_levelBlocksBackendMutLevelSet
 }
 
 /// `LevelBlocksBackendMut::level_set_appearance` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_levelBlocksBackendMutLevelSetAppearance(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _level: *mut std::ffi::c_void, _pos: *mut std::ffi::c_void, _appearance: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::LevelBlocksBackendMutLevelSetAppearance { level: String::new(), pos: String::new(), appearance: String::new(), reply: tx });
@@ -6734,7 +6734,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_levelBlocksBackendMutLevelSet
 }
 
 /// `LevelChunksBackend::level_chunk_ref` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_levelChunksBackendLevelChunkRef(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _level: *mut std::ffi::c_void, _pos: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::LevelChunksBackendLevelChunkRef { level: String::new(), pos: String::new(), reply: tx });
@@ -6743,7 +6743,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_levelChunksBackendLevelChunkR
 }
 
 /// `LevelChunksBackend::chunk_loaded` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_levelChunksBackendChunkLoaded(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _chunk: *mut std::ffi::c_void) -> jboolean {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::LevelChunksBackendChunkLoaded { chunk: String::new(), reply: tx });
@@ -6752,7 +6752,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_levelChunksBackendChunkLoaded
 }
 
 /// `LevelChunksBackend::chunk_status` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_levelChunksBackendChunkStatus(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _chunk: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::LevelChunksBackendChunkStatus { chunk: String::new(), reply: tx });
@@ -6761,7 +6761,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_levelChunksBackendChunkStatus
 }
 
 /// `LevelChunksBackend::chunk_is_slime_chunk` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_levelChunksBackendChunkIsSlimeChunk(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _chunk: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::LevelChunksBackendChunkIsSlimeChunk { chunk: String::new(), reply: tx });
@@ -6770,7 +6770,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_levelChunksBackendChunkIsSlim
 }
 
 /// `LevelChunksBackend::chunk_sections_with_block` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_levelChunksBackendChunkSectionsWithBlock(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _chunk: *mut std::ffi::c_void, _block: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::LevelChunksBackendChunkSectionsWithBlock { chunk: String::new(), block: String::new(), reply: tx });
@@ -6779,7 +6779,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_levelChunksBackendChunkSectio
 }
 
 /// `LevelChunksBackend::chunk_visit_watchers` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_levelChunksBackendChunkVisitWatchers(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _chunk: *mut std::ffi::c_void, _visit: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::LevelChunksBackendChunkVisitWatchers { chunk: String::new(), visit: String::new(), reply: tx });
@@ -6788,7 +6788,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_levelChunksBackendChunkVisitW
 }
 
 /// `LevelChunksBackend::level_is_loaded` (both)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_levelChunksBackendLevelIsLoaded(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _level: *mut std::ffi::c_void, _pos: *mut std::ffi::c_void) -> jboolean {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::LevelChunksBackendLevelIsLoaded { level: String::new(), pos: String::new(), reply: tx });
@@ -6797,7 +6797,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_levelChunksBackendLevelIsLoad
 }
 
 /// `LevelChunksBackend::level_visit_loaded_chunks` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_levelChunksBackendLevelVisitLoadedChunks(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _level: *mut std::ffi::c_void, _visit: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::LevelChunksBackendLevelVisitLoadedChunks { level: String::new(), visit: String::new(), reply: tx });
@@ -6806,7 +6806,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_levelChunksBackendLevelVisitL
 }
 
 /// `LevelChunksBackend::level_visit_surface_heights` (both)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_levelChunksBackendLevelVisitSurfaceHeights(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _level: *mut std::ffi::c_void, _columns: *mut std::ffi::c_void, _heightmap: *mut std::ffi::c_void, _visit: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::LevelChunksBackendLevelVisitSurfaceHeights { level: String::new(), columns: String::new(), heightmap: String::new(), visit: String::new(), reply: tx });
@@ -6815,7 +6815,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_levelChunksBackendLevelVisitS
 }
 
 /// `LevelChunksBackend::level_visit_columns` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_levelChunksBackendLevelVisitColumns(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _level: *mut std::ffi::c_void, _columns: *mut std::ffi::c_void, _heightmap: *mut std::ffi::c_void, _range: *mut std::ffi::c_void, _visit: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::LevelChunksBackendLevelVisitColumns { level: String::new(), columns: String::new(), heightmap: String::new(), range: String::new(), visit: String::new(), reply: tx });
@@ -6824,7 +6824,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_levelChunksBackendLevelVisitC
 }
 
 /// `LevelChunksBackend::chunk_snapshot` (both)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_levelChunksBackendChunkSnapshot(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _chunk: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::LevelChunksBackendChunkSnapshot { chunk: String::new(), reply: tx });
@@ -6833,7 +6833,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_levelChunksBackendChunkSnapsh
 }
 
 /// `LevelChunksBackend::level_saved_chunk_reader` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_levelChunksBackendLevelSavedChunkReader(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _level: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::LevelChunksBackendLevelSavedChunkReader { level: String::new(), reply: tx });
@@ -6842,7 +6842,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_levelChunksBackendLevelSavedC
 }
 
 /// `LevelChunksBackend::level_detached_generator` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_levelChunksBackendLevelDetachedGenerator(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _level: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::LevelChunksBackendLevelDetachedGenerator { level: String::new(), reply: tx });
@@ -6851,7 +6851,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_levelChunksBackendLevelDetach
 }
 
 /// `LevelChunksBackendMut::chunk_resend` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_levelChunksBackendMutChunkResend(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _chunk: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::LevelChunksBackendMutChunkResend { chunk: String::new(), reply: tx });
@@ -6860,7 +6860,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_levelChunksBackendMutChunkRes
 }
 
 /// `LevelChunksBackendMut::level_load_chunk` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_levelChunksBackendMutLevelLoadChunk(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _level: *mut std::ffi::c_void, _pos: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::LevelChunksBackendMutLevelLoadChunk { level: String::new(), pos: String::new(), reply: tx });
@@ -6869,7 +6869,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_levelChunksBackendMutLevelLoa
 }
 
 /// `LevelChunksBackendMut::level_request_chunk` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_levelChunksBackendMutLevelRequestChunk(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _level: *mut std::ffi::c_void, _pos: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::LevelChunksBackendMutLevelRequestChunk { level: String::new(), pos: String::new(), reply: tx });
@@ -6878,7 +6878,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_levelChunksBackendMutLevelReq
 }
 
 /// `LevelChunksBackendMut::level_drain_chunk_requests` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_levelChunksBackendMutLevelDrainChunkRequests(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _level: *mut std::ffi::c_void) -> jboolean {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::LevelChunksBackendMutLevelDrainChunkRequests { level: String::new(), reply: tx });
@@ -6887,7 +6887,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_levelChunksBackendMutLevelDra
 }
 
 /// `LevelCollisionBackend::level_visit_block_collision` (both)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_levelCollisionBackendLevelVisitBlockCollision(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _level: *mut std::ffi::c_void, _pos: *mut std::ffi::c_void, _visit: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::LevelCollisionBackendLevelVisitBlockCollision { level: String::new(), pos: String::new(), visit: String::new(), reply: tx });
@@ -6896,7 +6896,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_levelCollisionBackendLevelVis
 }
 
 /// `LevelCollisionBackend::level_block_floor_height` (both)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_levelCollisionBackendLevelBlockFloorHeight(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _level: *mut std::ffi::c_void, _pos: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::LevelCollisionBackendLevelBlockFloorHeight { level: String::new(), pos: String::new(), reply: tx });
@@ -6905,7 +6905,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_levelCollisionBackendLevelBlo
 }
 
 /// `LevelCollisionBackend::level_visit_block_shape` (both)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_levelCollisionBackendLevelVisitBlockShape(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _level: *mut std::ffi::c_void, _state: *mut std::ffi::c_void, _pos: *mut std::ffi::c_void, _kind: *mut std::ffi::c_void, _visit: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::LevelCollisionBackendLevelVisitBlockShape { level: String::new(), state: String::new(), pos: String::new(), kind: String::new(), visit: String::new(), reply: tx });
@@ -6914,7 +6914,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_levelCollisionBackendLevelVis
 }
 
 /// `LevelCollisionBackend::level_state_is_suffocating` (both)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_levelCollisionBackendLevelStateIsSuffocating(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _level: *mut std::ffi::c_void, _state: *mut std::ffi::c_void, _pos: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::LevelCollisionBackendLevelStateIsSuffocating { level: String::new(), state: String::new(), pos: String::new(), reply: tx });
@@ -6923,7 +6923,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_levelCollisionBackendLevelSta
 }
 
 /// `LevelCollisionBackend::level_clip` (both)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_levelCollisionBackendLevelClip(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _level: *mut std::ffi::c_void, _from: *mut std::ffi::c_void, _to: *mut std::ffi::c_void, _blocks: *mut std::ffi::c_void, _fluids: *mut std::ffi::c_void, _context: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::LevelCollisionBackendLevelClip { level: String::new(), from: String::new(), to: String::new(), blocks: String::new(), fluids: String::new(), context: String::new(), reply: tx });
@@ -6932,7 +6932,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_levelCollisionBackendLevelCli
 }
 
 /// `LevelCollisionBackend::level_block_face_sturdy` (both)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_levelCollisionBackendLevelBlockFaceSturdy(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _level: *mut std::ffi::c_void, _pos: *mut std::ffi::c_void, _face: *mut std::ffi::c_void, _support: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::LevelCollisionBackendLevelBlockFaceSturdy { level: String::new(), pos: String::new(), face: String::new(), support: String::new(), reply: tx });
@@ -6941,7 +6941,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_levelCollisionBackendLevelBlo
 }
 
 /// `LevelCollisionBackend::level_visit_block_collisions` (both)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_levelCollisionBackendLevelVisitBlockCollisions(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _level: *mut std::ffi::c_void, _aabb: *mut std::ffi::c_void, _visit: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::LevelCollisionBackendLevelVisitBlockCollisions { level: String::new(), aabb: String::new(), visit: String::new(), reply: tx });
@@ -6950,7 +6950,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_levelCollisionBackendLevelVis
 }
 
 /// `LevelCollisionBackend::level_line_of_sight` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_levelCollisionBackendLevelLineOfSight(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _level: *mut std::ffi::c_void, _from: *mut std::ffi::c_void, _to: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::LevelCollisionBackendLevelLineOfSight { level: String::new(), from: String::new(), to: String::new(), reply: tx });
@@ -6959,7 +6959,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_levelCollisionBackendLevelLin
 }
 
 /// `LevelCollisionBackend::level_has_collisions` (both)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_levelCollisionBackendLevelHasCollisions(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _level: *mut std::ffi::c_void, _aabb: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::LevelCollisionBackendLevelHasCollisions { level: String::new(), aabb: String::new(), reply: tx });
@@ -6968,7 +6968,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_levelCollisionBackendLevelHas
 }
 
 /// `LevelCollisionBackend::level_is_unobstructed` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_levelCollisionBackendLevelIsUnobstructed(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _level: *mut std::ffi::c_void, _pos: *mut std::ffi::c_void, _state: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::LevelCollisionBackendLevelIsUnobstructed { level: String::new(), pos: String::new(), state: String::new(), reply: tx });
@@ -6977,7 +6977,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_levelCollisionBackendLevelIsU
 }
 
 /// `LevelDatapacksBackend::level_visit_datapack_entries` (both)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_levelDatapacksBackendLevelVisitDatapackEntries(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _level: *mut std::ffi::c_void, _registry: *mut std::ffi::c_void, _visit: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::LevelDatapacksBackendLevelVisitDatapackEntries { level: String::new(), registry: String::new(), visit: String::new(), reply: tx });
@@ -6986,7 +6986,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_levelDatapacksBackendLevelVis
 }
 
 /// `LevelDatapacksBackend::level_datapack_read` (both)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_levelDatapacksBackendLevelDatapackRead(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _level: *mut std::ffi::c_void, _registry: *mut std::ffi::c_void, _entry: *mut std::ffi::c_void, _visit: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::LevelDatapacksBackendLevelDatapackRead { level: String::new(), registry: String::new(), entry: String::new(), visit: String::new(), reply: tx });
@@ -6995,7 +6995,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_levelDatapacksBackendLevelDat
 }
 
 /// `LevelDatapacksBackend::datapack_int_provider_sample` (both)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_levelDatapacksBackendDatapackIntProviderSample(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _value: *mut std::ffi::c_void, _random: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::LevelDatapacksBackendDatapackIntProviderSample { value: String::new(), random: String::new(), reply: tx });
@@ -7004,7 +7004,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_levelDatapacksBackendDatapack
 }
 
 /// `LevelDatapacksBackend::datapack_block_state_provider_state` (both)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_levelDatapacksBackendDatapackBlockStateProviderState(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _value: *mut std::ffi::c_void, _level: *mut std::ffi::c_void, _random: *mut std::ffi::c_void, _pos: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::LevelDatapacksBackendDatapackBlockStateProviderState { value: String::new(), level: String::new(), random: String::new(), pos: String::new(), reply: tx });
@@ -7013,7 +7013,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_levelDatapacksBackendDatapack
 }
 
 /// `LevelDatapacksBackend::datapack_block_predicate_test` (both)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_levelDatapacksBackendDatapackBlockPredicateTest(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _value: *mut std::ffi::c_void, _level: *mut std::ffi::c_void, _pos: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::LevelDatapacksBackendDatapackBlockPredicateTest { value: String::new(), level: String::new(), pos: String::new(), reply: tx });
@@ -7022,7 +7022,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_levelDatapacksBackendDatapack
 }
 
 /// `LevelDatapacksBackend::datapack_holder_set_contains` (both)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_levelDatapacksBackendDatapackHolderSetContains(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _value: *mut std::ffi::c_void, _block: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::LevelDatapacksBackendDatapackHolderSetContains { value: String::new(), block: String::new(), reply: tx });
@@ -7031,7 +7031,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_levelDatapacksBackendDatapack
 }
 
 /// `LevelDatapacksBackend::level_recipe_for` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_levelDatapacksBackendLevelRecipeFor(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _level: *mut std::ffi::c_void, _recipe_type: *mut std::ffi::c_void, _inputs: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::LevelDatapacksBackendLevelRecipeFor { level: String::new(), recipe_type: String::new(), inputs: String::new(), reply: tx });
@@ -7040,7 +7040,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_levelDatapacksBackendLevelRec
 }
 
 /// `LevelDatapacksBackendMut::level_roll_loot` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_levelDatapacksBackendMutLevelRollLoot(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _level: *mut std::ffi::c_void, _table: *mut std::ffi::c_void, _origin: *mut std::ffi::c_void, _tool: *mut std::ffi::c_void, _entity: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::LevelDatapacksBackendMutLevelRollLoot { level: String::new(), table: String::new(), origin: String::new(), tool: String::new(), entity: String::new(), reply: tx });
@@ -7049,7 +7049,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_levelDatapacksBackendMutLevel
 }
 
 /// `LevelDimensionBackend::level_logical_height` (both)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_levelDimensionBackendLevelLogicalHeight(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _level: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::LevelDimensionBackendLevelLogicalHeight { level: String::new(), reply: tx });
@@ -7058,7 +7058,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_levelDimensionBackendLevelLog
 }
 
 /// `LevelDimensionBackend::dimension_key_id` (both)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_levelDimensionBackendDimensionKeyId(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _key: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::LevelDimensionBackendDimensionKeyId { key: String::new(), reply: tx });
@@ -7067,7 +7067,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_levelDimensionBackendDimensio
 }
 
 /// `LevelDimensionBackend::level_height` (both)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_levelDimensionBackendLevelHeight(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _level: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::LevelDimensionBackendLevelHeight { level: String::new(), reply: tx });
@@ -7076,7 +7076,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_levelDimensionBackendLevelHei
 }
 
 /// `LevelDimensionBackend::level_in_world_bounds` (both)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_levelDimensionBackendLevelInWorldBounds(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _level: *mut std::ffi::c_void, _pos: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::LevelDimensionBackendLevelInWorldBounds { level: String::new(), pos: String::new(), reply: tx });
@@ -7085,7 +7085,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_levelDimensionBackendLevelInW
 }
 
 /// `LevelDimensionBackend::level_in_spawnable_bounds` (both)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_levelDimensionBackendLevelInSpawnableBounds(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _level: *mut std::ffi::c_void, _pos: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::LevelDimensionBackendLevelInSpawnableBounds { level: String::new(), pos: String::new(), reply: tx });
@@ -7094,7 +7094,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_levelDimensionBackendLevelInS
 }
 
 /// `LevelDimensionBackend::level_dimension_shape` (both)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_levelDimensionBackendLevelDimensionShape(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _level: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::LevelDimensionBackendLevelDimensionShape { level: String::new(), reply: tx });
@@ -7103,7 +7103,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_levelDimensionBackendLevelDim
 }
 
 /// `LevelDimensionBackend::level_dimension_type` (both)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_levelDimensionBackendLevelDimensionType(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _level: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::LevelDimensionBackendLevelDimensionType { level: String::new(), reply: tx });
@@ -7112,7 +7112,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_levelDimensionBackendLevelDim
 }
 
 /// `LevelDimensionBackend::level_sea_level` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_levelDimensionBackendLevelSeaLevel(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _level: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::LevelDimensionBackendLevelSeaLevel { level: String::new(), reply: tx });
@@ -7121,7 +7121,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_levelDimensionBackendLevelSea
 }
 
 /// `LevelDimensionBackend::level_is_village` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_levelDimensionBackendLevelIsVillage(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _level: *mut std::ffi::c_void, _pos: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::LevelDimensionBackendLevelIsVillage { level: String::new(), pos: String::new(), reply: tx });
@@ -7130,7 +7130,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_levelDimensionBackendLevelIsV
 }
 
 /// `LevelDimensionBackend::level_portal_destination` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_levelDimensionBackendLevelPortalDestination(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _level: *mut std::ffi::c_void, _portal_pos: *mut std::ffi::c_void, _size: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::LevelDimensionBackendLevelPortalDestination { level: String::new(), portal_pos: String::new(), size: String::new(), reply: tx });
@@ -7139,7 +7139,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_levelDimensionBackendLevelPor
 }
 
 /// `LevelDimensionBackendMut::level_register_passage` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_levelDimensionBackendMutLevelRegisterPassage(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _level: *mut std::ffi::c_void, _passage: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::LevelDimensionBackendMutLevelRegisterPassage { level: String::new(), passage: String::new(), reply: tx });
@@ -7148,7 +7148,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_levelDimensionBackendMutLevel
 }
 
 /// `LevelDimensionBackendMut::level_remove_passage` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_levelDimensionBackendMutLevelRemovePassage(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _level: *mut std::ffi::c_void, _id: *mut std::ffi::c_void) -> jboolean {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::LevelDimensionBackendMutLevelRemovePassage { level: String::new(), id: String::new(), reply: tx });
@@ -7157,7 +7157,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_levelDimensionBackendMutLevel
 }
 
 /// `LevelDimensionBackendMut::level_find_or_create_portal_exit` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_levelDimensionBackendMutLevelFindOrCreatePortalExit(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _level: *mut std::ffi::c_void, _portal_pos: *mut std::ffi::c_void, _size: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::LevelDimensionBackendMutLevelFindOrCreatePortalExit { level: String::new(), portal_pos: String::new(), size: String::new(), reply: tx });
@@ -7166,7 +7166,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_levelDimensionBackendMutLevel
 }
 
 /// `LevelDragonFightBackend::level_dragon_fight` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_levelDragonFightBackendLevelDragonFight(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _level: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::LevelDragonFightBackendLevelDragonFight { level: String::new(), reply: tx });
@@ -7175,7 +7175,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_levelDragonFightBackendLevelD
 }
 
 /// `LevelDragonFightBackendMut::level_dragon_fight_try_respawn` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_levelDragonFightBackendMutLevelDragonFightTryRespawn(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _level: *mut std::ffi::c_void) -> jboolean {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::LevelDragonFightBackendMutLevelDragonFightTryRespawn { level: String::new(), reply: tx });
@@ -7184,7 +7184,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_levelDragonFightBackendMutLev
 }
 
 /// `LevelDragonFightBackendMut::level_dragon_fight_reset_spike_crystals` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_levelDragonFightBackendMutLevelDragonFightResetSpikeCrystals(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _level: *mut std::ffi::c_void) -> jboolean {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::LevelDragonFightBackendMutLevelDragonFightResetSpikeCrystals { level: String::new(), reply: tx });
@@ -7193,7 +7193,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_levelDragonFightBackendMutLev
 }
 
 /// `LevelEffectsBackendMut::level_play_sound` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_levelEffectsBackendMutLevelPlaySound(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _level: *mut std::ffi::c_void, _sound: *mut std::ffi::c_void, _at: *mut std::ffi::c_void, _source: *mut std::ffi::c_void, volume: jfloat, pitch: jfloat, _except: *mut std::ffi::c_void) -> jboolean {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::LevelEffectsBackendMutLevelPlaySound { level: String::new(), sound: String::new(), at: String::new(), source: String::new(), volume: volume as f32, pitch: pitch as f32, except: String::new(), reply: tx });
@@ -7202,7 +7202,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_levelEffectsBackendMutLevelPl
 }
 
 /// `LevelEffectsBackendMut::level_next_sound_seed` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_levelEffectsBackendMutLevelNextSoundSeed(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _level: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::LevelEffectsBackendMutLevelNextSoundSeed { level: String::new(), reply: tx });
@@ -7211,7 +7211,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_levelEffectsBackendMutLevelNe
 }
 
 /// `LevelEffectsBackendMut::level_play_seeded_sound` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_levelEffectsBackendMutLevelPlaySeededSound(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _level: *mut std::ffi::c_void, _sound: *mut std::ffi::c_void, _at: *mut std::ffi::c_void, _source: *mut std::ffi::c_void, volume: jfloat, pitch: jfloat, _except: *mut std::ffi::c_void, seed: jlong) -> jboolean {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::LevelEffectsBackendMutLevelPlaySeededSound { level: String::new(), sound: String::new(), at: String::new(), source: String::new(), volume: volume as f32, pitch: pitch as f32, except: String::new(), seed: seed as i64, reply: tx });
@@ -7220,7 +7220,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_levelEffectsBackendMutLevelPl
 }
 
 /// `LevelEffectsBackendMut::level_send_particles` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_levelEffectsBackendMutLevelSendParticles(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _level: *mut std::ffi::c_void, _options: *mut std::ffi::c_void, _state: *mut std::ffi::c_void, _at: *mut std::ffi::c_void, _spread: *mut std::ffi::c_void, speed: jdouble, count: jint) -> jboolean {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::LevelEffectsBackendMutLevelSendParticles { level: String::new(), options: String::new(), state: String::new(), at: String::new(), spread: String::new(), speed: speed as f64, count: count as i32, reply: tx });
@@ -7229,7 +7229,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_levelEffectsBackendMutLevelSe
 }
 
 /// `LevelEffectsBackendMut::level_send_particles_batch` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_levelEffectsBackendMutLevelSendParticlesBatch(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _level: *mut std::ffi::c_void, _options: *mut std::ffi::c_void, _state: *mut std::ffi::c_void, _positions: *mut std::ffi::c_void, _spread: *mut std::ffi::c_void, speed: jdouble, count: jint) -> jboolean {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::LevelEffectsBackendMutLevelSendParticlesBatch { level: String::new(), options: String::new(), state: String::new(), positions: String::new(), spread: String::new(), speed: speed as f64, count: count as i32, reply: tx });
@@ -7238,7 +7238,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_levelEffectsBackendMutLevelSe
 }
 
 /// `LevelEffectsBackendMut::level_level_event` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_levelEffectsBackendMutLevelLevelEvent(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _level: *mut std::ffi::c_void, id: jint, _pos: *mut std::ffi::c_void, data: jint) -> jboolean {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::LevelEffectsBackendMutLevelLevelEvent { level: String::new(), id: id as i32, pos: String::new(), data: data as i32, reply: tx });
@@ -7247,7 +7247,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_levelEffectsBackendMutLevelLe
 }
 
 /// `LevelEffectsBackendMut::level_block_break_effect` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_levelEffectsBackendMutLevelBlockBreakEffect(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _level: *mut std::ffi::c_void, _pos: *mut std::ffi::c_void, _state: *mut std::ffi::c_void) -> jboolean {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::LevelEffectsBackendMutLevelBlockBreakEffect { level: String::new(), pos: String::new(), state: String::new(), reply: tx });
@@ -7256,7 +7256,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_levelEffectsBackendMutLevelBl
 }
 
 /// `LevelEffectsBackendMut::level_global_level_event` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_levelEffectsBackendMutLevelGlobalLevelEvent(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _level: *mut std::ffi::c_void, id: jint, _pos: *mut std::ffi::c_void, data: jint) -> jboolean {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::LevelEffectsBackendMutLevelGlobalLevelEvent { level: String::new(), id: id as i32, pos: String::new(), data: data as i32, reply: tx });
@@ -7265,7 +7265,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_levelEffectsBackendMutLevelGl
 }
 
 /// `LevelEffectsBackendMut::level_game_event` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_levelEffectsBackendMutLevelGameEvent(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _level: *mut std::ffi::c_void, _event: *mut std::ffi::c_void, _at: *mut std::ffi::c_void, _context: *mut std::ffi::c_void) -> jboolean {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::LevelEffectsBackendMutLevelGameEvent { level: String::new(), event: String::new(), at: String::new(), context: String::new(), reply: tx });
@@ -7274,43 +7274,43 @@ pub extern "system" fn Java_io_stainedust_api_Host_levelEffectsBackendMutLevelGa
 }
 
 /// `LevelEffectsBackendMut::level_explode` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_levelEffectsBackendMutLevelExplode(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _level: *mut std::ffi::c_void, _source: *mut std::ffi::c_void, _center: *mut std::ffi::c_void, radius: jfloat, fire: jboolean, _interaction: *mut std::ffi::c_void, _settings: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
-    crate::commands::enqueue(crate::generated::commands_gen::HostCommand::LevelEffectsBackendMutLevelExplode { level: String::new(), source: String::new(), center: String::new(), radius: radius as f32, fire: fire as bool, interaction: String::new(), settings: String::new(), reply: tx });
+    crate::commands::enqueue(crate::generated::commands_gen::HostCommand::LevelEffectsBackendMutLevelExplode { level: String::new(), source: String::new(), center: String::new(), radius: radius as f32, fire: fire != 0, interaction: String::new(), settings: String::new(), reply: tx });
     let _ = rx.recv().unwrap_or_default();
     std::ptr::null_mut()
 }
 
 /// `LevelEffectsBackendMut::level_explosion_resistance` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_levelEffectsBackendMutLevelExplosionResistance(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _level: *mut std::ffi::c_void, _pos: *mut std::ffi::c_void, _source: *mut std::ffi::c_void, _center: *mut std::ffi::c_void, radius: jfloat, fire: jboolean, _interaction: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
-    crate::commands::enqueue(crate::generated::commands_gen::HostCommand::LevelEffectsBackendMutLevelExplosionResistance { level: String::new(), pos: String::new(), source: String::new(), center: String::new(), radius: radius as f32, fire: fire as bool, interaction: String::new(), reply: tx });
+    crate::commands::enqueue(crate::generated::commands_gen::HostCommand::LevelEffectsBackendMutLevelExplosionResistance { level: String::new(), pos: String::new(), source: String::new(), center: String::new(), radius: radius as f32, fire: fire != 0, interaction: String::new(), reply: tx });
     let _ = rx.recv().unwrap_or_default();
     std::ptr::null_mut()
 }
 
 /// `LevelEffectsBackendMut::level_explosion_resistances` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_levelEffectsBackendMutLevelExplosionResistances(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _level: *mut std::ffi::c_void, _cells: *mut std::ffi::c_void, _source: *mut std::ffi::c_void, _center: *mut std::ffi::c_void, radius: jfloat, fire: jboolean, _interaction: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
-    crate::commands::enqueue(crate::generated::commands_gen::HostCommand::LevelEffectsBackendMutLevelExplosionResistances { level: String::new(), cells: String::new(), source: String::new(), center: String::new(), radius: radius as f32, fire: fire as bool, interaction: String::new(), reply: tx });
+    crate::commands::enqueue(crate::generated::commands_gen::HostCommand::LevelEffectsBackendMutLevelExplosionResistances { level: String::new(), cells: String::new(), source: String::new(), center: String::new(), radius: radius as f32, fire: fire != 0, interaction: String::new(), reply: tx });
     let _ = rx.recv().unwrap_or_default();
     std::ptr::null_mut()
 }
 
 /// `LevelEffectsBackendMut::level_explosion_destroy_blocks` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_levelEffectsBackendMutLevelExplosionDestroyBlocks(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _level: *mut std::ffi::c_void, _positions: *mut std::ffi::c_void, _source: *mut std::ffi::c_void, _center: *mut std::ffi::c_void, radius: jfloat, fire: jboolean, _interaction: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
-    crate::commands::enqueue(crate::generated::commands_gen::HostCommand::LevelEffectsBackendMutLevelExplosionDestroyBlocks { level: String::new(), positions: String::new(), source: String::new(), center: String::new(), radius: radius as f32, fire: fire as bool, interaction: String::new(), reply: tx });
+    crate::commands::enqueue(crate::generated::commands_gen::HostCommand::LevelEffectsBackendMutLevelExplosionDestroyBlocks { level: String::new(), positions: String::new(), source: String::new(), center: String::new(), radius: radius as f32, fire: fire != 0, interaction: String::new(), reply: tx });
     let _ = rx.recv().unwrap_or_default();
     std::ptr::null_mut()
 }
 
 /// `LevelEffectsClientBackendMut::level_add_breaking_particles` (client)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_levelEffectsClientBackendMutLevelAddBreakingParticles(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _level: *mut std::ffi::c_void, _pos: *mut std::ffi::c_void, _state: *mut std::ffi::c_void, _face: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::LevelEffectsClientBackendMutLevelAddBreakingParticles { level: String::new(), pos: String::new(), state: String::new(), face: String::new(), reply: tx });
@@ -7319,7 +7319,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_levelEffectsClientBackendMutL
 }
 
 /// `LevelEffectsClientBackendMut::level_add_terrain_particle` (client)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_levelEffectsClientBackendMutLevelAddTerrainParticle(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _level: *mut std::ffi::c_void, _state: *mut std::ffi::c_void, _source_pos: *mut std::ffi::c_void, _at: *mut std::ffi::c_void, _velocity: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::LevelEffectsClientBackendMutLevelAddTerrainParticle { level: String::new(), state: String::new(), source_pos: String::new(), at: String::new(), velocity: String::new(), reply: tx });
@@ -7328,7 +7328,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_levelEffectsClientBackendMutL
 }
 
 /// `LevelEntitiesBackend::level_entity_by_uuid` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_levelEntitiesBackendLevelEntityByUuid(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _level: *mut std::ffi::c_void, _uuid: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::LevelEntitiesBackendLevelEntityByUuid { level: String::new(), uuid: String::new(), reply: tx });
@@ -7337,7 +7337,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_levelEntitiesBackendLevelEnti
 }
 
 /// `LevelEntitiesBackend::level_visit_all_entities` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_levelEntitiesBackendLevelVisitAllEntities(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _level: *mut std::ffi::c_void, _visit: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::LevelEntitiesBackendLevelVisitAllEntities { level: String::new(), visit: String::new(), reply: tx });
@@ -7346,7 +7346,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_levelEntitiesBackendLevelVisi
 }
 
 /// `LevelEntitiesBackend::level_visit_entities_in` (both)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_levelEntitiesBackendLevelVisitEntitiesIn(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _level: *mut std::ffi::c_void, _min: *mut std::ffi::c_void, _max: *mut std::ffi::c_void, _visit: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::LevelEntitiesBackendLevelVisitEntitiesIn { level: String::new(), min: String::new(), max: String::new(), visit: String::new(), reply: tx });
@@ -7355,7 +7355,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_levelEntitiesBackendLevelVisi
 }
 
 /// `LevelEntitiesBackend::level_visit_online_players` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_levelEntitiesBackendLevelVisitOnlinePlayers(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _level: *mut std::ffi::c_void, _visit: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::LevelEntitiesBackendLevelVisitOnlinePlayers { level: String::new(), visit: String::new(), reply: tx });
@@ -7364,7 +7364,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_levelEntitiesBackendLevelVisi
 }
 
 /// `LevelEntitiesBackend::level_visit_experience_orbs` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_levelEntitiesBackendLevelVisitExperienceOrbs(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _level: *mut std::ffi::c_void, _min: *mut std::ffi::c_void, _max: *mut std::ffi::c_void, _visit: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::LevelEntitiesBackendLevelVisitExperienceOrbs { level: String::new(), min: String::new(), max: String::new(), visit: String::new(), reply: tx });
@@ -7373,7 +7373,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_levelEntitiesBackendLevelVisi
 }
 
 /// `LevelEntitiesBackend::level_ray_trace_entities` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_levelEntitiesBackendLevelRayTraceEntities(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _level: *mut std::ffi::c_void, _from: *mut std::ffi::c_void, _to: *mut std::ffi::c_void, margin: jdouble, _exclude: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::LevelEntitiesBackendLevelRayTraceEntities { level: String::new(), from: String::new(), to: String::new(), margin: margin as f64, exclude: String::new(), reply: tx });
@@ -7382,7 +7382,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_levelEntitiesBackendLevelRayT
 }
 
 /// `LevelEntitiesBackend::level_ray_trace_nearest_entity` (both)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_levelEntitiesBackendLevelRayTraceNearestEntity(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _level: *mut std::ffi::c_void, _from: *mut std::ffi::c_void, _to: *mut std::ffi::c_void, margin: jdouble, _exclude: *mut std::ffi::c_void, _accept: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::LevelEntitiesBackendLevelRayTraceNearestEntity { level: String::new(), from: String::new(), to: String::new(), margin: margin as f64, exclude: String::new(), accept: String::new(), reply: tx });
@@ -7391,7 +7391,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_levelEntitiesBackendLevelRayT
 }
 
 /// `LevelEntitiesBackendMut::level_pop_resource` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_levelEntitiesBackendMutLevelPopResource(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _level: *mut std::ffi::c_void, _pos: *mut std::ffi::c_void, _stack: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::LevelEntitiesBackendMutLevelPopResource { level: String::new(), pos: String::new(), stack: String::new(), reply: tx });
@@ -7400,7 +7400,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_levelEntitiesBackendMutLevelP
 }
 
 /// `LevelEntitiesBackendMut::level_spawn_item` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_levelEntitiesBackendMutLevelSpawnItem(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _level: *mut std::ffi::c_void, x: jdouble, y: jdouble, z: jdouble, _stack: *mut std::ffi::c_void, pickup_delay: jint) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::LevelEntitiesBackendMutLevelSpawnItem { level: String::new(), x: x as f64, y: y as f64, z: z as f64, stack: String::new(), pickup_delay: pickup_delay as i32, reply: tx });
@@ -7409,7 +7409,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_levelEntitiesBackendMutLevelS
 }
 
 /// `LevelEntitiesBackendMut::level_spawn_item_with_motion` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_levelEntitiesBackendMutLevelSpawnItemWithMotion(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _level: *mut std::ffi::c_void, x: jdouble, y: jdouble, z: jdouble, _stack: *mut std::ffi::c_void, _motion: *mut std::ffi::c_void, pickup_delay: jint) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::LevelEntitiesBackendMutLevelSpawnItemWithMotion { level: String::new(), x: x as f64, y: y as f64, z: z as f64, stack: String::new(), motion: String::new(), pickup_delay: pickup_delay as i32, reply: tx });
@@ -7418,7 +7418,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_levelEntitiesBackendMutLevelS
 }
 
 /// `LevelEntitiesBackendMut::level_award_experience` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_levelEntitiesBackendMutLevelAwardExperience(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _level: *mut std::ffi::c_void, x: jdouble, y: jdouble, z: jdouble, amount: jint) -> jboolean {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::LevelEntitiesBackendMutLevelAwardExperience { level: String::new(), x: x as f64, y: y as f64, z: z as f64, amount: amount as u32, reply: tx });
@@ -7427,7 +7427,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_levelEntitiesBackendMutLevelA
 }
 
 /// `LevelEntitiesBackendMut::level_visit_entities_in_parked` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_levelEntitiesBackendMutLevelVisitEntitiesInParked(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _level: *mut std::ffi::c_void, _min: *mut std::ffi::c_void, _max: *mut std::ffi::c_void, _visit: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::LevelEntitiesBackendMutLevelVisitEntitiesInParked { level: String::new(), min: String::new(), max: String::new(), visit: String::new(), reply: tx });
@@ -7436,7 +7436,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_levelEntitiesBackendMutLevelV
 }
 
 /// `LevelFluidsBackend::level_fluid_flow` (both)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_levelFluidsBackendLevelFluidFlow(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _level: *mut std::ffi::c_void, _pos: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::LevelFluidsBackendLevelFluidFlow { level: String::new(), pos: String::new(), reply: tx });
@@ -7445,7 +7445,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_levelFluidsBackendLevelFluidF
 }
 
 /// `LevelFluidsBackend::level_fluid_state` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_levelFluidsBackendLevelFluidState(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _level: *mut std::ffi::c_void, _pos: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::LevelFluidsBackendLevelFluidState { level: String::new(), pos: String::new(), reply: tx });
@@ -7454,7 +7454,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_levelFluidsBackendLevelFluidS
 }
 
 /// `LevelFluidsBackend::level_fluid_shape` (both)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_levelFluidsBackendLevelFluidShape(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _level: *mut std::ffi::c_void, _pos: *mut std::ffi::c_void, _arg2: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::LevelFluidsBackendLevelFluidShape { level: String::new(), pos: String::new(), arg2: String::new(), reply: tx });
@@ -7463,7 +7463,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_levelFluidsBackendLevelFluidS
 }
 
 /// `LevelFluidsBackend::level_fluid_height` (both)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_levelFluidsBackendLevelFluidHeight(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _level: *mut std::ffi::c_void, _pos: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::LevelFluidsBackendLevelFluidHeight { level: String::new(), pos: String::new(), reply: tx });
@@ -7472,7 +7472,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_levelFluidsBackendLevelFluidH
 }
 
 /// `LevelFluidsBackend::level_fluid_height_for_camera` (both)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_levelFluidsBackendLevelFluidHeightForCamera(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _level: *mut std::ffi::c_void, _pos: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::LevelFluidsBackendLevelFluidHeightForCamera { level: String::new(), pos: String::new(), reply: tx });
@@ -7481,7 +7481,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_levelFluidsBackendLevelFluidH
 }
 
 /// `LevelFluidsBackend::level_fluid_can_be_replaced_with` (both)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_levelFluidsBackendLevelFluidCanBeReplacedWith(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _level: *mut std::ffi::c_void, _pos: *mut std::ffi::c_void, _fluid: *mut std::ffi::c_void, _direction: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::LevelFluidsBackendLevelFluidCanBeReplacedWith { level: String::new(), pos: String::new(), fluid: String::new(), direction: String::new(), reply: tx });
@@ -7490,7 +7490,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_levelFluidsBackendLevelFluidC
 }
 
 /// `LevelFluidsBackendMut::level_fluid_tick` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_levelFluidsBackendMutLevelFluidTick(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _level: *mut std::ffi::c_void, _pos: *mut std::ffi::c_void) -> jboolean {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::LevelFluidsBackendMutLevelFluidTick { level: String::new(), pos: String::new(), reply: tx });
@@ -7499,7 +7499,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_levelFluidsBackendMutLevelFlu
 }
 
 /// `LevelLightBackend::level_get_sky_darken` (both)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_levelLightBackendLevelGetSkyDarken(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _level: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::LevelLightBackendLevelGetSkyDarken { level: String::new(), reply: tx });
@@ -7508,7 +7508,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_levelLightBackendLevelGetSkyD
 }
 
 /// `LevelLightBackend::level_brightness` (both)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_levelLightBackendLevelBrightness(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _level: *mut std::ffi::c_void, _layer: *mut std::ffi::c_void, _pos: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::LevelLightBackendLevelBrightness { level: String::new(), layer: String::new(), pos: String::new(), reply: tx });
@@ -7517,7 +7517,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_levelLightBackendLevelBrightn
 }
 
 /// `LevelLightBackend::level_get_light_emission` (both)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_levelLightBackendLevelGetLightEmission(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _level: *mut std::ffi::c_void, _pos: *mut std::ffi::c_void, _state: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::LevelLightBackendLevelGetLightEmission { level: String::new(), pos: String::new(), state: String::new(), reply: tx });
@@ -7526,7 +7526,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_levelLightBackendLevelGetLigh
 }
 
 /// `LevelLightBackend::level_can_see_sky` (both)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_levelLightBackendLevelCanSeeSky(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _level: *mut std::ffi::c_void, _pos: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::LevelLightBackendLevelCanSeeSky { level: String::new(), pos: String::new(), reply: tx });
@@ -7535,7 +7535,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_levelLightBackendLevelCanSeeS
 }
 
 /// `LevelLightBackendMut::level_check_light` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_levelLightBackendMutLevelCheckLight(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _level: *mut std::ffi::c_void, _pos: *mut std::ffi::c_void) -> jboolean {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::LevelLightBackendMutLevelCheckLight { level: String::new(), pos: String::new(), reply: tx });
@@ -7544,7 +7544,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_levelLightBackendMutLevelChec
 }
 
 /// `LevelLightBackendMut::level_relight_chunks` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_levelLightBackendMutLevelRelightChunks(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _level: *mut std::ffi::c_void, _chunks: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::LevelLightBackendMutLevelRelightChunks { level: String::new(), chunks: String::new(), reply: tx });
@@ -7553,7 +7553,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_levelLightBackendMutLevelReli
 }
 
 /// `LevelLightClientBackendMut::level_check_light` (client)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_levelLightClientBackendMutLevelCheckLight(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _level: *mut std::ffi::c_void, _pos: *mut std::ffi::c_void) -> jboolean {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::LevelLightClientBackendMutLevelCheckLight { level: String::new(), pos: String::new(), reply: tx });
@@ -7562,7 +7562,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_levelLightClientBackendMutLev
 }
 
 /// `LevelRulesBackend::level_difficulty` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_levelRulesBackendLevelDifficulty(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _level: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::LevelRulesBackendLevelDifficulty { level: String::new(), reply: tx });
@@ -7571,7 +7571,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_levelRulesBackendLevelDifficu
 }
 
 /// `LevelRulesBackend::level_is_hardcore` (both)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_levelRulesBackendLevelIsHardcore(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _level: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::LevelRulesBackendLevelIsHardcore { level: String::new(), reply: tx });
@@ -7580,7 +7580,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_levelRulesBackendLevelIsHardc
 }
 
 /// `LevelRulesBackend::level_local_difficulty` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_levelRulesBackendLevelLocalDifficulty(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _level: *mut std::ffi::c_void, _pos: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::LevelRulesBackendLevelLocalDifficulty { level: String::new(), pos: String::new(), reply: tx });
@@ -7589,7 +7589,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_levelRulesBackendLevelLocalDi
 }
 
 /// `LevelRulesBackend::level_game_rule_bool` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_levelRulesBackendLevelGameRuleBool(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _level: *mut std::ffi::c_void, _key: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::LevelRulesBackendLevelGameRuleBool { level: String::new(), key: String::new(), reply: tx });
@@ -7598,7 +7598,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_levelRulesBackendLevelGameRul
 }
 
 /// `LevelRulesBackend::level_game_rule_int` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_levelRulesBackendLevelGameRuleInt(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _level: *mut std::ffi::c_void, _key: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::LevelRulesBackendLevelGameRuleInt { level: String::new(), key: String::new(), reply: tx });
@@ -7607,7 +7607,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_levelRulesBackendLevelGameRul
 }
 
 /// `LevelRulesBackend::level_game_rule` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_levelRulesBackendLevelGameRule(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _level: *mut std::ffi::c_void, _rule: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::LevelRulesBackendLevelGameRule { level: String::new(), rule: String::new(), reply: tx });
@@ -7616,7 +7616,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_levelRulesBackendLevelGameRul
 }
 
 /// `LevelRulesBackend::level_visit_game_rules` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_levelRulesBackendLevelVisitGameRules(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _level: *mut std::ffi::c_void, _visit: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::LevelRulesBackendLevelVisitGameRules { level: String::new(), visit: String::new(), reply: tx });
@@ -7625,7 +7625,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_levelRulesBackendLevelVisitGa
 }
 
 /// `LevelRulesBackend::level_enabled_features` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_levelRulesBackendLevelEnabledFeatures(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _level: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::LevelRulesBackendLevelEnabledFeatures { level: String::new(), reply: tx });
@@ -7634,7 +7634,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_levelRulesBackendLevelEnabled
 }
 
 /// `LevelRulesBackendMut::level_set_game_rule` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_levelRulesBackendMutLevelSetGameRule(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _level: *mut std::ffi::c_void, _rule: *mut std::ffi::c_void, _value: *mut std::ffi::c_void) -> jboolean {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::LevelRulesBackendMutLevelSetGameRule { level: String::new(), rule: String::new(), value: String::new(), reply: tx });
@@ -7643,7 +7643,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_levelRulesBackendMutLevelSetG
 }
 
 /// `LevelSavedDataBackend::level_raid` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_levelSavedDataBackendLevelRaid(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _level: *mut std::ffi::c_void, id: jint) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::LevelSavedDataBackendLevelRaid { level: String::new(), id: id as i32, reply: tx });
@@ -7652,7 +7652,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_levelSavedDataBackendLevelRai
 }
 
 /// `LevelSavedDataBackend::level_raid_at` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_levelSavedDataBackendLevelRaidAt(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _level: *mut std::ffi::c_void, _pos: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::LevelSavedDataBackendLevelRaidAt { level: String::new(), pos: String::new(), reply: tx });
@@ -7661,7 +7661,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_levelSavedDataBackendLevelRai
 }
 
 /// `LevelSavedDataBackend::level_visit_raids` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_levelSavedDataBackendLevelVisitRaids(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _level: *mut std::ffi::c_void, _visit: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::LevelSavedDataBackendLevelVisitRaids { level: String::new(), visit: String::new(), reply: tx });
@@ -7670,7 +7670,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_levelSavedDataBackendLevelVis
 }
 
 /// `LevelSavedDataBackend::level_respawn_data` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_levelSavedDataBackendLevelRespawnData(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _level: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::LevelSavedDataBackendLevelRespawnData { level: String::new(), reply: tx });
@@ -7679,7 +7679,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_levelSavedDataBackendLevelRes
 }
 
 /// `LevelSavedDataBackend::level_visit_map_data` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_levelSavedDataBackendLevelVisitMapData(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _level: *mut std::ffi::c_void, id: jint, _visit: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::LevelSavedDataBackendLevelVisitMapData { level: String::new(), id: id as i32, visit: String::new(), reply: tx });
@@ -7688,7 +7688,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_levelSavedDataBackendLevelVis
 }
 
 /// `LevelSavedDataBackendMut::level_set_respawn_data` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_levelSavedDataBackendMutLevelSetRespawnData(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _level: *mut std::ffi::c_void, _pos: *mut std::ffi::c_void, yaw: jfloat, pitch: jfloat) -> jboolean {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::LevelSavedDataBackendMutLevelSetRespawnData { level: String::new(), pos: String::new(), yaw: yaw as f32, pitch: pitch as f32, reply: tx });
@@ -7697,7 +7697,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_levelSavedDataBackendMutLevel
 }
 
 /// `LevelSavedDataBackendMut::level_set_map_data` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_levelSavedDataBackendMutLevelSetMapData(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _level: *mut std::ffi::c_void, id: jint, _colors: *mut std::ffi::c_void) -> jboolean {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::LevelSavedDataBackendMutLevelSetMapData { level: String::new(), id: id as i32, colors: String::new(), reply: tx });
@@ -7706,7 +7706,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_levelSavedDataBackendMutLevel
 }
 
 /// `LevelSavedDataBackendMut::level_request_save` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_levelSavedDataBackendMutLevelRequestSave(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _level: *mut std::ffi::c_void) -> jboolean {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::LevelSavedDataBackendMutLevelRequestSave { level: String::new(), reply: tx });
@@ -7715,7 +7715,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_levelSavedDataBackendMutLevel
 }
 
 /// `LevelSignalsBackend::level_is_redstone_conductor` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_levelSignalsBackendLevelIsRedstoneConductor(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _level: *mut std::ffi::c_void, _pos: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::LevelSignalsBackendLevelIsRedstoneConductor { level: String::new(), pos: String::new(), reply: tx });
@@ -7724,7 +7724,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_levelSignalsBackendLevelIsRed
 }
 
 /// `LevelSignalsBackend::level_signal` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_levelSignalsBackendLevelSignal(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _level: *mut std::ffi::c_void, _pos: *mut std::ffi::c_void, _direction: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::LevelSignalsBackendLevelSignal { level: String::new(), pos: String::new(), direction: String::new(), reply: tx });
@@ -7733,7 +7733,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_levelSignalsBackendLevelSigna
 }
 
 /// `LevelSignalsBackend::level_direct_signal` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_levelSignalsBackendLevelDirectSignal(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _level: *mut std::ffi::c_void, _pos: *mut std::ffi::c_void, _direction: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::LevelSignalsBackendLevelDirectSignal { level: String::new(), pos: String::new(), direction: String::new(), reply: tx });
@@ -7742,7 +7742,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_levelSignalsBackendLevelDirec
 }
 
 /// `LevelSignalsBackend::level_direct_signal_to` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_levelSignalsBackendLevelDirectSignalTo(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _level: *mut std::ffi::c_void, _pos: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::LevelSignalsBackendLevelDirectSignalTo { level: String::new(), pos: String::new(), reply: tx });
@@ -7751,7 +7751,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_levelSignalsBackendLevelDirec
 }
 
 /// `LevelSignalsBackend::level_best_neighbor_signal` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_levelSignalsBackendLevelBestNeighborSignal(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _level: *mut std::ffi::c_void, _pos: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::LevelSignalsBackendLevelBestNeighborSignal { level: String::new(), pos: String::new(), reply: tx });
@@ -7760,7 +7760,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_levelSignalsBackendLevelBestN
 }
 
 /// `LevelSignalsBackend::level_has_neighbor_signal` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_levelSignalsBackendLevelHasNeighborSignal(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _level: *mut std::ffi::c_void, _pos: *mut std::ffi::c_void) -> jboolean {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::LevelSignalsBackendLevelHasNeighborSignal { level: String::new(), pos: String::new(), reply: tx });
@@ -7769,7 +7769,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_levelSignalsBackendLevelHasNe
 }
 
 /// `LevelSpawningBackend::level_spawn_limits` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_levelSpawningBackendLevelSpawnLimits(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _level: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::LevelSpawningBackendLevelSpawnLimits { level: String::new(), reply: tx });
@@ -7778,7 +7778,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_levelSpawningBackendLevelSpaw
 }
 
 /// `LevelSpawningBackend::level_spawn_flags` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_levelSpawningBackendLevelSpawnFlags(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _level: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::LevelSpawningBackendLevelSpawnFlags { level: String::new(), reply: tx });
@@ -7787,7 +7787,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_levelSpawningBackendLevelSpaw
 }
 
 /// `LevelSpawningBackend::level_can_spawn_entities_in_chunk` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_levelSpawningBackendLevelCanSpawnEntitiesInChunk(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _level: *mut std::ffi::c_void, _pos: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::LevelSpawningBackendLevelCanSpawnEntitiesInChunk { level: String::new(), pos: String::new(), reply: tx });
@@ -7796,7 +7796,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_levelSpawningBackendLevelCanS
 }
 
 /// `LevelSpawningBackend::level_check_spawn_rules` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_levelSpawningBackendLevelCheckSpawnRules(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _level: *mut std::ffi::c_void, _kind: *mut std::ffi::c_void, _pos: *mut std::ffi::c_void, _reason: *mut std::ffi::c_void, _light: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::LevelSpawningBackendLevelCheckSpawnRules { level: String::new(), kind: String::new(), pos: String::new(), reason: String::new(), light: String::new(), reply: tx });
@@ -7805,7 +7805,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_levelSpawningBackendLevelChec
 }
 
 /// `LevelSpawningBackendMut::level_spawn_mob` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_levelSpawningBackendMutLevelSpawnMob(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _level: *mut std::ffi::c_void, _kind: *mut std::ffi::c_void, _pos: *mut std::ffi::c_void, _reason: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::LevelSpawningBackendMutLevelSpawnMob { level: String::new(), kind: String::new(), pos: String::new(), reason: String::new(), reply: tx });
@@ -7814,7 +7814,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_levelSpawningBackendMutLevelS
 }
 
 /// `LevelSpawningBackendMut::level_spawn_entity` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_levelSpawningBackendMutLevelSpawnEntity(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _level: *mut std::ffi::c_void, _kind: *mut std::ffi::c_void, _pos: *mut std::ffi::c_void, _spawn: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::LevelSpawningBackendMutLevelSpawnEntity { level: String::new(), kind: String::new(), pos: String::new(), spawn: String::new(), reply: tx });
@@ -7823,7 +7823,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_levelSpawningBackendMutLevelS
 }
 
 /// `LevelSpawningBackendMut::level_spawn_falling_block` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_levelSpawningBackendMutLevelSpawnFallingBlock(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _level: *mut std::ffi::c_void, _state: *mut std::ffi::c_void, _pos: *mut std::ffi::c_void, _velocity: *mut std::ffi::c_void, _falling: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::LevelSpawningBackendMutLevelSpawnFallingBlock { level: String::new(), state: String::new(), pos: String::new(), velocity: String::new(), falling: String::new(), reply: tx });
@@ -7832,7 +7832,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_levelSpawningBackendMutLevelS
 }
 
 /// `LevelSpawningBackendMut::level_set_spawn_limits` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_levelSpawningBackendMutLevelSetSpawnLimits(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _level: *mut std::ffi::c_void, _limits: *mut std::ffi::c_void) -> jboolean {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::LevelSpawningBackendMutLevelSetSpawnLimits { level: String::new(), limits: String::new(), reply: tx });
@@ -7841,7 +7841,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_levelSpawningBackendMutLevelS
 }
 
 /// `LevelSpawningBackendMut::level_set_spawn_flags` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_levelSpawningBackendMutLevelSetSpawnFlags(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _level: *mut std::ffi::c_void, _flags: *mut std::ffi::c_void) -> jboolean {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::LevelSpawningBackendMutLevelSetSpawnFlags { level: String::new(), flags: String::new(), reply: tx });
@@ -7850,7 +7850,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_levelSpawningBackendMutLevelS
 }
 
 /// `LevelSpawningBackendMut::level_summon` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_levelSpawningBackendMutLevelSummon(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _level: *mut std::ffi::c_void, _kind: *mut std::ffi::c_void, _pos: *mut std::ffi::c_void, _nbt: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::LevelSpawningBackendMutLevelSummon { level: String::new(), kind: String::new(), pos: String::new(), nbt: String::new(), reply: tx });
@@ -7859,7 +7859,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_levelSpawningBackendMutLevelS
 }
 
 /// `LevelTicketsBackend::level_has_water_ticket` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_levelTicketsBackendLevelHasWaterTicket(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _level: *mut std::ffi::c_void, _pos: *mut std::ffi::c_void) -> jboolean {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::LevelTicketsBackendLevelHasWaterTicket { level: String::new(), pos: String::new(), reply: tx });
@@ -7868,7 +7868,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_levelTicketsBackendLevelHasWa
 }
 
 /// `LevelTicketsBackend::chunk_forced` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_levelTicketsBackendChunkForced(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _chunk: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::LevelTicketsBackendChunkForced { chunk: String::new(), reply: tx });
@@ -7877,7 +7877,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_levelTicketsBackendChunkForce
 }
 
 /// `LevelTicketsBackend::level_visit_forced_chunks` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_levelTicketsBackendLevelVisitForcedChunks(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _level: *mut std::ffi::c_void, _visit: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::LevelTicketsBackendLevelVisitForcedChunks { level: String::new(), visit: String::new(), reply: tx });
@@ -7886,7 +7886,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_levelTicketsBackendLevelVisit
 }
 
 /// `LevelTicketsBackend::level_visit_mod_forced_chunks` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_levelTicketsBackendLevelVisitModForcedChunks(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _level: *mut std::ffi::c_void, _controller: *mut std::ffi::c_void, _visit: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::LevelTicketsBackendLevelVisitModForcedChunks { level: String::new(), controller: String::new(), visit: String::new(), reply: tx });
@@ -7895,7 +7895,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_levelTicketsBackendLevelVisit
 }
 
 /// `LevelTicketsBackendMut::level_add_water_ticket` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_levelTicketsBackendMutLevelAddWaterTicket(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _level: *mut std::ffi::c_void, _min: *mut std::ffi::c_void, _max: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::LevelTicketsBackendMutLevelAddWaterTicket { level: String::new(), min: String::new(), max: String::new(), reply: tx });
@@ -7904,7 +7904,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_levelTicketsBackendMutLevelAd
 }
 
 /// `LevelTicketsBackendMut::water_ticket_remove` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_levelTicketsBackendMutWaterTicketRemove(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _water_ticket: *mut std::ffi::c_void) -> jboolean {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::LevelTicketsBackendMutWaterTicketRemove { water_ticket: String::new(), reply: tx });
@@ -7913,25 +7913,25 @@ pub extern "system" fn Java_io_stainedust_api_Host_levelTicketsBackendMutWaterTi
 }
 
 /// `LevelTicketsBackendMut::chunk_set_forced` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_levelTicketsBackendMutChunkSetForced(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _chunk: *mut std::ffi::c_void, forced: jboolean) -> jboolean {
     let (tx, rx) = std::sync::mpsc::channel();
-    crate::commands::enqueue(crate::generated::commands_gen::HostCommand::LevelTicketsBackendMutChunkSetForced { chunk: String::new(), forced: forced as bool, reply: tx });
+    crate::commands::enqueue(crate::generated::commands_gen::HostCommand::LevelTicketsBackendMutChunkSetForced { chunk: String::new(), forced: forced != 0, reply: tx });
     let _ = rx.recv().unwrap_or_default();
     0 as jboolean
 }
 
 /// `LevelTicketsBackendMut::chunk_set_mod_forced` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_levelTicketsBackendMutChunkSetModForced(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _chunk: *mut std::ffi::c_void, _controller: *mut std::ffi::c_void, _owner: *mut std::ffi::c_void, forced: jboolean, natural_spawning: jboolean) -> jboolean {
     let (tx, rx) = std::sync::mpsc::channel();
-    crate::commands::enqueue(crate::generated::commands_gen::HostCommand::LevelTicketsBackendMutChunkSetModForced { chunk: String::new(), controller: String::new(), owner: String::new(), forced: forced as bool, natural_spawning: natural_spawning as bool, reply: tx });
+    crate::commands::enqueue(crate::generated::commands_gen::HostCommand::LevelTicketsBackendMutChunkSetModForced { chunk: String::new(), controller: String::new(), owner: String::new(), forced: forced != 0, natural_spawning: natural_spawning != 0, reply: tx });
     let _ = rx.recv().unwrap_or_default();
     0 as jboolean
 }
 
 /// `LevelTickingBackend::level_in_place` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_levelTickingBackendLevelInPlace(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _level: *mut std::ffi::c_void) -> jboolean {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::LevelTickingBackendLevelInPlace { level: String::new(), reply: tx });
@@ -7940,7 +7940,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_levelTickingBackendLevelInPla
 }
 
 /// `LevelTickingBackend::level_entity_ticking` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_levelTickingBackendLevelEntityTicking(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _level: *mut std::ffi::c_void, _pos: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::LevelTickingBackendLevelEntityTicking { level: String::new(), pos: String::new(), reply: tx });
@@ -7949,7 +7949,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_levelTickingBackendLevelEntit
 }
 
 /// `LevelTickingBackend::level_should_tick_blocks_at` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_levelTickingBackendLevelShouldTickBlocksAt(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _level: *mut std::ffi::c_void, _pos: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::LevelTickingBackendLevelShouldTickBlocksAt { level: String::new(), pos: String::new(), reply: tx });
@@ -7958,7 +7958,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_levelTickingBackendLevelShoul
 }
 
 /// `LevelTickingBackendMut::level_block_tick` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_levelTickingBackendMutLevelBlockTick(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _level: *mut std::ffi::c_void, _pos: *mut std::ffi::c_void) -> jboolean {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::LevelTickingBackendMutLevelBlockTick { level: String::new(), pos: String::new(), reply: tx });
@@ -7967,7 +7967,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_levelTickingBackendMutLevelBl
 }
 
 /// `LevelTickingBackendMut::level_block_random_tick` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_levelTickingBackendMutLevelBlockRandomTick(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _level: *mut std::ffi::c_void, _pos: *mut std::ffi::c_void) -> jboolean {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::LevelTickingBackendMutLevelBlockRandomTick { level: String::new(), pos: String::new(), reply: tx });
@@ -7976,7 +7976,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_levelTickingBackendMutLevelBl
 }
 
 /// `LevelTickingBackendMut::level_schedule_block_tick` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_levelTickingBackendMutLevelScheduleBlockTick(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _level: *mut std::ffi::c_void, _pos: *mut std::ffi::c_void, _block: *mut std::ffi::c_void, delay: jint, _priority: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::LevelTickingBackendMutLevelScheduleBlockTick { level: String::new(), pos: String::new(), block: String::new(), delay: delay as i32, priority: String::new(), reply: tx });
@@ -7985,7 +7985,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_levelTickingBackendMutLevelSc
 }
 
 /// `LevelTickingBackendMut::level_schedule_fluid_tick` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_levelTickingBackendMutLevelScheduleFluidTick(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _level: *mut std::ffi::c_void, _pos: *mut std::ffi::c_void, _fluid: *mut std::ffi::c_void, delay: jint, _priority: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::LevelTickingBackendMutLevelScheduleFluidTick { level: String::new(), pos: String::new(), fluid: String::new(), delay: delay as i32, priority: String::new(), reply: tx });
@@ -7994,19 +7994,19 @@ pub extern "system" fn Java_io_stainedust_api_Host_levelTickingBackendMutLevelSc
 }
 
 /// `LevelTickingBackendMut::with_level_random` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_levelTickingBackendMutWithLevelRandom(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _level: *mut std::ffi::c_void, _draw: *mut std::ffi::c_void) {
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::LevelTickingBackendMutWithLevelRandom { level: String::new(), draw: String::new() });
 }
 
 /// `LevelTickingClientBackendMut::with_level_random` (client)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_levelTickingClientBackendMutWithLevelRandom(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _level: *mut std::ffi::c_void, _draw: *mut std::ffi::c_void) {
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::LevelTickingClientBackendMutWithLevelRandom { level: String::new(), draw: String::new() });
 }
 
 /// `LevelTimeBackend::level_tick_rate` (client)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_levelTimeBackendLevelTickRate(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _level: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::LevelTimeBackendLevelTickRate { level: String::new(), reply: tx });
@@ -8015,7 +8015,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_levelTimeBackendLevelTickRate
 }
 
 /// `LevelTimeBackend::level_game_time` (both)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_levelTimeBackendLevelGameTime(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _level: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::LevelTimeBackendLevelGameTime { level: String::new(), reply: tx });
@@ -8024,7 +8024,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_levelTimeBackendLevelGameTime
 }
 
 /// `LevelTimeBackend::level_day_time` (both)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_levelTimeBackendLevelDayTime(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _level: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::LevelTimeBackendLevelDayTime { level: String::new(), reply: tx });
@@ -8033,7 +8033,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_levelTimeBackendLevelDayTime(
 }
 
 /// `LevelTimeBackend::level_clock_time` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_levelTimeBackendLevelClockTime(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _level: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::LevelTimeBackendLevelClockTime { level: String::new(), reply: tx });
@@ -8042,7 +8042,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_levelTimeBackendLevelClockTim
 }
 
 /// `LevelTimeBackend::level_clock_marker_time` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_levelTimeBackendLevelClockMarkerTime(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _level: *mut std::ffi::c_void, _marker: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::LevelTimeBackendLevelClockMarkerTime { level: String::new(), marker: String::new(), reply: tx });
@@ -8051,7 +8051,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_levelTimeBackendLevelClockMar
 }
 
 /// `LevelTimeBackend::level_clock` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_levelTimeBackendLevelClock(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _level: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::LevelTimeBackendLevelClock { level: String::new(), reply: tx });
@@ -8060,7 +8060,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_levelTimeBackendLevelClock(_e
 }
 
 /// `LevelTimeBackendMut::level_set_clock_time` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_levelTimeBackendMutLevelSetClockTime(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _level: *mut std::ffi::c_void, time: jlong) -> jboolean {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::LevelTimeBackendMutLevelSetClockTime { level: String::new(), time: time as i64, reply: tx });
@@ -8069,7 +8069,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_levelTimeBackendMutLevelSetCl
 }
 
 /// `LevelTimeBackendMut::world_clock_set_total_ticks` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_levelTimeBackendMutWorldClockSetTotalTicks(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _clock: *mut std::ffi::c_void, ticks: jlong) -> jboolean {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::LevelTimeBackendMutWorldClockSetTotalTicks { clock: String::new(), ticks: ticks as i64, reply: tx });
@@ -8078,7 +8078,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_levelTimeBackendMutWorldClock
 }
 
 /// `LevelTimeBackendMut::world_clock_set_rate` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_levelTimeBackendMutWorldClockSetRate(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _clock: *mut std::ffi::c_void, rate: jfloat) -> jboolean {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::LevelTimeBackendMutWorldClockSetRate { clock: String::new(), rate: rate as f32, reply: tx });
@@ -8087,16 +8087,16 @@ pub extern "system" fn Java_io_stainedust_api_Host_levelTimeBackendMutWorldClock
 }
 
 /// `LevelTimeBackendMut::world_clock_set_paused` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_levelTimeBackendMutWorldClockSetPaused(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _clock: *mut std::ffi::c_void, paused: jboolean) -> jboolean {
     let (tx, rx) = std::sync::mpsc::channel();
-    crate::commands::enqueue(crate::generated::commands_gen::HostCommand::LevelTimeBackendMutWorldClockSetPaused { clock: String::new(), paused: paused as bool, reply: tx });
+    crate::commands::enqueue(crate::generated::commands_gen::HostCommand::LevelTimeBackendMutWorldClockSetPaused { clock: String::new(), paused: paused != 0, reply: tx });
     let _ = rx.recv().unwrap_or_default();
     0 as jboolean
 }
 
 /// `LevelWeatherBackend::level_weather` (both)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_levelWeatherBackendLevelWeather(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _level: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::LevelWeatherBackendLevelWeather { level: String::new(), reply: tx });
@@ -8105,7 +8105,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_levelWeatherBackendLevelWeath
 }
 
 /// `LevelWeatherBackend::level_is_raining` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_levelWeatherBackendLevelIsRaining(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _level: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::LevelWeatherBackendLevelIsRaining { level: String::new(), reply: tx });
@@ -8114,7 +8114,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_levelWeatherBackendLevelIsRai
 }
 
 /// `LevelWeatherBackend::level_is_raining_at` (both)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_levelWeatherBackendLevelIsRainingAt(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _level: *mut std::ffi::c_void, _pos: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::LevelWeatherBackendLevelIsRainingAt { level: String::new(), pos: String::new(), reply: tx });
@@ -8123,7 +8123,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_levelWeatherBackendLevelIsRai
 }
 
 /// `LevelWeatherBackend::level_is_thundering` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_levelWeatherBackendLevelIsThundering(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _level: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::LevelWeatherBackendLevelIsThundering { level: String::new(), reply: tx });
@@ -8132,16 +8132,16 @@ pub extern "system" fn Java_io_stainedust_api_Host_levelWeatherBackendLevelIsThu
 }
 
 /// `LevelWeatherBackendMut::level_set_weather` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_levelWeatherBackendMutLevelSetWeather(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _level: *mut std::ffi::c_void, clear_ticks: jint, weather_ticks: jint, raining: jboolean, thundering: jboolean) -> jboolean {
     let (tx, rx) = std::sync::mpsc::channel();
-    crate::commands::enqueue(crate::generated::commands_gen::HostCommand::LevelWeatherBackendMutLevelSetWeather { level: String::new(), clear_ticks: clear_ticks as i32, weather_ticks: weather_ticks as i32, raining: raining as bool, thundering: thundering as bool, reply: tx });
+    crate::commands::enqueue(crate::generated::commands_gen::HostCommand::LevelWeatherBackendMutLevelSetWeather { level: String::new(), clear_ticks: clear_ticks as i32, weather_ticks: weather_ticks as i32, raining: raining != 0, thundering: thundering != 0, reply: tx });
     let _ = rx.recv().unwrap_or_default();
     0 as jboolean
 }
 
 /// `LevelWeatherBackendMut::level_set_weather_levels` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_levelWeatherBackendMutLevelSetWeatherLevels(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _level: *mut std::ffi::c_void, rain: jfloat, thunder: jfloat) -> jboolean {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::LevelWeatherBackendMutLevelSetWeatherLevels { level: String::new(), rain: rain as f32, thunder: thunder as f32, reply: tx });
@@ -8150,7 +8150,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_levelWeatherBackendMutLevelSe
 }
 
 /// `LevelWeatherBackendMut::level_lightning_target` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_levelWeatherBackendMutLevelLightningTarget(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _level: *mut std::ffi::c_void, _pos: *mut std::ffi::c_void, _as_summoning_a__minecraft: *mut std::ffi::c_void, _arg3: *mut std::ffi::c_void) -> jboolean {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::LevelWeatherBackendMutLevelLightningTarget { level: String::new(), pos: String::new(), as_summoning_a__minecraft: String::new(), arg3: String::new(), reply: tx });
@@ -8159,7 +8159,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_levelWeatherBackendMutLevelLi
 }
 
 /// `LevelWorldBorderBackend::level_world_border` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_levelWorldBorderBackendLevelWorldBorder(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _level: *mut std::ffi::c_void, _arg1: *mut std::ffi::c_void, _arg2: *mut std::ffi::c_void, _arg3: *mut std::ffi::c_void) -> jboolean {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::LevelWorldBorderBackendLevelWorldBorder { level: String::new(), arg1: String::new(), arg2: String::new(), arg3: String::new(), reply: tx });
@@ -8168,7 +8168,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_levelWorldBorderBackendLevelW
 }
 
 /// `LevelWorldBorderBackend::level_set_world_border_size` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_levelWorldBorderBackendLevelSetWorldBorderSize(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _level: *mut std::ffi::c_void, size: jdouble, ticks: jlong) -> jboolean {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::LevelWorldBorderBackendLevelSetWorldBorderSize { level: String::new(), size: size as f64, ticks: ticks as i64, reply: tx });
@@ -8177,7 +8177,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_levelWorldBorderBackendLevelS
 }
 
 /// `LevelWorldBorderBackend::level_set_world_border_damage` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_levelWorldBorderBackendLevelSetWorldBorderDamage(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _level: *mut std::ffi::c_void, per_block: jdouble, safe_zone: jdouble) -> jboolean {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::LevelWorldBorderBackendLevelSetWorldBorderDamage { level: String::new(), per_block: per_block as f64, safe_zone: safe_zone as f64, reply: tx });
@@ -8186,7 +8186,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_levelWorldBorderBackendLevelS
 }
 
 /// `LevelWorldBorderBackend::level_set_world_border_warning` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_levelWorldBorderBackendLevelSetWorldBorderWarning(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _level: *mut std::ffi::c_void, distance: jint, ticks: jint) -> jboolean {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::LevelWorldBorderBackendLevelSetWorldBorderWarning { level: String::new(), distance: distance as i32, ticks: ticks as i32, reply: tx });
@@ -8195,7 +8195,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_levelWorldBorderBackendLevelS
 }
 
 /// `LevelWorldgenBackend::level_find_closest_biome` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_levelWorldgenBackendLevelFindClosestBiome(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _level: *mut std::ffi::c_void, _biome: *mut std::ffi::c_void, _parameters: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::LevelWorldgenBackendLevelFindClosestBiome { level: String::new(), biome: String::new(), parameters: String::new(), reply: tx });
@@ -8204,7 +8204,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_levelWorldgenBackendLevelFind
 }
 
 /// `LevelWorldgenBackend::level_find_nearest_structure` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_levelWorldgenBackendLevelFindNearestStructure(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _level: *mut std::ffi::c_void, _structure: *mut std::ffi::c_void, _parameters: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::LevelWorldgenBackendLevelFindNearestStructure { level: String::new(), structure: String::new(), parameters: String::new(), reply: tx });
@@ -8213,7 +8213,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_levelWorldgenBackendLevelFind
 }
 
 /// `LevelWorldgenBackend::level_structures_with_piece_at` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_levelWorldgenBackendLevelStructuresWithPieceAt(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _level: *mut std::ffi::c_void, _pos: *mut std::ffi::c_void, _structure: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::LevelWorldgenBackendLevelStructuresWithPieceAt { level: String::new(), pos: String::new(), structure: String::new(), reply: tx });
@@ -8222,7 +8222,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_levelWorldgenBackendLevelStru
 }
 
 /// `LevelWorldgenBackend::level_structures_at` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_levelWorldgenBackendLevelStructuresAt(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _level: *mut std::ffi::c_void, _pos: *mut std::ffi::c_void, _structure: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::LevelWorldgenBackendLevelStructuresAt { level: String::new(), pos: String::new(), structure: String::new(), reply: tx });
@@ -8231,7 +8231,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_levelWorldgenBackendLevelStru
 }
 
 /// `LevelWorldgenBackend::level_biome_at` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_levelWorldgenBackendLevelBiomeAt(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _level: *mut std::ffi::c_void, _pos: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::LevelWorldgenBackendLevelBiomeAt { level: String::new(), pos: String::new(), reply: tx });
@@ -8240,7 +8240,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_levelWorldgenBackendLevelBiom
 }
 
 /// `LevelWorldgenBackend::level_client_biome` (client)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_levelWorldgenBackendLevelClientBiome(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _level: *mut std::ffi::c_void, _pos: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::LevelWorldgenBackendLevelClientBiome { level: String::new(), pos: String::new(), reply: tx });
@@ -8249,7 +8249,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_levelWorldgenBackendLevelClie
 }
 
 /// `LevelWorldgenBackend::level_biome_spawners` (both)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_levelWorldgenBackendLevelBiomeSpawners(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _level: *mut std::ffi::c_void, _biome: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::LevelWorldgenBackendLevelBiomeSpawners { level: String::new(), biome: String::new(), reply: tx });
@@ -8258,7 +8258,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_levelWorldgenBackendLevelBiom
 }
 
 /// `LevelWorldgenBackend::level_biome_effects` (both)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_levelWorldgenBackendLevelBiomeEffects(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _level: *mut std::ffi::c_void, _biome: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::LevelWorldgenBackendLevelBiomeEffects { level: String::new(), biome: String::new(), reply: tx });
@@ -8267,7 +8267,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_levelWorldgenBackendLevelBiom
 }
 
 /// `LevelWorldgenBackend::level_biome_in_tag` (both)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_levelWorldgenBackendLevelBiomeInTag(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _level: *mut std::ffi::c_void, _biome: *mut std::ffi::c_void, _tag: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::LevelWorldgenBackendLevelBiomeInTag { level: String::new(), biome: String::new(), tag: String::new(), reply: tx });
@@ -8276,7 +8276,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_levelWorldgenBackendLevelBiom
 }
 
 /// `LevelWorldgenBackend::level_biome_properties` (both)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_levelWorldgenBackendLevelBiomeProperties(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _level: *mut std::ffi::c_void, _biome: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::LevelWorldgenBackendLevelBiomeProperties { level: String::new(), biome: String::new(), reply: tx });
@@ -8285,7 +8285,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_levelWorldgenBackendLevelBiom
 }
 
 /// `LevelWorldgenBackend::level_seed` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_levelWorldgenBackendLevelSeed(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _level: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::LevelWorldgenBackendLevelSeed { level: String::new(), reply: tx });
@@ -8294,7 +8294,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_levelWorldgenBackendLevelSeed
 }
 
 /// `LevelWorldgenBackend::level_generator_type` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_levelWorldgenBackendLevelGeneratorType(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _level: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::LevelWorldgenBackendLevelGeneratorType { level: String::new(), reply: tx });
@@ -8303,7 +8303,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_levelWorldgenBackendLevelGene
 }
 
 /// `LevelWorldgenBackendMut::level_place_feature` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_levelWorldgenBackendMutLevelPlaceFeature(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _level: *mut std::ffi::c_void, _feature: *mut std::ffi::c_void, _pos: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::LevelWorldgenBackendMutLevelPlaceFeature { level: String::new(), feature: String::new(), pos: String::new(), reply: tx });
@@ -8312,7 +8312,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_levelWorldgenBackendMutLevelP
 }
 
 /// `LevelWorldgenBackendMut::level_place_placed_feature` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_levelWorldgenBackendMutLevelPlacePlacedFeature(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _level: *mut std::ffi::c_void, _placed_feature: *mut std::ffi::c_void, _pos: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::LevelWorldgenBackendMutLevelPlacePlacedFeature { level: String::new(), placed_feature: String::new(), pos: String::new(), reply: tx });
@@ -8321,7 +8321,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_levelWorldgenBackendMutLevelP
 }
 
 /// `LevelWorldgenBackendMut::level_set_biome` (both)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_levelWorldgenBackendMutLevelSetBiome(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _level: *mut std::ffi::c_void, _pos: *mut std::ffi::c_void, _biome: *mut std::ffi::c_void) -> jboolean {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::LevelWorldgenBackendMutLevelSetBiome { level: String::new(), pos: String::new(), biome: String::new(), reply: tx });
@@ -8330,7 +8330,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_levelWorldgenBackendMutLevelS
 }
 
 /// `LevelsHost::is_loaded` (both)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_levelsHostIsLoaded(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _id: *mut std::ffi::c_void) -> jboolean {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::LevelsHostIsLoaded { id: String::new(), reply: tx });
@@ -8339,7 +8339,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_levelsHostIsLoaded(_env: *mut
 }
 
 /// `LevelsHost::chunk` (both)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_levelsHostChunk(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _level: *mut std::ffi::c_void, _pos: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::LevelsHostChunk { level: String::new(), pos: String::new(), reply: tx });
@@ -8348,7 +8348,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_levelsHostChunk(_env: *mut st
 }
 
 /// `LevelsClientBackendMut::level_set_client_break_progress` (client)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_levelsClientBackendMutLevelSetClientBreakProgress(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _level: *mut std::ffi::c_void, breaker: jint, _pos: *mut std::ffi::c_void, progress: jint) -> jboolean {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::LevelsClientBackendMutLevelSetClientBreakProgress { level: String::new(), breaker: breaker as i32, pos: String::new(), progress: progress as i32, reply: tx });
@@ -8357,7 +8357,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_levelsClientBackendMutLevelSe
 }
 
 /// `LivingHost::living` (both)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_livingHostLiving(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _entity: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::LivingHostLiving { entity: String::new(), reply: tx });
@@ -8366,7 +8366,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_livingHostLiving(_env: *mut s
 }
 
 /// `LivingBackend::living_effect` (both)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_livingBackendLivingEffect(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _living: *mut std::ffi::c_void, _effect: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::LivingBackendLivingEffect { living: String::new(), effect: String::new(), reply: tx });
@@ -8375,7 +8375,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_livingBackendLivingEffect(_en
 }
 
 /// `LivingBackend::living_visit_effects` (both)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_livingBackendLivingVisitEffects(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _living: *mut std::ffi::c_void, _visit: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::LivingBackendLivingVisitEffects { living: String::new(), visit: String::new(), reply: tx });
@@ -8384,7 +8384,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_livingBackendLivingVisitEffec
 }
 
 /// `LivingBackend::living_potion_affected` (both)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_livingBackendLivingPotionAffected(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _living: *mut std::ffi::c_void, _effect: *mut std::ffi::c_void) -> jboolean {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::LivingBackendLivingPotionAffected { living: String::new(), effect: String::new(), reply: tx });
@@ -8393,7 +8393,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_livingBackendLivingPotionAffe
 }
 
 /// `LivingBackend::living_gliding_ticks` (both)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_livingBackendLivingGlidingTicks(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _living: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::LivingBackendLivingGlidingTicks { living: String::new(), reply: tx });
@@ -8402,7 +8402,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_livingBackendLivingGlidingTic
 }
 
 /// `LivingBackend::living_is_gliding` (both)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_livingBackendLivingIsGliding(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _living: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::LivingBackendLivingIsGliding { living: String::new(), reply: tx });
@@ -8411,7 +8411,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_livingBackendLivingIsGliding(
 }
 
 /// `LivingBackend::living_is_sleeping` (both)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_livingBackendLivingIsSleeping(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _living: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::LivingBackendLivingIsSleeping { living: String::new(), reply: tx });
@@ -8420,7 +8420,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_livingBackendLivingIsSleeping
 }
 
 /// `LivingBackend::living_sleeping_pos` (both)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_livingBackendLivingSleepingPos(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _living: *mut std::ffi::c_void, _arg1: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::LivingBackendLivingSleepingPos { living: String::new(), arg1: String::new(), reply: tx });
@@ -8429,7 +8429,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_livingBackendLivingSleepingPo
 }
 
 /// `LivingBackend::living_no_jump_delay` (both)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_livingBackendLivingNoJumpDelay(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _living: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::LivingBackendLivingNoJumpDelay { living: String::new(), reply: tx });
@@ -8438,7 +8438,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_livingBackendLivingNoJumpDela
 }
 
 /// `LivingBackend::living_is_climbing` (both)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_livingBackendLivingIsClimbing(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _living: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::LivingBackendLivingIsClimbing { living: String::new(), reply: tx });
@@ -8447,7 +8447,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_livingBackendLivingIsClimbing
 }
 
 /// `LivingBackend::living_baby` (both)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_livingBackendLivingBaby(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _living: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::LivingBackendLivingBaby { living: String::new(), reply: tx });
@@ -8456,7 +8456,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_livingBackendLivingBaby(_env:
 }
 
 /// `LivingBackend::living_health` (both)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_livingBackendLivingHealth(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _living: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::LivingBackendLivingHealth { living: String::new(), reply: tx });
@@ -8465,7 +8465,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_livingBackendLivingHealth(_en
 }
 
 /// `LivingBackend::living_absorption` (both)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_livingBackendLivingAbsorption(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _living: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::LivingBackendLivingAbsorption { living: String::new(), reply: tx });
@@ -8474,7 +8474,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_livingBackendLivingAbsorption
 }
 
 /// `LivingBackend::living_max_health` (both)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_livingBackendLivingMaxHealth(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _living: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::LivingBackendLivingMaxHealth { living: String::new(), reply: tx });
@@ -8483,7 +8483,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_livingBackendLivingMaxHealth(
 }
 
 /// `LivingBackend::living_alive` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_livingBackendLivingAlive(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _living: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::LivingBackendLivingAlive { living: String::new(), reply: tx });
@@ -8492,7 +8492,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_livingBackendLivingAlive(_env
 }
 
 /// `LivingBackend::living_kill_credit` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_livingBackendLivingKillCredit(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _living: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::LivingBackendLivingKillCredit { living: String::new(), reply: tx });
@@ -8501,7 +8501,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_livingBackendLivingKillCredit
 }
 
 /// `LivingBackend::living_last_attacker` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_livingBackendLivingLastAttacker(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _living: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::LivingBackendLivingLastAttacker { living: String::new(), reply: tx });
@@ -8510,7 +8510,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_livingBackendLivingLastAttack
 }
 
 /// `LivingBackend::living_last_hurt_mob` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_livingBackendLivingLastHurtMob(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _living: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::LivingBackendLivingLastHurtMob { living: String::new(), reply: tx });
@@ -8519,7 +8519,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_livingBackendLivingLastHurtMo
 }
 
 /// `LivingBackend::living_has_line_of_sight` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_livingBackendLivingHasLineOfSight(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _living: *mut std::ffi::c_void, _target: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::LivingBackendLivingHasLineOfSight { living: String::new(), target: String::new(), reply: tx });
@@ -8528,7 +8528,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_livingBackendLivingHasLineOfS
 }
 
 /// `LivingBackend::living_attribute_value` (both)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_livingBackendLivingAttributeValue(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _living: *mut std::ffi::c_void, _id: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::LivingBackendLivingAttributeValue { living: String::new(), id: String::new(), reply: tx });
@@ -8537,7 +8537,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_livingBackendLivingAttributeV
 }
 
 /// `LivingBackend::living_attribute_base` (both)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_livingBackendLivingAttributeBase(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _living: *mut std::ffi::c_void, _id: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::LivingBackendLivingAttributeBase { living: String::new(), id: String::new(), reply: tx });
@@ -8546,7 +8546,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_livingBackendLivingAttributeB
 }
 
 /// `LivingBackend::living_visit_attributes` (both)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_livingBackendLivingVisitAttributes(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _living: *mut std::ffi::c_void, _visit: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::LivingBackendLivingVisitAttributes { living: String::new(), visit: String::new(), reply: tx });
@@ -8555,7 +8555,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_livingBackendLivingVisitAttri
 }
 
 /// `LivingBackend::living_visit_attribute_modifiers` (both)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_livingBackendLivingVisitAttributeModifiers(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _living: *mut std::ffi::c_void, _id: *mut std::ffi::c_void, _visit: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::LivingBackendLivingVisitAttributeModifiers { living: String::new(), id: String::new(), visit: String::new(), reply: tx });
@@ -8564,7 +8564,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_livingBackendLivingVisitAttri
 }
 
 /// `LivingBackend::living_equipment` (both)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_livingBackendLivingEquipment(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _living: *mut std::ffi::c_void, _slot: *mut std::ffi::c_void, _read: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::LivingBackendLivingEquipment { living: String::new(), slot: String::new(), read: String::new(), reply: tx });
@@ -8573,7 +8573,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_livingBackendLivingEquipment(
 }
 
 /// `LivingBackend::living_hand_item` (both)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_livingBackendLivingHandItem(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _living: *mut std::ffi::c_void, _hand: *mut std::ffi::c_void, _read: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::LivingBackendLivingHandItem { living: String::new(), hand: String::new(), read: String::new(), reply: tx });
@@ -8582,7 +8582,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_livingBackendLivingHandItem(_
 }
 
 /// `LivingBackend::living_weapon_item` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_livingBackendLivingWeaponItem(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _living: *mut std::ffi::c_void, _read: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::LivingBackendLivingWeaponItem { living: String::new(), read: String::new(), reply: tx });
@@ -8591,7 +8591,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_livingBackendLivingWeaponItem
 }
 
 /// `LivingBackend::living_equipment_drop_chance` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_livingBackendLivingEquipmentDropChance(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _living: *mut std::ffi::c_void, _slot: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::LivingBackendLivingEquipmentDropChance { living: String::new(), slot: String::new(), reply: tx });
@@ -8600,7 +8600,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_livingBackendLivingEquipmentD
 }
 
 /// `LivingBackend::living_is_tamed` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_livingBackendLivingIsTamed(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _living: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::LivingBackendLivingIsTamed { living: String::new(), reply: tx });
@@ -8609,7 +8609,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_livingBackendLivingIsTamed(_e
 }
 
 /// `LivingBackend::living_player` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_livingBackendLivingPlayer(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _living: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::LivingBackendLivingPlayer { living: String::new(), reply: tx });
@@ -8618,7 +8618,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_livingBackendLivingPlayer(_en
 }
 
 /// `LivingBackend::living_owner` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_livingBackendLivingOwner(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _living: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::LivingBackendLivingOwner { living: String::new(), reply: tx });
@@ -8627,7 +8627,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_livingBackendLivingOwner(_env
 }
 
 /// `LivingBackend::living_item_use_remaining` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_livingBackendLivingItemUseRemaining(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _living: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::LivingBackendLivingItemUseRemaining { living: String::new(), reply: tx });
@@ -8636,7 +8636,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_livingBackendLivingItemUseRem
 }
 
 /// `LivingBackend::living_used_item_hand` (both)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_livingBackendLivingUsedItemHand(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _living: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::LivingBackendLivingUsedItemHand { living: String::new(), reply: tx });
@@ -8645,7 +8645,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_livingBackendLivingUsedItemHa
 }
 
 /// `LivingBackend::living_is_blocking` (both)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_livingBackendLivingIsBlocking(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _living: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::LivingBackendLivingIsBlocking { living: String::new(), reply: tx });
@@ -8654,7 +8654,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_livingBackendLivingIsBlocking
 }
 
 /// `LivingBackend::living_dimensions_for_pose` (both)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_livingBackendLivingDimensionsForPose(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _living: *mut std::ffi::c_void, _pose: *mut std::ffi::c_void, _arg2: *mut std::ffi::c_void, _arg3: *mut std::ffi::c_void, _an_armor_stand_or_the_dragon: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::LivingBackendLivingDimensionsForPose { living: String::new(), pose: String::new(), arg2: String::new(), arg3: String::new(), an_armor_stand_or_the_dragon: String::new(), reply: tx });
@@ -8663,7 +8663,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_livingBackendLivingDimensions
 }
 
 /// `LivingBackend::living_in_melee_range` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_livingBackendLivingInMeleeRange(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _living: *mut std::ffi::c_void, _target: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::LivingBackendLivingInMeleeRange { living: String::new(), target: String::new(), reply: tx });
@@ -8672,7 +8672,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_livingBackendLivingInMeleeRan
 }
 
 /// `LivingBackend::living_can_freeze` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_livingBackendLivingCanFreeze(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _living: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::LivingBackendLivingCanFreeze { living: String::new(), reply: tx });
@@ -8681,7 +8681,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_livingBackendLivingCanFreeze(
 }
 
 /// `LivingBackend::living_can_breathe_underwater` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_livingBackendLivingCanBreatheUnderwater(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _living: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::LivingBackendLivingCanBreatheUnderwater { living: String::new(), reply: tx });
@@ -8690,7 +8690,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_livingBackendLivingCanBreathe
 }
 
 /// `LivingBackend::living_bed_orientation` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_livingBackendLivingBedOrientation(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _living: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::LivingBackendLivingBedOrientation { living: String::new(), reply: tx });
@@ -8699,7 +8699,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_livingBackendLivingBedOrienta
 }
 
 /// `LivingClientBackend::living_effect_blend_factor` (client)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_livingClientBackendLivingEffectBlendFactor(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _living: *mut std::ffi::c_void, _effect: *mut std::ffi::c_void, partial: jfloat) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::LivingClientBackendLivingEffectBlendFactor { living: String::new(), effect: String::new(), partial: partial as f32, reply: tx });
@@ -8708,7 +8708,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_livingClientBackendLivingEffe
 }
 
 /// `LivingBackendMut::living_knockback` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_livingBackendMutLivingKnockback(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _living: *mut std::ffi::c_void, strength: jdouble, _direction: *mut std::ffi::c_void) -> jboolean {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::LivingBackendMutLivingKnockback { living: String::new(), strength: strength as f64, direction: String::new(), reply: tx });
@@ -8717,7 +8717,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_livingBackendMutLivingKnockba
 }
 
 /// `LivingBackendMut::living_apply_consume_effect` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_livingBackendMutLivingApplyConsumeEffect(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _living: *mut std::ffi::c_void, _stack: *mut std::ffi::c_void, index: jlong) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::LivingBackendMutLivingApplyConsumeEffect { living: String::new(), stack: String::new(), index: index as usize, reply: tx });
@@ -8726,7 +8726,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_livingBackendMutLivingApplyCo
 }
 
 /// `LivingBackendMut::living_add_effect` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_livingBackendMutLivingAddEffect(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _living: *mut std::ffi::c_void, _effect: *mut std::ffi::c_void) -> jboolean {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::LivingBackendMutLivingAddEffect { living: String::new(), effect: String::new(), reply: tx });
@@ -8735,7 +8735,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_livingBackendMutLivingAddEffe
 }
 
 /// `LivingBackendMut::living_remove_effect` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_livingBackendMutLivingRemoveEffect(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _living: *mut std::ffi::c_void, _effect: *mut std::ffi::c_void) -> jboolean {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::LivingBackendMutLivingRemoveEffect { living: String::new(), effect: String::new(), reply: tx });
@@ -8744,7 +8744,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_livingBackendMutLivingRemoveE
 }
 
 /// `LivingBackendMut::living_remove_all_effects` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_livingBackendMutLivingRemoveAllEffects(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _living: *mut std::ffi::c_void) -> jboolean {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::LivingBackendMutLivingRemoveAllEffects { living: String::new(), reply: tx });
@@ -8753,7 +8753,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_livingBackendMutLivingRemoveA
 }
 
 /// `LivingBackendMut::living_start_gliding` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_livingBackendMutLivingStartGliding(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _living: *mut std::ffi::c_void) -> jboolean {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::LivingBackendMutLivingStartGliding { living: String::new(), reply: tx });
@@ -8762,7 +8762,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_livingBackendMutLivingStartGl
 }
 
 /// `LivingBackendMut::living_stop_gliding` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_livingBackendMutLivingStopGliding(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _living: *mut std::ffi::c_void) -> jboolean {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::LivingBackendMutLivingStopGliding { living: String::new(), reply: tx });
@@ -8771,7 +8771,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_livingBackendMutLivingStopGli
 }
 
 /// `LivingBackendMut::living_start_sleeping` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_livingBackendMutLivingStartSleeping(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _living: *mut std::ffi::c_void, _pos: *mut std::ffi::c_void) -> jboolean {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::LivingBackendMutLivingStartSleeping { living: String::new(), pos: String::new(), reply: tx });
@@ -8780,7 +8780,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_livingBackendMutLivingStartSl
 }
 
 /// `LivingBackendMut::living_stop_sleeping` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_livingBackendMutLivingStopSleeping(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _living: *mut std::ffi::c_void) -> jboolean {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::LivingBackendMutLivingStopSleeping { living: String::new(), reply: tx });
@@ -8789,7 +8789,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_livingBackendMutLivingStopSle
 }
 
 /// `LivingBackendMut::living_set_sleeping_pos` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_livingBackendMutLivingSetSleepingPos(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _living: *mut std::ffi::c_void, _pos: *mut std::ffi::c_void) -> jboolean {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::LivingBackendMutLivingSetSleepingPos { living: String::new(), pos: String::new(), reply: tx });
@@ -8798,7 +8798,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_livingBackendMutLivingSetSlee
 }
 
 /// `LivingBackendMut::living_clear_sleeping_pos` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_livingBackendMutLivingClearSleepingPos(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _living: *mut std::ffi::c_void) -> jboolean {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::LivingBackendMutLivingClearSleepingPos { living: String::new(), reply: tx });
@@ -8807,16 +8807,16 @@ pub extern "system" fn Java_io_stainedust_api_Host_livingBackendMutLivingClearSl
 }
 
 /// `LivingBackendMut::living_set_is_jumping` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_livingBackendMutLivingSetIsJumping(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _living: *mut std::ffi::c_void, jumping: jboolean) -> jboolean {
     let (tx, rx) = std::sync::mpsc::channel();
-    crate::commands::enqueue(crate::generated::commands_gen::HostCommand::LivingBackendMutLivingSetIsJumping { living: String::new(), jumping: jumping as bool, reply: tx });
+    crate::commands::enqueue(crate::generated::commands_gen::HostCommand::LivingBackendMutLivingSetIsJumping { living: String::new(), jumping: jumping != 0, reply: tx });
     let _ = rx.recv().unwrap_or_default();
     0 as jboolean
 }
 
 /// `LivingBackendMut::living_set_health` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_livingBackendMutLivingSetHealth(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _living: *mut std::ffi::c_void, health: jfloat) -> jboolean {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::LivingBackendMutLivingSetHealth { living: String::new(), health: health as f32, reply: tx });
@@ -8825,7 +8825,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_livingBackendMutLivingSetHeal
 }
 
 /// `LivingBackendMut::living_set_absorption` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_livingBackendMutLivingSetAbsorption(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _living: *mut std::ffi::c_void, amount: jfloat) -> jboolean {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::LivingBackendMutLivingSetAbsorption { living: String::new(), amount: amount as f32, reply: tx });
@@ -8834,7 +8834,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_livingBackendMutLivingSetAbso
 }
 
 /// `LivingBackendMut::living_heal` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_livingBackendMutLivingHeal(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _living: *mut std::ffi::c_void, amount: jfloat) -> jboolean {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::LivingBackendMutLivingHeal { living: String::new(), amount: amount as f32, reply: tx });
@@ -8843,7 +8843,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_livingBackendMutLivingHeal(_e
 }
 
 /// `LivingBackendMut::living_random_teleport` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_livingBackendMutLivingRandomTeleport(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _living: *mut std::ffi::c_void, _at: *mut std::ffi::c_void, _avoid: *mut std::ffi::c_void) -> jboolean {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::LivingBackendMutLivingRandomTeleport { living: String::new(), at: String::new(), avoid: String::new(), reply: tx });
@@ -8852,7 +8852,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_livingBackendMutLivingRandomT
 }
 
 /// `LivingBackendMut::living_add_attribute_modifier` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_livingBackendMutLivingAddAttributeModifier(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _living: *mut std::ffi::c_void, _attribute: *mut std::ffi::c_void, _modifier: *mut std::ffi::c_void, _lifetime: *mut std::ffi::c_void) -> jboolean {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::LivingBackendMutLivingAddAttributeModifier { living: String::new(), attribute: String::new(), modifier: String::new(), lifetime: String::new(), reply: tx });
@@ -8861,7 +8861,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_livingBackendMutLivingAddAttr
 }
 
 /// `LivingBackendMut::living_replace_attribute_modifier` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_livingBackendMutLivingReplaceAttributeModifier(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _living: *mut std::ffi::c_void, _attribute: *mut std::ffi::c_void, _modifier: *mut std::ffi::c_void, _lifetime: *mut std::ffi::c_void) -> jboolean {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::LivingBackendMutLivingReplaceAttributeModifier { living: String::new(), attribute: String::new(), modifier: String::new(), lifetime: String::new(), reply: tx });
@@ -8870,7 +8870,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_livingBackendMutLivingReplace
 }
 
 /// `LivingBackendMut::living_remove_attribute_modifier` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_livingBackendMutLivingRemoveAttributeModifier(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _living: *mut std::ffi::c_void, _attribute: *mut std::ffi::c_void, _id: *mut std::ffi::c_void) -> jboolean {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::LivingBackendMutLivingRemoveAttributeModifier { living: String::new(), attribute: String::new(), id: String::new(), reply: tx });
@@ -8879,7 +8879,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_livingBackendMutLivingRemoveA
 }
 
 /// `LivingBackendMut::living_set_attribute_base` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_livingBackendMutLivingSetAttributeBase(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _living: *mut std::ffi::c_void, _attribute: *mut std::ffi::c_void, base: jdouble) -> jboolean {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::LivingBackendMutLivingSetAttributeBase { living: String::new(), attribute: String::new(), base: base as f64, reply: tx });
@@ -8888,7 +8888,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_livingBackendMutLivingSetAttr
 }
 
 /// `LivingBackendMut::living_set_equipment` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_livingBackendMutLivingSetEquipment(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _living: *mut std::ffi::c_void, _slot: *mut std::ffi::c_void, _stack: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::LivingBackendMutLivingSetEquipment { living: String::new(), slot: String::new(), stack: String::new(), reply: tx });
@@ -8897,7 +8897,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_livingBackendMutLivingSetEqui
 }
 
 /// `LivingBackendMut::living_set_hand_item` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_livingBackendMutLivingSetHandItem(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _living: *mut std::ffi::c_void, _hand: *mut std::ffi::c_void, _stack: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::LivingBackendMutLivingSetHandItem { living: String::new(), hand: String::new(), stack: String::new(), reply: tx });
@@ -8906,7 +8906,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_livingBackendMutLivingSetHand
 }
 
 /// `LivingBackendMut::living_hurt_and_break` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_livingBackendMutLivingHurtAndBreak(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _living: *mut std::ffi::c_void, _slot: *mut std::ffi::c_void, amount: jint) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::LivingBackendMutLivingHurtAndBreak { living: String::new(), slot: String::new(), amount: amount as i32, reply: tx });
@@ -8915,25 +8915,25 @@ pub extern "system" fn Java_io_stainedust_api_Host_livingBackendMutLivingHurtAnd
 }
 
 /// `LivingBackendMut::living_drop` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_livingBackendMutLivingDrop(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _living: *mut std::ffi::c_void, _stack: *mut std::ffi::c_void, throw_randomly: jboolean, include_thrower_name: jboolean) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
-    crate::commands::enqueue(crate::generated::commands_gen::HostCommand::LivingBackendMutLivingDrop { living: String::new(), stack: String::new(), throw_randomly: throw_randomly as bool, include_thrower_name: include_thrower_name as bool, reply: tx });
+    crate::commands::enqueue(crate::generated::commands_gen::HostCommand::LivingBackendMutLivingDrop { living: String::new(), stack: String::new(), throw_randomly: throw_randomly != 0, include_thrower_name: include_thrower_name != 0, reply: tx });
     let _ = rx.recv().unwrap_or_default();
     std::ptr::null_mut()
 }
 
 /// `LivingBackendMut::living_swing` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_livingBackendMutLivingSwing(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _living: *mut std::ffi::c_void, _hand: *mut std::ffi::c_void, send_to_self: jboolean) -> jboolean {
     let (tx, rx) = std::sync::mpsc::channel();
-    crate::commands::enqueue(crate::generated::commands_gen::HostCommand::LivingBackendMutLivingSwing { living: String::new(), hand: String::new(), send_to_self: send_to_self as bool, reply: tx });
+    crate::commands::enqueue(crate::generated::commands_gen::HostCommand::LivingBackendMutLivingSwing { living: String::new(), hand: String::new(), send_to_self: send_to_self != 0, reply: tx });
     let _ = rx.recv().unwrap_or_default();
     0 as jboolean
 }
 
 /// `LivingBackendMut::living_arrow_count` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_livingBackendMutLivingArrowCount(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _living: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::LivingBackendMutLivingArrowCount { living: String::new(), reply: tx });
@@ -8942,7 +8942,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_livingBackendMutLivingArrowCo
 }
 
 /// `LivingBackendMut::living_set_arrow_count` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_livingBackendMutLivingSetArrowCount(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _living: *mut std::ffi::c_void, count: jint) -> jboolean {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::LivingBackendMutLivingSetArrowCount { living: String::new(), count: count as i32, reply: tx });
@@ -8951,7 +8951,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_livingBackendMutLivingSetArro
 }
 
 /// `LivingBackendMut::living_stinger_count` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_livingBackendMutLivingStingerCount(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _living: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::LivingBackendMutLivingStingerCount { living: String::new(), reply: tx });
@@ -8960,7 +8960,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_livingBackendMutLivingStinger
 }
 
 /// `LivingBackendMut::living_set_stinger_count` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_livingBackendMutLivingSetStingerCount(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _living: *mut std::ffi::c_void, count: jint) -> jboolean {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::LivingBackendMutLivingSetStingerCount { living: String::new(), count: count as i32, reply: tx });
@@ -8969,7 +8969,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_livingBackendMutLivingSetStin
 }
 
 /// `LivingBackendMut::living_set_arrow_removal_ticks` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_livingBackendMutLivingSetArrowRemovalTicks(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _living: *mut std::ffi::c_void, ticks: jint) -> jboolean {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::LivingBackendMutLivingSetArrowRemovalTicks { living: String::new(), ticks: ticks as i32, reply: tx });
@@ -8978,7 +8978,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_livingBackendMutLivingSetArro
 }
 
 /// `LivingBackendMut::living_set_stinger_removal_ticks` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_livingBackendMutLivingSetStingerRemovalTicks(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _living: *mut std::ffi::c_void, ticks: jint) -> jboolean {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::LivingBackendMutLivingSetStingerRemovalTicks { living: String::new(), ticks: ticks as i32, reply: tx });
@@ -8987,7 +8987,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_livingBackendMutLivingSetStin
 }
 
 /// `LivingBackendMut::living_set_item_use_remaining` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_livingBackendMutLivingSetItemUseRemaining(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _living: *mut std::ffi::c_void, ticks: jint) -> jboolean {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::LivingBackendMutLivingSetItemUseRemaining { living: String::new(), ticks: ticks as i32, reply: tx });
@@ -8996,7 +8996,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_livingBackendMutLivingSetItem
 }
 
 /// `LivingBackendMut::living_start_using_item` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_livingBackendMutLivingStartUsingItem(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _living: *mut std::ffi::c_void, _hand: *mut std::ffi::c_void) -> jboolean {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::LivingBackendMutLivingStartUsingItem { living: String::new(), hand: String::new(), reply: tx });
@@ -9005,7 +9005,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_livingBackendMutLivingStartUs
 }
 
 /// `LivingBackendMut::living_release_using_item` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_livingBackendMutLivingReleaseUsingItem(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _living: *mut std::ffi::c_void) -> jboolean {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::LivingBackendMutLivingReleaseUsingItem { living: String::new(), reply: tx });
@@ -9014,7 +9014,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_livingBackendMutLivingRelease
 }
 
 /// `LivingBackendMut::living_set_waypoint_style` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_livingBackendMutLivingSetWaypointStyle(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _living: *mut std::ffi::c_void, _style: *mut std::ffi::c_void) -> jboolean {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::LivingBackendMutLivingSetWaypointStyle { living: String::new(), style: String::new(), reply: tx });
@@ -9023,7 +9023,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_livingBackendMutLivingSetWayp
 }
 
 /// `LivingBackendMut::living_set_waypoint_color` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_livingBackendMutLivingSetWaypointColor(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _living: *mut std::ffi::c_void, _rgb: *mut std::ffi::c_void) -> jboolean {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::LivingBackendMutLivingSetWaypointColor { living: String::new(), rgb: String::new(), reply: tx });
@@ -9032,7 +9032,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_livingBackendMutLivingSetWayp
 }
 
 /// `LivingBackendMut::living_set_riptiding` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_livingBackendMutLivingSetRiptiding(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _living: *mut std::ffi::c_void, ticks: jint, damage: jfloat, _stack: *mut std::ffi::c_void) -> jboolean {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::LivingBackendMutLivingSetRiptiding { living: String::new(), ticks: ticks as i32, damage: damage as f32, stack: String::new(), reply: tx });
@@ -9041,7 +9041,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_livingBackendMutLivingSetRipt
 }
 
 /// `MathHost::math_profile` (both)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_mathHostMathProfile(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::MathHostMathProfile { reply: tx });
@@ -9050,7 +9050,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_mathHostMathProfile(_env: *mu
 }
 
 /// `MenusClientHost::local_player` (client)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_menusClientHostLocalPlayer(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::MenusClientHostLocalPlayer { reply: tx });
@@ -9059,7 +9059,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_menusClientHostLocalPlayer(_e
 }
 
 /// `MenusBackend::menu_container_id` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_menusBackendMenuContainerId(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _menu: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::MenusBackendMenuContainerId { menu: String::new(), reply: tx });
@@ -9068,7 +9068,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_menusBackendMenuContainerId(_
 }
 
 /// `MenusBackend::menu_opening` (both)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_menusBackendMenuOpening(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _menu: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::MenusBackendMenuOpening { menu: String::new(), reply: tx });
@@ -9077,7 +9077,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_menusBackendMenuOpening(_env:
 }
 
 /// `MenusBackend::menu_still_valid` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_menusBackendMenuStillValid(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _menu: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::MenusBackendMenuStillValid { menu: String::new(), reply: tx });
@@ -9086,7 +9086,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_menusBackendMenuStillValid(_e
 }
 
 /// `MenusBackend::menu_kind` (both)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_menusBackendMenuKind(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _menu: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::MenusBackendMenuKind { menu: String::new(), reply: tx });
@@ -9095,7 +9095,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_menusBackendMenuKind(_env: *m
 }
 
 /// `MenusBackend::menu_slot_count` (both)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_menusBackendMenuSlotCount(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _menu: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::MenusBackendMenuSlotCount { menu: String::new(), reply: tx });
@@ -9104,7 +9104,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_menusBackendMenuSlotCount(_en
 }
 
 /// `MenusBackend::menu_slot` (both)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_menusBackendMenuSlot(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _menu: *mut std::ffi::c_void, slot: jlong) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::MenusBackendMenuSlot { menu: String::new(), slot: slot as usize, reply: tx });
@@ -9113,7 +9113,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_menusBackendMenuSlot(_env: *m
 }
 
 /// `MenusBackend::menu_carried` (both)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_menusBackendMenuCarried(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _menu: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::MenusBackendMenuCarried { menu: String::new(), reply: tx });
@@ -9122,7 +9122,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_menusBackendMenuCarried(_env:
 }
 
 /// `MenusBackend::menu_state_id` (both)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_menusBackendMenuStateId(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _menu: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::MenusBackendMenuStateId { menu: String::new(), reply: tx });
@@ -9131,7 +9131,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_menusBackendMenuStateId(_env:
 }
 
 /// `MenusBackend::menu_slot_backing` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_menusBackendMenuSlotBacking(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _menu: *mut std::ffi::c_void, slot: jlong) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::MenusBackendMenuSlotBacking { menu: String::new(), slot: slot as usize, reply: tx });
@@ -9140,7 +9140,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_menusBackendMenuSlotBacking(_
 }
 
 /// `MenusBackend::menu_slot_holds` (both)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_menusBackendMenuSlotHolds(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _menu: *mut std::ffi::c_void, slot: jlong, _stack: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::MenusBackendMenuSlotHolds { menu: String::new(), slot: slot as usize, stack: String::new(), reply: tx });
@@ -9149,7 +9149,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_menusBackendMenuSlotHolds(_en
 }
 
 /// `MenusBackend::menu_slot_gives` (both)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_menusBackendMenuSlotGives(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _menu: *mut std::ffi::c_void, slot: jlong) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::MenusBackendMenuSlotGives { menu: String::new(), slot: slot as usize, reply: tx });
@@ -9158,7 +9158,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_menusBackendMenuSlotGives(_en
 }
 
 /// `MenusBackend::menu_slot_holds_with_stack` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_menusBackendMenuSlotHoldsWithStack(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _menu: *mut std::ffi::c_void, slot: jlong, _stack: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::MenusBackendMenuSlotHoldsWithStack { menu: String::new(), slot: slot as usize, stack: String::new(), reply: tx });
@@ -9167,7 +9167,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_menusBackendMenuSlotHoldsWith
 }
 
 /// `MenusBackend::menu_slot_gives_with_stack` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_menusBackendMenuSlotGivesWithStack(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _menu: *mut std::ffi::c_void, slot: jlong, _stack: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::MenusBackendMenuSlotGivesWithStack { menu: String::new(), slot: slot as usize, stack: String::new(), reply: tx });
@@ -9176,7 +9176,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_menusBackendMenuSlotGivesWith
 }
 
 /// `MenusClientBackend::menu_slot_boxes` (client)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_menusClientBackendMenuSlotBoxes(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _menu: *mut std::ffi::c_void, _which_______MenuRef: *mut std::ffi::c_void, _arg2: *mut std::ffi::c_void, _not_tab_wrappers: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::MenusClientBackendMenuSlotBoxes { menu: String::new(), which_______MenuRef: String::new(), arg2: String::new(), not_tab_wrappers: String::new(), reply: tx });
@@ -9185,7 +9185,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_menusClientBackendMenuSlotBox
 }
 
 /// `MenusClientBackend::menu_merchant_offers` (client)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_menusClientBackendMenuMerchantOffers(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _menu: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::MenusClientBackendMenuMerchantOffers { menu: String::new(), reply: tx });
@@ -9194,7 +9194,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_menusClientBackendMenuMerchan
 }
 
 /// `MenusClientBackend::menu_quick_craft_slot_count` (client)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_menusClientBackendMenuQuickCraftSlotCount(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _menu: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::MenusClientBackendMenuQuickCraftSlotCount { menu: String::new(), reply: tx });
@@ -9203,7 +9203,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_menusClientBackendMenuQuickCr
 }
 
 /// `MenusClientBackendMut::menu_click` (client)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_menusClientBackendMutMenuClick(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _menu: *mut std::ffi::c_void, _clicks: *mut std::ffi::c_void) -> jboolean {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::MenusClientBackendMutMenuClick { menu: String::new(), clicks: String::new(), reply: tx });
@@ -9212,7 +9212,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_menusClientBackendMutMenuClic
 }
 
 /// `MenusClientBackendMut::menu_destroy_carried` (client)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_menusClientBackendMutMenuDestroyCarried(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _menu: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::MenusClientBackendMutMenuDestroyCarried { menu: String::new(), reply: tx });
@@ -9221,7 +9221,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_menusClientBackendMutMenuDest
 }
 
 /// `MenusClientBackendMut::menu_close` (client)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_menusClientBackendMutMenuClose(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _menu: *mut std::ffi::c_void) -> jboolean {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::MenusClientBackendMutMenuClose { menu: String::new(), reply: tx });
@@ -9230,7 +9230,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_menusClientBackendMutMenuClos
 }
 
 /// `MenusClientBackendMut::menu_click_button` (client)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_menusClientBackendMutMenuClickButton(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _menu: *mut std::ffi::c_void, button: jint) -> jboolean {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::MenusClientBackendMutMenuClickButton { menu: String::new(), button: button as i32, reply: tx });
@@ -9239,7 +9239,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_menusClientBackendMutMenuClic
 }
 
 /// `MenusClientBackendMut::menu_cancel_quick_craft` (client)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_menusClientBackendMutMenuCancelQuickCraft(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _menu: *mut std::ffi::c_void) -> jboolean {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::MenusClientBackendMutMenuCancelQuickCraft { menu: String::new(), reply: tx });
@@ -9248,7 +9248,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_menusClientBackendMutMenuCanc
 }
 
 /// `MenusBackendMut::menu_probe_slot_holds` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_menusBackendMutMenuProbeSlotHolds(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _menu: *mut std::ffi::c_void, slot: jlong, _stack: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::MenusBackendMutMenuProbeSlotHolds { menu: String::new(), slot: slot as usize, stack: String::new(), reply: tx });
@@ -9257,7 +9257,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_menusBackendMutMenuProbeSlotH
 }
 
 /// `MenusBackendMut::menu_probe_slot_gives` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_menusBackendMutMenuProbeSlotGives(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _menu: *mut std::ffi::c_void, slot: jlong) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::MenusBackendMutMenuProbeSlotGives { menu: String::new(), slot: slot as usize, reply: tx });
@@ -9266,7 +9266,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_menusBackendMutMenuProbeSlotG
 }
 
 /// `MenusBackendMut::menu_close_container` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_menusBackendMutMenuCloseContainer(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _menu: *mut std::ffi::c_void) -> jboolean {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::MenusBackendMutMenuCloseContainer { menu: String::new(), reply: tx });
@@ -9275,7 +9275,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_menusBackendMutMenuCloseConta
 }
 
 /// `MenusBackendMut::menu_set_data_slot` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_menusBackendMutMenuSetDataSlot(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _menu: *mut std::ffi::c_void, index: jlong, value: jint) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::MenusBackendMutMenuSetDataSlot { menu: String::new(), index: index as usize, value: value as i32, reply: tx });
@@ -9284,7 +9284,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_menusBackendMutMenuSetDataSlo
 }
 
 /// `MenusBackendMut::menu_set_items` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_menusBackendMutMenuSetItems(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _menu: *mut std::ffi::c_void, _items: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::MenusBackendMutMenuSetItems { menu: String::new(), items: String::new(), reply: tx });
@@ -9293,7 +9293,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_menusBackendMutMenuSetItems(_
 }
 
 /// `MenusBackendMut::menu_back_slots` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_menusBackendMutMenuBackSlots(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _menu: *mut std::ffi::c_void, _places: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::MenusBackendMutMenuBackSlots { menu: String::new(), places: String::new(), reply: tx });
@@ -9302,7 +9302,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_menusBackendMutMenuBackSlots(
 }
 
 /// `MerchantsServerHost::merchant` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_merchantsServerHostMerchant(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _entity: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::MerchantsServerHostMerchant { entity: String::new(), reply: tx });
@@ -9311,7 +9311,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_merchantsServerHostMerchant(_
 }
 
 /// `MerchantsBackend::merchant_offers` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_merchantsBackendMerchantOffers(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _merchant: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::MerchantsBackendMerchantOffers { merchant: String::new(), reply: tx });
@@ -9320,7 +9320,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_merchantsBackendMerchantOffer
 }
 
 /// `MerchantsBackend::merchant_trading_player` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_merchantsBackendMerchantTradingPlayer(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _merchant: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::MerchantsBackendMerchantTradingPlayer { merchant: String::new(), reply: tx });
@@ -9329,7 +9329,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_merchantsBackendMerchantTradi
 }
 
 /// `MerchantsBackend::merchant_profession` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_merchantsBackendMerchantProfession(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _merchant: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::MerchantsBackendMerchantProfession { merchant: String::new(), reply: tx });
@@ -9338,7 +9338,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_merchantsBackendMerchantProfe
 }
 
 /// `MerchantsBackend::merchant_level` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_merchantsBackendMerchantLevel(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _merchant: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::MerchantsBackendMerchantLevel { merchant: String::new(), reply: tx });
@@ -9347,7 +9347,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_merchantsBackendMerchantLevel
 }
 
 /// `MerchantsBackend::merchant_villager_type` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_merchantsBackendMerchantVillagerType(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _merchant: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::MerchantsBackendMerchantVillagerType { merchant: String::new(), reply: tx });
@@ -9356,7 +9356,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_merchantsBackendMerchantVilla
 }
 
 /// `MerchantsBackend::merchant_xp` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_merchantsBackendMerchantXp(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _merchant: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::MerchantsBackendMerchantXp { merchant: String::new(), reply: tx });
@@ -9365,7 +9365,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_merchantsBackendMerchantXp(_e
 }
 
 /// `MerchantsBackendMut::merchant_set_offer` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_merchantsBackendMutMerchantSetOffer(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _merchant: *mut std::ffi::c_void, index: jint, _offer: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::MerchantsBackendMutMerchantSetOffer { merchant: String::new(), index: index as u32, offer: String::new(), reply: tx });
@@ -9374,7 +9374,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_merchantsBackendMutMerchantSe
 }
 
 /// `MerchantsBackendMut::merchant_add_offer` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_merchantsBackendMutMerchantAddOffer(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _merchant: *mut std::ffi::c_void, _offer: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::MerchantsBackendMutMerchantAddOffer { merchant: String::new(), offer: String::new(), reply: tx });
@@ -9383,7 +9383,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_merchantsBackendMutMerchantAd
 }
 
 /// `MerchantsBackendMut::merchant_remove_offer` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_merchantsBackendMutMerchantRemoveOffer(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _merchant: *mut std::ffi::c_void, index: jint) -> jboolean {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::MerchantsBackendMutMerchantRemoveOffer { merchant: String::new(), index: index as u32, reply: tx });
@@ -9392,7 +9392,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_merchantsBackendMutMerchantRe
 }
 
 /// `MerchantsBackendMut::merchant_set_profession` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_merchantsBackendMutMerchantSetProfession(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _merchant: *mut std::ffi::c_void, _profession: *mut std::ffi::c_void) -> jboolean {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::MerchantsBackendMutMerchantSetProfession { merchant: String::new(), profession: String::new(), reply: tx });
@@ -9401,7 +9401,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_merchantsBackendMutMerchantSe
 }
 
 /// `MerchantsBackendMut::merchant_set_level` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_merchantsBackendMutMerchantSetLevel(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _merchant: *mut std::ffi::c_void, level: jint) -> jboolean {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::MerchantsBackendMutMerchantSetLevel { merchant: String::new(), level: level as i32, reply: tx });
@@ -9410,7 +9410,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_merchantsBackendMutMerchantSe
 }
 
 /// `MerchantsBackendMut::merchant_set_villager_type` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_merchantsBackendMutMerchantSetVillagerType(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _merchant: *mut std::ffi::c_void, _kind: *mut std::ffi::c_void) -> jboolean {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::MerchantsBackendMutMerchantSetVillagerType { merchant: String::new(), kind: String::new(), reply: tx });
@@ -9419,7 +9419,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_merchantsBackendMutMerchantSe
 }
 
 /// `MerchantsBackendMut::merchant_set_xp` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_merchantsBackendMutMerchantSetXp(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _merchant: *mut std::ffi::c_void, xp: jint) -> jboolean {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::MerchantsBackendMutMerchantSetXp { merchant: String::new(), xp: xp as i32, reply: tx });
@@ -9428,7 +9428,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_merchantsBackendMutMerchantSe
 }
 
 /// `MinecartsServerHost::minecart` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_minecartsServerHostMinecart(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _entity: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::MinecartsServerHostMinecart { entity: String::new(), reply: tx });
@@ -9437,7 +9437,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_minecartsServerHostMinecart(_
 }
 
 /// `MinecartsBackend::minecart_push` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_minecartsBackendMinecartPush(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _cart: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::MinecartsBackendMinecartPush { cart: String::new(), reply: tx });
@@ -9446,7 +9446,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_minecartsBackendMinecartPush(
 }
 
 /// `MinecartsBackend::minecart_max_speed` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_minecartsBackendMinecartMaxSpeed(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _cart: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::MinecartsBackendMinecartMaxSpeed { cart: String::new(), reply: tx });
@@ -9455,7 +9455,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_minecartsBackendMinecartMaxSp
 }
 
 /// `MinecartsBackend::minecart_is_on_rails` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_minecartsBackendMinecartIsOnRails(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _cart: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::MinecartsBackendMinecartIsOnRails { cart: String::new(), reply: tx });
@@ -9464,7 +9464,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_minecartsBackendMinecartIsOnR
 }
 
 /// `MinecartsBackend::minecart_flipped` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_minecartsBackendMinecartFlipped(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _cart: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::MinecartsBackendMinecartFlipped { cart: String::new(), reply: tx });
@@ -9473,7 +9473,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_minecartsBackendMinecartFlipp
 }
 
 /// `MinecartsBackend::minecart_damage` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_minecartsBackendMinecartDamage(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _cart: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::MinecartsBackendMinecartDamage { cart: String::new(), reply: tx });
@@ -9482,7 +9482,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_minecartsBackendMinecartDamag
 }
 
 /// `MinecartsBackend::minecart_hurt_time` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_minecartsBackendMinecartHurtTime(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _cart: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::MinecartsBackendMinecartHurtTime { cart: String::new(), reply: tx });
@@ -9491,7 +9491,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_minecartsBackendMinecartHurtT
 }
 
 /// `MinecartsBackend::minecart_custom_display_block` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_minecartsBackendMinecartCustomDisplayBlock(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _cart: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::MinecartsBackendMinecartCustomDisplayBlock { cart: String::new(), reply: tx });
@@ -9500,7 +9500,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_minecartsBackendMinecartCusto
 }
 
 /// `MinecartsBackend::minecart_display_offset` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_minecartsBackendMinecartDisplayOffset(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _cart: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::MinecartsBackendMinecartDisplayOffset { cart: String::new(), reply: tx });
@@ -9509,7 +9509,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_minecartsBackendMinecartDispl
 }
 
 /// `MinecartsBackend::minecart_fuel` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_minecartsBackendMinecartFuel(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _cart: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::MinecartsBackendMinecartFuel { cart: String::new(), reply: tx });
@@ -9518,7 +9518,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_minecartsBackendMinecartFuel(
 }
 
 /// `MinecartsBackend::minecart_fuse` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_minecartsBackendMinecartFuse(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _cart: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::MinecartsBackendMinecartFuse { cart: String::new(), reply: tx });
@@ -9527,7 +9527,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_minecartsBackendMinecartFuse(
 }
 
 /// `MinecartsBackend::minecart_hopper_enabled` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_minecartsBackendMinecartHopperEnabled(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _cart: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::MinecartsBackendMinecartHopperEnabled { cart: String::new(), reply: tx });
@@ -9536,7 +9536,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_minecartsBackendMinecartHoppe
 }
 
 /// `MinecartsBackend::minecart_command` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_minecartsBackendMinecartCommand(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _cart: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::MinecartsBackendMinecartCommand { cart: String::new(), reply: tx });
@@ -9545,7 +9545,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_minecartsBackendMinecartComma
 }
 
 /// `MinecartsBackendMut::minecart_set_push` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_minecartsBackendMutMinecartSetPush(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _cart: *mut std::ffi::c_void, _push: *mut std::ffi::c_void) -> jboolean {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::MinecartsBackendMutMinecartSetPush { cart: String::new(), push: String::new(), reply: tx });
@@ -9554,16 +9554,16 @@ pub extern "system" fn Java_io_stainedust_api_Host_minecartsBackendMutMinecartSe
 }
 
 /// `MinecartsBackendMut::minecart_set_flipped` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_minecartsBackendMutMinecartSetFlipped(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _cart: *mut std::ffi::c_void, flipped: jboolean) -> jboolean {
     let (tx, rx) = std::sync::mpsc::channel();
-    crate::commands::enqueue(crate::generated::commands_gen::HostCommand::MinecartsBackendMutMinecartSetFlipped { cart: String::new(), flipped: flipped as bool, reply: tx });
+    crate::commands::enqueue(crate::generated::commands_gen::HostCommand::MinecartsBackendMutMinecartSetFlipped { cart: String::new(), flipped: flipped != 0, reply: tx });
     let _ = rx.recv().unwrap_or_default();
     0 as jboolean
 }
 
 /// `MinecartsBackendMut::minecart_set_damage` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_minecartsBackendMutMinecartSetDamage(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _cart: *mut std::ffi::c_void, damage: jfloat) -> jboolean {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::MinecartsBackendMutMinecartSetDamage { cart: String::new(), damage: damage as f32, reply: tx });
@@ -9572,7 +9572,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_minecartsBackendMutMinecartSe
 }
 
 /// `MinecartsBackendMut::minecart_set_hurt_time` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_minecartsBackendMutMinecartSetHurtTime(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _cart: *mut std::ffi::c_void, ticks: jint) -> jboolean {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::MinecartsBackendMutMinecartSetHurtTime { cart: String::new(), ticks: ticks as i32, reply: tx });
@@ -9581,7 +9581,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_minecartsBackendMutMinecartSe
 }
 
 /// `MinecartsBackendMut::minecart_set_custom_display_block` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_minecartsBackendMutMinecartSetCustomDisplayBlock(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _cart: *mut std::ffi::c_void, _state: *mut std::ffi::c_void) -> jboolean {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::MinecartsBackendMutMinecartSetCustomDisplayBlock { cart: String::new(), state: String::new(), reply: tx });
@@ -9590,7 +9590,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_minecartsBackendMutMinecartSe
 }
 
 /// `MinecartsBackendMut::minecart_set_display_offset` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_minecartsBackendMutMinecartSetDisplayOffset(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _cart: *mut std::ffi::c_void, offset: jint) -> jboolean {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::MinecartsBackendMutMinecartSetDisplayOffset { cart: String::new(), offset: offset as i32, reply: tx });
@@ -9599,7 +9599,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_minecartsBackendMutMinecartSe
 }
 
 /// `MinecartsBackendMut::minecart_set_fuel` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_minecartsBackendMutMinecartSetFuel(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _cart: *mut std::ffi::c_void, fuel: jint) -> jboolean {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::MinecartsBackendMutMinecartSetFuel { cart: String::new(), fuel: fuel as i32, reply: tx });
@@ -9608,7 +9608,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_minecartsBackendMutMinecartSe
 }
 
 /// `MinecartsBackendMut::minecart_prime_fuse` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_minecartsBackendMutMinecartPrimeFuse(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _cart: *mut std::ffi::c_void) -> jboolean {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::MinecartsBackendMutMinecartPrimeFuse { cart: String::new(), reply: tx });
@@ -9617,16 +9617,16 @@ pub extern "system" fn Java_io_stainedust_api_Host_minecartsBackendMutMinecartPr
 }
 
 /// `MinecartsBackendMut::minecart_set_hopper_enabled` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_minecartsBackendMutMinecartSetHopperEnabled(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _cart: *mut std::ffi::c_void, enabled: jboolean) -> jboolean {
     let (tx, rx) = std::sync::mpsc::channel();
-    crate::commands::enqueue(crate::generated::commands_gen::HostCommand::MinecartsBackendMutMinecartSetHopperEnabled { cart: String::new(), enabled: enabled as bool, reply: tx });
+    crate::commands::enqueue(crate::generated::commands_gen::HostCommand::MinecartsBackendMutMinecartSetHopperEnabled { cart: String::new(), enabled: enabled != 0, reply: tx });
     let _ = rx.recv().unwrap_or_default();
     0 as jboolean
 }
 
 /// `MinecartsBackendMut::minecart_set_command` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_minecartsBackendMutMinecartSetCommand(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _cart: *mut std::ffi::c_void, _command: *mut std::ffi::c_void) -> jboolean {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::MinecartsBackendMutMinecartSetCommand { cart: String::new(), command: String::new(), reply: tx });
@@ -9635,7 +9635,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_minecartsBackendMutMinecartSe
 }
 
 /// `MobsHost::mob` (both)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_mobsHostMob(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _entity: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::MobsHostMob { entity: String::new(), reply: tx });
@@ -9644,7 +9644,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_mobsHostMob(_env: *mut std::f
 }
 
 /// `MobsServerHost::dragon` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_mobsServerHostDragon(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _entity: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::MobsServerHostDragon { entity: String::new(), reply: tx });
@@ -9653,7 +9653,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_mobsServerHostDragon(_env: *m
 }
 
 /// `MobsBackend::dragon_phase` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_mobsBackendDragonPhase(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _dragon: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::MobsBackendDragonPhase { dragon: String::new(), reply: tx });
@@ -9662,7 +9662,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_mobsBackendDragonPhase(_env: 
 }
 
 /// `MobsBackend::dragon_alive_crystals` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_mobsBackendDragonAliveCrystals(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _dragon: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::MobsBackendDragonAliveCrystals { dragon: String::new(), reply: tx });
@@ -9671,7 +9671,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_mobsBackendDragonAliveCrystal
 }
 
 /// `MobsBackend::dragon_previously_killed` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_mobsBackendDragonPreviouslyKilled(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _dragon: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::MobsBackendDragonPreviouslyKilled { dragon: String::new(), reply: tx });
@@ -9680,7 +9680,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_mobsBackendDragonPreviouslyKi
 }
 
 /// `MobsBackend::mob_goals` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_mobsBackendMobGoals(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _mob: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::MobsBackendMobGoals { mob: String::new(), reply: tx });
@@ -9689,7 +9689,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_mobsBackendMobGoals(_env: *mu
 }
 
 /// `MobsBackend::mob_target_goals` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_mobsBackendMobTargetGoals(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _mob: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::MobsBackendMobTargetGoals { mob: String::new(), reply: tx });
@@ -9698,7 +9698,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_mobsBackendMobTargetGoals(_en
 }
 
 /// `MobsBackend::mob_is_done` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_mobsBackendMobIsDone(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _mob: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::MobsBackendMobIsDone { mob: String::new(), reply: tx });
@@ -9707,7 +9707,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_mobsBackendMobIsDone(_env: *m
 }
 
 /// `MobsBackend::mob_navigation_speed` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_mobsBackendMobNavigationSpeed(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _mob: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::MobsBackendMobNavigationSpeed { mob: String::new(), reply: tx });
@@ -9716,7 +9716,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_mobsBackendMobNavigationSpeed
 }
 
 /// `MobsBackend::mob_can_open_doors` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_mobsBackendMobCanOpenDoors(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _mob: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::MobsBackendMobCanOpenDoors { mob: String::new(), reply: tx });
@@ -9725,7 +9725,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_mobsBackendMobCanOpenDoors(_e
 }
 
 /// `MobsBackend::mob_can_pass_doors` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_mobsBackendMobCanPassDoors(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _mob: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::MobsBackendMobCanPassDoors { mob: String::new(), reply: tx });
@@ -9734,7 +9734,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_mobsBackendMobCanPassDoors(_e
 }
 
 /// `MobsBackend::mob_can_float` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_mobsBackendMobCanFloat(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _mob: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::MobsBackendMobCanFloat { mob: String::new(), reply: tx });
@@ -9743,7 +9743,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_mobsBackendMobCanFloat(_env: 
 }
 
 /// `MobsBackend::mob_wanted_position` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_mobsBackendMobWantedPosition(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _mob: *mut std::ffi::c_void, _arg1: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::MobsBackendMobWantedPosition { mob: String::new(), arg1: String::new(), reply: tx });
@@ -9752,7 +9752,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_mobsBackendMobWantedPosition(
 }
 
 /// `MobsBackend::mob_pathfinding_malus` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_mobsBackendMobPathfindingMalus(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _mob: *mut std::ffi::c_void, _kind: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::MobsBackendMobPathfindingMalus { mob: String::new(), kind: String::new(), reply: tx });
@@ -9761,7 +9761,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_mobsBackendMobPathfindingMalu
 }
 
 /// `MobsBackend::mob_can_use_portal` (both)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_mobsBackendMobCanUsePortal(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _mob: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::MobsBackendMobCanUsePortal { mob: String::new(), reply: tx });
@@ -9770,7 +9770,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_mobsBackendMobCanUsePortal(_e
 }
 
 /// `MobsBackend::mob_target` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_mobsBackendMobTarget(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _mob: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::MobsBackendMobTarget { mob: String::new(), reply: tx });
@@ -9779,7 +9779,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_mobsBackendMobTarget(_env: *m
 }
 
 /// `MobsBackend::mob_is_aggressive` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_mobsBackendMobIsAggressive(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _mob: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::MobsBackendMobIsAggressive { mob: String::new(), reply: tx });
@@ -9788,7 +9788,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_mobsBackendMobIsAggressive(_e
 }
 
 /// `MobsBackend::mob_is_in_sitting_pose` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_mobsBackendMobIsInSittingPose(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _mob: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::MobsBackendMobIsInSittingPose { mob: String::new(), reply: tx });
@@ -9797,7 +9797,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_mobsBackendMobIsInSittingPose
 }
 
 /// `MobsBackend::mob_persistence_required` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_mobsBackendMobPersistenceRequired(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _mob: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::MobsBackendMobPersistenceRequired { mob: String::new(), reply: tx });
@@ -9806,7 +9806,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_mobsBackendMobPersistenceRequ
 }
 
 /// `MobsBackend::mob_requires_custom_persistence` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_mobsBackendMobRequiresCustomPersistence(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _mob: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::MobsBackendMobRequiresCustomPersistence { mob: String::new(), reply: tx });
@@ -9815,7 +9815,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_mobsBackendMobRequiresCustomP
 }
 
 /// `MobsBackend::mob_no_ai` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_mobsBackendMobNoAi(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _mob: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::MobsBackendMobNoAi { mob: String::new(), reply: tx });
@@ -9824,7 +9824,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_mobsBackendMobNoAi(_env: *mut
 }
 
 /// `MobsBackend::mob_ai_paused` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_mobsBackendMobAiPaused(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _mob: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::MobsBackendMobAiPaused { mob: String::new(), reply: tx });
@@ -9833,7 +9833,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_mobsBackendMobAiPaused(_env: 
 }
 
 /// `MobsBackend::mob_restrict_center` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_mobsBackendMobRestrictCenter(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _mob: *mut std::ffi::c_void, _arg1: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::MobsBackendMobRestrictCenter { mob: String::new(), arg1: String::new(), reply: tx });
@@ -9842,7 +9842,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_mobsBackendMobRestrictCenter(
 }
 
 /// `MobsBackend::mob_has_restriction` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_mobsBackendMobHasRestriction(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _mob: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::MobsBackendMobHasRestriction { mob: String::new(), reply: tx });
@@ -9851,7 +9851,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_mobsBackendMobHasRestriction(
 }
 
 /// `MobsBackend::mob_is_within_restriction` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_mobsBackendMobIsWithinRestriction(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _mob: *mut std::ffi::c_void, _at: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::MobsBackendMobIsWithinRestriction { mob: String::new(), at: String::new(), reply: tx });
@@ -9860,7 +9860,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_mobsBackendMobIsWithinRestric
 }
 
 /// `MobsBackend::mob_left_handed` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_mobsBackendMobLeftHanded(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _mob: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::MobsBackendMobLeftHanded { mob: String::new(), reply: tx });
@@ -9869,7 +9869,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_mobsBackendMobLeftHanded(_env
 }
 
 /// `MobsBackend::mob_can_pick_up_loot` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_mobsBackendMobCanPickUpLoot(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _mob: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::MobsBackendMobCanPickUpLoot { mob: String::new(), reply: tx });
@@ -9878,7 +9878,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_mobsBackendMobCanPickUpLoot(_
 }
 
 /// `MobsBackend::mob_no_action_time` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_mobsBackendMobNoActionTime(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _mob: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::MobsBackendMobNoActionTime { mob: String::new(), reply: tx });
@@ -9887,7 +9887,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_mobsBackendMobNoActionTime(_e
 }
 
 /// `MobsBackend::mob_raid` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_mobsBackendMobRaid(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _mob: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::MobsBackendMobRaid { mob: String::new(), reply: tx });
@@ -9896,7 +9896,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_mobsBackendMobRaid(_env: *mut
 }
 
 /// `MobsBackendMut::initialize_pending_child` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_mobsBackendMutInitializePendingChild(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _child: *mut std::ffi::c_void, action: jlong) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::MobsBackendMutInitializePendingChild { child: String::new(), action: action as u64, reply: tx });
@@ -9905,7 +9905,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_mobsBackendMutInitializePendi
 }
 
 /// `MobsBackendMut::dragon_set_phase` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_mobsBackendMutDragonSetPhase(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _dragon: *mut std::ffi::c_void, _phase: *mut std::ffi::c_void) -> jboolean {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::MobsBackendMutDragonSetPhase { dragon: String::new(), phase: String::new(), reply: tx });
@@ -9914,7 +9914,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_mobsBackendMutDragonSetPhase(
 }
 
 /// `MobsBackendMut::mob_add_goal` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_mobsBackendMutMobAddGoal(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _mob: *mut std::ffi::c_void, priority: jint, _goal: *mut std::ffi::c_void) -> jboolean {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::MobsBackendMutMobAddGoal { mob: String::new(), priority: priority as i32, goal: String::new(), reply: tx });
@@ -9923,7 +9923,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_mobsBackendMutMobAddGoal(_env
 }
 
 /// `MobsBackendMut::mob_add_target_goal` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_mobsBackendMutMobAddTargetGoal(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _mob: *mut std::ffi::c_void, priority: jint, _goal: *mut std::ffi::c_void) -> jboolean {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::MobsBackendMutMobAddTargetGoal { mob: String::new(), priority: priority as i32, goal: String::new(), reply: tx });
@@ -9932,7 +9932,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_mobsBackendMutMobAddTargetGoa
 }
 
 /// `MobsBackendMut::mob_remove_goal` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_mobsBackendMutMobRemoveGoal(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _mob: *mut std::ffi::c_void, _id: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::MobsBackendMutMobRemoveGoal { mob: String::new(), id: String::new(), reply: tx });
@@ -9941,7 +9941,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_mobsBackendMutMobRemoveGoal(_
 }
 
 /// `MobsBackendMut::mob_remove_target_goal` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_mobsBackendMutMobRemoveTargetGoal(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _mob: *mut std::ffi::c_void, _id: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::MobsBackendMutMobRemoveTargetGoal { mob: String::new(), id: String::new(), reply: tx });
@@ -9950,7 +9950,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_mobsBackendMutMobRemoveTarget
 }
 
 /// `MobsBackendMut::mob_move_to` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_mobsBackendMutMobMoveTo(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _mob: *mut std::ffi::c_void, _at: *mut std::ffi::c_void, speed: jdouble) -> jboolean {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::MobsBackendMutMobMoveTo { mob: String::new(), at: String::new(), speed: speed as f64, reply: tx });
@@ -9959,7 +9959,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_mobsBackendMutMobMoveTo(_env:
 }
 
 /// `MobsBackendMut::mob_move_to_path` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_mobsBackendMutMobMoveToPath(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _mob: *mut std::ffi::c_void, _nodes: *mut std::ffi::c_void, speed: jdouble) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::MobsBackendMutMobMoveToPath { mob: String::new(), nodes: String::new(), speed: speed as f64, reply: tx });
@@ -9968,7 +9968,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_mobsBackendMutMobMoveToPath(_
 }
 
 /// `MobsBackendMut::mob_stop` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_mobsBackendMutMobStop(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _mob: *mut std::ffi::c_void) -> jboolean {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::MobsBackendMutMobStop { mob: String::new(), reply: tx });
@@ -9977,7 +9977,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_mobsBackendMutMobStop(_env: *
 }
 
 /// `MobsBackendMut::mob_set_navigation_speed` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_mobsBackendMutMobSetNavigationSpeed(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _mob: *mut std::ffi::c_void, speed: jdouble) -> jboolean {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::MobsBackendMutMobSetNavigationSpeed { mob: String::new(), speed: speed as f64, reply: tx });
@@ -9986,34 +9986,34 @@ pub extern "system" fn Java_io_stainedust_api_Host_mobsBackendMutMobSetNavigatio
 }
 
 /// `MobsBackendMut::mob_set_can_open_doors` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_mobsBackendMutMobSetCanOpenDoors(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _mob: *mut std::ffi::c_void, value: jboolean) -> jboolean {
     let (tx, rx) = std::sync::mpsc::channel();
-    crate::commands::enqueue(crate::generated::commands_gen::HostCommand::MobsBackendMutMobSetCanOpenDoors { mob: String::new(), value: value as bool, reply: tx });
+    crate::commands::enqueue(crate::generated::commands_gen::HostCommand::MobsBackendMutMobSetCanOpenDoors { mob: String::new(), value: value != 0, reply: tx });
     let _ = rx.recv().unwrap_or_default();
     0 as jboolean
 }
 
 /// `MobsBackendMut::mob_set_can_pass_doors` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_mobsBackendMutMobSetCanPassDoors(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _mob: *mut std::ffi::c_void, value: jboolean) -> jboolean {
     let (tx, rx) = std::sync::mpsc::channel();
-    crate::commands::enqueue(crate::generated::commands_gen::HostCommand::MobsBackendMutMobSetCanPassDoors { mob: String::new(), value: value as bool, reply: tx });
+    crate::commands::enqueue(crate::generated::commands_gen::HostCommand::MobsBackendMutMobSetCanPassDoors { mob: String::new(), value: value != 0, reply: tx });
     let _ = rx.recv().unwrap_or_default();
     0 as jboolean
 }
 
 /// `MobsBackendMut::mob_set_can_float` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_mobsBackendMutMobSetCanFloat(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _mob: *mut std::ffi::c_void, value: jboolean) -> jboolean {
     let (tx, rx) = std::sync::mpsc::channel();
-    crate::commands::enqueue(crate::generated::commands_gen::HostCommand::MobsBackendMutMobSetCanFloat { mob: String::new(), value: value as bool, reply: tx });
+    crate::commands::enqueue(crate::generated::commands_gen::HostCommand::MobsBackendMutMobSetCanFloat { mob: String::new(), value: value != 0, reply: tx });
     let _ = rx.recv().unwrap_or_default();
     0 as jboolean
 }
 
 /// `MobsBackendMut::mob_set_pathfinding_malus` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_mobsBackendMutMobSetPathfindingMalus(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _mob: *mut std::ffi::c_void, _kind: *mut std::ffi::c_void, malus: jfloat) -> jboolean {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::MobsBackendMutMobSetPathfindingMalus { mob: String::new(), kind: String::new(), malus: malus as f32, reply: tx });
@@ -10022,7 +10022,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_mobsBackendMutMobSetPathfindi
 }
 
 /// `MobsBackendMut::mob_set_target` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_mobsBackendMutMobSetTarget(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _mob: *mut std::ffi::c_void, _target: *mut std::ffi::c_void) -> jboolean {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::MobsBackendMutMobSetTarget { mob: String::new(), target: String::new(), reply: tx });
@@ -10031,16 +10031,16 @@ pub extern "system" fn Java_io_stainedust_api_Host_mobsBackendMutMobSetTarget(_e
 }
 
 /// `MobsBackendMut::mob_set_aggressive` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_mobsBackendMutMobSetAggressive(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _mob: *mut std::ffi::c_void, value: jboolean) -> jboolean {
     let (tx, rx) = std::sync::mpsc::channel();
-    crate::commands::enqueue(crate::generated::commands_gen::HostCommand::MobsBackendMutMobSetAggressive { mob: String::new(), value: value as bool, reply: tx });
+    crate::commands::enqueue(crate::generated::commands_gen::HostCommand::MobsBackendMutMobSetAggressive { mob: String::new(), value: value != 0, reply: tx });
     let _ = rx.recv().unwrap_or_default();
     0 as jboolean
 }
 
 /// `MobsBackendMut::mob_set_persistence_required` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_mobsBackendMutMobSetPersistenceRequired(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _mob: *mut std::ffi::c_void) -> jboolean {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::MobsBackendMutMobSetPersistenceRequired { mob: String::new(), reply: tx });
@@ -10049,43 +10049,43 @@ pub extern "system" fn Java_io_stainedust_api_Host_mobsBackendMutMobSetPersisten
 }
 
 /// `MobsBackendMut::mob_set_in_sitting_pose` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_mobsBackendMutMobSetInSittingPose(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _mob: *mut std::ffi::c_void, sitting: jboolean) -> jboolean {
     let (tx, rx) = std::sync::mpsc::channel();
-    crate::commands::enqueue(crate::generated::commands_gen::HostCommand::MobsBackendMutMobSetInSittingPose { mob: String::new(), sitting: sitting as bool, reply: tx });
+    crate::commands::enqueue(crate::generated::commands_gen::HostCommand::MobsBackendMutMobSetInSittingPose { mob: String::new(), sitting: sitting != 0, reply: tx });
     let _ = rx.recv().unwrap_or_default();
     0 as jboolean
 }
 
 /// `MobsBackendMut::mob_set_no_ai` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_mobsBackendMutMobSetNoAi(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _mob: *mut std::ffi::c_void, no_ai: jboolean) -> jboolean {
     let (tx, rx) = std::sync::mpsc::channel();
-    crate::commands::enqueue(crate::generated::commands_gen::HostCommand::MobsBackendMutMobSetNoAi { mob: String::new(), no_ai: no_ai as bool, reply: tx });
+    crate::commands::enqueue(crate::generated::commands_gen::HostCommand::MobsBackendMutMobSetNoAi { mob: String::new(), no_ai: no_ai != 0, reply: tx });
     let _ = rx.recv().unwrap_or_default();
     0 as jboolean
 }
 
 /// `MobsBackendMut::mob_set_ai_paused` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_mobsBackendMutMobSetAiPaused(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _mob: *mut std::ffi::c_void, paused: jboolean) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
-    crate::commands::enqueue(crate::generated::commands_gen::HostCommand::MobsBackendMutMobSetAiPaused { mob: String::new(), paused: paused as bool, reply: tx });
+    crate::commands::enqueue(crate::generated::commands_gen::HostCommand::MobsBackendMutMobSetAiPaused { mob: String::new(), paused: paused != 0, reply: tx });
     let _ = rx.recv().unwrap_or_default();
     std::ptr::null_mut()
 }
 
 /// `MobsBackendMut::mob_set_baby` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_mobsBackendMutMobSetBaby(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _mob: *mut std::ffi::c_void, baby: jboolean) -> jboolean {
     let (tx, rx) = std::sync::mpsc::channel();
-    crate::commands::enqueue(crate::generated::commands_gen::HostCommand::MobsBackendMutMobSetBaby { mob: String::new(), baby: baby as bool, reply: tx });
+    crate::commands::enqueue(crate::generated::commands_gen::HostCommand::MobsBackendMutMobSetBaby { mob: String::new(), baby: baby != 0, reply: tx });
     let _ = rx.recv().unwrap_or_default();
     0 as jboolean
 }
 
 /// `MobsBackendMut::mob_look_at` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_mobsBackendMutMobLookAt(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _mob: *mut std::ffi::c_void, _at: *mut std::ffi::c_void) -> jboolean {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::MobsBackendMutMobLookAt { mob: String::new(), at: String::new(), reply: tx });
@@ -10094,7 +10094,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_mobsBackendMutMobLookAt(_env:
 }
 
 /// `MobsBackendMut::mob_set_wanted_position` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_mobsBackendMutMobSetWantedPosition(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _mob: *mut std::ffi::c_void, _at: *mut std::ffi::c_void, speed: jdouble) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::MobsBackendMutMobSetWantedPosition { mob: String::new(), at: String::new(), speed: speed as f64, reply: tx });
@@ -10103,16 +10103,16 @@ pub extern "system" fn Java_io_stainedust_api_Host_mobsBackendMutMobSetWantedPos
 }
 
 /// `MobsBackendMut::mob_set_slime_direction` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_mobsBackendMutMobSetSlimeDirection(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _mob: *mut std::ffi::c_void, yaw: jfloat, aggressive: jboolean, speed: jdouble) -> jboolean {
     let (tx, rx) = std::sync::mpsc::channel();
-    crate::commands::enqueue(crate::generated::commands_gen::HostCommand::MobsBackendMutMobSetSlimeDirection { mob: String::new(), yaw: yaw as f32, aggressive: aggressive as bool, speed: speed as f64, reply: tx });
+    crate::commands::enqueue(crate::generated::commands_gen::HostCommand::MobsBackendMutMobSetSlimeDirection { mob: String::new(), yaw: yaw as f32, aggressive: aggressive != 0, speed: speed as f64, reply: tx });
     let _ = rx.recv().unwrap_or_default();
     0 as jboolean
 }
 
 /// `MobsBackendMut::mob_jump` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_mobsBackendMutMobJump(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _mob: *mut std::ffi::c_void) -> jboolean {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::MobsBackendMutMobJump { mob: String::new(), reply: tx });
@@ -10121,7 +10121,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_mobsBackendMutMobJump(_env: *
 }
 
 /// `MobsBackendMut::mob_do_hurt_target` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_mobsBackendMutMobDoHurtTarget(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _mob: *mut std::ffi::c_void, _target: *mut std::ffi::c_void, _arg2: *mut std::ffi::c_void) -> jboolean {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::MobsBackendMutMobDoHurtTarget { mob: String::new(), target: String::new(), arg2: String::new(), reply: tx });
@@ -10130,7 +10130,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_mobsBackendMutMobDoHurtTarget
 }
 
 /// `MobsBackendMut::mob_clear_restriction` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_mobsBackendMutMobClearRestriction(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _mob: *mut std::ffi::c_void) -> jboolean {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::MobsBackendMutMobClearRestriction { mob: String::new(), reply: tx });
@@ -10139,25 +10139,25 @@ pub extern "system" fn Java_io_stainedust_api_Host_mobsBackendMutMobClearRestric
 }
 
 /// `MobsBackendMut::mob_set_left_handed` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_mobsBackendMutMobSetLeftHanded(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _mob: *mut std::ffi::c_void, left_handed: jboolean) -> jboolean {
     let (tx, rx) = std::sync::mpsc::channel();
-    crate::commands::enqueue(crate::generated::commands_gen::HostCommand::MobsBackendMutMobSetLeftHanded { mob: String::new(), left_handed: left_handed as bool, reply: tx });
+    crate::commands::enqueue(crate::generated::commands_gen::HostCommand::MobsBackendMutMobSetLeftHanded { mob: String::new(), left_handed: left_handed != 0, reply: tx });
     let _ = rx.recv().unwrap_or_default();
     0 as jboolean
 }
 
 /// `MobsBackendMut::mob_set_can_pick_up_loot` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_mobsBackendMutMobSetCanPickUpLoot(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _mob: *mut std::ffi::c_void, can_pick_up: jboolean) -> jboolean {
     let (tx, rx) = std::sync::mpsc::channel();
-    crate::commands::enqueue(crate::generated::commands_gen::HostCommand::MobsBackendMutMobSetCanPickUpLoot { mob: String::new(), can_pick_up: can_pick_up as bool, reply: tx });
+    crate::commands::enqueue(crate::generated::commands_gen::HostCommand::MobsBackendMutMobSetCanPickUpLoot { mob: String::new(), can_pick_up: can_pick_up != 0, reply: tx });
     let _ = rx.recv().unwrap_or_default();
     0 as jboolean
 }
 
 /// `MobsBackendMut::mob_set_no_action_time` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_mobsBackendMutMobSetNoActionTime(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _mob: *mut std::ffi::c_void, ticks: jint) -> jboolean {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::MobsBackendMutMobSetNoActionTime { mob: String::new(), ticks: ticks as i32, reply: tx });
@@ -10166,7 +10166,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_mobsBackendMutMobSetNoActionT
 }
 
 /// `MobsBackendMut::mob_set_brain_target` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_mobsBackendMutMobSetBrainTarget(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _mob: *mut std::ffi::c_void, _target: *mut std::ffi::c_void) -> jboolean {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::MobsBackendMutMobSetBrainTarget { mob: String::new(), target: String::new(), reply: tx });
@@ -10175,7 +10175,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_mobsBackendMutMobSetBrainTarg
 }
 
 /// `ModStateHost::attachment_query` (both)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_modStateHostAttachmentQuery(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _key: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::ModStateHostAttachmentQuery { key: String::new(), reply: tx });
@@ -10184,7 +10184,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_modStateHostAttachmentQuery(_
 }
 
 /// `ModStateHost::attachment_read_scope` (both)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_modStateHostAttachmentReadScope(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::ModStateHostAttachmentReadScope { reply: tx });
@@ -10193,7 +10193,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_modStateHostAttachmentReadSco
 }
 
 /// `ModStateHost::attachments` (both)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_modStateHostAttachments(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::ModStateHostAttachments { reply: tx });
@@ -10202,7 +10202,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_modStateHostAttachments(_env:
 }
 
 /// `ModStateServerHost::attachment_validate_write` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_modStateServerHostAttachmentValidateWrite(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _token: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::ModStateServerHostAttachmentValidateWrite { token: String::new(), reply: tx });
@@ -10211,7 +10211,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_modStateServerHostAttachmentV
 }
 
 /// `ModStateServerHost::transaction_lifecycle` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_modStateServerHostTransactionLifecycle(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::ModStateServerHostTransactionLifecycle { reply: tx });
@@ -10220,7 +10220,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_modStateServerHostTransaction
 }
 
 /// `ModStateServerHost::schedule_task` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_modStateServerHostScheduleTask(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, delay_ticks: jint, _task: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::ModStateServerHostScheduleTask { delay_ticks: delay_ticks as u32, task: String::new(), reply: tx });
@@ -10229,7 +10229,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_modStateServerHostScheduleTas
 }
 
 /// `ModStateServerHost::cancel_task` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_modStateServerHostCancelTask(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _id: *mut std::ffi::c_void) -> jboolean {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::ModStateServerHostCancelTask { id: String::new(), reply: tx });
@@ -10238,7 +10238,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_modStateServerHostCancelTask(
 }
 
 /// `NetworkClientHost::open_chat` (client)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_networkClientHostOpenChat(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _text: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::NetworkClientHostOpenChat { text: String::new(), reply: tx });
@@ -10247,7 +10247,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_networkClientHostOpenChat(_en
 }
 
 /// `NetworkClientHost::chat_line` (client)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_networkClientHostChatLine(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _line: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::NetworkClientHostChatLine { line: String::new(), reply: tx });
@@ -10256,7 +10256,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_networkClientHostChatLine(_en
 }
 
 /// `NetworkClientHost::chat_line_tagged` (client)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_networkClientHostChatLineTagged(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _tag: *mut std::ffi::c_void, _line: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::NetworkClientHostChatLineTagged { tag: String::new(), line: String::new(), reply: tx });
@@ -10265,7 +10265,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_networkClientHostChatLineTagg
 }
 
 /// `NetworkClientHost::chat_remove_tagged` (client)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_networkClientHostChatRemoveTagged(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _tag: *mut std::ffi::c_void) -> jlong {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::NetworkClientHostChatRemoveTagged { tag: String::new(), reply: tx });
@@ -10274,7 +10274,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_networkClientHostChatRemoveTa
 }
 
 /// `NetworkClientHost::chat_history_limit` (client)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_networkClientHostChatHistoryLimit(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void) -> jint {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::NetworkClientHostChatHistoryLimit { reply: tx });
@@ -10283,13 +10283,13 @@ pub extern "system" fn Java_io_stainedust_api_Host_networkClientHostChatHistoryL
 }
 
 /// `NetworkClientHost::set_chat_history_limit` (client)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_networkClientHostSetChatHistoryLimit(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, limit: jint) {
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::NetworkClientHostSetChatHistoryLimit { limit: limit as u32 });
 }
 
 /// `NetworkClientHost::send_chat` (client)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_networkClientHostSendChat(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _message: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::NetworkClientHostSendChat { message: String::new(), reply: tx });
@@ -10298,7 +10298,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_networkClientHostSendChat(_en
 }
 
 /// `NetworkClientHost::build_play_packet` (client)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_networkClientHostBuildPlayPacket(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _request: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::NetworkClientHostBuildPlayPacket { request: String::new(), reply: tx });
@@ -10307,7 +10307,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_networkClientHostBuildPlayPac
 }
 
 /// `NetworkClientHost::container_click` (client)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_networkClientHostContainerClick(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _request: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::NetworkClientHostContainerClick { request: String::new(), reply: tx });
@@ -10316,7 +10316,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_networkClientHostContainerCli
 }
 
 /// `NetworkClientHost::send_packet` (client)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_networkClientHostSendPacket(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _packet: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::NetworkClientHostSendPacket { packet: String::new(), reply: tx });
@@ -10325,7 +10325,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_networkClientHostSendPacket(_
 }
 
 /// `NetworkClientHost::hold_packets` (client)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_networkClientHostHoldPackets(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::NetworkClientHostHoldPackets { reply: tx });
@@ -10334,7 +10334,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_networkClientHostHoldPackets(
 }
 
 /// `NetworkClientHost::release_held` (client)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_networkClientHostReleaseHeld(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _hold: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::NetworkClientHostReleaseHeld { hold: String::new(), reply: tx });
@@ -10343,7 +10343,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_networkClientHostReleaseHeld(
 }
 
 /// `NetworkClientHost::drop_held` (client)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_networkClientHostDropHeld(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _hold: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::NetworkClientHostDropHeld { hold: String::new(), reply: tx });
@@ -10352,7 +10352,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_networkClientHostDropHeld(_en
 }
 
 /// `NetworkClientHost::disconnect` (client)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_networkClientHostDisconnect(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _reason: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::NetworkClientHostDisconnect { reason: String::new(), reply: tx });
@@ -10361,7 +10361,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_networkClientHostDisconnect(_
 }
 
 /// `PayloadDropsHost::payload_drop_counts` (both)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_payloadDropsHostPayloadDropCounts(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _id: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::PayloadDropsHostPayloadDropCounts { id: String::new(), reply: tx });
@@ -10370,7 +10370,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_payloadDropsHostPayloadDropCo
 }
 
 /// `PayloadTokensHost::check_payload_token` (both)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_payloadTokensHostCheckPayloadToken(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _token: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::PayloadTokensHostCheckPayloadToken { token: String::new(), reply: tx });
@@ -10379,7 +10379,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_payloadTokensHostCheckPayload
 }
 
 /// `PayloadsBackendMut::player_send_payload` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_payloadsBackendMutPlayerSendPayload(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _player: *mut std::ffi::c_void, _id: *mut std::ffi::c_void, _bytes: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::PayloadsBackendMutPlayerSendPayload { player: String::new(), id: String::new(), bytes: String::new(), reply: tx });
@@ -10388,7 +10388,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_payloadsBackendMutPlayerSendP
 }
 
 /// `PayloadsBackendMut::player_send_bundled_payloads` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_payloadsBackendMutPlayerSendBundledPayloads(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _player: *mut std::ffi::c_void, _bundle: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::PayloadsBackendMutPlayerSendBundledPayloads { player: String::new(), bundle: String::new(), reply: tx });
@@ -10397,7 +10397,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_payloadsBackendMutPlayerSendB
 }
 
 /// `PayloadsServerHost::players_send_payload` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_payloadsServerHostPlayersSendPayload(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _players: *mut std::ffi::c_void, _id: *mut std::ffi::c_void, _bytes: *mut std::ffi::c_void) -> jint {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::PayloadsServerHostPlayersSendPayload { players: String::new(), id: String::new(), bytes: String::new(), reply: tx });
@@ -10406,7 +10406,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_payloadsServerHostPlayersSend
 }
 
 /// `PayloadsServerHost::send_bundled_payloads` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_payloadsServerHostSendBundledPayloads(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _players: *mut std::ffi::c_void, _bundle: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::PayloadsServerHostSendBundledPayloads { players: String::new(), bundle: String::new(), reply: tx });
@@ -10415,7 +10415,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_payloadsServerHostSendBundled
 }
 
 /// `PayloadsClientHost::send_payload_to_server` (client)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_payloadsClientHostSendPayloadToServer(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _id: *mut std::ffi::c_void, _bytes: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::PayloadsClientHostSendPayloadToServer { id: String::new(), bytes: String::new(), reply: tx });
@@ -10424,7 +10424,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_payloadsClientHostSendPayload
 }
 
 /// `PayloadsClientHost::has_channel` (client)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_payloadsClientHostHasChannel(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _id: *mut std::ffi::c_void) -> jboolean {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::PayloadsClientHostHasChannel { id: String::new(), reply: tx });
@@ -10433,7 +10433,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_payloadsClientHostHasChannel(
 }
 
 /// `PayloadsClientHost::server_connection_type` (client)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_payloadsClientHostServerConnectionType(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::PayloadsClientHostServerConnectionType { reply: tx });
@@ -10442,7 +10442,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_payloadsClientHostServerConne
 }
 
 /// `PlayerCooldownsBackend::player_item_cooldowns` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_playerCooldownsBackendPlayerItemCooldowns(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _player: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::PlayerCooldownsBackendPlayerItemCooldowns { player: String::new(), reply: tx });
@@ -10451,7 +10451,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_playerCooldownsBackendPlayerI
 }
 
 /// `PlayerCooldownsBackend::player_has_item_cooldown` (both)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_playerCooldownsBackendPlayerHasItemCooldown(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _player: *mut std::ffi::c_void, _group: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::PlayerCooldownsBackendPlayerHasItemCooldown { player: String::new(), group: String::new(), reply: tx });
@@ -10460,7 +10460,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_playerCooldownsBackendPlayerH
 }
 
 /// `PlayerCooldownsBackend::player_item_cooldown_percent` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_playerCooldownsBackendPlayerItemCooldownPercent(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _player: *mut std::ffi::c_void, _group: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::PlayerCooldownsBackendPlayerItemCooldownPercent { player: String::new(), group: String::new(), reply: tx });
@@ -10469,7 +10469,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_playerCooldownsBackendPlayerI
 }
 
 /// `PlayerCooldownsBackendMut::player_set_item_cooldown` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_playerCooldownsBackendMutPlayerSetItemCooldown(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _player: *mut std::ffi::c_void, _group: *mut std::ffi::c_void, ticks: jint) -> jboolean {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::PlayerCooldownsBackendMutPlayerSetItemCooldown { player: String::new(), group: String::new(), ticks: ticks as i32, reply: tx });
@@ -10478,7 +10478,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_playerCooldownsBackendMutPlay
 }
 
 /// `PlayerCooldownsBackendMut::player_remove_item_cooldown` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_playerCooldownsBackendMutPlayerRemoveItemCooldown(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _player: *mut std::ffi::c_void, _group: *mut std::ffi::c_void) -> jboolean {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::PlayerCooldownsBackendMutPlayerRemoveItemCooldown { player: String::new(), group: String::new(), reply: tx });
@@ -10487,7 +10487,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_playerCooldownsBackendMutPlay
 }
 
 /// `PlayerCooldownsBackendMut::player_set_warden_warning_cooldown` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_playerCooldownsBackendMutPlayerSetWardenWarningCooldown(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _player: *mut std::ffi::c_void, ticks: jint) -> jboolean {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::PlayerCooldownsBackendMutPlayerSetWardenWarningCooldown { player: String::new(), ticks: ticks as u32, reply: tx });
@@ -10496,7 +10496,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_playerCooldownsBackendMutPlay
 }
 
 /// `PlayerExperienceBackend::player_exp_cooldown` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_playerExperienceBackendPlayerExpCooldown(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _player: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::PlayerExperienceBackendPlayerExpCooldown { player: String::new(), reply: tx });
@@ -10505,7 +10505,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_playerExperienceBackendPlayer
 }
 
 /// `PlayerExperienceBackend::player_experience` (both)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_playerExperienceBackendPlayerExperience(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _player: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::PlayerExperienceBackendPlayerExperience { player: String::new(), reply: tx });
@@ -10514,7 +10514,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_playerExperienceBackendPlayer
 }
 
 /// `PlayerExperienceBackend::player_xp_needed_for_next_level` (both)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_playerExperienceBackendPlayerXpNeededForNextLevel(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _player: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::PlayerExperienceBackendPlayerXpNeededForNextLevel { player: String::new(), reply: tx });
@@ -10523,7 +10523,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_playerExperienceBackendPlayer
 }
 
 /// `PlayerExperienceBackendMut::player_set_exp_cooldown` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_playerExperienceBackendMutPlayerSetExpCooldown(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _player: *mut std::ffi::c_void, ticks: jint) -> jboolean {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::PlayerExperienceBackendMutPlayerSetExpCooldown { player: String::new(), ticks: ticks as u32, reply: tx });
@@ -10532,7 +10532,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_playerExperienceBackendMutPla
 }
 
 /// `PlayerExperienceBackendMut::player_set_experience_points` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_playerExperienceBackendMutPlayerSetExperiencePoints(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _player: *mut std::ffi::c_void, points: jint) -> jboolean {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::PlayerExperienceBackendMutPlayerSetExperiencePoints { player: String::new(), points: points as i32, reply: tx });
@@ -10541,7 +10541,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_playerExperienceBackendMutPla
 }
 
 /// `PlayerExperienceBackendMut::player_set_experience_levels` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_playerExperienceBackendMutPlayerSetExperienceLevels(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _player: *mut std::ffi::c_void, levels: jint) -> jboolean {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::PlayerExperienceBackendMutPlayerSetExperienceLevels { player: String::new(), levels: levels as i32, reply: tx });
@@ -10550,7 +10550,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_playerExperienceBackendMutPla
 }
 
 /// `PlayerExperienceBackendMut::player_set_total_experience` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_playerExperienceBackendMutPlayerSetTotalExperience(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _player: *mut std::ffi::c_void, total: jint) -> jboolean {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::PlayerExperienceBackendMutPlayerSetTotalExperience { player: String::new(), total: total as i32, reply: tx });
@@ -10559,7 +10559,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_playerExperienceBackendMutPla
 }
 
 /// `PlayerExperienceBackendMut::player_give_experience_points` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_playerExperienceBackendMutPlayerGiveExperiencePoints(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _player: *mut std::ffi::c_void, points: jint) -> jboolean {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::PlayerExperienceBackendMutPlayerGiveExperiencePoints { player: String::new(), points: points as i32, reply: tx });
@@ -10568,7 +10568,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_playerExperienceBackendMutPla
 }
 
 /// `PlayerExperienceBackendMut::player_repair_items_with_xp` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_playerExperienceBackendMutPlayerRepairItemsWithXp(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _player: *mut std::ffi::c_void, points: jint) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::PlayerExperienceBackendMutPlayerRepairItemsWithXp { player: String::new(), points: points as i32, reply: tx });
@@ -10577,7 +10577,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_playerExperienceBackendMutPla
 }
 
 /// `PlayerExperienceBackendMut::player_give_levels` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_playerExperienceBackendMutPlayerGiveLevels(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _player: *mut std::ffi::c_void, levels: jint) -> jboolean {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::PlayerExperienceBackendMutPlayerGiveLevels { player: String::new(), levels: levels as i32, reply: tx });
@@ -10586,7 +10586,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_playerExperienceBackendMutPla
 }
 
 /// `PlayerFakesBackend::player_is_fake` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_playerFakesBackendPlayerIsFake(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _player: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::PlayerFakesBackendPlayerIsFake { player: String::new(), reply: tx });
@@ -10595,7 +10595,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_playerFakesBackendPlayerIsFak
 }
 
 /// `PlayerFakesBackendMut::player_perform_action` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_playerFakesBackendMutPlayerPerformAction(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _player: *mut std::ffi::c_void, _action: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::PlayerFakesBackendMutPlayerPerformAction { player: String::new(), action: String::new(), reply: tx });
@@ -10604,7 +10604,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_playerFakesBackendMutPlayerPe
 }
 
 /// `PlayerFakesBackendMut::player_perform_action_scoped` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_playerFakesBackendMutPlayerPerformActionScoped(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _player: *mut std::ffi::c_void, _action: *mut std::ffi::c_void, _setup: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::PlayerFakesBackendMutPlayerPerformActionScoped { player: String::new(), action: String::new(), setup: String::new(), reply: tx });
@@ -10613,7 +10613,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_playerFakesBackendMutPlayerPe
 }
 
 /// `PlayerFakesBackendMut::player_remove_fake` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_playerFakesBackendMutPlayerRemoveFake(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _player: *mut std::ffi::c_void) -> jboolean {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::PlayerFakesBackendMutPlayerRemoveFake { player: String::new(), reply: tx });
@@ -10622,7 +10622,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_playerFakesBackendMutPlayerRe
 }
 
 /// `PlayerFoodBackend::player_needs_food` (both)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_playerFoodBackendPlayerNeedsFood(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _player: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::PlayerFoodBackendPlayerNeedsFood { player: String::new(), reply: tx });
@@ -10631,7 +10631,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_playerFoodBackendPlayerNeedsF
 }
 
 /// `PlayerFoodBackend::player_has_enough_food` (both)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_playerFoodBackendPlayerHasEnoughFood(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _player: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::PlayerFoodBackendPlayerHasEnoughFood { player: String::new(), reply: tx });
@@ -10640,16 +10640,16 @@ pub extern "system" fn Java_io_stainedust_api_Host_playerFoodBackendPlayerHasEno
 }
 
 /// `PlayerFoodBackend::player_can_eat` (both)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_playerFoodBackendPlayerCanEat(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _player: *mut std::ffi::c_void, always: jboolean) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
-    crate::commands::enqueue(crate::generated::commands_gen::HostCommand::PlayerFoodBackendPlayerCanEat { player: String::new(), always: always as bool, reply: tx });
+    crate::commands::enqueue(crate::generated::commands_gen::HostCommand::PlayerFoodBackendPlayerCanEat { player: String::new(), always: always != 0, reply: tx });
     let _ = rx.recv().unwrap_or_default();
     std::ptr::null_mut()
 }
 
 /// `PlayerFoodBackend::player_food` (both)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_playerFoodBackendPlayerFood(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _player: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::PlayerFoodBackendPlayerFood { player: String::new(), reply: tx });
@@ -10658,7 +10658,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_playerFoodBackendPlayerFood(_
 }
 
 /// `PlayerFoodBackendMut::player_feed` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_playerFoodBackendMutPlayerFeed(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _player: *mut std::ffi::c_void, nutrition: jint, saturation_modifier: jfloat) -> jboolean {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::PlayerFoodBackendMutPlayerFeed { player: String::new(), nutrition: nutrition as i32, saturation_modifier: saturation_modifier as f32, reply: tx });
@@ -10667,7 +10667,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_playerFoodBackendMutPlayerFee
 }
 
 /// `PlayerFoodBackendMut::player_add_exhaustion` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_playerFoodBackendMutPlayerAddExhaustion(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _player: *mut std::ffi::c_void, amount: jfloat) -> jboolean {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::PlayerFoodBackendMutPlayerAddExhaustion { player: String::new(), amount: amount as f32, reply: tx });
@@ -10676,7 +10676,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_playerFoodBackendMutPlayerAdd
 }
 
 /// `PlayerFoodBackendMut::player_set_food_level` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_playerFoodBackendMutPlayerSetFoodLevel(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _player: *mut std::ffi::c_void, level: jint) -> jboolean {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::PlayerFoodBackendMutPlayerSetFoodLevel { player: String::new(), level: level as i32, reply: tx });
@@ -10685,7 +10685,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_playerFoodBackendMutPlayerSet
 }
 
 /// `PlayerFoodBackendMut::player_set_saturation` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_playerFoodBackendMutPlayerSetSaturation(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _player: *mut std::ffi::c_void, saturation: jfloat) -> jboolean {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::PlayerFoodBackendMutPlayerSetSaturation { player: String::new(), saturation: saturation as f32, reply: tx });
@@ -10694,7 +10694,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_playerFoodBackendMutPlayerSet
 }
 
 /// `PlayerFoodBackendMut::player_set_exhaustion` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_playerFoodBackendMutPlayerSetExhaustion(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _player: *mut std::ffi::c_void, exhaustion: jfloat) -> jboolean {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::PlayerFoodBackendMutPlayerSetExhaustion { player: String::new(), exhaustion: exhaustion as f32, reply: tx });
@@ -10703,7 +10703,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_playerFoodBackendMutPlayerSet
 }
 
 /// `PlayerInteractionBackend::player_attack_strength_scale` (both)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_playerInteractionBackendPlayerAttackStrengthScale(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _player: *mut std::ffi::c_void, partial: jfloat) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::PlayerInteractionBackendPlayerAttackStrengthScale { player: String::new(), partial: partial as f32, reply: tx });
@@ -10712,7 +10712,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_playerInteractionBackendPlaye
 }
 
 /// `PlayerInteractionBackend::player_current_item_attack_strength_delay` (both)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_playerInteractionBackendPlayerCurrentItemAttackStrengthDelay(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _player: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::PlayerInteractionBackendPlayerCurrentItemAttackStrengthDelay { player: String::new(), reply: tx });
@@ -10721,7 +10721,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_playerInteractionBackendPlaye
 }
 
 /// `PlayerInteractionBackend::player_attack_strength_ticker` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_playerInteractionBackendPlayerAttackStrengthTicker(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _player: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::PlayerInteractionBackendPlayerAttackStrengthTicker { player: String::new(), reply: tx });
@@ -10730,7 +10730,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_playerInteractionBackendPlaye
 }
 
 /// `PlayerInteractionBackend::player_may_use_item_at` (both)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_playerInteractionBackendPlayerMayUseItemAt(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _player: *mut std::ffi::c_void, _pos: *mut std::ffi::c_void, _face: *mut std::ffi::c_void, _stack: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::PlayerInteractionBackendPlayerMayUseItemAt { player: String::new(), pos: String::new(), face: String::new(), stack: String::new(), reply: tx });
@@ -10739,16 +10739,16 @@ pub extern "system" fn Java_io_stainedust_api_Host_playerInteractionBackendPlaye
 }
 
 /// `PlayerInteractionBackend::player_clone_item_stack` (both)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_playerInteractionBackendPlayerCloneItemStack(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _player: *mut std::ffi::c_void, _level: *mut std::ffi::c_void, _pos: *mut std::ffi::c_void, include_data: jboolean) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
-    crate::commands::enqueue(crate::generated::commands_gen::HostCommand::PlayerInteractionBackendPlayerCloneItemStack { player: String::new(), level: String::new(), pos: String::new(), include_data: include_data as bool, reply: tx });
+    crate::commands::enqueue(crate::generated::commands_gen::HostCommand::PlayerInteractionBackendPlayerCloneItemStack { player: String::new(), level: String::new(), pos: String::new(), include_data: include_data != 0, reply: tx });
     let _ = rx.recv().unwrap_or_default();
     std::ptr::null_mut()
 }
 
 /// `PlayerInteractionBackend::player_can_harm` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_playerInteractionBackendPlayerCanHarm(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _player: *mut std::ffi::c_void, _other: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::PlayerInteractionBackendPlayerCanHarm { player: String::new(), other: String::new(), reply: tx });
@@ -10757,7 +10757,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_playerInteractionBackendPlaye
 }
 
 /// `PlayerInteractionBackend::player_within_entity_reach` (both)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_playerInteractionBackendPlayerWithinEntityReach(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _player: *mut std::ffi::c_void, _entity: *mut std::ffi::c_void, _reach: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::PlayerInteractionBackendPlayerWithinEntityReach { player: String::new(), entity: String::new(), reach: String::new(), reply: tx });
@@ -10766,7 +10766,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_playerInteractionBackendPlaye
 }
 
 /// `PlayerInteractionBackendMut::player_set_attack_strength_ticker` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_playerInteractionBackendMutPlayerSetAttackStrengthTicker(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _player: *mut std::ffi::c_void, ticks: jint) -> jboolean {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::PlayerInteractionBackendMutPlayerSetAttackStrengthTicker { player: String::new(), ticks: ticks as i32, reply: tx });
@@ -10775,7 +10775,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_playerInteractionBackendMutPl
 }
 
 /// `PlayerInteractionBackendMut::player_attack` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_playerInteractionBackendMutPlayerAttack(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _player: *mut std::ffi::c_void, _target: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::PlayerInteractionBackendMutPlayerAttack { player: String::new(), target: String::new(), reply: tx });
@@ -10784,7 +10784,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_playerInteractionBackendMutPl
 }
 
 /// `PlayerInteractionBackendMut::player_destroy_progress` (both)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_playerInteractionBackendMutPlayerDestroyProgress(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _player: *mut std::ffi::c_void, _level: *mut std::ffi::c_void, _pos: *mut std::ffi::c_void, _state: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::PlayerInteractionBackendMutPlayerDestroyProgress { player: String::new(), level: String::new(), pos: String::new(), state: String::new(), reply: tx });
@@ -10793,7 +10793,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_playerInteractionBackendMutPl
 }
 
 /// `PlayerInteractionBackendMut::player_has_correct_tool_for_drops` (both)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_playerInteractionBackendMutPlayerHasCorrectToolForDrops(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _player: *mut std::ffi::c_void, _level: *mut std::ffi::c_void, _pos: *mut std::ffi::c_void, _state: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::PlayerInteractionBackendMutPlayerHasCorrectToolForDrops { player: String::new(), level: String::new(), pos: String::new(), state: String::new(), reply: tx });
@@ -10802,16 +10802,16 @@ pub extern "system" fn Java_io_stainedust_api_Host_playerInteractionBackendMutPl
 }
 
 /// `PlayerInteractionBackendMut::player_destroy_block` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_playerInteractionBackendMutPlayerDestroyBlock(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _player: *mut std::ffi::c_void, _pos: *mut std::ffi::c_void, into_inventory: jboolean) -> jboolean {
     let (tx, rx) = std::sync::mpsc::channel();
-    crate::commands::enqueue(crate::generated::commands_gen::HostCommand::PlayerInteractionBackendMutPlayerDestroyBlock { player: String::new(), pos: String::new(), into_inventory: into_inventory as bool, reply: tx });
+    crate::commands::enqueue(crate::generated::commands_gen::HostCommand::PlayerInteractionBackendMutPlayerDestroyBlock { player: String::new(), pos: String::new(), into_inventory: into_inventory != 0, reply: tx });
     let _ = rx.recv().unwrap_or_default();
     0 as jboolean
 }
 
 /// `PlayerInteractionBackendMut::player_break_canceled` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_playerInteractionBackendMutPlayerBreakCanceled(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _player: *mut std::ffi::c_void, _pos: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::PlayerInteractionBackendMutPlayerBreakCanceled { player: String::new(), pos: String::new(), reply: tx });
@@ -10820,7 +10820,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_playerInteractionBackendMutPl
 }
 
 /// `PlayerInteractionBackendMut::player_place_canceled` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_playerInteractionBackendMutPlayerPlaceCanceled(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _player: *mut std::ffi::c_void, _pos: *mut std::ffi::c_void, _face: *mut std::ffi::c_void, _state: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::PlayerInteractionBackendMutPlayerPlaceCanceled { player: String::new(), pos: String::new(), face: String::new(), state: String::new(), reply: tx });
@@ -10829,7 +10829,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_playerInteractionBackendMutPl
 }
 
 /// `PlayerInteractionBackendMut::player_ack_block_changes` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_playerInteractionBackendMutPlayerAckBlockChanges(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _player: *mut std::ffi::c_void, sequence: jint) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::PlayerInteractionBackendMutPlayerAckBlockChanges { player: String::new(), sequence: sequence as i32, reply: tx });
@@ -10838,7 +10838,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_playerInteractionBackendMutPl
 }
 
 /// `PlayerInteractionBackendMut::player_show_block` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_playerInteractionBackendMutPlayerShowBlock(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _player: *mut std::ffi::c_void, _pos: *mut std::ffi::c_void, _state: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::PlayerInteractionBackendMutPlayerShowBlock { player: String::new(), pos: String::new(), state: String::new(), reply: tx });
@@ -10847,16 +10847,16 @@ pub extern "system" fn Java_io_stainedust_api_Host_playerInteractionBackendMutPl
 }
 
 /// `PlayerInteractionBackendMut::player_place_block` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_playerInteractionBackendMutPlayerPlaceBlock(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _player: *mut std::ffi::c_void, _level: *mut std::ffi::c_void, _pos: *mut std::ffi::c_void, _state: *mut std::ffi::c_void, _face: *mut std::ffi::c_void, update_neighbour_shapes: jboolean) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
-    crate::commands::enqueue(crate::generated::commands_gen::HostCommand::PlayerInteractionBackendMutPlayerPlaceBlock { player: String::new(), level: String::new(), pos: String::new(), state: String::new(), face: String::new(), update_neighbour_shapes: update_neighbour_shapes as bool, reply: tx });
+    crate::commands::enqueue(crate::generated::commands_gen::HostCommand::PlayerInteractionBackendMutPlayerPlaceBlock { player: String::new(), level: String::new(), pos: String::new(), state: String::new(), face: String::new(), update_neighbour_shapes: update_neighbour_shapes != 0, reply: tx });
     let _ = rx.recv().unwrap_or_default();
     std::ptr::null_mut()
 }
 
 /// `PlayerInventoryBackend::player_selected_slot` (both)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_playerInventoryBackendPlayerSelectedSlot(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _player: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::PlayerInventoryBackendPlayerSelectedSlot { player: String::new(), reply: tx });
@@ -10865,7 +10865,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_playerInventoryBackendPlayerS
 }
 
 /// `PlayerInventoryBackend::player_inventory_slots` (both)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_playerInventoryBackendPlayerInventorySlots(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _player: *mut std::ffi::c_void, _read: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::PlayerInventoryBackendPlayerInventorySlots { player: String::new(), read: String::new(), reply: tx });
@@ -10874,7 +10874,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_playerInventoryBackendPlayerI
 }
 
 /// `PlayerInventoryBackend::player_ender_chest` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_playerInventoryBackendPlayerEnderChest(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _player: *mut std::ffi::c_void, _read: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::PlayerInventoryBackendPlayerEnderChest { player: String::new(), read: String::new(), reply: tx });
@@ -10883,7 +10883,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_playerInventoryBackendPlayerE
 }
 
 /// `PlayerInventoryBackendMut::player_set_selected_slot` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_playerInventoryBackendMutPlayerSetSelectedSlot(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _player: *mut std::ffi::c_void, slot: jlong) -> jboolean {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::PlayerInventoryBackendMutPlayerSetSelectedSlot { player: String::new(), slot: slot as usize, reply: tx });
@@ -10892,16 +10892,16 @@ pub extern "system" fn Java_io_stainedust_api_Host_playerInventoryBackendMutPlay
 }
 
 /// `PlayerInventoryBackendMut::player_drop_stack` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_playerInventoryBackendMutPlayerDropStack(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _player: *mut std::ffi::c_void, _stack: *mut std::ffi::c_void, thrown_by_player: jboolean) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
-    crate::commands::enqueue(crate::generated::commands_gen::HostCommand::PlayerInventoryBackendMutPlayerDropStack { player: String::new(), stack: String::new(), thrown_by_player: thrown_by_player as bool, reply: tx });
+    crate::commands::enqueue(crate::generated::commands_gen::HostCommand::PlayerInventoryBackendMutPlayerDropStack { player: String::new(), stack: String::new(), thrown_by_player: thrown_by_player != 0, reply: tx });
     let _ = rx.recv().unwrap_or_default();
     std::ptr::null_mut()
 }
 
 /// `PlayerInventoryBackendMut::player_set_inventory_slot` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_playerInventoryBackendMutPlayerSetInventorySlot(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _player: *mut std::ffi::c_void, slot: jint, _stack: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::PlayerInventoryBackendMutPlayerSetInventorySlot { player: String::new(), slot: slot as u32, stack: String::new(), reply: tx });
@@ -10910,7 +10910,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_playerInventoryBackendMutPlay
 }
 
 /// `PlayerInventoryBackendMut::player_set_ender_chest_slot` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_playerInventoryBackendMutPlayerSetEnderChestSlot(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _player: *mut std::ffi::c_void, slot: jint, _stack: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::PlayerInventoryBackendMutPlayerSetEnderChestSlot { player: String::new(), slot: slot as u32, stack: String::new(), reply: tx });
@@ -10919,7 +10919,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_playerInventoryBackendMutPlay
 }
 
 /// `PlayerInventoryBackendMut::player_give_stack` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_playerInventoryBackendMutPlayerGiveStack(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _player: *mut std::ffi::c_void, _stack: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::PlayerInventoryBackendMutPlayerGiveStack { player: String::new(), stack: String::new(), reply: tx });
@@ -10928,7 +10928,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_playerInventoryBackendMutPlay
 }
 
 /// `PlayerMenusBackend::player_container_menu` (both)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_playerMenusBackendPlayerContainerMenu(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _player: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::PlayerMenusBackendPlayerContainerMenu { player: String::new(), reply: tx });
@@ -10937,7 +10937,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_playerMenusBackendPlayerConta
 }
 
 /// `PlayerMenusBackend::player_container_counter` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_playerMenusBackendPlayerContainerCounter(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _player: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::PlayerMenusBackendPlayerContainerCounter { player: String::new(), reply: tx });
@@ -10946,7 +10946,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_playerMenusBackendPlayerConta
 }
 
 /// `PlayerMenusBackendMut::player_open_menu` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_playerMenusBackendMutPlayerOpenMenu(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _player: *mut std::ffi::c_void, _entity: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::PlayerMenusBackendMutPlayerOpenMenu { player: String::new(), entity: String::new(), reply: tx });
@@ -10955,7 +10955,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_playerMenusBackendMutPlayerOp
 }
 
 /// `PlayerMenusBackendMut::player_open_chest_menu` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_playerMenusBackendMutPlayerOpenChestMenu(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _player: *mut std::ffi::c_void, rows: jbyte, _title: *mut std::ffi::c_void, _items: *mut std::ffi::c_void, _replace: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::PlayerMenusBackendMutPlayerOpenChestMenu { player: String::new(), rows: rows as u8, title: String::new(), items: String::new(), replace: String::new(), reply: tx });
@@ -10964,7 +10964,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_playerMenusBackendMutPlayerOp
 }
 
 /// `PlayerMenusBackendMut::player_open_mod_menu` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_playerMenusBackendMutPlayerOpenModMenu(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _player: *mut std::ffi::c_void, _request: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::PlayerMenusBackendMutPlayerOpenModMenu { player: String::new(), request: String::new(), reply: tx });
@@ -10973,7 +10973,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_playerMenusBackendMutPlayerOp
 }
 
 /// `PlayerMenusBackendMut::player_next_container_counter` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_playerMenusBackendMutPlayerNextContainerCounter(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _player: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::PlayerMenusBackendMutPlayerNextContainerCounter { player: String::new(), reply: tx });
@@ -10982,7 +10982,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_playerMenusBackendMutPlayerNe
 }
 
 /// `PlayerMenusBackendMut::player_open_ender_chest` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_playerMenusBackendMutPlayerOpenEnderChest(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _player: *mut std::ffi::c_void, _title: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::PlayerMenusBackendMutPlayerOpenEnderChest { player: String::new(), title: String::new(), reply: tx });
@@ -10991,7 +10991,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_playerMenusBackendMutPlayerOp
 }
 
 /// `PlayerMenusBackendMut::player_anvil_update` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_playerMenusBackendMutPlayerAnvilUpdate(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _player: *mut std::ffi::c_void, _pos: *mut std::ffi::c_void, _inputs: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::PlayerMenusBackendMutPlayerAnvilUpdate { player: String::new(), pos: String::new(), inputs: String::new(), reply: tx });
@@ -11000,7 +11000,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_playerMenusBackendMutPlayerAn
 }
 
 /// `PlayerMenusClientBackendMut::player_anvil_update` (client)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_playerMenusClientBackendMutPlayerAnvilUpdate(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _player: *mut std::ffi::c_void, _pos: *mut std::ffi::c_void, _inputs: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::PlayerMenusClientBackendMutPlayerAnvilUpdate { player: String::new(), pos: String::new(), inputs: String::new(), reply: tx });
@@ -11009,7 +11009,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_playerMenusClientBackendMutPl
 }
 
 /// `PlayerMessagesBackendMut::player_tell` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_playerMessagesBackendMutPlayerTell(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _player: *mut std::ffi::c_void, _line: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::PlayerMessagesBackendMutPlayerTell { player: String::new(), line: String::new(), reply: tx });
@@ -11018,7 +11018,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_playerMessagesBackendMutPlaye
 }
 
 /// `PlayerMessagesBackendMut::player_action_bar` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_playerMessagesBackendMutPlayerActionBar(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _player: *mut std::ffi::c_void, _line: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::PlayerMessagesBackendMutPlayerActionBar { player: String::new(), line: String::new(), reply: tx });
@@ -11027,7 +11027,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_playerMessagesBackendMutPlaye
 }
 
 /// `PlayerMessagesBackendMut::player_tab_list` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_playerMessagesBackendMutPlayerTabList(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _player: *mut std::ffi::c_void, _header: *mut std::ffi::c_void, _footer: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::PlayerMessagesBackendMutPlayerTabList { player: String::new(), header: String::new(), footer: String::new(), reply: tx });
@@ -11036,7 +11036,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_playerMessagesBackendMutPlaye
 }
 
 /// `PlayerMessagesBackendMut::player_set_sidebar` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_playerMessagesBackendMutPlayerSetSidebar(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _player: *mut std::ffi::c_void, _sidebar: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::PlayerMessagesBackendMutPlayerSetSidebar { player: String::new(), sidebar: String::new(), reply: tx });
@@ -11045,7 +11045,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_playerMessagesBackendMutPlaye
 }
 
 /// `PlayerMessagesBackendMut::player_send_map` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_playerMessagesBackendMutPlayerSendMap(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _player: *mut std::ffi::c_void, map_id: jint, _colors: *mut std::ffi::c_void) -> jboolean {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::PlayerMessagesBackendMutPlayerSendMap { player: String::new(), map_id: map_id as i32, colors: String::new(), reply: tx });
@@ -11054,7 +11054,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_playerMessagesBackendMutPlaye
 }
 
 /// `PlayerMessagesBackendMut::player_stop_sound` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_playerMessagesBackendMutPlayerStopSound(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _player: *mut std::ffi::c_void, _sound: *mut std::ffi::c_void, _source: *mut std::ffi::c_void) -> jboolean {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::PlayerMessagesBackendMutPlayerStopSound { player: String::new(), sound: String::new(), source: String::new(), reply: tx });
@@ -11063,7 +11063,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_playerMessagesBackendMutPlaye
 }
 
 /// `PlayerMessagesBackendMut::player_play_sound` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_playerMessagesBackendMutPlayerPlaySound(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _player: *mut std::ffi::c_void, _sound: *mut std::ffi::c_void, _source: *mut std::ffi::c_void, volume: jfloat, pitch: jfloat) -> jboolean {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::PlayerMessagesBackendMutPlayerPlaySound { player: String::new(), sound: String::new(), source: String::new(), volume: volume as f32, pitch: pitch as f32, reply: tx });
@@ -11072,7 +11072,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_playerMessagesBackendMutPlaye
 }
 
 /// `PlayerModesBackend::player_has_infinite_materials` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_playerModesBackendPlayerHasInfiniteMaterials(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _player: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::PlayerModesBackendPlayerHasInfiniteMaterials { player: String::new(), reply: tx });
@@ -11081,7 +11081,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_playerModesBackendPlayerHasIn
 }
 
 /// `PlayerModesBackend::player_can_use_game_master_blocks` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_playerModesBackendPlayerCanUseGameMasterBlocks(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _player: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::PlayerModesBackendPlayerCanUseGameMasterBlocks { player: String::new(), reply: tx });
@@ -11090,7 +11090,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_playerModesBackendPlayerCanUs
 }
 
 /// `PlayerModesBackend::player_previous_game_mode` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_playerModesBackendPlayerPreviousGameMode(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _player: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::PlayerModesBackendPlayerPreviousGameMode { player: String::new(), reply: tx });
@@ -11099,7 +11099,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_playerModesBackendPlayerPrevi
 }
 
 /// `PlayerModesBackend::player_is_secondary_use_active` (both)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_playerModesBackendPlayerIsSecondaryUseActive(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _player: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::PlayerModesBackendPlayerIsSecondaryUseActive { player: String::new(), reply: tx });
@@ -11108,7 +11108,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_playerModesBackendPlayerIsSec
 }
 
 /// `PlayerModesBackend::player_game_mode` (both)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_playerModesBackendPlayerGameMode(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _player: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::PlayerModesBackendPlayerGameMode { player: String::new(), reply: tx });
@@ -11117,7 +11117,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_playerModesBackendPlayerGameM
 }
 
 /// `PlayerModesBackend::player_is_creative` (both)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_playerModesBackendPlayerIsCreative(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _player: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::PlayerModesBackendPlayerIsCreative { player: String::new(), reply: tx });
@@ -11126,7 +11126,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_playerModesBackendPlayerIsCre
 }
 
 /// `PlayerModesBackend::player_is_spectator` (both)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_playerModesBackendPlayerIsSpectator(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _player: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::PlayerModesBackendPlayerIsSpectator { player: String::new(), reply: tx });
@@ -11135,7 +11135,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_playerModesBackendPlayerIsSpe
 }
 
 /// `PlayerModesBackend::player_may_build` (both)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_playerModesBackendPlayerMayBuild(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _player: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::PlayerModesBackendPlayerMayBuild { player: String::new(), reply: tx });
@@ -11144,7 +11144,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_playerModesBackendPlayerMayBu
 }
 
 /// `PlayerModesBackend::player_abilities` (both)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_playerModesBackendPlayerAbilities(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _player: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::PlayerModesBackendPlayerAbilities { player: String::new(), reply: tx });
@@ -11153,7 +11153,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_playerModesBackendPlayerAbili
 }
 
 /// `PlayerModesBackend::player_may_fly` (both)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_playerModesBackendPlayerMayFly(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _player: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::PlayerModesBackendPlayerMayFly { player: String::new(), reply: tx });
@@ -11162,7 +11162,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_playerModesBackendPlayerMayFl
 }
 
 /// `PlayerModesBackendMut::player_set_abilities` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_playerModesBackendMutPlayerSetAbilities(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _player: *mut std::ffi::c_void, _abilities: *mut std::ffi::c_void) -> jboolean {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::PlayerModesBackendMutPlayerSetAbilities { player: String::new(), abilities: String::new(), reply: tx });
@@ -11171,7 +11171,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_playerModesBackendMutPlayerSe
 }
 
 /// `PlayerModesBackendMut::player_set_game_mode` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_playerModesBackendMutPlayerSetGameMode(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _player: *mut std::ffi::c_void, _mode: *mut std::ffi::c_void) -> jboolean {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::PlayerModesBackendMutPlayerSetGameMode { player: String::new(), mode: String::new(), reply: tx });
@@ -11180,7 +11180,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_playerModesBackendMutPlayerSe
 }
 
 /// `PlayerProgressBackend::player_stat` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_playerProgressBackendPlayerStat(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _player: *mut std::ffi::c_void, _stat_type: *mut std::ffi::c_void, _key: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::PlayerProgressBackendPlayerStat { player: String::new(), stat_type: String::new(), key: String::new(), reply: tx });
@@ -11189,7 +11189,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_playerProgressBackendPlayerSt
 }
 
 /// `PlayerProgressBackend::player_statistics` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_playerProgressBackendPlayerStatistics(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _player: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::PlayerProgressBackendPlayerStatistics { player: String::new(), reply: tx });
@@ -11198,7 +11198,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_playerProgressBackendPlayerSt
 }
 
 /// `PlayerProgressBackend::player_advancement_progress` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_playerProgressBackendPlayerAdvancementProgress(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _player: *mut std::ffi::c_void, _id: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::PlayerProgressBackendPlayerAdvancementProgress { player: String::new(), id: String::new(), reply: tx });
@@ -11207,7 +11207,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_playerProgressBackendPlayerAd
 }
 
 /// `PlayerProgressBackendMut::player_award_advancement` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_playerProgressBackendMutPlayerAwardAdvancement(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _player: *mut std::ffi::c_void, _id: *mut std::ffi::c_void, _criterion: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::PlayerProgressBackendMutPlayerAwardAdvancement { player: String::new(), id: String::new(), criterion: String::new(), reply: tx });
@@ -11216,7 +11216,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_playerProgressBackendMutPlaye
 }
 
 /// `PlayerProgressBackendMut::player_revoke_advancement` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_playerProgressBackendMutPlayerRevokeAdvancement(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _player: *mut std::ffi::c_void, _id: *mut std::ffi::c_void, _criterion: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::PlayerProgressBackendMutPlayerRevokeAdvancement { player: String::new(), id: String::new(), criterion: String::new(), reply: tx });
@@ -11225,7 +11225,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_playerProgressBackendMutPlaye
 }
 
 /// `PlayerProgressBackendMut::player_trigger_criterion` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_playerProgressBackendMutPlayerTriggerCriterion(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _player: *mut std::ffi::c_void, _trigger: *mut std::ffi::c_void, _test: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::PlayerProgressBackendMutPlayerTriggerCriterion { player: String::new(), trigger: String::new(), test: String::new(), reply: tx });
@@ -11234,7 +11234,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_playerProgressBackendMutPlaye
 }
 
 /// `PlayerProgressBackendMut::player_trigger_block_use` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_playerProgressBackendMutPlayerTriggerBlockUse(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _player: *mut std::ffi::c_void, _pos: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::PlayerProgressBackendMutPlayerTriggerBlockUse { player: String::new(), pos: String::new(), reply: tx });
@@ -11243,7 +11243,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_playerProgressBackendMutPlaye
 }
 
 /// `PlayerProgressBackendMut::player_trigger_item_used_on_block` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_playerProgressBackendMutPlayerTriggerItemUsedOnBlock(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _player: *mut std::ffi::c_void, _pos: *mut std::ffi::c_void, _original: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::PlayerProgressBackendMutPlayerTriggerItemUsedOnBlock { player: String::new(), pos: String::new(), original: String::new(), reply: tx });
@@ -11252,7 +11252,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_playerProgressBackendMutPlaye
 }
 
 /// `PlayerProgressBackendMut::player_trigger_consume_item` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_playerProgressBackendMutPlayerTriggerConsumeItem(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _player: *mut std::ffi::c_void, _stack: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::PlayerProgressBackendMutPlayerTriggerConsumeItem { player: String::new(), stack: String::new(), reply: tx });
@@ -11261,7 +11261,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_playerProgressBackendMutPlaye
 }
 
 /// `PlayerProgressBackendMut::player_award_stat` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_playerProgressBackendMutPlayerAwardStat(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _player: *mut std::ffi::c_void, _stat_type: *mut std::ffi::c_void, _key: *mut std::ffi::c_void, amount: jint) -> jboolean {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::PlayerProgressBackendMutPlayerAwardStat { player: String::new(), stat_type: String::new(), key: String::new(), amount: amount as i32, reply: tx });
@@ -11270,7 +11270,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_playerProgressBackendMutPlaye
 }
 
 /// `PlayerProgressBackendMut::player_reset_stat` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_playerProgressBackendMutPlayerResetStat(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _player: *mut std::ffi::c_void, _stat_type: *mut std::ffi::c_void, _key: *mut std::ffi::c_void) -> jboolean {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::PlayerProgressBackendMutPlayerResetStat { player: String::new(), stat_type: String::new(), key: String::new(), reply: tx });
@@ -11279,7 +11279,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_playerProgressBackendMutPlaye
 }
 
 /// `PlayerProgressBackendMut::player_set_statistics` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_playerProgressBackendMutPlayerSetStatistics(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _player: *mut std::ffi::c_void, _snapshot: *mut std::ffi::c_void) -> jboolean {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::PlayerProgressBackendMutPlayerSetStatistics { player: String::new(), snapshot: String::new(), reply: tx });
@@ -11288,7 +11288,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_playerProgressBackendMutPlaye
 }
 
 /// `PlayerRecipesBackend::player_recipe_book_settings` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_playerRecipesBackendPlayerRecipeBookSettings(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _player: *mut std::ffi::c_void, _book: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::PlayerRecipesBackendPlayerRecipeBookSettings { player: String::new(), book: String::new(), reply: tx });
@@ -11297,7 +11297,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_playerRecipesBackendPlayerRec
 }
 
 /// `PlayerRecipesBackend::player_has_discovered_recipe` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_playerRecipesBackendPlayerHasDiscoveredRecipe(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _player: *mut std::ffi::c_void, _recipe: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::PlayerRecipesBackendPlayerHasDiscoveredRecipe { player: String::new(), recipe: String::new(), reply: tx });
@@ -11306,7 +11306,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_playerRecipesBackendPlayerHas
 }
 
 /// `PlayerRecipesBackend::player_visit_discovered_recipes` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_playerRecipesBackendPlayerVisitDiscoveredRecipes(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _player: *mut std::ffi::c_void, _visit: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::PlayerRecipesBackendPlayerVisitDiscoveredRecipes { player: String::new(), visit: String::new(), reply: tx });
@@ -11315,7 +11315,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_playerRecipesBackendPlayerVis
 }
 
 /// `PlayerRecipesBackendMut::player_set_recipe_book_settings` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_playerRecipesBackendMutPlayerSetRecipeBookSettings(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _player: *mut std::ffi::c_void, _book: *mut std::ffi::c_void, _settings: *mut std::ffi::c_void) -> jboolean {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::PlayerRecipesBackendMutPlayerSetRecipeBookSettings { player: String::new(), book: String::new(), settings: String::new(), reply: tx });
@@ -11324,7 +11324,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_playerRecipesBackendMutPlayer
 }
 
 /// `PlayerRecipesBackendMut::player_award_recipes` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_playerRecipesBackendMutPlayerAwardRecipes(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _player: *mut std::ffi::c_void, _recipes: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::PlayerRecipesBackendMutPlayerAwardRecipes { player: String::new(), recipes: String::new(), reply: tx });
@@ -11333,7 +11333,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_playerRecipesBackendMutPlayer
 }
 
 /// `PlayerRecipesBackendMut::player_reset_recipes` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_playerRecipesBackendMutPlayerResetRecipes(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _player: *mut std::ffi::c_void, _recipes: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::PlayerRecipesBackendMutPlayerResetRecipes { player: String::new(), recipes: String::new(), reply: tx });
@@ -11342,7 +11342,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_playerRecipesBackendMutPlayer
 }
 
 /// `PlayerSessionBackend::player_address` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_playerSessionBackendPlayerAddress(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _player: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::PlayerSessionBackendPlayerAddress { player: String::new(), reply: tx });
@@ -11351,7 +11351,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_playerSessionBackendPlayerAdd
 }
 
 /// `PlayerSessionBackend::player_virtual_host` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_playerSessionBackendPlayerVirtualHost(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _player: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::PlayerSessionBackendPlayerVirtualHost { player: String::new(), reply: tx });
@@ -11360,7 +11360,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_playerSessionBackendPlayerVir
 }
 
 /// `PlayerSessionBackend::player_name` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_playerSessionBackendPlayerName(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _player: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::PlayerSessionBackendPlayerName { player: String::new(), reply: tx });
@@ -11369,7 +11369,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_playerSessionBackendPlayerNam
 }
 
 /// `PlayerSessionBackend::player_profile` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_playerSessionBackendPlayerProfile(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _player: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::PlayerSessionBackendPlayerProfile { player: String::new(), reply: tx });
@@ -11378,7 +11378,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_playerSessionBackendPlayerPro
 }
 
 /// `PlayerSessionBackend::player_permission_level` (both)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_playerSessionBackendPlayerPermissionLevel(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _player: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::PlayerSessionBackendPlayerPermissionLevel { player: String::new(), reply: tx });
@@ -11387,7 +11387,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_playerSessionBackendPlayerPer
 }
 
 /// `PlayerSessionBackend::player_is_singleplayer_owner` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_playerSessionBackendPlayerIsSingleplayerOwner(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _player: *mut std::ffi::c_void) -> jboolean {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::PlayerSessionBackendPlayerIsSingleplayerOwner { player: String::new(), reply: tx });
@@ -11396,7 +11396,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_playerSessionBackendPlayerIsS
 }
 
 /// `PlayerSessionBackend::player_text_filtering` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_playerSessionBackendPlayerTextFiltering(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _player: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::PlayerSessionBackendPlayerTextFiltering { player: String::new(), reply: tx });
@@ -11405,7 +11405,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_playerSessionBackendPlayerTex
 }
 
 /// `PlayerSessionBackend::player_language` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_playerSessionBackendPlayerLanguage(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _player: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::PlayerSessionBackendPlayerLanguage { player: String::new(), reply: tx });
@@ -11414,7 +11414,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_playerSessionBackendPlayerLan
 }
 
 /// `PlayerSessionBackend::player_persistent_data` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_playerSessionBackendPlayerPersistentData(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _player: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::PlayerSessionBackendPlayerPersistentData { player: String::new(), reply: tx });
@@ -11423,7 +11423,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_playerSessionBackendPlayerPer
 }
 
 /// `PlayerSessionBackend::player_client_brand` (both)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_playerSessionBackendPlayerClientBrand(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _player: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::PlayerSessionBackendPlayerClientBrand { player: String::new(), reply: tx });
@@ -11432,7 +11432,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_playerSessionBackendPlayerCli
 }
 
 /// `PlayerSessionBackend::player_connection_type` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_playerSessionBackendPlayerConnectionType(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _player: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::PlayerSessionBackendPlayerConnectionType { player: String::new(), reply: tx });
@@ -11441,7 +11441,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_playerSessionBackendPlayerCon
 }
 
 /// `PlayerSessionBackend::player_announced_channels` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_playerSessionBackendPlayerAnnouncedChannels(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _player: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::PlayerSessionBackendPlayerAnnouncedChannels { player: String::new(), reply: tx });
@@ -11450,7 +11450,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_playerSessionBackendPlayerAnn
 }
 
 /// `PlayerSessionBackend::player_sees` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_playerSessionBackendPlayerSees(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _viewer: *mut std::ffi::c_void, _target: *mut std::ffi::c_void, _arg2: *mut std::ffi::c_void, _arg3: *mut std::ffi::c_void, _arg4: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::PlayerSessionBackendPlayerSees { viewer: String::new(), target: String::new(), arg2: String::new(), arg3: String::new(), arg4: String::new(), reply: tx });
@@ -11459,7 +11459,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_playerSessionBackendPlayerSee
 }
 
 /// `PlayerSessionBackend::player_hidden` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_playerSessionBackendPlayerHidden(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _player: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::PlayerSessionBackendPlayerHidden { player: String::new(), reply: tx });
@@ -11468,7 +11468,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_playerSessionBackendPlayerHid
 }
 
 /// `PlayerSessionBackend::player_nickname` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_playerSessionBackendPlayerNickname(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _player: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::PlayerSessionBackendPlayerNickname { player: String::new(), reply: tx });
@@ -11477,7 +11477,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_playerSessionBackendPlayerNic
 }
 
 /// `PlayerSessionBackend::player_post_effects` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_playerSessionBackendPlayerPostEffects(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _player: *mut std::ffi::c_void, _arg1: *mut std::ffi::c_void, _arg2: *mut std::ffi::c_void, _arg3: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::PlayerSessionBackendPlayerPostEffects { player: String::new(), arg1: String::new(), arg2: String::new(), arg3: String::new(), reply: tx });
@@ -11486,7 +11486,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_playerSessionBackendPlayerPos
 }
 
 /// `PlayerSessionBackend::player_disconnect` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_playerSessionBackendPlayerDisconnect(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _player: *mut std::ffi::c_void, _reason: *mut std::ffi::c_void, _arg2: *mut std::ffi::c_void, _arg3: *mut std::ffi::c_void) -> jboolean {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::PlayerSessionBackendPlayerDisconnect { player: String::new(), reason: String::new(), arg2: String::new(), arg3: String::new(), reply: tx });
@@ -11495,7 +11495,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_playerSessionBackendPlayerDis
 }
 
 /// `PlayerSessionBackend::player_hide` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_playerSessionBackendPlayerHide(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _player: *mut std::ffi::c_void, _level: *mut std::ffi::c_void) -> jboolean {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::PlayerSessionBackendPlayerHide { player: String::new(), level: String::new(), reply: tx });
@@ -11504,7 +11504,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_playerSessionBackendPlayerHid
 }
 
 /// `PlayerSessionBackend::player_set_persistent_data_key` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_playerSessionBackendPlayerSetPersistentDataKey(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _player: *mut std::ffi::c_void, _key: *mut std::ffi::c_void, _value: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::PlayerSessionBackendPlayerSetPersistentDataKey { player: String::new(), key: String::new(), value: String::new(), reply: tx });
@@ -11513,7 +11513,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_playerSessionBackendPlayerSet
 }
 
 /// `PlayerSessionBackend::player_add_post_effect` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_playerSessionBackendPlayerAddPostEffect(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _player: *mut std::ffi::c_void, _effect: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::PlayerSessionBackendPlayerAddPostEffect { player: String::new(), effect: String::new(), reply: tx });
@@ -11522,7 +11522,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_playerSessionBackendPlayerAdd
 }
 
 /// `PlayerSessionBackend::player_remove_post_effect` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_playerSessionBackendPlayerRemovePostEffect(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _player: *mut std::ffi::c_void, _effect: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::PlayerSessionBackendPlayerRemovePostEffect { player: String::new(), effect: String::new(), reply: tx });
@@ -11531,7 +11531,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_playerSessionBackendPlayerRem
 }
 
 /// `PlayerSessionBackend::player_clear_post_effects` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_playerSessionBackendPlayerClearPostEffects(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _player: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::PlayerSessionBackendPlayerClearPostEffects { player: String::new(), reply: tx });
@@ -11540,7 +11540,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_playerSessionBackendPlayerCle
 }
 
 /// `PlayerSleepBackend::player_sleep_ignored` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_playerSleepBackendPlayerSleepIgnored(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _player: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::PlayerSleepBackendPlayerSleepIgnored { player: String::new(), reply: tx });
@@ -11549,7 +11549,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_playerSleepBackendPlayerSleep
 }
 
 /// `PlayerSleepBackend::player_counts_for_sleep` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_playerSleepBackendPlayerCountsForSleep(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _player: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::PlayerSleepBackendPlayerCountsForSleep { player: String::new(), reply: tx });
@@ -11558,7 +11558,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_playerSleepBackendPlayerCount
 }
 
 /// `PlayerSleepBackend::player_sleep_timer` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_playerSleepBackendPlayerSleepTimer(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _player: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::PlayerSleepBackendPlayerSleepTimer { player: String::new(), reply: tx });
@@ -11567,16 +11567,16 @@ pub extern "system" fn Java_io_stainedust_api_Host_playerSleepBackendPlayerSleep
 }
 
 /// `PlayerSleepBackendMut::player_set_sleep_ignored` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_playerSleepBackendMutPlayerSetSleepIgnored(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _player: *mut std::ffi::c_void, ignored: jboolean) -> jboolean {
     let (tx, rx) = std::sync::mpsc::channel();
-    crate::commands::enqueue(crate::generated::commands_gen::HostCommand::PlayerSleepBackendMutPlayerSetSleepIgnored { player: String::new(), ignored: ignored as bool, reply: tx });
+    crate::commands::enqueue(crate::generated::commands_gen::HostCommand::PlayerSleepBackendMutPlayerSetSleepIgnored { player: String::new(), ignored: ignored != 0, reply: tx });
     let _ = rx.recv().unwrap_or_default();
     0 as jboolean
 }
 
 /// `PlayerSleepBackendMut::player_set_sleep_timer` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_playerSleepBackendMutPlayerSetSleepTimer(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _player: *mut std::ffi::c_void, ticks: jint) -> jboolean {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::PlayerSleepBackendMutPlayerSetSleepTimer { player: String::new(), ticks: ticks as i32, reply: tx });
@@ -11585,7 +11585,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_playerSleepBackendMutPlayerSe
 }
 
 /// `PlayerWorldBackend::player_supporting_block` (both)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_playerWorldBackendPlayerSupportingBlock(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _player: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::PlayerWorldBackendPlayerSupportingBlock { player: String::new(), reply: tx });
@@ -11594,7 +11594,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_playerWorldBackendPlayerSuppo
 }
 
 /// `PlayerWorldBackend::player_on_block` (both)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_playerWorldBackendPlayerOnBlock(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _player: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::PlayerWorldBackendPlayerOnBlock { player: String::new(), reply: tx });
@@ -11603,7 +11603,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_playerWorldBackendPlayerOnBlo
 }
 
 /// `PlayerWorldBackend::player_level` (both)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_playerWorldBackendPlayerLevel(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _player: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::PlayerWorldBackendPlayerLevel { player: String::new(), reply: tx });
@@ -11612,7 +11612,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_playerWorldBackendPlayerLevel
 }
 
 /// `PlayerWorldBackend::player_dimension` (both)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_playerWorldBackendPlayerDimension(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _player: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::PlayerWorldBackendPlayerDimension { player: String::new(), reply: tx });
@@ -11621,7 +11621,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_playerWorldBackendPlayerDimen
 }
 
 /// `PlayerWorldBackend::player_collision_flags` (both)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_playerWorldBackendPlayerCollisionFlags(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _player: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::PlayerWorldBackendPlayerCollisionFlags { player: String::new(), reply: tx });
@@ -11630,7 +11630,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_playerWorldBackendPlayerColli
 }
 
 /// `PlayerWorldBackend::player_last_death_location` (both)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_playerWorldBackendPlayerLastDeathLocation(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _player: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::PlayerWorldBackendPlayerLastDeathLocation { player: String::new(), reply: tx });
@@ -11639,7 +11639,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_playerWorldBackendPlayerLastD
 }
 
 /// `PlayerWorldBackend::player_respawn_config` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_playerWorldBackendPlayerRespawnConfig(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _player: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::PlayerWorldBackendPlayerRespawnConfig { player: String::new(), reply: tx });
@@ -11648,7 +11648,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_playerWorldBackendPlayerRespa
 }
 
 /// `PlayerWorldBackendMut::player_set_respawn_config` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_playerWorldBackendMutPlayerSetRespawnConfig(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _player: *mut std::ffi::c_void, _config: *mut std::ffi::c_void) -> jboolean {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::PlayerWorldBackendMutPlayerSetRespawnConfig { player: String::new(), config: String::new(), reply: tx });
@@ -11657,7 +11657,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_playerWorldBackendMutPlayerSe
 }
 
 /// `PlayerWorldBackendMut::player_set_last_death_location` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_playerWorldBackendMutPlayerSetLastDeathLocation(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _player: *mut std::ffi::c_void, _location: *mut std::ffi::c_void) -> jboolean {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::PlayerWorldBackendMutPlayerSetLastDeathLocation { player: String::new(), location: String::new(), reply: tx });
@@ -11666,7 +11666,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_playerWorldBackendMutPlayerSe
 }
 
 /// `PlayerWorldBackendMut::player_set_chunk_areas` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_playerWorldBackendMutPlayerSetChunkAreas(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _player: *mut std::ffi::c_void, _areas: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::PlayerWorldBackendMutPlayerSetChunkAreas { player: String::new(), areas: String::new(), reply: tx });
@@ -11675,7 +11675,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_playerWorldBackendMutPlayerSe
 }
 
 /// `PlayerWorldBackendMut::player_simulate_move` (both)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_playerWorldBackendMutPlayerSimulateMove(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _player: *mut std::ffi::c_void, _input: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::PlayerWorldBackendMutPlayerSimulateMove { player: String::new(), input: String::new(), reply: tx });
@@ -11684,7 +11684,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_playerWorldBackendMutPlayerSi
 }
 
 /// `PlayerWorldBackendMut::player_respawn` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_playerWorldBackendMutPlayerRespawn(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _player: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::PlayerWorldBackendMutPlayerRespawn { player: String::new(), reply: tx });
@@ -11693,7 +11693,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_playerWorldBackendMutPlayerRe
 }
 
 /// `PlayerWorldBackendMut::player_respawn_target` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_playerWorldBackendMutPlayerRespawnTarget(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _player: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::PlayerWorldBackendMutPlayerRespawnTarget { player: String::new(), reply: tx });
@@ -11702,7 +11702,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_playerWorldBackendMutPlayerRe
 }
 
 /// `PlayerWorldClientBackendMut::player_set_body_yaw` (client)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_playerWorldClientBackendMutPlayerSetBodyYaw(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _player: *mut std::ffi::c_void, yaw: jfloat) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::PlayerWorldClientBackendMutPlayerSetBodyYaw { player: String::new(), yaw: yaw as f32, reply: tx });
@@ -11711,7 +11711,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_playerWorldClientBackendMutPl
 }
 
 /// `PlayersHost::item_cooldown_group` (both)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_playersHostItemCooldownGroup(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _stack: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::PlayersHostItemCooldownGroup { stack: String::new(), reply: tx });
@@ -11720,7 +11720,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_playersHostItemCooldownGroup(
 }
 
 /// `PlayersHost::player` (both)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_playersHostPlayer(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _uuid: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::PlayersHostPlayer { uuid: String::new(), reply: tx });
@@ -11729,7 +11729,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_playersHostPlayer(_env: *mut 
 }
 
 /// `PlayersServerHost::fake_player` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_playersServerHostFakePlayer(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _level: *mut std::ffi::c_void, _uuid: *mut std::ffi::c_void, _name: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::PlayersServerHostFakePlayer { level: String::new(), uuid: String::new(), name: String::new(), reply: tx });
@@ -11738,7 +11738,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_playersServerHostFakePlayer(_
 }
 
 /// `PlayersServerHost::server_max_players` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_playersServerHostServerMaxPlayers(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::PlayersServerHostServerMaxPlayers { reply: tx });
@@ -11747,7 +11747,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_playersServerHostServerMaxPla
 }
 
 /// `PlayersServerHost::server_set_max_players` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_playersServerHostServerSetMaxPlayers(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, max_players: jint) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::PlayersServerHostServerSetMaxPlayers { max_players: max_players as u32, reply: tx });
@@ -11756,7 +11756,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_playersServerHostServerSetMax
 }
 
 /// `PlayersClientHost::start_local_player_gliding` (client)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_playersClientHostStartLocalPlayerGliding(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void) -> jboolean {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::PlayersClientHostStartLocalPlayerGliding { reply: tx });
@@ -11765,7 +11765,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_playersClientHostStartLocalPl
 }
 
 /// `PlayersClientHost::select_hotbar_slot` (client)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_playersClientHostSelectHotbarSlot(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, slot: jbyte) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::PlayersClientHostSelectHotbarSlot { slot: slot as u8, reply: tx });
@@ -11774,7 +11774,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_playersClientHostSelectHotbar
 }
 
 /// `PlayersClientHost::set_collision_exclusions` (client)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_playersClientHostSetCollisionExclusions(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _boxes: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::PlayersClientHostSetCollisionExclusions { boxes: String::new(), reply: tx });
@@ -11783,7 +11783,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_playersClientHostSetCollision
 }
 
 /// `PlayersClientHost::cross_passage` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_playersClientHostCrossPassage(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _passage: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::PlayersClientHostCrossPassage { passage: String::new(), reply: tx });
@@ -11792,7 +11792,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_playersClientHostCrossPassage
 }
 
 /// `PlayersClientHost::last_passage_refusal` (client)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_playersClientHostLastPassageRefusal(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::PlayersClientHostLastPassageRefusal { reply: tx });
@@ -11801,7 +11801,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_playersClientHostLastPassageR
 }
 
 /// `PlayersClientBackend::player_synced_recipe_book_settings` (client)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_playersClientBackendPlayerSyncedRecipeBookSettings(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _player: *mut std::ffi::c_void, _book: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::PlayersClientBackendPlayerSyncedRecipeBookSettings { player: String::new(), book: String::new(), reply: tx });
@@ -11810,7 +11810,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_playersClientBackendPlayerSyn
 }
 
 /// `PlayersClientBackend::player_block_breaking` (client)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_playersClientBackendPlayerBlockBreaking(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _player: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::PlayersClientBackendPlayerBlockBreaking { player: String::new(), reply: tx });
@@ -11819,7 +11819,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_playersClientBackendPlayerBlo
 }
 
 /// `PlayersClientBackend::player_ambient_mood` (client)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_playersClientBackendPlayerAmbientMood(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _player: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::PlayersClientBackendPlayerAmbientMood { player: String::new(), reply: tx });
@@ -11828,7 +11828,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_playersClientBackendPlayerAmb
 }
 
 /// `PlayersClientBackendMut::player_request_recipe_book_settings` (client)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_playersClientBackendMutPlayerRequestRecipeBookSettings(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _player: *mut std::ffi::c_void, _book: *mut std::ffi::c_void, _settings: *mut std::ffi::c_void) -> jboolean {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::PlayersClientBackendMutPlayerRequestRecipeBookSettings { player: String::new(), book: String::new(), settings: String::new(), reply: tx });
@@ -11837,7 +11837,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_playersClientBackendMutPlayer
 }
 
 /// `PlayersClientBackendMut::player_give_creative` (client)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_playersClientBackendMutPlayerGiveCreative(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _player: *mut std::ffi::c_void, _stack: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::PlayersClientBackendMutPlayerGiveCreative { player: String::new(), stack: String::new(), reply: tx });
@@ -11846,7 +11846,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_playersClientBackendMutPlayer
 }
 
 /// `ProjectilesServerHost::spawn_projectile_from_rotation` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_projectilesServerHostSpawnProjectileFromRotation(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _owner: *mut std::ffi::c_void, _entity_type: *mut std::ffi::c_void, _stack: *mut std::ffi::c_void, offset: jfloat, power: jfloat, inaccuracy: jfloat) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::ProjectilesServerHostSpawnProjectileFromRotation { owner: String::new(), entity_type: String::new(), stack: String::new(), offset: offset as f32, power: power as f32, inaccuracy: inaccuracy as f32, reply: tx });
@@ -11855,7 +11855,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_projectilesServerHostSpawnPro
 }
 
 /// `ProjectilesServerHost::projectile` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_projectilesServerHostProjectile(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _entity: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::ProjectilesServerHostProjectile { entity: String::new(), reply: tx });
@@ -11864,7 +11864,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_projectilesServerHostProjecti
 }
 
 /// `ProjectilesServerHost::fishing_hook` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_projectilesServerHostFishingHook(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _entity: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::ProjectilesServerHostFishingHook { entity: String::new(), reply: tx });
@@ -11873,7 +11873,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_projectilesServerHostFishingH
 }
 
 /// `ProjectilesBackend::projectile_owner` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_projectilesBackendProjectileOwner(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _projectile: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::ProjectilesBackendProjectileOwner { projectile: String::new(), reply: tx });
@@ -11882,7 +11882,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_projectilesBackendProjectileO
 }
 
 /// `ProjectilesBackend::projectile_pickup` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_projectilesBackendProjectilePickup(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _projectile: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::ProjectilesBackendProjectilePickup { projectile: String::new(), reply: tx });
@@ -11891,7 +11891,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_projectilesBackendProjectileP
 }
 
 /// `ProjectilesBackend::projectile_pierce_level` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_projectilesBackendProjectilePierceLevel(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _projectile: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::ProjectilesBackendProjectilePierceLevel { projectile: String::new(), reply: tx });
@@ -11900,7 +11900,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_projectilesBackendProjectileP
 }
 
 /// `ProjectilesBackend::projectile_base_damage` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_projectilesBackendProjectileBaseDamage(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _projectile: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::ProjectilesBackendProjectileBaseDamage { projectile: String::new(), reply: tx });
@@ -11909,7 +11909,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_projectilesBackendProjectileB
 }
 
 /// `ProjectilesBackend::projectile_critical` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_projectilesBackendProjectileCritical(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _projectile: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::ProjectilesBackendProjectileCritical { projectile: String::new(), reply: tx });
@@ -11918,7 +11918,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_projectilesBackendProjectileC
 }
 
 /// `ProjectilesBackend::fishing_hook_player_owner` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_projectilesBackendFishingHookPlayerOwner(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _hook: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::ProjectilesBackendFishingHookPlayerOwner { hook: String::new(), reply: tx });
@@ -11927,7 +11927,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_projectilesBackendFishingHook
 }
 
 /// `ProjectilesBackend::fishing_hook_hooked_in` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_projectilesBackendFishingHookHookedIn(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _hook: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::ProjectilesBackendFishingHookHookedIn { hook: String::new(), reply: tx });
@@ -11936,7 +11936,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_projectilesBackendFishingHook
 }
 
 /// `ProjectilesBackend::fishing_hook_open_water` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_projectilesBackendFishingHookOpenWater(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _hook: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::ProjectilesBackendFishingHookOpenWater { hook: String::new(), reply: tx });
@@ -11945,7 +11945,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_projectilesBackendFishingHook
 }
 
 /// `ProjectilesBackendMut::projectile_set_owner` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_projectilesBackendMutProjectileSetOwner(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _projectile: *mut std::ffi::c_void, _owner: *mut std::ffi::c_void, _through__Projectile: *mut std::ffi::c_void, _then__onDeflection: *mut std::ffi::c_void, _arg4: *mut std::ffi::c_void) -> jboolean {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::ProjectilesBackendMutProjectileSetOwner { projectile: String::new(), owner: String::new(), through__Projectile: String::new(), then__onDeflection: String::new(), arg4: String::new(), reply: tx });
@@ -11954,7 +11954,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_projectilesBackendMutProjecti
 }
 
 /// `ProjectilesBackendMut::projectile_set_pickup` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_projectilesBackendMutProjectileSetPickup(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _projectile: *mut std::ffi::c_void, _pickup: *mut std::ffi::c_void) -> jboolean {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::ProjectilesBackendMutProjectileSetPickup { projectile: String::new(), pickup: String::new(), reply: tx });
@@ -11963,7 +11963,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_projectilesBackendMutProjecti
 }
 
 /// `ProjectilesBackendMut::projectile_set_pierce_level` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_projectilesBackendMutProjectileSetPierceLevel(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _projectile: *mut std::ffi::c_void, level: jbyte) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::ProjectilesBackendMutProjectileSetPierceLevel { projectile: String::new(), level: level as i8, reply: tx });
@@ -11972,7 +11972,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_projectilesBackendMutProjecti
 }
 
 /// `ProjectilesBackendMut::projectile_set_base_damage` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_projectilesBackendMutProjectileSetBaseDamage(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _projectile: *mut std::ffi::c_void, damage: jdouble) -> jboolean {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::ProjectilesBackendMutProjectileSetBaseDamage { projectile: String::new(), damage: damage as f64, reply: tx });
@@ -11981,16 +11981,16 @@ pub extern "system" fn Java_io_stainedust_api_Host_projectilesBackendMutProjecti
 }
 
 /// `ProjectilesBackendMut::projectile_set_critical` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_projectilesBackendMutProjectileSetCritical(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _projectile: *mut std::ffi::c_void, critical: jboolean) -> jboolean {
     let (tx, rx) = std::sync::mpsc::channel();
-    crate::commands::enqueue(crate::generated::commands_gen::HostCommand::ProjectilesBackendMutProjectileSetCritical { projectile: String::new(), critical: critical as bool, reply: tx });
+    crate::commands::enqueue(crate::generated::commands_gen::HostCommand::ProjectilesBackendMutProjectileSetCritical { projectile: String::new(), critical: critical != 0, reply: tx });
     let _ = rx.recv().unwrap_or_default();
     0 as jboolean
 }
 
 /// `RaidsBackend::raid_center` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_raidsBackendRaidCenter(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _raid: *mut std::ffi::c_void, _arg1: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::RaidsBackendRaidCenter { raid: String::new(), arg1: String::new(), reply: tx });
@@ -11999,7 +11999,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_raidsBackendRaidCenter(_env: 
 }
 
 /// `RaidsBackend::raid_groups_spawned` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_raidsBackendRaidGroupsSpawned(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _raid: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::RaidsBackendRaidGroupsSpawned { raid: String::new(), reply: tx });
@@ -12008,7 +12008,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_raidsBackendRaidGroupsSpawned
 }
 
 /// `RaidsBackend::raid_num_groups` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_raidsBackendRaidNumGroups(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _raid: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::RaidsBackendRaidNumGroups { raid: String::new(), reply: tx });
@@ -12017,7 +12017,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_raidsBackendRaidNumGroups(_en
 }
 
 /// `RaidsBackend::raid_has_bonus_wave` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_raidsBackendRaidHasBonusWave(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _raid: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::RaidsBackendRaidHasBonusWave { raid: String::new(), reply: tx });
@@ -12026,7 +12026,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_raidsBackendRaidHasBonusWave(
 }
 
 /// `RaidsBackend::raid_is_started` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_raidsBackendRaidIsStarted(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _raid: *mut std::ffi::c_void) -> jboolean {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::RaidsBackendRaidIsStarted { raid: String::new(), reply: tx });
@@ -12035,7 +12035,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_raidsBackendRaidIsStarted(_en
 }
 
 /// `RaidsBackend::raid_is_active` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_raidsBackendRaidIsActive(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _raid: *mut std::ffi::c_void) -> jboolean {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::RaidsBackendRaidIsActive { raid: String::new(), reply: tx });
@@ -12044,7 +12044,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_raidsBackendRaidIsActive(_env
 }
 
 /// `RaidsBackend::raid_status` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_raidsBackendRaidStatus(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _raid: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::RaidsBackendRaidStatus { raid: String::new(), reply: tx });
@@ -12053,7 +12053,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_raidsBackendRaidStatus(_env: 
 }
 
 /// `RaidsBackend::raid_total_health` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_raidsBackendRaidTotalHealth(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _raid: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::RaidsBackendRaidTotalHealth { raid: String::new(), reply: tx });
@@ -12062,7 +12062,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_raidsBackendRaidTotalHealth(_
 }
 
 /// `RaidsBackend::raid_living_health` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_raidsBackendRaidLivingHealth(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _raid: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::RaidsBackendRaidLivingHealth { raid: String::new(), reply: tx });
@@ -12071,7 +12071,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_raidsBackendRaidLivingHealth(
 }
 
 /// `RaidsBackend::raid_bar_progress` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_raidsBackendRaidBarProgress(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _raid: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::RaidsBackendRaidBarProgress { raid: String::new(), reply: tx });
@@ -12080,7 +12080,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_raidsBackendRaidBarProgress(_
 }
 
 /// `RaidsBackend::raid_visit_raiders` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_raidsBackendRaidVisitRaiders(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _raid: *mut std::ffi::c_void, _visit: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::RaidsBackendRaidVisitRaiders { raid: String::new(), visit: String::new(), reply: tx });
@@ -12089,7 +12089,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_raidsBackendRaidVisitRaiders(
 }
 
 /// `RaidsBackend::raid_visit_wave_raiders` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_raidsBackendRaidVisitWaveRaiders(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _raid: *mut std::ffi::c_void, wave: jint, _visit: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::RaidsBackendRaidVisitWaveRaiders { raid: String::new(), wave: wave as i32, visit: String::new(), reply: tx });
@@ -12098,7 +12098,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_raidsBackendRaidVisitWaveRaid
 }
 
 /// `RaidsBackend::raid_visit_heroes` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_raidsBackendRaidVisitHeroes(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _raid: *mut std::ffi::c_void, _visit: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::RaidsBackendRaidVisitHeroes { raid: String::new(), visit: String::new(), reply: tx });
@@ -12107,7 +12107,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_raidsBackendRaidVisitHeroes(_
 }
 
 /// `RaidsBackendMut::raid_set_omen_level` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_raidsBackendMutRaidSetOmenLevel(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _raid: *mut std::ffi::c_void, level: jint) -> jboolean {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::RaidsBackendMutRaidSetOmenLevel { raid: String::new(), level: level as i32, reply: tx });
@@ -12116,7 +12116,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_raidsBackendMutRaidSetOmenLev
 }
 
 /// `RaidsBackendMut::raid_stop` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_raidsBackendMutRaidStop(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _raid: *mut std::ffi::c_void) -> jboolean {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::RaidsBackendMutRaidStop { raid: String::new(), reply: tx });
@@ -12125,7 +12125,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_raidsBackendMutRaidStop(_env:
 }
 
 /// `RecipePropertiesHost::mod_recipe_property_contains` (both)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_recipePropertiesHostModRecipePropertyContains(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _set: *mut std::ffi::c_void, _item: *mut std::ffi::c_void) -> jboolean {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::RecipePropertiesHostModRecipePropertyContains { set: String::new(), item: String::new(), reply: tx });
@@ -12134,7 +12134,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_recipePropertiesHostModRecipe
 }
 
 /// `RecipesHost::recipes_of_type` (both)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_recipesHostRecipesOfType(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _kind: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::RecipesHostRecipesOfType { kind: String::new(), reply: tx });
@@ -12143,7 +12143,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_recipesHostRecipesOfType(_env
 }
 
 /// `RecipesHost::recipe_ingredient` (both)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_recipesHostRecipeIngredient(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _json: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::RecipesHostRecipeIngredient { json: String::new(), reply: tx });
@@ -12152,7 +12152,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_recipesHostRecipeIngredient(_
 }
 
 /// `RecipesHost::recipe_result` (both)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_recipesHostRecipeResult(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _json: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::RecipesHostRecipeResult { json: String::new(), reply: tx });
@@ -12161,7 +12161,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_recipesHostRecipeResult(_env:
 }
 
 /// `RecipesHost::known_recipes` (both)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_recipesHostKnownRecipes(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::RecipesHostKnownRecipes { reply: tx });
@@ -12170,7 +12170,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_recipesHostKnownRecipes(_env:
 }
 
 /// `RecipesHost::recipe_book_category` (both)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_recipesHostRecipeBookCategory(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _kind: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::RecipesHostRecipeBookCategory { kind: String::new(), reply: tx });
@@ -12179,31 +12179,31 @@ pub extern "system" fn Java_io_stainedust_api_Host_recipesHostRecipeBookCategory
 }
 
 /// `RecipesClientHost::panel_items` (client)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_recipesClientHostPanelItems(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _mod_id: *mut std::ffi::c_void, _items: *mut std::ffi::c_void) {
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::RecipesClientHostPanelItems { mod_id: String::new(), items: String::new() });
 }
 
 /// `RecipesClientHost::panel_style` (client)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_recipesClientHostPanelStyle(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _mod_id: *mut std::ffi::c_void, _style: *mut std::ffi::c_void) {
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::RecipesClientHostPanelStyle { mod_id: String::new(), style: String::new() });
 }
 
 /// `RecipesClientHost::panel_search` (client)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_recipesClientHostPanelSearch(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _mod_id: *mut std::ffi::c_void, _text: *mut std::ffi::c_void) {
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::RecipesClientHostPanelSearch { mod_id: String::new(), text: String::new() });
 }
 
 /// `RecipesClientHost::panel_recipes` (client)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_recipesClientHostPanelRecipes(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _mod_id: *mut std::ffi::c_void, _page: *mut std::ffi::c_void) {
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::RecipesClientHostPanelRecipes { mod_id: String::new(), page: String::new() });
 }
 
 /// `RecipesClientHost::recipe_book` (client)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_recipesClientHostRecipeBook(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::RecipesClientHostRecipeBook { reply: tx });
@@ -12212,28 +12212,28 @@ pub extern "system" fn Java_io_stainedust_api_Host_recipesClientHostRecipeBook(_
 }
 
 /// `RecipesClientHost::place_recipe` (client)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_recipesClientHostPlaceRecipe(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, book_id: jint, all: jboolean) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
-    crate::commands::enqueue(crate::generated::commands_gen::HostCommand::RecipesClientHostPlaceRecipe { book_id: book_id as i32, all: all as bool, reply: tx });
+    crate::commands::enqueue(crate::generated::commands_gen::HostCommand::RecipesClientHostPlaceRecipe { book_id: book_id as i32, all: all != 0, reply: tx });
     let _ = rx.recv().unwrap_or_default();
     std::ptr::null_mut()
 }
 
 /// `RecipesClientHost::transfer_recipe` (client)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_recipesClientHostTransferRecipe(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, book_id: jint) {
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::RecipesClientHostTransferRecipe { book_id: book_id as i32 });
 }
 
 /// `RecipesClientHost::transfer_recipe_id` (client)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_recipesClientHostTransferRecipeId(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _recipe: *mut std::ffi::c_void, max: jboolean) {
-    crate::commands::enqueue(crate::generated::commands_gen::HostCommand::RecipesClientHostTransferRecipeId { recipe: String::new(), max: max as bool });
+    crate::commands::enqueue(crate::generated::commands_gen::HostCommand::RecipesClientHostTransferRecipeId { recipe: String::new(), max: max != 0 });
 }
 
 /// `RecipesClientHost::transfer_recipe_check` (client)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_recipesClientHostTransferRecipeCheck(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _recipe: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::RecipesClientHostTransferRecipeCheck { recipe: String::new(), reply: tx });
@@ -12242,7 +12242,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_recipesClientHostTransferReci
 }
 
 /// `RecipesClientHost::recipe_book_ids` (client)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_recipesClientHostRecipeBookIds(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _recipe_id: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::RecipesClientHostRecipeBookIds { recipe_id: String::new(), reply: tx });
@@ -12251,7 +12251,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_recipesClientHostRecipeBookId
 }
 
 /// `RecipesBackend::recipe_ingredient_item_keys` (both)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_recipesBackendRecipeIngredientItemKeys(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _ingredient: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::RecipesBackendRecipeIngredientItemKeys { ingredient: String::new(), reply: tx });
@@ -12260,7 +12260,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_recipesBackendRecipeIngredien
 }
 
 /// `RecipesBackend::recipe_ingredient_test` (both)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_recipesBackendRecipeIngredientTest(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _ingredient: *mut std::ffi::c_void, _stack: *mut std::ffi::c_void) -> jboolean {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::RecipesBackendRecipeIngredientTest { ingredient: String::new(), stack: String::new(), reply: tx });
@@ -12269,7 +12269,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_recipesBackendRecipeIngredien
 }
 
 /// `ResourcesHost::open_resource` (both)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_resourcesHostOpenResource(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _pack_type: *mut std::ffi::c_void, _identifier: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::ResourcesHostOpenResource { pack_type: String::new(), identifier: String::new(), reply: tx });
@@ -12278,7 +12278,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_resourcesHostOpenResource(_en
 }
 
 /// `ResourcesHost::resource_stack` (both)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_resourcesHostResourceStack(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _pack_type: *mut std::ffi::c_void, _identifier: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::ResourcesHostResourceStack { pack_type: String::new(), identifier: String::new(), reply: tx });
@@ -12287,7 +12287,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_resourcesHostResourceStack(_e
 }
 
 /// `ResourcesHost::list_resources` (both)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_resourcesHostListResources(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _pack_type: *mut std::ffi::c_void, _directory: *mut std::ffi::c_void, _suffix: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::ResourcesHostListResources { pack_type: String::new(), directory: String::new(), suffix: String::new(), reply: tx });
@@ -12296,7 +12296,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_resourcesHostListResources(_e
 }
 
 /// `ScoreboardServerHost::objective` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_scoreboardServerHostObjective(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _name: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::ScoreboardServerHostObjective { name: String::new(), reply: tx });
@@ -12305,7 +12305,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_scoreboardServerHostObjective
 }
 
 /// `ScoreboardServerHost::visit_objectives` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_scoreboardServerHostVisitObjectives(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _visit: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::ScoreboardServerHostVisitObjectives { visit: String::new(), reply: tx });
@@ -12314,7 +12314,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_scoreboardServerHostVisitObje
 }
 
 /// `ScoreboardServerHost::add_objective` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_scoreboardServerHostAddObjective(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _name: *mut std::ffi::c_void, _criteria: *mut std::ffi::c_void, _display_name: *mut std::ffi::c_void, _render_type: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::ScoreboardServerHostAddObjective { name: String::new(), criteria: String::new(), display_name: String::new(), render_type: String::new(), reply: tx });
@@ -12323,7 +12323,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_scoreboardServerHostAddObject
 }
 
 /// `ScoreboardServerHost::display_slot_objective` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_scoreboardServerHostDisplaySlotObjective(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _slot: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::ScoreboardServerHostDisplaySlotObjective { slot: String::new(), reply: tx });
@@ -12332,7 +12332,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_scoreboardServerHostDisplaySl
 }
 
 /// `ScoreboardServerHost::set_display_slot` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_scoreboardServerHostSetDisplaySlot(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _slot: *mut std::ffi::c_void, _objective: *mut std::ffi::c_void) -> jboolean {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::ScoreboardServerHostSetDisplaySlot { slot: String::new(), objective: String::new(), reply: tx });
@@ -12341,7 +12341,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_scoreboardServerHostSetDispla
 }
 
 /// `ScoreboardServerHost::team` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_scoreboardServerHostTeam(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _name: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::ScoreboardServerHostTeam { name: String::new(), reply: tx });
@@ -12350,7 +12350,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_scoreboardServerHostTeam(_env
 }
 
 /// `ScoreboardServerHost::visit_teams` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_scoreboardServerHostVisitTeams(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _visit: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::ScoreboardServerHostVisitTeams { visit: String::new(), reply: tx });
@@ -12359,7 +12359,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_scoreboardServerHostVisitTeam
 }
 
 /// `ScoreboardServerHost::add_team` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_scoreboardServerHostAddTeam(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _name: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::ScoreboardServerHostAddTeam { name: String::new(), reply: tx });
@@ -12368,7 +12368,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_scoreboardServerHostAddTeam(_
 }
 
 /// `ScoreboardServerHost::holder_team` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_scoreboardServerHostHolderTeam(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _holder: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::ScoreboardServerHostHolderTeam { holder: String::new(), reply: tx });
@@ -12377,7 +12377,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_scoreboardServerHostHolderTea
 }
 
 /// `ScoreboardBackend::objective_name` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_scoreboardBackendObjectiveName(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _objective: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::ScoreboardBackendObjectiveName { objective: String::new(), reply: tx });
@@ -12386,7 +12386,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_scoreboardBackendObjectiveNam
 }
 
 /// `ScoreboardBackend::objective_criteria` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_scoreboardBackendObjectiveCriteria(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _objective: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::ScoreboardBackendObjectiveCriteria { objective: String::new(), reply: tx });
@@ -12395,7 +12395,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_scoreboardBackendObjectiveCri
 }
 
 /// `ScoreboardBackend::objective_display_name` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_scoreboardBackendObjectiveDisplayName(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _objective: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::ScoreboardBackendObjectiveDisplayName { objective: String::new(), reply: tx });
@@ -12404,7 +12404,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_scoreboardBackendObjectiveDis
 }
 
 /// `ScoreboardBackend::objective_render_type` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_scoreboardBackendObjectiveRenderType(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _objective: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::ScoreboardBackendObjectiveRenderType { objective: String::new(), reply: tx });
@@ -12413,7 +12413,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_scoreboardBackendObjectiveRen
 }
 
 /// `ScoreboardBackend::objective_number_format` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_scoreboardBackendObjectiveNumberFormat(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _objective: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::ScoreboardBackendObjectiveNumberFormat { objective: String::new(), reply: tx });
@@ -12422,7 +12422,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_scoreboardBackendObjectiveNum
 }
 
 /// `ScoreboardBackend::objective_display_auto_update` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_scoreboardBackendObjectiveDisplayAutoUpdate(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _objective: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::ScoreboardBackendObjectiveDisplayAutoUpdate { objective: String::new(), reply: tx });
@@ -12431,7 +12431,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_scoreboardBackendObjectiveDis
 }
 
 /// `ScoreboardBackend::objective_visit_slots` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_scoreboardBackendObjectiveVisitSlots(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _objective: *mut std::ffi::c_void, _visit: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::ScoreboardBackendObjectiveVisitSlots { objective: String::new(), visit: String::new(), reply: tx });
@@ -12440,7 +12440,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_scoreboardBackendObjectiveVis
 }
 
 /// `ScoreboardBackend::objective_score` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_scoreboardBackendObjectiveScore(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _objective: *mut std::ffi::c_void, _holder: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::ScoreboardBackendObjectiveScore { objective: String::new(), holder: String::new(), reply: tx });
@@ -12449,7 +12449,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_scoreboardBackendObjectiveSco
 }
 
 /// `ScoreboardBackend::objective_visit_scores` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_scoreboardBackendObjectiveVisitScores(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _objective: *mut std::ffi::c_void, _visit: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::ScoreboardBackendObjectiveVisitScores { objective: String::new(), visit: String::new(), reply: tx });
@@ -12458,7 +12458,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_scoreboardBackendObjectiveVis
 }
 
 /// `ScoreboardBackend::objective_score_locked` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_scoreboardBackendObjectiveScoreLocked(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _objective: *mut std::ffi::c_void, _holder: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::ScoreboardBackendObjectiveScoreLocked { objective: String::new(), holder: String::new(), reply: tx });
@@ -12467,7 +12467,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_scoreboardBackendObjectiveSco
 }
 
 /// `ScoreboardBackend::team_name` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_scoreboardBackendTeamName(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _team: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::ScoreboardBackendTeamName { team: String::new(), reply: tx });
@@ -12476,7 +12476,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_scoreboardBackendTeamName(_en
 }
 
 /// `ScoreboardBackend::team_display_name` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_scoreboardBackendTeamDisplayName(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _team: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::ScoreboardBackendTeamDisplayName { team: String::new(), reply: tx });
@@ -12485,7 +12485,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_scoreboardBackendTeamDisplayN
 }
 
 /// `ScoreboardBackend::team_color` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_scoreboardBackendTeamColor(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _team: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::ScoreboardBackendTeamColor { team: String::new(), reply: tx });
@@ -12494,7 +12494,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_scoreboardBackendTeamColor(_e
 }
 
 /// `ScoreboardBackend::team_prefix` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_scoreboardBackendTeamPrefix(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _team: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::ScoreboardBackendTeamPrefix { team: String::new(), reply: tx });
@@ -12503,7 +12503,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_scoreboardBackendTeamPrefix(_
 }
 
 /// `ScoreboardBackend::team_suffix` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_scoreboardBackendTeamSuffix(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _team: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::ScoreboardBackendTeamSuffix { team: String::new(), reply: tx });
@@ -12512,7 +12512,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_scoreboardBackendTeamSuffix(_
 }
 
 /// `ScoreboardBackend::team_friendly_fire` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_scoreboardBackendTeamFriendlyFire(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _team: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::ScoreboardBackendTeamFriendlyFire { team: String::new(), reply: tx });
@@ -12521,7 +12521,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_scoreboardBackendTeamFriendly
 }
 
 /// `ScoreboardBackend::team_see_friendly_invisibles` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_scoreboardBackendTeamSeeFriendlyInvisibles(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _team: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::ScoreboardBackendTeamSeeFriendlyInvisibles { team: String::new(), reply: tx });
@@ -12530,7 +12530,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_scoreboardBackendTeamSeeFrien
 }
 
 /// `ScoreboardBackend::team_name_tag_visibility` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_scoreboardBackendTeamNameTagVisibility(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _team: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::ScoreboardBackendTeamNameTagVisibility { team: String::new(), reply: tx });
@@ -12539,7 +12539,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_scoreboardBackendTeamNameTagV
 }
 
 /// `ScoreboardBackend::team_death_message_visibility` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_scoreboardBackendTeamDeathMessageVisibility(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _team: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::ScoreboardBackendTeamDeathMessageVisibility { team: String::new(), reply: tx });
@@ -12548,7 +12548,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_scoreboardBackendTeamDeathMes
 }
 
 /// `ScoreboardBackend::team_collision_rule` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_scoreboardBackendTeamCollisionRule(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _team: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::ScoreboardBackendTeamCollisionRule { team: String::new(), reply: tx });
@@ -12557,7 +12557,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_scoreboardBackendTeamCollisio
 }
 
 /// `ScoreboardBackend::team_visit_members` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_scoreboardBackendTeamVisitMembers(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _team: *mut std::ffi::c_void, _visit: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::ScoreboardBackendTeamVisitMembers { team: String::new(), visit: String::new(), reply: tx });
@@ -12566,7 +12566,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_scoreboardBackendTeamVisitMem
 }
 
 /// `ScoreboardBackendMut::objective_set_display_name` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_scoreboardBackendMutObjectiveSetDisplayName(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _objective: *mut std::ffi::c_void, _name: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::ScoreboardBackendMutObjectiveSetDisplayName { objective: String::new(), name: String::new(), reply: tx });
@@ -12575,7 +12575,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_scoreboardBackendMutObjective
 }
 
 /// `ScoreboardBackendMut::objective_set_render_type` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_scoreboardBackendMutObjectiveSetRenderType(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _objective: *mut std::ffi::c_void, _render_type: *mut std::ffi::c_void) -> jboolean {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::ScoreboardBackendMutObjectiveSetRenderType { objective: String::new(), render_type: String::new(), reply: tx });
@@ -12584,7 +12584,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_scoreboardBackendMutObjective
 }
 
 /// `ScoreboardBackendMut::objective_set_number_format` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_scoreboardBackendMutObjectiveSetNumberFormat(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _objective: *mut std::ffi::c_void, _format: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::ScoreboardBackendMutObjectiveSetNumberFormat { objective: String::new(), format: String::new(), reply: tx });
@@ -12593,16 +12593,16 @@ pub extern "system" fn Java_io_stainedust_api_Host_scoreboardBackendMutObjective
 }
 
 /// `ScoreboardBackendMut::objective_set_display_auto_update` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_scoreboardBackendMutObjectiveSetDisplayAutoUpdate(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _objective: *mut std::ffi::c_void, auto: jboolean) -> jboolean {
     let (tx, rx) = std::sync::mpsc::channel();
-    crate::commands::enqueue(crate::generated::commands_gen::HostCommand::ScoreboardBackendMutObjectiveSetDisplayAutoUpdate { objective: String::new(), auto: auto as bool, reply: tx });
+    crate::commands::enqueue(crate::generated::commands_gen::HostCommand::ScoreboardBackendMutObjectiveSetDisplayAutoUpdate { objective: String::new(), auto: auto != 0, reply: tx });
     let _ = rx.recv().unwrap_or_default();
     0 as jboolean
 }
 
 /// `ScoreboardBackendMut::objective_set_score` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_scoreboardBackendMutObjectiveSetScore(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _objective: *mut std::ffi::c_void, _holder: *mut std::ffi::c_void, value: jint) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::ScoreboardBackendMutObjectiveSetScore { objective: String::new(), holder: String::new(), value: value as i32, reply: tx });
@@ -12611,7 +12611,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_scoreboardBackendMutObjective
 }
 
 /// `ScoreboardBackendMut::objective_add_score` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_scoreboardBackendMutObjectiveAddScore(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _objective: *mut std::ffi::c_void, _holder: *mut std::ffi::c_void, delta: jint) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::ScoreboardBackendMutObjectiveAddScore { objective: String::new(), holder: String::new(), delta: delta as i32, reply: tx });
@@ -12620,7 +12620,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_scoreboardBackendMutObjective
 }
 
 /// `ScoreboardBackendMut::objective_reset_score` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_scoreboardBackendMutObjectiveResetScore(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _objective: *mut std::ffi::c_void, _holder: *mut std::ffi::c_void) -> jboolean {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::ScoreboardBackendMutObjectiveResetScore { objective: String::new(), holder: String::new(), reply: tx });
@@ -12629,16 +12629,16 @@ pub extern "system" fn Java_io_stainedust_api_Host_scoreboardBackendMutObjective
 }
 
 /// `ScoreboardBackendMut::objective_set_score_locked` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_scoreboardBackendMutObjectiveSetScoreLocked(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _objective: *mut std::ffi::c_void, _holder: *mut std::ffi::c_void, locked: jboolean) -> jboolean {
     let (tx, rx) = std::sync::mpsc::channel();
-    crate::commands::enqueue(crate::generated::commands_gen::HostCommand::ScoreboardBackendMutObjectiveSetScoreLocked { objective: String::new(), holder: String::new(), locked: locked as bool, reply: tx });
+    crate::commands::enqueue(crate::generated::commands_gen::HostCommand::ScoreboardBackendMutObjectiveSetScoreLocked { objective: String::new(), holder: String::new(), locked: locked != 0, reply: tx });
     let _ = rx.recv().unwrap_or_default();
     0 as jboolean
 }
 
 /// `ScoreboardBackendMut::objective_remove` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_scoreboardBackendMutObjectiveRemove(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _objective: *mut std::ffi::c_void) -> jboolean {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::ScoreboardBackendMutObjectiveRemove { objective: String::new(), reply: tx });
@@ -12647,7 +12647,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_scoreboardBackendMutObjective
 }
 
 /// `ScoreboardBackendMut::team_set_display_name` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_scoreboardBackendMutTeamSetDisplayName(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _team: *mut std::ffi::c_void, _name: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::ScoreboardBackendMutTeamSetDisplayName { team: String::new(), name: String::new(), reply: tx });
@@ -12656,7 +12656,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_scoreboardBackendMutTeamSetDi
 }
 
 /// `ScoreboardBackendMut::team_set_color` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_scoreboardBackendMutTeamSetColor(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _team: *mut std::ffi::c_void, _color: *mut std::ffi::c_void) -> jboolean {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::ScoreboardBackendMutTeamSetColor { team: String::new(), color: String::new(), reply: tx });
@@ -12665,7 +12665,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_scoreboardBackendMutTeamSetCo
 }
 
 /// `ScoreboardBackendMut::team_set_prefix` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_scoreboardBackendMutTeamSetPrefix(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _team: *mut std::ffi::c_void, _prefix: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::ScoreboardBackendMutTeamSetPrefix { team: String::new(), prefix: String::new(), reply: tx });
@@ -12674,7 +12674,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_scoreboardBackendMutTeamSetPr
 }
 
 /// `ScoreboardBackendMut::team_set_suffix` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_scoreboardBackendMutTeamSetSuffix(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _team: *mut std::ffi::c_void, _suffix: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::ScoreboardBackendMutTeamSetSuffix { team: String::new(), suffix: String::new(), reply: tx });
@@ -12683,25 +12683,25 @@ pub extern "system" fn Java_io_stainedust_api_Host_scoreboardBackendMutTeamSetSu
 }
 
 /// `ScoreboardBackendMut::team_set_friendly_fire` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_scoreboardBackendMutTeamSetFriendlyFire(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _team: *mut std::ffi::c_void, allowed: jboolean) -> jboolean {
     let (tx, rx) = std::sync::mpsc::channel();
-    crate::commands::enqueue(crate::generated::commands_gen::HostCommand::ScoreboardBackendMutTeamSetFriendlyFire { team: String::new(), allowed: allowed as bool, reply: tx });
+    crate::commands::enqueue(crate::generated::commands_gen::HostCommand::ScoreboardBackendMutTeamSetFriendlyFire { team: String::new(), allowed: allowed != 0, reply: tx });
     let _ = rx.recv().unwrap_or_default();
     0 as jboolean
 }
 
 /// `ScoreboardBackendMut::team_set_see_friendly_invisibles` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_scoreboardBackendMutTeamSetSeeFriendlyInvisibles(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _team: *mut std::ffi::c_void, allowed: jboolean) -> jboolean {
     let (tx, rx) = std::sync::mpsc::channel();
-    crate::commands::enqueue(crate::generated::commands_gen::HostCommand::ScoreboardBackendMutTeamSetSeeFriendlyInvisibles { team: String::new(), allowed: allowed as bool, reply: tx });
+    crate::commands::enqueue(crate::generated::commands_gen::HostCommand::ScoreboardBackendMutTeamSetSeeFriendlyInvisibles { team: String::new(), allowed: allowed != 0, reply: tx });
     let _ = rx.recv().unwrap_or_default();
     0 as jboolean
 }
 
 /// `ScoreboardBackendMut::team_set_name_tag_visibility` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_scoreboardBackendMutTeamSetNameTagVisibility(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _team: *mut std::ffi::c_void, _visibility: *mut std::ffi::c_void) -> jboolean {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::ScoreboardBackendMutTeamSetNameTagVisibility { team: String::new(), visibility: String::new(), reply: tx });
@@ -12710,7 +12710,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_scoreboardBackendMutTeamSetNa
 }
 
 /// `ScoreboardBackendMut::team_set_death_message_visibility` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_scoreboardBackendMutTeamSetDeathMessageVisibility(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _team: *mut std::ffi::c_void, _visibility: *mut std::ffi::c_void) -> jboolean {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::ScoreboardBackendMutTeamSetDeathMessageVisibility { team: String::new(), visibility: String::new(), reply: tx });
@@ -12719,7 +12719,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_scoreboardBackendMutTeamSetDe
 }
 
 /// `ScoreboardBackendMut::team_set_collision_rule` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_scoreboardBackendMutTeamSetCollisionRule(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _team: *mut std::ffi::c_void, _rule: *mut std::ffi::c_void) -> jboolean {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::ScoreboardBackendMutTeamSetCollisionRule { team: String::new(), rule: String::new(), reply: tx });
@@ -12728,7 +12728,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_scoreboardBackendMutTeamSetCo
 }
 
 /// `ScoreboardBackendMut::team_join` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_scoreboardBackendMutTeamJoin(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _team: *mut std::ffi::c_void, _holder: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::ScoreboardBackendMutTeamJoin { team: String::new(), holder: String::new(), reply: tx });
@@ -12737,7 +12737,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_scoreboardBackendMutTeamJoin(
 }
 
 /// `ScoreboardBackendMut::team_leave` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_scoreboardBackendMutTeamLeave(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _team: *mut std::ffi::c_void, _holder: *mut std::ffi::c_void) -> jboolean {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::ScoreboardBackendMutTeamLeave { team: String::new(), holder: String::new(), reply: tx });
@@ -12746,7 +12746,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_scoreboardBackendMutTeamLeave
 }
 
 /// `ScoreboardBackendMut::team_remove` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_scoreboardBackendMutTeamRemove(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _team: *mut std::ffi::c_void) -> jboolean {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::ScoreboardBackendMutTeamRemove { team: String::new(), reply: tx });
@@ -12755,7 +12755,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_scoreboardBackendMutTeamRemov
 }
 
 /// `ScoreboardClientHost::client_scoreboard` (client)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_scoreboardClientHostClientScoreboard(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::ScoreboardClientHostClientScoreboard { reply: tx });
@@ -12764,7 +12764,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_scoreboardClientHostClientSco
 }
 
 /// `ScreensClientHost::add_toast` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_screensClientHostAddToast(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _toast: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::ScreensClientHostAddToast { toast: String::new(), reply: tx });
@@ -12773,16 +12773,16 @@ pub extern "system" fn Java_io_stainedust_api_Host_screensClientHostAddToast(_en
 }
 
 /// `ScreensClientHost::set_toasts_held` (client)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_screensClientHostSetToastsHeld(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, held: jboolean) -> jboolean {
     let (tx, rx) = std::sync::mpsc::channel();
-    crate::commands::enqueue(crate::generated::commands_gen::HostCommand::ScreensClientHostSetToastsHeld { held: held as bool, reply: tx });
+    crate::commands::enqueue(crate::generated::commands_gen::HostCommand::ScreensClientHostSetToastsHeld { held: held != 0, reply: tx });
     let _ = rx.recv().unwrap_or_default();
     0 as jboolean
 }
 
 /// `ScreensClientHost::preset_editor_dimensions` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_screensClientHostPresetEditorDimensions(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::ScreensClientHostPresetEditorDimensions { reply: tx });
@@ -12791,7 +12791,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_screensClientHostPresetEditor
 }
 
 /// `ScreensClientHost::set_preset_editor_dimensions` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_screensClientHostSetPresetEditorDimensions(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _dimensions: *mut std::ffi::c_void) -> jboolean {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::ScreensClientHostSetPresetEditorDimensions { dimensions: String::new(), reply: tx });
@@ -12800,7 +12800,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_screensClientHostSetPresetEdi
 }
 
 /// `ScreensClientHost::screen_pos` (client)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_screensClientHostScreenPos(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _self_____Option__i32__3________Side: *mut std::ffi::c_void, _and_where_mods_draw_____over_it: *mut std::ffi::c_void, _arg2: *mut std::ffi::c_void, _arg3: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::ScreensClientHostScreenPos { self_____Option__i32__3________Side: String::new(), and_where_mods_draw_____over_it: String::new(), arg2: String::new(), arg3: String::new(), reply: tx });
@@ -12809,7 +12809,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_screensClientHostScreenPos(_e
 }
 
 /// `ScreensClientHost::screen_slot` (client)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_screensClientHostScreenSlot(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _menu: *mut std::ffi::c_void, _slot: *mut std::ffi::c_void, _arg2: *mut std::ffi::c_void, _arg3: *mut std::ffi::c_void, _arg4: *mut std::ffi::c_void, _arg5: *mut std::ffi::c_void, _arg6: *mut std::ffi::c_void, _arg7: *mut std::ffi::c_void, _arg8: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::ScreensClientHostScreenSlot { menu: String::new(), slot: String::new(), arg2: String::new(), arg3: String::new(), arg4: String::new(), arg5: String::new(), arg6: String::new(), arg7: String::new(), arg8: String::new(), reply: tx });
@@ -12818,7 +12818,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_screensClientHostScreenSlot(_
 }
 
 /// `ScreensClientHost::apply_screen_blur` (client)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_screensClientHostApplyScreenBlur(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void) -> jboolean {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::ScreensClientHostApplyScreenBlur { reply: tx });
@@ -12827,7 +12827,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_screensClientHostApplyScreenB
 }
 
 /// `ScreensClientHost::menu_blur_radius` (client)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_screensClientHostMenuBlurRadius(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void) -> jfloat {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::ScreensClientHostMenuBlurRadius { reply: tx });
@@ -12836,7 +12836,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_screensClientHostMenuBlurRadi
 }
 
 /// `ScreensClientHost::mod_screen_open` (client)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_screensClientHostModScreenOpen(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _mod_id: *mut std::ffi::c_void) -> jboolean {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::ScreensClientHostModScreenOpen { mod_id: String::new(), reply: tx });
@@ -12845,7 +12845,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_screensClientHostModScreenOpe
 }
 
 /// `ScreensClientHost::mod_screen_open_child` (client)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_screensClientHostModScreenOpenChild(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _mod_id: *mut std::ffi::c_void) -> jboolean {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::ScreensClientHostModScreenOpenChild { mod_id: String::new(), reply: tx });
@@ -12854,7 +12854,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_screensClientHostModScreenOpe
 }
 
 /// `ScreensClientHost::open_vanilla_screen_child` (client)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_screensClientHostOpenVanillaScreenChild(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _target: *mut std::ffi::c_void) -> jboolean {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::ScreensClientHostOpenVanillaScreenChild { target: String::new(), reply: tx });
@@ -12863,13 +12863,13 @@ pub extern "system" fn Java_io_stainedust_api_Host_screensClientHostOpenVanillaS
 }
 
 /// `ScreensClientHost::mod_screen_close` (client)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_screensClientHostModScreenClose(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _mod_id: *mut std::ffi::c_void) {
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::ScreensClientHostModScreenClose { mod_id: String::new() });
 }
 
 /// `ScreensClientHost::mod_screen_open_over_menu` (client)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_screensClientHostModScreenOpenOverMenu(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _mod_id: *mut std::ffi::c_void) -> jboolean {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::ScreensClientHostModScreenOpenOverMenu { mod_id: String::new(), reply: tx });
@@ -12878,16 +12878,16 @@ pub extern "system" fn Java_io_stainedust_api_Host_screensClientHostModScreenOpe
 }
 
 /// `ScreensClientHost::set_pointer_grab` (client)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_screensClientHostSetPointerGrab(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, grab: jboolean) -> jboolean {
     let (tx, rx) = std::sync::mpsc::channel();
-    crate::commands::enqueue(crate::generated::commands_gen::HostCommand::ScreensClientHostSetPointerGrab { grab: grab as bool, reply: tx });
+    crate::commands::enqueue(crate::generated::commands_gen::HostCommand::ScreensClientHostSetPointerGrab { grab: grab != 0, reply: tx });
     let _ = rx.recv().unwrap_or_default();
     0 as jboolean
 }
 
 /// `ScreensClientHost::pointer_grabbed` (client)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_screensClientHostPointerGrabbed(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void) -> jboolean {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::ScreensClientHostPointerGrabbed { reply: tx });
@@ -12896,7 +12896,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_screensClientHostPointerGrabb
 }
 
 /// `ScreensClientHost::open_context_menu` (client)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_screensClientHostOpenContextMenu(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _at: *mut std::ffi::c_void, _entries: *mut std::ffi::c_void) -> jboolean {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::ScreensClientHostOpenContextMenu { at: String::new(), entries: String::new(), reply: tx });
@@ -12905,7 +12905,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_screensClientHostOpenContextM
 }
 
 /// `ScreensClientHost::close_context_menu` (client)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_screensClientHostCloseContextMenu(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void) -> jboolean {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::ScreensClientHostCloseContextMenu { reply: tx });
@@ -12914,7 +12914,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_screensClientHostCloseContext
 }
 
 /// `ScreensClientHost::close_screen` (client)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_screensClientHostCloseScreen(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void) -> jboolean {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::ScreensClientHostCloseScreen { reply: tx });
@@ -12923,7 +12923,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_screensClientHostCloseScreen(
 }
 
 /// `ScreensClientHost::open_inventory` (client)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_screensClientHostOpenInventory(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void) -> jboolean {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::ScreensClientHostOpenInventory { reply: tx });
@@ -12932,7 +12932,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_screensClientHostOpenInventor
 }
 
 /// `ScreensClientHost::screen_widgets` (client)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_screensClientHostScreenWidgets(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::ScreensClientHostScreenWidgets { reply: tx });
@@ -12941,7 +12941,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_screensClientHostScreenWidget
 }
 
 /// `ScreensClientHost::sign_editor` (client)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_screensClientHostSignEditor(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::ScreensClientHostSignEditor { reply: tx });
@@ -12950,7 +12950,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_screensClientHostSignEditor(_
 }
 
 /// `ScreensClientHost::mod_screen` (client)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_screensClientHostModScreen(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::ScreensClientHostModScreen { reply: tx });
@@ -12959,7 +12959,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_screensClientHostModScreen(_e
 }
 
 /// `ScreensClientHost::screen_title` (client)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_screensClientHostScreenTitle(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::ScreensClientHostScreenTitle { reply: tx });
@@ -12968,7 +12968,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_screensClientHostScreenTitle(
 }
 
 /// `ScreensClientHost::window_focused` (client)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_screensClientHostWindowFocused(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void) -> jboolean {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::ScreensClientHostWindowFocused { reply: tx });
@@ -12977,7 +12977,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_screensClientHostWindowFocuse
 }
 
 /// `ScreensClientHost::window_hovered` (client)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_screensClientHostWindowHovered(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void) -> jboolean {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::ScreensClientHostWindowHovered { reply: tx });
@@ -12986,7 +12986,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_screensClientHostWindowHovere
 }
 
 /// `ScreensClientHost::window_occluded` (client)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_screensClientHostWindowOccluded(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void) -> jboolean {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::ScreensClientHostWindowOccluded { reply: tx });
@@ -12995,7 +12995,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_screensClientHostWindowOcclud
 }
 
 /// `ScreensClientHost::observed_screen_id` (client)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_screensClientHostObservedScreenId(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::ScreensClientHostObservedScreenId { reply: tx });
@@ -13004,7 +13004,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_screensClientHostObservedScre
 }
 
 /// `ScreensClientHost::debug_overlay_visible` (client)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_screensClientHostDebugOverlayVisible(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void) -> jboolean {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::ScreensClientHostDebugOverlayVisible { reply: tx });
@@ -13013,7 +13013,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_screensClientHostDebugOverlay
 }
 
 /// `ScreensClientHost::reload_overlay_visible` (client)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_screensClientHostReloadOverlayVisible(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void) -> jboolean {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::ScreensClientHostReloadOverlayVisible { reply: tx });
@@ -13022,7 +13022,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_screensClientHostReloadOverla
 }
 
 /// `ScreensClientHost::set_debug_fps_text` (client)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_screensClientHostSetDebugFpsText(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _text: *mut std::ffi::c_void) -> jboolean {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::ScreensClientHostSetDebugFpsText { text: String::new(), reply: tx });
@@ -13031,7 +13031,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_screensClientHostSetDebugFpsT
 }
 
 /// `ScreensClientHost::is_key_down` (client)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_screensClientHostIsKeyDown(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _key: *mut std::ffi::c_void) -> jboolean {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::ScreensClientHostIsKeyDown { key: String::new(), reply: tx });
@@ -13040,7 +13040,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_screensClientHostIsKeyDown(_e
 }
 
 /// `ScreensClientHost::hud_layer_bounds` (client)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_screensClientHostHudLayerBounds(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _layer: *mut std::ffi::c_void) -> jboolean {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::ScreensClientHostHudLayerBounds { layer: String::new(), reply: tx });
@@ -13049,7 +13049,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_screensClientHostHudLayerBoun
 }
 
 /// `ScreensClientHost::screen_focus` (client)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_screensClientHostScreenFocus(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::ScreensClientHostScreenFocus { reply: tx });
@@ -13058,7 +13058,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_screensClientHostScreenFocus(
 }
 
 /// `ScreensClientHost::screen_targets` (client)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_screensClientHostScreenTargets(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::ScreensClientHostScreenTargets { reply: tx });
@@ -13067,7 +13067,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_screensClientHostScreenTarget
 }
 
 /// `ServicesServerHost::commands` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_servicesServerHostCommands(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::ServicesServerHostCommands { reply: tx });
@@ -13076,7 +13076,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_servicesServerHostCommands(_e
 }
 
 /// `ServicesServerHost::levels` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_servicesServerHostLevels(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::ServicesServerHostLevels { reply: tx });
@@ -13085,7 +13085,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_servicesServerHostLevels(_env
 }
 
 /// `ServicesServerHost::messages` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_servicesServerHostMessages(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::ServicesServerHostMessages { reply: tx });
@@ -13094,7 +13094,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_servicesServerHostMessages(_e
 }
 
 /// `ServicesServerHost::players` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_servicesServerHostPlayers(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::ServicesServerHostPlayers { reply: tx });
@@ -13103,7 +13103,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_servicesServerHostPlayers(_en
 }
 
 /// `ServicesServerHost::profiles` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_servicesServerHostProfiles(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::ServicesServerHostProfiles { reply: tx });
@@ -13112,7 +13112,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_servicesServerHostProfiles(_e
 }
 
 /// `ServicesServerHost::runtime_levels` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_servicesServerHostRuntimeLevels(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::ServicesServerHostRuntimeLevels { reply: tx });
@@ -13121,7 +13121,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_servicesServerHostRuntimeLeve
 }
 
 /// `ServicesClientHost::client_executor` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_servicesClientHostClientExecutor(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::ServicesClientHostClientExecutor { reply: tx });
@@ -13130,7 +13130,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_servicesClientHostClientExecu
 }
 
 /// `ServicesClientHost::request_client_quit` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_servicesClientHostRequestClientQuit(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void) -> jboolean {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::ServicesClientHostRequestClientQuit { reply: tx });
@@ -13139,7 +13139,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_servicesClientHostRequestClie
 }
 
 /// `ServicesClientHost::instance_groups` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_servicesClientHostInstanceGroups(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::ServicesClientHostInstanceGroups { reply: tx });
@@ -13148,7 +13148,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_servicesClientHostInstanceGro
 }
 
 /// `ServicesClientHost::client_session` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_servicesClientHostClientSession(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::ServicesClientHostClientSession { reply: tx });
@@ -13157,7 +13157,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_servicesClientHostClientSessi
 }
 
 /// `ServicesClientHost::render_assets` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_servicesClientHostRenderAssets(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::ServicesClientHostRenderAssets { reply: tx });
@@ -13166,7 +13166,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_servicesClientHostRenderAsset
 }
 
 /// `ClientSession::client_server` (client)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_clientSessionClientServer(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::ClientSessionClientServer { reply: tx });
@@ -13175,7 +13175,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_clientSessionClientServer(_en
 }
 
 /// `ClientSession::client_language` (client)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_clientSessionClientLanguage(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::ClientSessionClientLanguage { reply: tx });
@@ -13184,7 +13184,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_clientSessionClientLanguage(_
 }
 
 /// `ClientSession::client_latency` (client)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_clientSessionClientLatency(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::ClientSessionClientLatency { reply: tx });
@@ -13193,7 +13193,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_clientSessionClientLatency(_e
 }
 
 /// `ClientSession::client_tab_list` (client)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_clientSessionClientTabList(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::ClientSessionClientTabList { reply: tx });
@@ -13202,7 +13202,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_clientSessionClientTabList(_e
 }
 
 /// `ClientSession::client_waypoints` (client)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_clientSessionClientWaypoints(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::ClientSessionClientWaypoints { reply: tx });
@@ -13211,7 +13211,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_clientSessionClientWaypoints(
 }
 
 /// `ClientSession::client_player_skins` (client)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_clientSessionClientPlayerSkins(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::ClientSessionClientPlayerSkins { reply: tx });
@@ -13220,7 +13220,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_clientSessionClientPlayerSkin
 }
 
 /// `ClientSession::client_fishing_hook` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_clientSessionClientFishingHook(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::ClientSessionClientFishingHook { reply: tx });
@@ -13229,7 +13229,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_clientSessionClientFishingHoo
 }
 
 /// `ClientSession::client_frame_stats` (client)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_clientSessionClientFrameStats(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::ClientSessionClientFrameStats { reply: tx });
@@ -13238,7 +13238,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_clientSessionClientFrameStats
 }
 
 /// `ClientSession::client_titles` (client)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_clientSessionClientTitles(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::ClientSessionClientTitles { reply: tx });
@@ -13247,7 +13247,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_clientSessionClientTitles(_en
 }
 
 /// `ClientSession::client_boss_bars` (client)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_clientSessionClientBossBars(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::ClientSessionClientBossBars { reply: tx });
@@ -13256,22 +13256,22 @@ pub extern "system" fn Java_io_stainedust_api_Host_clientSessionClientBossBars(_
 }
 
 /// `Commands::refresh_commands` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_commandsRefreshCommands(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void) {
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::CommandsRefreshCommands );
 }
 
 /// `Commands::feedback` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_commandsFeedback(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _line: *mut std::ffi::c_void, broadcast_to_admins: jboolean) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
-    crate::commands::enqueue(crate::generated::commands_gen::HostCommand::CommandsFeedback { line: String::new(), broadcast_to_admins: broadcast_to_admins as bool, reply: tx });
+    crate::commands::enqueue(crate::generated::commands_gen::HostCommand::CommandsFeedback { line: String::new(), broadcast_to_admins: broadcast_to_admins != 0, reply: tx });
     let _ = rx.recv().unwrap_or_default();
     std::ptr::null_mut()
 }
 
 /// `Commands::failure` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_commandsFailure(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _line: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::CommandsFailure { line: String::new(), reply: tx });
@@ -13280,7 +13280,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_commandsFailure(_env: *mut st
 }
 
 /// `Commands::run_command` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_commandsRunCommand(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _line: *mut std::ffi::c_void) -> jboolean {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::CommandsRunCommand { line: String::new(), reply: tx });
@@ -13289,7 +13289,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_commandsRunCommand(_env: *mut
 }
 
 /// `Commands::run_command_with_output` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_commandsRunCommandWithOutput(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _line: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::CommandsRunCommandWithOutput { line: String::new(), reply: tx });
@@ -13298,7 +13298,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_commandsRunCommandWithOutput(
 }
 
 /// `Commands::run_command_with_feedback` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_commandsRunCommandWithFeedback(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _line: *mut std::ffi::c_void, _output: *mut std::ffi::c_void) -> jboolean {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::CommandsRunCommandWithFeedback { line: String::new(), output: String::new(), reply: tx });
@@ -13307,7 +13307,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_commandsRunCommandWithFeedbac
 }
 
 /// `Levels::visit_levels` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_levelsVisitLevels(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _visit: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::LevelsVisitLevels { visit: String::new(), reply: tx });
@@ -13316,7 +13316,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_levelsVisitLevels(_env: *mut 
 }
 
 /// `Messages::broadcast` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_messagesBroadcast(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _line: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::MessagesBroadcast { line: String::new(), reply: tx });
@@ -13325,7 +13325,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_messagesBroadcast(_env: *mut 
 }
 
 /// `Players::server_players` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_playersServerPlayers(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::PlayersServerPlayers { reply: tx });
@@ -13334,7 +13334,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_playersServerPlayers(_env: *m
 }
 
 /// `Players::player_by_name` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_playersPlayerByName(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _name: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::PlayersPlayerByName { name: String::new(), reply: tx });
@@ -13343,7 +13343,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_playersPlayerByName(_env: *mu
 }
 
 /// `Players::profile_by_uuid` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_playersProfileByUuid(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _uuid: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::PlayersProfileByUuid { uuid: String::new(), reply: tx });
@@ -13352,7 +13352,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_playersProfileByUuid(_env: *m
 }
 
 /// `Players::profile_by_name` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_playersProfileByName(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _name: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::PlayersProfileByName { name: String::new(), reply: tx });
@@ -13361,7 +13361,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_playersProfileByName(_env: *m
 }
 
 /// `Players::profile_permission_level` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_playersProfilePermissionLevel(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _uuid: *mut std::ffi::c_void, _name: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::PlayersProfilePermissionLevel { uuid: String::new(), name: String::new(), reply: tx });
@@ -13370,7 +13370,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_playersProfilePermissionLevel
 }
 
 /// `Players::acting_player` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_playersActingPlayer(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::PlayersActingPlayer { reply: tx });
@@ -13379,7 +13379,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_playersActingPlayer(_env: *mu
 }
 
 /// `Players::singleplayer_profile` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_playersSingleplayerProfile(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::PlayersSingleplayerProfile { reply: tx });
@@ -13388,7 +13388,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_playersSingleplayerProfile(_e
 }
 
 /// `Profiles::resolve_name` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_profilesResolveName(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _name: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::ProfilesResolveName { name: String::new(), reply: tx });
@@ -13397,7 +13397,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_profilesResolveName(_env: *mu
 }
 
 /// `Profiles::resolve_id` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_profilesResolveId(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _uuid: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::ProfilesResolveId { uuid: String::new(), reply: tx });
@@ -13406,7 +13406,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_profilesResolveId(_env: *mut 
 }
 
 /// `RuntimeLevels::open` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_runtimeLevelsOpen(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _id: *mut std::ffi::c_void, _level: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::RuntimeLevelsOpen { id: String::new(), level: String::new(), reply: tx });
@@ -13415,7 +13415,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_runtimeLevelsOpen(_env: *mut 
 }
 
 /// `RuntimeLevels::unload` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_runtimeLevelsUnload(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _id: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::RuntimeLevelsUnload { id: String::new(), reply: tx });
@@ -13424,7 +13424,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_runtimeLevelsUnload(_env: *mu
 }
 
 /// `RuntimeLevels::delete` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_runtimeLevelsDelete(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _id: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::RuntimeLevelsDelete { id: String::new(), reply: tx });
@@ -13433,7 +13433,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_runtimeLevelsDelete(_env: *mu
 }
 
 /// `RuntimeLevels::is_open` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_runtimeLevelsIsOpen(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _id: *mut std::ffi::c_void) -> jboolean {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::RuntimeLevelsIsOpen { id: String::new(), reply: tx });
@@ -13442,7 +13442,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_runtimeLevelsIsOpen(_env: *mu
 }
 
 /// `RenderAssets::model` (client)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_renderAssetsModel(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _id: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::RenderAssetsModel { id: String::new(), reply: tx });
@@ -13451,7 +13451,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_renderAssetsModel(_env: *mut 
 }
 
 /// `RenderAssets::render_pipeline` (client)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_renderAssetsRenderPipeline(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _id: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::RenderAssetsRenderPipeline { id: String::new(), reply: tx });
@@ -13460,7 +13460,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_renderAssetsRenderPipeline(_e
 }
 
 /// `RenderAssets::render_type` (client)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_renderAssetsRenderType(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _id: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::RenderAssetsRenderType { id: String::new(), reply: tx });
@@ -13469,7 +13469,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_renderAssetsRenderType(_env: 
 }
 
 /// `RenderAssets::entity_solid` (client)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_renderAssetsEntitySolid(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _texture: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::RenderAssetsEntitySolid { texture: String::new(), reply: tx });
@@ -13478,7 +13478,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_renderAssetsEntitySolid(_env:
 }
 
 /// `RenderAssets::entity_cutout` (client)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_renderAssetsEntityCutout(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _texture: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::RenderAssetsEntityCutout { texture: String::new(), reply: tx });
@@ -13487,7 +13487,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_renderAssetsEntityCutout(_env
 }
 
 /// `RenderAssets::entity_translucent` (client)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_renderAssetsEntityTranslucent(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _texture: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::RenderAssetsEntityTranslucent { texture: String::new(), reply: tx });
@@ -13496,7 +13496,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_renderAssetsEntityTranslucent
 }
 
 /// `RenderAssets::compute_pipeline` (client)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_renderAssetsComputePipeline(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _id: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::RenderAssetsComputePipeline { id: String::new(), reply: tx });
@@ -13505,7 +13505,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_renderAssetsComputePipeline(_
 }
 
 /// `RenderAssets::pipeline_modifier` (client)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_renderAssetsPipelineModifier(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _id: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::RenderAssetsPipelineModifier { id: String::new(), reply: tx });
@@ -13514,7 +13514,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_renderAssetsPipelineModifier(
 }
 
 /// `RenderAssets::animation` (client)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_renderAssetsAnimation(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _id: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::RenderAssetsAnimation { id: String::new(), reply: tx });
@@ -13523,7 +13523,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_renderAssetsAnimation(_env: *
 }
 
 /// `RenderAssets::block_state_model` (client)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_renderAssetsBlockStateModel(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _state: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::RenderAssetsBlockStateModel { state: String::new(), reply: tx });
@@ -13532,7 +13532,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_renderAssetsBlockStateModel(_
 }
 
 /// `RenderAssets::block_state_models` (client)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_renderAssetsBlockStateModels(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _state: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::RenderAssetsBlockStateModels { state: String::new(), reply: tx });
@@ -13541,7 +13541,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_renderAssetsBlockStateModels(
 }
 
 /// `RenderAssets::baked_model` (client)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_renderAssetsBakedModel(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _key: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::RenderAssetsBakedModel { key: String::new(), reply: tx });
@@ -13550,7 +13550,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_renderAssetsBakedModel(_env: 
 }
 
 /// `RenderAssets::atlas_sprite_pixels` (client)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_renderAssetsAtlasSpritePixels(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _sprite: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::RenderAssetsAtlasSpritePixels { sprite: String::new(), reply: tx });
@@ -13559,7 +13559,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_renderAssetsAtlasSpritePixels
 }
 
 /// `RenderAssets::shader_pack_block_id` (client)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_renderAssetsShaderPackBlockId(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _state: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::RenderAssetsShaderPackBlockId { state: String::new(), reply: tx });
@@ -13568,7 +13568,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_renderAssetsShaderPackBlockId
 }
 
 /// `RenderAssets::pipeline_pack_bound` (client)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_renderAssetsPipelinePackBound(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _pipeline: *mut std::ffi::c_void) -> jboolean {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::RenderAssetsPipelinePackBound { pipeline: String::new(), reply: tx });
@@ -13577,7 +13577,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_renderAssetsPipelinePackBound
 }
 
 /// `InstanceGroups::create_group` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_instanceGroupsCreateGroup(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _model: *mut std::ffi::c_void, capacity: jint) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::InstanceGroupsCreateGroup { model: String::new(), capacity: capacity as u32, reply: tx });
@@ -13586,7 +13586,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_instanceGroupsCreateGroup(_en
 }
 
 /// `TagsHost::tags` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_tagsHostTags(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::TagsHostTags { reply: tx });
@@ -13595,7 +13595,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_tagsHostTags(_env: *mut std::
 }
 
 /// `TextHost::text_string` (both)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_textHostTextString(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _text: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::TextHostTextString { text: String::new(), reply: tx });
@@ -13604,7 +13604,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_textHostTextString(_env: *mut
 }
 
 /// `TextHost::text_from_json` (both)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_textHostTextFromJson(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _json: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::TextHostTextFromJson { json: String::new(), reply: tx });
@@ -13613,7 +13613,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_textHostTextFromJson(_env: *m
 }
 
 /// `TextHost::text_to_nbt` (both)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_textHostTextToNbt(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _text: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::TextHostTextToNbt { text: String::new(), reply: tx });
@@ -13622,7 +13622,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_textHostTextToNbt(_env: *mut 
 }
 
 /// `TextHost::text_from_nbt` (both)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_textHostTextFromNbt(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _tag: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::TextHostTextFromNbt { tag: String::new(), reply: tx });
@@ -13631,7 +13631,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_textHostTextFromNbt(_env: *mu
 }
 
 /// `TextHost::text_from_legacy` (both)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_textHostTextFromLegacy(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _legacy: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::TextHostTextFromLegacy { legacy: String::new(), reply: tx });
@@ -13640,7 +13640,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_textHostTextFromLegacy(_env: 
 }
 
 /// `WorldEditBackendMut::level_edit_blocks` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_worldEditBackendMutLevelEditBlocks(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _level: *mut std::ffi::c_void, _edit: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::WorldEditBackendMutLevelEditBlocks { level: String::new(), edit: String::new(), reply: tx });
@@ -13649,7 +13649,7 @@ pub extern "system" fn Java_io_stainedust_api_Host_worldEditBackendMutLevelEditB
 }
 
 /// `WorldEditBackendMut::level_visit_structure_template` (server)
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_io_stainedust_api_Host_worldEditBackendMutLevelVisitStructureTemplate(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, _level: *mut std::ffi::c_void, _id: *mut std::ffi::c_void, _at: *mut std::ffi::c_void, _rotation: *mut std::ffi::c_void, _mirror: *mut std::ffi::c_void, _visit: *mut std::ffi::c_void, _arg6: *mut std::ffi::c_void, _arg7: *mut std::ffi::c_void, _arg8: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (tx, rx) = std::sync::mpsc::channel();
     crate::commands::enqueue(crate::generated::commands_gen::HostCommand::WorldEditBackendMutLevelVisitStructureTemplate { level: String::new(), id: String::new(), at: String::new(), rotation: String::new(), mirror: String::new(), visit: String::new(), arg6: String::new(), arg7: String::new(), arg8: String::new(), reply: tx });

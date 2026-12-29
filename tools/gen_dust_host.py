@@ -220,7 +220,10 @@ def main():
         for sn, _, po, pj, pcat in mapped_params:
             if pcat == "prim":
                 jni_params.append(f"{sn}: {pj}")
-                init_fields.append(f"{sn}: {sn} as {po}")
+                if po == "bool":
+                    init_fields.append(f"{sn}: {sn} != 0")
+                else:
+                    init_fields.append(f"{sn}: {sn} as {po}")
             else:
                 jni_params.append(f"_{sn}: *mut std::ffi::c_void")
                 init_fields.append(f"{sn}: String::new()")
@@ -244,7 +247,7 @@ def main():
         struct_init = "{ " + ", ".join(init_fields) + " }" if init_fields else ""
         jni_fns.append(
             f"/// `{trait}::{method}` ({side})\n"
-            f"#[no_mangle]\n"
+            f"#[unsafe(no_mangle)]\n"
             f"pub extern \"system\" fn {jni_name}({', '.join(jni_params)}){jni_ret_type} {{\n"
             f"{tx_rx}"
             f"    crate::commands::enqueue(crate::generated::commands_gen::HostCommand::{variant} {struct_init});\n"
