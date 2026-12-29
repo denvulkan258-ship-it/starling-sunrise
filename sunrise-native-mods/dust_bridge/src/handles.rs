@@ -56,3 +56,78 @@ pub fn clear() {
         map.clear();
     }
 }
+
+// ---------------------------------------------------------------------------
+// String <-> primitive/domain codecs for JNI transport (zero dependencies).
+// ---------------------------------------------------------------------------
+
+#[allow(dead_code)]
+pub fn parse_block_pos(s: &str) -> Option<[i32; 3]> {
+    let mut it = s.split(',').map(|p| p.trim().parse::<i32>().ok());
+    Some([it.next()??, it.next()??, it.next()??])
+}
+
+#[allow(dead_code)]
+pub fn format_block_pos(p: [i32; 3]) -> String {
+    format!("{},{},{}", p[0], p[1], p[2])
+}
+
+#[allow(dead_code)]
+pub fn parse_vec3(s: &str) -> Option<[f64; 3]> {
+    let mut it = s.split(',').map(|p| p.trim().parse::<f64>().ok());
+    Some([it.next()??, it.next()??, it.next()??])
+}
+
+#[allow(dead_code)]
+pub fn format_vec3(v: [f64; 3]) -> String {
+    format!("{},{},{}", v[0], v[1], v[2])
+}
+
+#[allow(dead_code)]
+pub fn format_opt<T: ToString>(opt: Option<T>) -> String {
+    match opt {
+        Some(v) => v.to_string(),
+        None => String::new(),
+    }
+}
+
+#[allow(dead_code)]
+pub fn parse_opt_i32(s: &str) -> Option<i32> {
+    let t = s.trim();
+    if t.is_empty() { None } else { t.parse().ok() }
+}
+
+#[allow(dead_code)]
+pub fn parse_opt_i64(s: &str) -> Option<i64> {
+    let t = s.trim();
+    if t.is_empty() { None } else { t.parse().ok() }
+}
+
+#[allow(dead_code)]
+pub fn parse_opt_f32(s: &str) -> Option<f32> {
+    let t = s.trim();
+    if t.is_empty() { None } else { t.parse().ok() }
+}
+
+#[allow(dead_code)]
+pub fn parse_opt_f64(s: &str) -> Option<f64> {
+    let t = s.trim();
+    if t.is_empty() { None } else { t.parse().ok() }
+}
+
+#[allow(dead_code)]
+pub fn parse_opt_bool(s: &str) -> Option<bool> {
+    match s.trim() {
+        "true" | "1" => Some(true),
+        "false" | "0" => Some(false),
+        _ => None,
+    }
+}
+
+#[allow(dead_code)]
+pub fn format_result<T: ToString, E: std::fmt::Debug>(res: Result<T, E>) -> String {
+    match res {
+        Ok(v) => format!("ok:{}", v.to_string()),
+        Err(e) => format!("err:{e:?}"),
+    }
+}
