@@ -391,8 +391,8 @@ pub enum HostCommand {
     /// `fn block_state_map_color_rgba(&self, packed: u8) -> Option<[u8; 4]>; /// Side: both. /// `BlockState.getLightEmission()`: the light level the state gives off, 0 to 15 (a torch 14, /// glowstone 15, stone 0). The state's own value: a block that declares `dynamic_light` /// answers per cell through its parts, which this does not ask. None for an unknown state. fn block_state_light_emission(&self, state: BlockState) -> Option<u8>;`
     BlockStatesBackendBlockStateMapColorRgba {
         packed: String,
-        0_to_15__a_torch_14______glowstone_15__stone_0___The_state_s_own_value: String,
-        which_this_does_not_ask__None_for_an_unknown_state__fn_block_state_light_emission__self__state: String,
+        arg1: String,
+        arg2: String,
         reply: std::sync::mpsc::Sender<String>,
     },
     /// `BlockStatesBackend::block_state_friction` (both, Host)
@@ -565,7 +565,7 @@ pub enum HostCommand {
     /// `fn block_state_outline(&self, state: BlockState) -> Result<Option<&[[f64; 6]]>, LevelReadError>; /// Side: both. /// The fluid state `state` holds (`BlockState.getFluidState`): water for a waterlogged state, /// the empty fluid for most. None for an id no state has. fn block_state_fluid_state( &self, state: BlockState, ) -> Result<Option<FluidState>, LevelReadError>;`
     BlockStatesBackendBlockStateOutline {
         state: String,
-        ____the_empty_fluid_for_most__None_for_an_id_no_state_has__fn_block_state_fluid_state___self__state: String,
+        arg1: String,
         reply: std::sync::mpsc::Sender<String>,
     },
     /// `BlockStatesBackend::fluid_is_same` (both, Host)
@@ -776,8 +776,8 @@ pub enum HostCommand {
     /// `ClientInputClientHost::cursor` (client, ClientHost)
     /// `fn cursor(&self) -> [f32; 2]; /// Side: client. /// Resolve `owner`'s registered mapping `id` once after registration, usually in `client_setup`. /// Keep the handle for subsequent calls; save the owner and id, not the handle. Any mod can /// resolve, read, rebind or reset any registered mapping. /// Returns [`ModKeyRefusal::NotRegistered`] for an unknown owner or id and /// [`ModKeyRefusal::Unavailable`] when there is no client backend in this host. fn mod_key_mapping(&self, owner: &str, id: &str) -> Result<ModKeyMappingRef, ModKeyRefusal>;`
     ClientInputClientHostCursor {
-        _self______f32__2_______Side: String,
-        rebind_or_reset_any_registered_mapping______Returns___ModKeyRefusal: String,
+        self______f32__2_______Side: String,
+        arg1: String,
         reply: std::sync::mpsc::Sender<String>,
     },
     /// `ClientInputClientHost::playing` (client, ClientHost)
@@ -1020,7 +1020,7 @@ pub enum HostCommand {
     /// `ClientOptionsClientHost::window_size` (client, ClientHost)
     /// `fn window_size(&self) -> Option<[u32; 2]>; /// Side: client. /// A snapshot of the current chat preferences. fn chat_options(&self) -> ClientChatOptions;`
     ClientOptionsClientHostWindowSize {
-        _self_____Option__u32__2________Side: String,
+        self_____Option__u32__2________Side: String,
         reply: std::sync::mpsc::Sender<String>,
     },
     /// `ClientOptionsClientHost::audio_options` (client, ClientHost)
@@ -1392,10 +1392,10 @@ pub enum HostCommand {
     /// `ClientViewClientHost::gui_status_heights` (client, ClientHost)
     /// `fn gui_status_heights(&self) -> Option<[i32; 2]>; /// Side: client. /// Sets the HUD status columns' heights, left and right in GUI pixels above the bottom /// edge, as assigning NeoForge's `Hud.leftHeight` and `rightHeight` does: the vanilla rows /// that draw after the current layer start from them, and add their own height on top. A /// layer placed `Below` `minecraft:vehicle_health` that raises the right column moves the /// mount's hearts and the air row up; a wrapper that sets them before `draw_previous` moves /// the row it wraps. Rows already drawn stay where they are, and both columns go back to 39 /// at the start of each HUD pass. `gui_status_heights` reads the new heights at once. False, /// setting nothing, outside the HUD layer pass. fn set_gui_status_heights(&self, heights: [i32; 2]) -> bool;`
     ClientViewClientHostGuiStatusHeights {
-        _self_____Option__i32__2________Side: String,
-        as_assigning_NeoForge_s__Hud_leftHeight__and__rightHeight__does: String,
-        and_add_their_own_height_on_top__A_____layer_placed__Below___minecraft: String,
-        outside_the_HUD_layer_pass__fn_set_gui_status_heights__self__heights: String,
+        self_____Option__i32__2________Side: String,
+        arg1: String,
+        arg2: String,
+        arg3: String,
         reply: std::sync::mpsc::Sender<bool>,
     },
     /// `ClientViewClientHost::hud_mode` (client, ClientHost)
@@ -1455,7 +1455,7 @@ pub enum HostCommand {
     /// `fn project(&self, at: [f64; 3]) -> Option<[f32; 3]>; /// Side: client. /// The local player's ordinary item use as the client sees it: the hand, ticks used and /// ticks left (`isUsingItem`, `getUsedItemHand`, `getTicksUsingItem`, /// `getUseItemRemainingTicks`). None when the player uses no item or no client world is open. /// Does not report input intercepted by [`crate::ClientItemUseBehavior`]. Sends nothing. fn local_item_use(&self) -> Option<ItemUse>;`
     ClientViewClientHostProject {
         at: String,
-        ticks_used_and_____ticks_left___isUsingItem____getUsedItemHand____getTicksUsingItem________getUseItemRemainingTicks____None_when_the_player_uses_no_item_or_no_client_world_is_open______Does_not_report_input_intercepted_by___crate: String,
+        arg1: String,
         reply: std::sync::mpsc::Sender<String>,
     },
     /// `ClientViewClientHost::set_local_rotation` (client, ClientHost)
@@ -2051,7 +2051,7 @@ pub enum HostCommand {
     /// `DrawContext::size` (server, Host)
     /// `fn size(&self) -> [f32; 2] { unimplemented!("DrawContext::size") } /// Item `item`'s icon drawn with model `model` (`minecraft:paper` as /// `mymod:wheel_icon`, an `item_model` of a content mod's), as [`Self::item`] /// draws one; false for an unknown item. fn item_model(&mut self, item: ItemKey, model: &str, at: [f32; 2], size: f32) -> bool;`
     DrawContextSize {
-        _self______f32__2____unimplemented___DrawContext: String,
+        arg0: String,
         as___Self: String,
         reply: std::sync::mpsc::Sender<bool>,
     },
@@ -2787,7 +2787,7 @@ pub enum HostCommand {
         options: String,
         at: String,
         velocity: String,
-        as_for_a_rocket_that_isn_t_silent______Only_the_picture_and_the_sound: String,
+        arg3: String,
         or_for_non_finite_input______API__API: String,
         reply: std::sync::mpsc::Sender<bool>,
     },
@@ -2856,8 +2856,8 @@ pub enum HostCommand {
     /// `fn experience_orb(&self, entity: EntityRef) -> Result<Option<ExperienceOrbRef>, LevelReadError>; } /// The handles' reads of the `entities` area, implemented by the game and reached through [`Backend`]. // hidden: a handle's backend, reached through `Backend`; mods call the handle, never this trait #[doc(hidden)] #[sunrise_mod_api_macros::host_area] pub trait EntitiesBackend { /// Side: server. /// The orb's signed points value (`ExperienceOrb.getValue()`, `DATA_VALUE` int). /// Works across active and parked server levels. Returns /// `Err(LevelReadError::Stale)` for a stale, removed, or held-out orb, and /// `Err(LevelReadError::Unavailable)` on a client or outside the world phase. fn experience_orb_value(&self, orb: ExperienceOrbRef) -> Result<i32, LevelReadError>;`
     EntitiesServerHostExperienceOrb {
         entity: String,
-        implemented_by_the_game_and_reached_through___Backend_______hidden: String,
-        never_this_trait___doc_hidden_____sunrise_mod_api_macros: String,
+        arg1: String,
+        arg2: String,
         and______Err_LevelReadError: String,
         reply: std::sync::mpsc::Sender<String>,
     },
@@ -3442,7 +3442,7 @@ pub enum HostCommand {
     /// `fn entity_delta_movement(&self, entity: EntityRef) -> Option<[f64; 3]>; /// Side: server. /// The server's accumulated `Entity.fallDistance`, in blocks. For a player this is /// the distance tracked from accepted moves. Zero for a kind that does not keep a fall /// distance; None when the handle is stale or its body is unavailable. fn entity_fall_distance(&self, entity: EntityRef) -> Option<f64>;`
     EntityPhysicsBackendEntityDeltaMovement {
         entity: String,
-        in_blocks__For_a_player_this_is_____the_distance_tracked_from_accepted_moves__Zero_for_a_kind_that_does_not_keep_a_fall_____distance__None_when_the_handle_is_stale_or_its_body_is_unavailable__fn_entity_fall_distance__self__entity: String,
+        arg1: String,
         reply: std::sync::mpsc::Sender<String>,
     },
     /// `EntityPhysicsBackend::entity_piston_push_reaction` (both, Host)
@@ -3461,8 +3461,8 @@ pub enum HostCommand {
     /// `fn entity_bounding_box(&self, entity: EntityRef) -> Option<[[f64; 3]; 2]>; /// Side: server. /// The entity's width and height (`Entity.getBbWidth`, `getBbHeight`): /// its box's, so a baby's or a scaled entity's own. fn entity_dimensions(&self, entity: EntityRef) -> Option<[f64; 2]>; /// Side: server. /// `Entity.noPhysics`: a player's is whether it spectates (`Player.tick` /// sets it from `isSpectator`); a mob's or a general entity row's is false until written (a /// vex sets it only for /// the length of its own tick); an arrow's or a trident's is its /// `AbstractArrow.noPhysics`, set once a loyal trident turns back. The /// ender dragon, an area-effect cloud, an ominous item spawner and a /// shulker bullet set it in their constructors and never clear it. fn entity_no_physics(&self, entity: EntityRef) -> Option<bool>;`
     EntityPhysicsBackendEntityBoundingBox {
         entity: String,
-        so_a_baby_s_or_a_scaled_entity_s_own__fn_entity_dimensions__self__entity: String,
-        an_ominous_item_spawner_and_a_____shulker_bullet_set_it_in_their_constructors_and_never_clear_it__fn_entity_no_physics__self__entity: String,
+        arg1: String,
+        arg2: String,
         reply: std::sync::mpsc::Sender<String>,
     },
     /// `EntityPhysicsBackend::entity_collider` (server, Host)
@@ -3549,14 +3549,14 @@ pub enum HostCommand {
     /// `fn entity_position(&self, entity: EntityRef) -> Option<[f64; 3]>; /// Side: both. /// The block the entity's position is in (`Entity.blockPosition`), derived /// from `entity_position`: on a client, answers for the local player and /// tracked entities (including displays). API 373. fn entity_block_position(&self, entity: EntityRef) -> Option<[i32; 3]>; /// Side: both. /// The entity's yaw and pitch in degrees (`Entity.getYRot`, `getXRot`); 0 /// for the kinds that don't turn. API 373. fn entity_rotation(&self, entity: EntityRef) -> Option<[f32; 2]>; /// Side: both. /// Where the entity was when its current tick began (`Entity.xo`, `yo`, `zo`): what /// `Entity.setOldPosAndRot` stored in `Entity.commonTick`, which the level's entity pass /// (`ServerLevel.tickNonPassenger`, `ClientLevel.tickNonPassenger`, and `tickPassenger` for /// a rider) runs before the entity's own tick, and a teleport or a load also sets. Between /// two ticks it is the position the last tick started from, so a move this tick made goes /// from here to [`EntityRef::position`]; [`EntityRef::position_at`] eases between them as /// `Entity.getPosition(float)` does. NeoForge mods read the same vanilla fields. /// /// A server's player is snapped wherever the server moves it (`absSnapTo` for an accepted /// move and after `ServerGamePacketListenerImpl.tickPlayer`), so it reads its position. /// On a client, the local player's own (where the camera eases from), and the client's /// copy of every entity it ticks; an entity the client tracks without a body of its own /// answers from the copy [`EntityRef::position`] reads. None for a stale handle or an /// entity whose body the client doesn't keep. fn entity_previous_position(&self, entity: EntityRef) -> Option<[f64; 3]>; /// Side: both. /// The yaw and pitch in degrees when the entity's current tick began (`Entity.yRotO`, /// `xRotO`), in the order of [`EntityRef::rotation`]: what `Entity.setOldPosAndRot` stored, /// as for [`EntityRef::previous_position`]. `Entity.turn` moves them with the view, and a /// projectile's `ProjectileUtil.rotateTowardsMovement` and `ProjectileDeflection.REVERSE` /// shift them, as vanilla does. A renderer eases from here to the rotation /// (`Entity.getViewYRot(float)`, `getViewXRot(float)`). NeoForge mods read the same vanilla /// fields. On a client, the local player's and those of every entity the client keeps a /// body for, as [`EntityRef::rotation`] answers. None for a stale handle or an entity /// whose body the client doesn't keep. fn entity_previous_rotation(&self, entity: EntityRef) -> Option<[f32; 2]>; /// Side: both. /// Whether the entity stands on a block (`Entity.onGround`). API 379. /// On a client, the local player's own predicted flag (the one it sends); for another /// kept entity, including a tracked player, its client copy's flag. Neither is server /// authority. None for a stale handle or an entity whose body the client doesn't keep. fn entity_on_ground(&self, entity: EntityRef) -> Option<bool>;`
     EntityPositionBackendEntityPosition {
         entity: String,
-        derived_____from__entity_position_: String,
-        answers_for_the_local_player_and_____tracked_entities__including_displays___API_373__fn_entity_block_position__self__entity: String,
-        so_a_move_this_tick_made_goes_____from_here_to___EntityRef: String,
-        and_the_client_s_____copy_of_every_entity_it_ticks__an_entity_the_client_tracks_without_a_body_of_its_own_____answers_from_the_copy___EntityRef: String,
+        derived_____from__entity_position: String,
+        arg2: String,
+        arg3: String,
+        arg4: String,
         in_the_order_of___EntityRef: String,
-        ____as_for___EntityRef: String,
+        as_for___EntityRef: String,
         as___EntityRef: String,
-        its_client_copy_s_flag__Neither_is_server_____authority__None_for_a_stale_handle_or_an_entity_whose_body_the_client_doesn_t_keep__fn_entity_on_ground__self__entity: String,
+        arg8: String,
         reply: std::sync::mpsc::Sender<String>,
     },
     /// `EntityPositionBackend::entity_horizontal_collision` (server, Host)
@@ -3600,7 +3600,7 @@ pub enum HostCommand {
     EntityPositionBackendMutEntitySetBodyYaw {
         entity: String,
         yaw: String,
-        rotation_changes_or_velocity_changes____manual_handle__fn_entity_set_pos__mut_self__entity: String,
+        arg2: String,
         reply: std::sync::mpsc::Sender<String>,
     },
     /// `EntityPositionBackendMut::entity_set_on_ground` (server, Host)
@@ -3624,12 +3624,12 @@ pub enum HostCommand {
         entity: String,
         delta: String,
         cause: String,
-        _____Result__f64__3___MoveWriteError_______Side: String,
-        as__Entity_teleport__does_with_a_portal_s_____transition: String,
-        unturned___Relative_DELTA___a_____minecart_s_is_clamped_to_0_4_along_x_and_z__its__getKnownMovement____A_____mod_that_wants_it_stopped_or_turned_sets_its_velocity_first_______EntityRef: String,
+        arg3: String,
+        arg4: String,
+        arg5: String,
         under_a_new_handle: String,
         not_a_section_____crossing: String,
-        that_level_in_place_and_the_player_s_state_____in_it: String,
+        arg8: String,
     },
     /// `EntityPositionBackendMut::entity_teleport_to_level` (server, Host)
     /// `fn entity_teleport_to_level( &mut self, entity: EntityRef, dimension: &str, pos: [f64; 3], rotation: Option<[f32; 2]>, ) -> bool;`
@@ -3689,9 +3689,9 @@ pub enum HostCommand {
         entity: String,
         delta: String,
         cause: String,
-        _____Result__f64__3___MoveWriteError_______Side: String,
-        as_vanilla_s______Entity_moveOrInterpolateTo__does: String,
-        or_____outside_a_client_world__fn_entity_interpolate_to___mut_self__entity: String,
+        arg3: String,
+        arg4: String,
+        arg5: String,
         reply: std::sync::mpsc::Sender<bool>,
     },
     /// `EntityRidingBackend::entity_vehicle` (both, Host)
@@ -3756,11 +3756,11 @@ pub enum HostCommand {
     EntityRidingBackendEntityDismountLocation {
         vehicle: String,
         passenger: String,
-        implemented_by_the_game_and_reached_through___BackendMut_______hidden: String,
-        never_this_trait___doc_hidden_____sunrise_mod_api_macros: String,
-        even_when_forced__A_successful_mob_mount_____drops_its_lead_as_an_item_without_a_sound_and_emits__entity_unleash___a_refused_mount_____leaves_the_lead_alone__Mob_capacity_follows_its_species__Boats_and_minecarts_keep_their_____vehicle_limits_even_when_forced__other_seats_admit_one_passenger_unless_forced______Player_boarding_cooldown_and_the_strider_s_____eye_in_lava_admission_check_are_not_represented_by_the_game______A_player_vehicle_is_refused_as__StartRidingRefusal: String,
+        arg2: String,
+        arg3: String,
+        arg4: String,
         forced_or_not: String,
-        and_its_cancel_is______StartRidingRefusal: String,
+        arg6: String,
         reply: std::sync::mpsc::Sender<String>,
     },
     /// `EntityRidingBackend::entity_ride_player` (server, Host)
@@ -3793,8 +3793,8 @@ pub enum HostCommand {
     /// `fn entity_eye_position(&self, entity: EntityRef) -> Option<[f64; 3]>; /// Side: server. /// The unit vector the entity looks along (`Entity.getViewVector`, from /// its pitch and yaw). API 379. fn entity_view_vector(&self, entity: EntityRef) -> Option<[f64; 3]>; /// Side: both. /// The unit vector that points up out of the entity's head /// (`Entity.getUpVector`): its view vector turned a quarter of a turn /// toward the zenith, so a level look gives straight up and a look down /// leans it forward. From the entity's pitch and yaw. fn entity_up_vector(&self, entity: EntityRef) -> Option<[f64; 3]>; /// Side: server. /// A ray from the entity's eyes along its view vector, `distance` blocks /// long, against block outlines with an empty collision context and either /// `ClipFluid::Any` (`include_fluids = true`) or `ClipFluid::None` (`false`), /// matching `Entity.pick(distance, 1.0F, includeFluids)`. `distance` is signed /// and must be finite. A miss is the hit with `miss` set. This clips blocks /// and fluids only; for entities, use [`LevelRef::ray_trace_nearest_entity`] /// or [`LevelRef::ray_trace_entities`]. Returns `None` for a stale handle, /// a non-finite `distance`, or when `LevelRef::clip` returns an error or /// `ClipOutcome::Unloaded`. fn entity_pick( &self, entity: EntityRef, distance: f64, include_fluids: bool, ) -> Option<ClipHit>;`
     EntitySightBackendEntityEyePosition {
         entity: String,
-        so_a_level_look_gives_straight_up_and_a_look_down_____leans_it_forward__From_the_entity_s_pitch_and_yaw__fn_entity_up_vector__self__entity: String,
-        against_block_outlines_with_an_empty_collision_context_and_either______ClipFluid: String,
+        arg1: String,
+        arg2: String,
         use___LevelRef: String,
         or_when__LevelRef: String,
         reply: std::sync::mpsc::Sender<String>,
@@ -4506,7 +4506,7 @@ pub enum HostCommand {
     ItemsBackendMutItemResourceDurabilityToRepairFromXp {
         stack: String,
         points: String,
-        in_transaction______tx___what_didn_t_fit__fn_container_insert___mut_self__at: String,
+        arg2: String,
         reply: std::sync::mpsc::Sender<String>,
     },
     /// `ItemsBackendMut::container_extract` (server, Host)
@@ -4784,8 +4784,8 @@ pub enum HostCommand {
     /// `fn level_register_capability_listener( &mut self, at: BlockSide, ) -> Option<( std::sync::Arc<std::sync::atomic::AtomicBool>, std::sync::Arc<std::sync::atomic::AtomicBool>, )>; /// Side: server. /// Send `ServerLevel.destroyBlockProgress` in this level: stages 0..9 show a crack, /// any other stage removes it. A machine uses a stable negative breaker id. /// Inside a transaction, notices wait for the root commit in call order; abort publishes /// no notice. Outside a transaction this executes immediately. True means accepted or /// queued, not already delivered. fn level_set_break_progress( &mut self, level: LevelRef, breaker: i32, pos: [i32; 3], progress: i32, ) -> bool;`
     LevelBlockUpdatesBackendMutLevelRegisterCapabilityListener {
         at: String,
-        _____Option___std: String,
-        not_already_delivered__fn_level_set_break_progress___mut_self__level: String,
+        Option___std: String,
+        arg2: String,
         reply: std::sync::mpsc::Sender<bool>,
     },
     /// `LevelBlockUpdatesBackendMut::level_send_block_updated` (server, Host)
@@ -5708,7 +5708,7 @@ pub enum HostCommand {
     LevelFluidsBackendLevelFluidShape {
         level: String,
         pos: String,
-        and_a_fluid_with_no_world_form__fn_level_fluid_tick_delay___self__level: String,
+        arg2: String,
         reply: std::sync::mpsc::Sender<String>,
     },
     /// `LevelFluidsBackend::level_fluid_height` (both, Host)
@@ -6273,16 +6273,16 @@ pub enum HostCommand {
         level: String,
         pos: String,
         as_summoning_a__minecraft: String,
-        hurts_and_converts_what_it_hits__a_pig_to_a_____zombified_piglin_____and_every_player_hears_the_thunder__With______visual_only__it_only_flashes_and_sounds___setVisualOnly____The______lightning_strike__hook_hears_it_first_with_the_cause__mod__and_may_____cancel_it__False_for_a_chunk_that_isn_t_loaded_or_a_canceled_strike__fn_level_strike_lightning__mut_self__level: String,
+        arg3: String,
         reply: std::sync::mpsc::Sender<bool>,
     },
     /// `LevelWorldBorderBackend::level_world_border` (server, Host)
     /// `fn level_world_border(&self, level: LevelRef) -> Option<[f64; 4]>; } /// The handles' writes of the `level_world_border` area, implemented by the game and reached through [`BackendMut`]. // hidden: a handle's backend, reached through `Backend`; mods call the handle, never this trait #[doc(hidden)] #[sunrise_mod_api_macros::host_area] pub trait LevelWorldBorderBackendMut { /// Side: server. /// Sets the named level's border center (`WorldBorder.setCenter`). Finite centers /// aren't subject to `/worldborder center`'s argument range: the extent itself clips /// its edges to the absolute bounds. Every successful write notifies the level's /// watchers and fires `world_border_center_changed`, including equal-value writes. /// A nested write skips callbacks for this hook already running on this thread. /// Returns `false` and logs the refusal for invalid geometry, a stale handle, /// a closed level or a client. fn level_set_world_border_center(&mut self, level: LevelRef, center: [f64; 2]) -> bool;`
     LevelWorldBorderBackendLevelWorldBorder {
         level: String,
-        implemented_by_the_game_and_reached_through___BackendMut_______hidden: String,
-        never_this_trait___doc_hidden_____sunrise_mod_api_macros: String,
-        ____a_closed_level_or_a_client__fn_level_set_world_border_center__mut_self__level: String,
+        arg1: String,
+        arg2: String,
+        arg3: String,
         reply: std::sync::mpsc::Sender<bool>,
     },
     /// `LevelWorldBorderBackend::level_set_world_border_size` (server, Host)
@@ -6491,7 +6491,7 @@ pub enum HostCommand {
     /// `fn living_sleeping_pos(&self, living: LivingRef) -> Option<[i32; 3]>; /// Side: both. /// Whether the entity jumps (`LivingEntity.isJumping`; Paper's /// `LivingEntity#isJumping`): the player in place answers from their /// own jump state. The guests' jump is their client's, and a mob has no /// jump controller in the game's own AI, so both read false. None for /// an armor stand or the dragon. fn living_is_jumping(&self, living: LivingRef) -> Option<bool>;`
     LivingBackendLivingSleepingPos {
         living: String,
-        so_both_read_false__None_for_____an_armor_stand_or_the_dragon__fn_living_is_jumping__self__living: String,
+        arg1: String,
         reply: std::sync::mpsc::Sender<String>,
     },
     /// `LivingBackend::living_no_jump_delay` (both, Host)
@@ -6661,8 +6661,8 @@ pub enum HostCommand {
     LivingBackendLivingDimensionsForPose {
         living: String,
         pose: String,
-        _____player_can_use_portal____Entity_canUsePortal_false__: String,
-        a_____mob_s_walk_gate___mob_can_use_portal____s_read: String,
+        arg2: String,
+        arg3: String,
         an_armor_stand_or_the_dragon: String,
         reply: std::sync::mpsc::Sender<String>,
     },
@@ -7069,7 +7069,7 @@ pub enum HostCommand {
     MenusClientBackendMenuSlotBoxes {
         menu: String,
         which_______MenuRef: String,
-        or_no_window______Built_per_call__read_it_in_the_frame_that_draws_over_it__fn_menu_creative_catalog__self__menu: String,
+        arg2: String,
         not_tab_wrappers: String,
         reply: std::sync::mpsc::Sender<String>,
     },
@@ -7475,7 +7475,7 @@ pub enum HostCommand {
     /// `fn mob_wanted_position(&self, mob: MobRef) -> Option<[f64; 3]>; /// Side: server. /// `MoveControl.getSpeedModifier`: the stored move-control speed. /// None for a stale mob, a client, the dragon or a mob held out of the level. fn mob_speed_modifier(&self, mob: MobRef) -> Option<f64>;`
     MobsBackendMobWantedPosition {
         mob: String,
-        the_dragon_or_a_mob_held_out_of_the_level__fn_mob_speed_modifier__self__mob: String,
+        arg1: String,
         reply: std::sync::mpsc::Sender<String>,
     },
     /// `MobsBackend::mob_pathfinding_malus` (server, Host)
@@ -7537,7 +7537,7 @@ pub enum HostCommand {
     /// `fn mob_restrict_center(&self, mob: MobRef) -> Option<[i32; 3]>; /// Side: server. /// `Mob.getRestrictRadius`: `-1` while the mob has no restriction. /// None for a stale or unavailable mob, a client, and the dragon. fn mob_restrict_radius(&self, mob: MobRef) -> Option<i32>;`
     MobsBackendMobRestrictCenter {
         mob: String,
-        and_the_dragon__fn_mob_restrict_radius__self__mob: String,
+        arg1: String,
         reply: std::sync::mpsc::Sender<String>,
     },
     /// `MobsBackend::mob_has_restriction` (server, Host)
@@ -7762,7 +7762,7 @@ pub enum HostCommand {
     MobsBackendMutMobDoHurtTarget {
         mob: String,
         target: String,
-        and_the_dragon__fn_mob_restrict_to__mut_self__mob: String,
+        arg2: String,
         reply: std::sync::mpsc::Sender<bool>,
     },
     /// `MobsBackendMut::mob_clear_restriction` (server, Host)
@@ -8775,9 +8775,9 @@ pub enum HostCommand {
     PlayerSessionBackendPlayerSees {
         viewer: String,
         target: String,
-        in_milliseconds___ServerCommonPacketListenerImpl_latency_: String,
-        for_a_fake_player_and_for_an_acting_player_with_no_known_connection______Refuses_with__PlayerWorldRefusal_: String,
-        and__Stale__for_a_handle_that_no_longer_____identifies_a_player__fn_player_latency__self__player: String,
+        arg2: String,
+        arg3: String,
+        arg4: String,
         reply: std::sync::mpsc::Sender<String>,
     },
     /// `PlayerSessionBackend::player_hidden` (server, Host)
@@ -8796,9 +8796,9 @@ pub enum HostCommand {
     /// `fn player_post_effects(&self, player: PlayerRef) -> Result<Vec<Identifier>, PlayerWorldRefusal>; } /// The handles' writes of the `player_session` area, implemented by the game and reached through [`BackendMut`]. // hidden: a handle's backend, reached through `Backend`; mods call the handle, never this trait #[doc(hidden)] #[sunrise_mod_api_macros::host_area] pub trait PlayerSessionBackendMut { /// Side: server. /// Queues a play ping with the signed 32-bit `id` for this player's current connection. /// Success means the packet was admitted to the outbound queue (or the current transaction's /// batch), not that it was delivered or answered. An unmodded client echoes the ID in a play /// pong, observable in `player_pong`. This is separate from keep-alive and does not measure /// or change the player's latency. /// Refuses with [`PlayerPingRefusal`] if the handle is stale, the player has no open play /// connection, or the send cannot be queued. fn player_send_ping(&mut self, player: PlayerRef, id: i32) -> Result<(), PlayerPingRefusal>;`
     PlayerSessionBackendPlayerPostEffects {
         player: String,
-        implemented_by_the_game_and_reached_through___BackendMut_______hidden: String,
-        never_this_trait___doc_hidden_____sunrise_mod_api_macros: String,
-        or_the_send_cannot_be_queued__fn_player_send_ping__mut_self__player: String,
+        arg1: String,
+        arg2: String,
+        arg3: String,
         reply: std::sync::mpsc::Sender<String>,
     },
     /// `PlayerSessionBackend::player_disconnect` (server, Host)
@@ -8806,8 +8806,8 @@ pub enum HostCommand {
     PlayerSessionBackendPlayerDisconnect {
         player: String,
         reason: String,
-        selectors_and_the_server_s_events__Kept_until_a_mod_____sets_it_again_or_the_server_stops__also_if_they_leave_and_come_back_______Plain_text: String,
-        ____the_handle_is_stale_or_the_player_isn_t_online__fn_player_set_nickname__mut_self__player: String,
+        arg2: String,
+        arg3: String,
         reply: std::sync::mpsc::Sender<bool>,
     },
     /// `PlayerSessionBackend::player_hide` (server, Host)
@@ -9136,8 +9136,8 @@ pub enum HostCommand {
         projectile: String,
         owner: String,
         through__Projectile: String,
-        then__onDeflection_: String,
-        a_non_finite_power_or_a_refusal__fn_projectile_deflect___mut_self__projectile: String,
+        then__onDeflection: String,
+        arg4: String,
         reply: std::sync::mpsc::Sender<bool>,
     },
     /// `ProjectilesBackendMut::projectile_set_pickup` (server, Host)
@@ -9172,7 +9172,7 @@ pub enum HostCommand {
     /// `fn raid_center(&self, raid: RaidRef) -> Option<[i32; 3]>; /// Side: server. /// `Raid.getRaidOmenLevel`: 0 to 5 in play, any value a mod set. fn raid_omen_level(&self, raid: RaidRef) -> Option<i32>;`
     RaidsBackendRaidCenter {
         raid: String,
-        any_value_a_mod_set__fn_raid_omen_level__self__raid: String,
+        arg1: String,
         reply: std::sync::mpsc::Sender<String>,
     },
     /// `RaidsBackend::raid_groups_spawned` (server, Host)
@@ -9762,10 +9762,10 @@ pub enum HostCommand {
     /// `ScreensClientHost::screen_pos` (client, ClientHost)
     /// `fn screen_pos(&self) -> Option<[i32; 3]>; /// Side: client. /// Where the open screen draws outside its `rect`, and where mods draw /// over it: the recipe book's panel, the creative tab rows, the active /// effects beside the inventory, then whatever `screen_exclusion_areas` /// adds. Each is `[x, y, width, height]` in GUI pixels; an empty or /// non-finite one is dropped. A mod that lays out its own panels /// (a recipe viewer) keeps them clear of these. Client-side; empty with /// no screen up. fn screen_exclusion(&self) -> Vec<[f32; 4]>; /// Side: client. /// Where the visible toasts are (`ToastManager.visibleToasts`): one `[x, y, width, height]` /// in GUI pixels per toast, in vanilla's draw order, as the last frame drew it, slide-in /// included, so a toast still sliding in is partly or wholly off the right edge. A recipe /// viewer reflows its top-right panel around them. Empty with no toast shown, and while F1 /// hides the GUI (and so ordinary toasts); the now-playing music toast at the top left is not /// one of them. fn visible_toasts(&self) -> Vec<[f32; 4]>; /// Side: client. /// The full stack in the slot under the pointer on the open container or creative screen /// (`AbstractContainerScreen.getHoveredSlot().getItem()`), including creative catalog /// display slots; `None` over no slot, an empty slot, or with no container or creative /// screen open. fn screen_hovered_stack(&self) -> Option<ItemStack>;`
     ScreensClientHostScreenPos {
-        _self_____Option__i32__3________Side: String,
+        self_____Option__i32__3________Side: String,
         and_where_mods_draw_____over_it: String,
-        then_whatever__screen_exclusion_areas______adds__Each_is___x__y__width__height___in_GUI_pixels__an_empty_or_____non_finite_one_is_dropped__A_mod_that_lays_out_its_own_panels______a_recipe_viewer__keeps_them_clear_of_these__Client_side__empty_with_____no_screen_up__fn_screen_exclusion__self_____Vec__f32__4________Side: String,
-        and_while_F1_____hides_the_GUI__and_so_ordinary_toasts___the_now_playing_music_toast_at_the_top_left_is_not_____one_of_them__fn_visible_toasts__self_____Vec__f32__4________Side: String,
+        arg2: String,
+        arg3: String,
         reply: std::sync::mpsc::Sender<String>,
     },
     /// `ScreensClientHost::screen_slot` (client, ClientHost)
@@ -9773,13 +9773,13 @@ pub enum HostCommand {
     ScreensClientHostScreenSlot {
         menu: String,
         slot: String,
-        in_menu_order_______AbstractContainerMenu_addStandardInventorySlots__: String,
-        and_the__player_slots__the_____menu_declared___MenuScreenOpen: String,
-        ____then_the_hotbar__A_player_slot_starts_at_the_screen_s__inventory_x___inventory_y__grid______A_menu_type_declaring__player_equipment__adds_5_more___equipment___0_otherwise_: String,
-        then_the_off_hand_at______offhand_x___offhand_y_______From_the_next_frame_the_slot_is_a_vanilla_slot_at_that_position: String,
-        and_is_neither_a_drag_target_____nor_swapped_by_a_number_key__A_position_outside_the_image_is_allowed__The_change_lasts_for_this_____opening: String,
-        activate_or_hide_slots_of_the_open_screen_for__menu_______This_is_client_only_and_the_server_never_consults_it: String,
-        so_a_screen_____callback_may_call_it_every_frame__repeating_a_slot_s_current_place_changes_nothing_and_____costs_no_layout_work__Each___ScreenSlotRefusal___leaves_the_layout_unchanged__fn_set_screen_slot___self__menu: String,
+        arg2: String,
+        arg3: String,
+        arg4: String,
+        arg5: String,
+        arg6: String,
+        arg7: String,
+        arg8: String,
         reply: std::sync::mpsc::Sender<String>,
     },
     /// `ScreensClientHost::apply_screen_blur` (client, ClientHost)
@@ -10309,9 +10309,9 @@ pub enum HostCommand {
         rotation: String,
         mirror: String,
         visit: String,
-        _____Result__i32__3___StructureTemplateError_______Side: String,
-        ____and_entities_are_spawned_as_the_game_spawns_them: String,
-        ____and_neighbours_of_a_replaced_block_are_not_told__A_template_read_from_structure_NBT_is_____read_by_the_game_s_own_loader_within_vanilla_s_limits___NbtAccounter_unlimitedHeap_______gzipped_or_plain___Refuses_with_nothing_placed_via_a_typed___StructureTemplateError________API__API: String,
+        arg6: String,
+        arg7: String,
+        arg8: String,
         reply: std::sync::mpsc::Sender<String>,
     },
 }
@@ -10544,7 +10544,7 @@ pub fn dispatch_server(cmd: HostCommand) {
             // TODO: bind to real host.block_state_map_color(...) [fn block_state_map_color(&self, state: BlockState) -> Option<u8>;]
             let _ = reply.send(Default::default());
         }
-        HostCommand::BlockStatesBackendBlockStateMapColorRgba { packed, 0_to_15__a_torch_14______glowstone_15__stone_0___The_state_s_own_value, which_this_does_not_ask__None_for_an_unknown_state__fn_block_state_light_emission__self__state, reply } => {
+        HostCommand::BlockStatesBackendBlockStateMapColorRgba { packed, arg1, arg2, reply } => {
             // TODO: bind to real host.block_state_map_color_rgba(...) [fn block_state_map_color_rgba(&self, packed: u8) -> Option<[u8; 4]>; /// Side: both. /// `BlockState.getLightEmission()`: the light level the state gives off, 0 to 15 (a torch 14, /// glowstone 15, stone 0). The state's own value: a block that declares `dynamic_light` /// answers per cell through its parts, which this does not ask. None for an unknown state. fn block_state_light_emission(&self, state: BlockState) -> Option<u8>;]
             let _ = reply.send(Default::default());
         }
@@ -10656,7 +10656,7 @@ pub fn dispatch_server(cmd: HostCommand) {
             // TODO: bind to real host.fluid_legacy_block(...) [fn fluid_legacy_block(&self, state: FluidState) -> Option<BlockState>;]
             let _ = reply.send(Default::default());
         }
-        HostCommand::BlockStatesBackendBlockStateOutline { state, ____the_empty_fluid_for_most__None_for_an_id_no_state_has__fn_block_state_fluid_state___self__state, reply } => {
+        HostCommand::BlockStatesBackendBlockStateOutline { state, arg1, reply } => {
             // TODO: bind to real host.block_state_outline(...) [fn block_state_outline(&self, state: BlockState) -> Result<Option<&[[f64; 6]]>, LevelReadError>; /// Side: both. /// The fluid state `state` holds (`BlockState.getFluidState`): water for a waterlogged state, /// the empty fluid for most. None for an id no state has. fn block_state_fluid_state( &self, state: BlockState, ) -> Result<Option<FluidState>, LevelReadError>;]
             let _ = reply.send(Default::default());
         }
@@ -11196,7 +11196,7 @@ pub fn dispatch_server(cmd: HostCommand) {
             // TODO: bind to real host.display_set_item_context(...) [fn display_set_item_context( &mut self, display: DisplayRef, context: ItemDisplayContext, ) -> bool;]
             let _ = reply.send(Default::default());
         }
-        HostCommand::DrawContextSize { _self______f32__2____unimplemented___DrawContext, as___Self, reply } => {
+        HostCommand::DrawContextSize { arg0, as___Self, reply } => {
             // TODO: bind to real host.size(...) [fn size(&self) -> [f32; 2] { unimplemented!("DrawContext::size") } /// Item `item`'s icon drawn with model `model` (`minecraft:paper` as /// `mymod:wheel_icon`, an `item_model` of a content mod's), as [`Self::item`] /// draws one; false for an unknown item. fn item_model(&mut self, item: ItemKey, model: &str, at: [f32; 2], size: f32) -> bool;]
             let _ = reply.send(Default::default());
         }
@@ -11608,7 +11608,7 @@ pub fn dispatch_server(cmd: HostCommand) {
             // TODO: bind to real host.level(...) [fn level(&self, dimension: &str) -> Option<LevelRef>;]
             let _ = reply.send(Default::default());
         }
-        HostCommand::EntitiesServerHostExperienceOrb { entity, implemented_by_the_game_and_reached_through___Backend_______hidden, never_this_trait___doc_hidden_____sunrise_mod_api_macros, and______Err_LevelReadError, reply } => {
+        HostCommand::EntitiesServerHostExperienceOrb { entity, arg1, arg2, and______Err_LevelReadError, reply } => {
             // TODO: bind to real host.experience_orb(...) [fn experience_orb(&self, entity: EntityRef) -> Result<Option<ExperienceOrbRef>, LevelReadError>; } /// The handles' reads of the `entities` area, implemented by the game and reached through [`Backend`]. // hidden: a handle's backend, reached through `Backend`; mods call the handle, never this trait #[doc(hidden)] #[sunrise_mod_api_macros::host_area] pub trait EntitiesBackend { /// Side: server. /// The orb's signed points value (`ExperienceOrb.getValue()`, `DATA_VALUE` int). /// Works across active and parked server levels. Returns /// `Err(LevelReadError::Stale)` for a stale, removed, or held-out orb, and /// `Err(LevelReadError::Unavailable)` on a client or outside the world phase. fn experience_orb_value(&self, orb: ExperienceOrbRef) -> Result<i32, LevelReadError>;]
             let _ = reply.send(Default::default());
         }
@@ -11944,7 +11944,7 @@ pub fn dispatch_server(cmd: HostCommand) {
             // TODO: bind to real host.entity_set_portal_cooldown(...) [fn entity_set_portal_cooldown(&mut self, entity: EntityRef, ticks: i32) -> bool;]
             let _ = reply.send(Default::default());
         }
-        HostCommand::EntityPhysicsBackendEntityDeltaMovement { entity, in_blocks__For_a_player_this_is_____the_distance_tracked_from_accepted_moves__Zero_for_a_kind_that_does_not_keep_a_fall_____distance__None_when_the_handle_is_stale_or_its_body_is_unavailable__fn_entity_fall_distance__self__entity, reply } => {
+        HostCommand::EntityPhysicsBackendEntityDeltaMovement { entity, arg1, reply } => {
             // TODO: bind to real host.entity_delta_movement(...) [fn entity_delta_movement(&self, entity: EntityRef) -> Option<[f64; 3]>; /// Side: server. /// The server's accumulated `Entity.fallDistance`, in blocks. For a player this is /// the distance tracked from accepted moves. Zero for a kind that does not keep a fall /// distance; None when the handle is stale or its body is unavailable. fn entity_fall_distance(&self, entity: EntityRef) -> Option<f64>;]
             let _ = reply.send(Default::default());
         }
@@ -11956,7 +11956,7 @@ pub fn dispatch_server(cmd: HostCommand) {
             // TODO: bind to real host.entity_is_hanging(...) [fn entity_is_hanging(&self, entity: EntityRef) -> Result<Option<bool>, LevelReadError>;]
             let _ = reply.send(Default::default());
         }
-        HostCommand::EntityPhysicsBackendEntityBoundingBox { entity, so_a_baby_s_or_a_scaled_entity_s_own__fn_entity_dimensions__self__entity, an_ominous_item_spawner_and_a_____shulker_bullet_set_it_in_their_constructors_and_never_clear_it__fn_entity_no_physics__self__entity, reply } => {
+        HostCommand::EntityPhysicsBackendEntityBoundingBox { entity, arg1, arg2, reply } => {
             // TODO: bind to real host.entity_bounding_box(...) [fn entity_bounding_box(&self, entity: EntityRef) -> Option<[[f64; 3]; 2]>; /// Side: server. /// The entity's width and height (`Entity.getBbWidth`, `getBbHeight`): /// its box's, so a baby's or a scaled entity's own. fn entity_dimensions(&self, entity: EntityRef) -> Option<[f64; 2]>; /// Side: server. /// `Entity.noPhysics`: a player's is whether it spectates (`Player.tick` /// sets it from `isSpectator`); a mob's or a general entity row's is false until written (a /// vex sets it only for /// the length of its own tick); an arrow's or a trident's is its /// `AbstractArrow.noPhysics`, set once a loyal trident turns back. The /// ender dragon, an area-effect cloud, an ominous item spawner and a /// shulker bullet set it in their constructors and never clear it. fn entity_no_physics(&self, entity: EntityRef) -> Option<bool>;]
             let _ = reply.send(Default::default());
         }
@@ -11996,7 +11996,7 @@ pub fn dispatch_server(cmd: HostCommand) {
             // TODO: bind to real host.entity_set_no_physics(...) [fn entity_set_no_physics(&mut self, entity: EntityRef, no_physics: bool) -> bool;]
             let _ = reply.send(Default::default());
         }
-        HostCommand::EntityPositionBackendEntityPosition { entity, derived_____from__entity_position_, answers_for_the_local_player_and_____tracked_entities__including_displays___API_373__fn_entity_block_position__self__entity, so_a_move_this_tick_made_goes_____from_here_to___EntityRef, and_the_client_s_____copy_of_every_entity_it_ticks__an_entity_the_client_tracks_without_a_body_of_its_own_____answers_from_the_copy___EntityRef, in_the_order_of___EntityRef, ____as_for___EntityRef, as___EntityRef, its_client_copy_s_flag__Neither_is_server_____authority__None_for_a_stale_handle_or_an_entity_whose_body_the_client_doesn_t_keep__fn_entity_on_ground__self__entity, reply } => {
+        HostCommand::EntityPositionBackendEntityPosition { entity, derived_____from__entity_position, arg2, arg3, arg4, in_the_order_of___EntityRef, as_for___EntityRef, as___EntityRef, arg8, reply } => {
             // TODO: bind to real host.entity_position(...) [fn entity_position(&self, entity: EntityRef) -> Option<[f64; 3]>; /// Side: both. /// The block the entity's position is in (`Entity.blockPosition`), derived /// from `entity_position`: on a client, answers for the local player and /// tracked entities (including displays). API 373. fn entity_block_position(&self, entity: EntityRef) -> Option<[i32; 3]>; /// Side: both. /// The entity's yaw and pitch in degrees (`Entity.getYRot`, `getXRot`); 0 /// for the kinds that don't turn. API 373. fn entity_rotation(&self, entity: EntityRef) -> Option<[f32; 2]>; /// Side: both. /// Where the entity was when its current tick began (`Entity.xo`, `yo`, `zo`): what /// `Entity.setOldPosAndRot` stored in `Entity.commonTick`, which the level's entity pass /// (`ServerLevel.tickNonPassenger`, `ClientLevel.tickNonPassenger`, and `tickPassenger` for /// a rider) runs before the entity's own tick, and a teleport or a load also sets. Between /// two ticks it is the position the last tick started from, so a move this tick made goes /// from here to [`EntityRef::position`]; [`EntityRef::position_at`] eases between them as /// `Entity.getPosition(float)` does. NeoForge mods read the same vanilla fields. /// /// A server's player is snapped wherever the server moves it (`absSnapTo` for an accepted /// move and after `ServerGamePacketListenerImpl.tickPlayer`), so it reads its position. /// On a client, the local player's own (where the camera eases from), and the client's /// copy of every entity it ticks; an entity the client tracks without a body of its own /// answers from the copy [`EntityRef::position`] reads. None for a stale handle or an /// entity whose body the client doesn't keep. fn entity_previous_position(&self, entity: EntityRef) -> Option<[f64; 3]>; /// Side: both. /// The yaw and pitch in degrees when the entity's current tick began (`Entity.yRotO`, /// `xRotO`), in the order of [`EntityRef::rotation`]: what `Entity.setOldPosAndRot` stored, /// as for [`EntityRef::previous_position`]. `Entity.turn` moves them with the view, and a /// projectile's `ProjectileUtil.rotateTowardsMovement` and `ProjectileDeflection.REVERSE` /// shift them, as vanilla does. A renderer eases from here to the rotation /// (`Entity.getViewYRot(float)`, `getViewXRot(float)`). NeoForge mods read the same vanilla /// fields. On a client, the local player's and those of every entity the client keeps a /// body for, as [`EntityRef::rotation`] answers. None for a stale handle or an entity /// whose body the client doesn't keep. fn entity_previous_rotation(&self, entity: EntityRef) -> Option<[f32; 2]>; /// Side: both. /// Whether the entity stands on a block (`Entity.onGround`). API 379. /// On a client, the local player's own predicted flag (the one it sends); for another /// kept entity, including a tracked player, its client copy's flag. Neither is server /// authority. None for a stale handle or an entity whose body the client doesn't keep. fn entity_on_ground(&self, entity: EntityRef) -> Option<bool>;]
             let _ = reply.send(Default::default());
         }
@@ -12024,7 +12024,7 @@ pub fn dispatch_server(cmd: HostCommand) {
             // TODO: bind to real host.entity_direction(...) [fn entity_direction(&self, entity: EntityRef) -> Option<&'static str>;]
             let _ = reply.send(Default::default());
         }
-        HostCommand::EntityPositionBackendMutEntitySetBodyYaw { entity, yaw, rotation_changes_or_velocity_changes____manual_handle__fn_entity_set_pos__mut_self__entity, reply } => {
+        HostCommand::EntityPositionBackendMutEntitySetBodyYaw { entity, yaw, arg2, reply } => {
             // TODO: bind to real host.entity_set_body_yaw(...) [fn entity_set_body_yaw(&mut self, entity: EntityRef, yaw: f32) -> Result<bool, LevelWriteError>; /// Side: server. /// Server arm of [`EntityRef::set_pos`]: places the entity at `pos` in place (`Entity.setPos`), without collision, teleport /// packets, dismounting, rotation changes or velocity changes. #[manual_handle] fn entity_set_pos(&mut self, entity: EntityRef, pos: [f64; 3]) -> Result<(), MoveWriteError>;]
             let _ = reply.send(Default::default());
         }
@@ -12036,7 +12036,7 @@ pub fn dispatch_server(cmd: HostCommand) {
             // TODO: bind to real host.entity_teleport_to(...) [fn entity_teleport_to( &mut self, entity: EntityRef, pos: [f64; 3], rotation: Option<[f32; 2]>, ) -> bool;]
             let _ = reply.send(Default::default());
         }
-        HostCommand::EntityPositionBackendMutEntityMoveBy { entity, delta, cause, _____Result__f64__3___MoveWriteError_______Side, as__Entity_teleport__does_with_a_portal_s_____transition, unturned___Relative_DELTA___a_____minecart_s_is_clamped_to_0_4_along_x_and_z__its__getKnownMovement____A_____mod_that_wants_it_stopped_or_turned_sets_its_velocity_first_______EntityRef, under_a_new_handle, not_a_section_____crossing, that_level_in_place_and_the_player_s_state_____in_it } => {
+        HostCommand::EntityPositionBackendMutEntityMoveBy { entity, delta, cause, arg3, arg4, arg5, under_a_new_handle, not_a_section_____crossing, arg8 } => {
             // TODO: bind to real host.entity_move_by(...) [fn entity_move_by( &mut self, entity: EntityRef, delta: [f64; 3], cause: MoveCause, ) -> Result<[f64; 3], MoveWriteError>; /// Side: server. /// Sends the entity to `pos` in the level `dimension` (`minecraft:the_nether`, /// or a level a mod registered), as `Entity.teleport` does with a portal's /// transition: `pos` is in that level's own coordinates (nothing scales it /// by `coordinate_scale`), a level nobody has entered opens first, and the /// entity keeps its motion as it is, unturned (`Relative.DELTA`; a /// minecart's is clamped to 0.4 along x and z, its `getKnownMovement`). A /// mod that wants it stopped or turned sets its velocity first /// (`EntityRef::set_delta_movement`). It takes a player, a mob, a boat, a minecart (a /// vehicle takes its passengers along), an item, a primed TNT, an experience /// orb, an arrow, a trident, a firework and the thrown items and fireballs a /// chunk saves. Into another level anything but a player is recreated there /// with its stack, owner, thrower and portal cooldown, under a new handle: /// the old one is stale. That move is a change of level, not a section /// crossing: the section-crossing report (`entity_entering_section`) does not /// tell it, the entity's later moves there are told as any entity's, and this /// call adds no report of its own. A player arrives after the current tick, /// still (its client holds its motion), and `player_teleported` and /// `player_changed_dimension` report the move. `player_changed_dimension` /// (NeoForge's `PlayerChangedDimensionEvent`) is the point after which the /// player is in the target level, that level in place and the player's state /// in it: a mod's "entered" and "left" go by that hook, not by this call's /// return, when the player is still in the level it left. In the entity's own level it /// moves as `entity_teleport_to` does, keeping its motion. False for a stale /// handle, what `entity_teleport_to` refuses, a dimension that isn't /// registered, a primed TNT a mob rides, and the kinds it cannot move into /// another level (armor stands, falling blocks, ender pearls, wind charges, /// entities Sunrise doesn't simulate). A fake player stays where it is, and /// so does an entity whose travel a mod cancels (`entity_travel_to_dimension`);]
             
         }
@@ -12096,7 +12096,7 @@ pub fn dispatch_server(cmd: HostCommand) {
             // TODO: bind to real host.entity_is_passenger_of_same_vehicle(...) [fn entity_is_passenger_of_same_vehicle( &self, entity: EntityRef, other: EntityRef, ) -> Option<bool>;]
             let _ = reply.send(Default::default());
         }
-        HostCommand::EntityRidingBackendEntityDismountLocation { vehicle, passenger, implemented_by_the_game_and_reached_through___BackendMut_______hidden, never_this_trait___doc_hidden_____sunrise_mod_api_macros, even_when_forced__A_successful_mob_mount_____drops_its_lead_as_an_item_without_a_sound_and_emits__entity_unleash___a_refused_mount_____leaves_the_lead_alone__Mob_capacity_follows_its_species__Boats_and_minecarts_keep_their_____vehicle_limits_even_when_forced__other_seats_admit_one_passenger_unless_forced______Player_boarding_cooldown_and_the_strider_s_____eye_in_lava_admission_check_are_not_represented_by_the_game______A_player_vehicle_is_refused_as__StartRidingRefusal, forced_or_not, and_its_cancel_is______StartRidingRefusal, reply } => {
+        HostCommand::EntityRidingBackendEntityDismountLocation { vehicle, passenger, arg2, arg3, arg4, forced_or_not, arg6, reply } => {
             // TODO: bind to real host.entity_dismount_location(...) [fn entity_dismount_location( &self, vehicle: EntityRef, passenger: LivingRef, ) -> Option<[f64; 3]>; } /// The handles' writes of the `entity_riding` area, implemented by the game and reached through [`BackendMut`]. // hidden: a handle's backend, reached through `Backend`; mods call the handle, never this trait #[doc(hidden)] #[sunrise_mod_api_macros::host_area] pub trait EntityRidingBackendMut { /// Side: server. /// Attempts to board a vehicle through the shared server mount path, and names the cause of /// a refusal (`StartRidingRefusal`). /// /// Players, mobs and declared general entities can ride a mob, boat, minecart, declared /// general vehicle or generic seat (such as an armor stand or display). A general type with /// `NoSave` can ride but cannot carry a passenger, even when forced. A successful mob mount /// drops its lead as an item without a sound and emits `entity_unleash`; a refused mount /// leaves the lead alone. Mob capacity follows its species. Boats and minecarts keep their /// vehicle limits even when forced; other seats admit one passenger unless forced. /// Player boarding cooldown and the strider's /// eye-in-lava admission check are not represented by the game. /// A player vehicle is refused as `StartRidingRefusal::PlayerVehicle`, forced or not: /// vanilla's `Entity.startRiding` refuses a vehicle whose entity type is not saved with the /// level before it reads `force`, and the player type is one, as a player's save keeps no /// passengers. `entity_mount` fires only after every other check passed, and its cancel is /// `StartRidingRefusal::Canceled`. Only `entity_ride_player` seats a mob on a player. fn entity_start_riding( &mut self, entity: EntityRef, vehicle: EntityRef, force: bool, ) -> Result<(), StartRidingRefusal>;]
             let _ = reply.send(Default::default());
         }
@@ -12116,7 +12116,7 @@ pub fn dispatch_server(cmd: HostCommand) {
             // TODO: bind to real host.entity_eye_height(...) [fn entity_eye_height(&self, entity: EntityRef) -> Option<f64>;]
             let _ = reply.send(Default::default());
         }
-        HostCommand::EntitySightBackendEntityEyePosition { entity, so_a_level_look_gives_straight_up_and_a_look_down_____leans_it_forward__From_the_entity_s_pitch_and_yaw__fn_entity_up_vector__self__entity, against_block_outlines_with_an_empty_collision_context_and_either______ClipFluid, use___LevelRef, or_when__LevelRef, reply } => {
+        HostCommand::EntitySightBackendEntityEyePosition { entity, arg1, arg2, use___LevelRef, or_when__LevelRef, reply } => {
             // TODO: bind to real host.entity_eye_position(...) [fn entity_eye_position(&self, entity: EntityRef) -> Option<[f64; 3]>; /// Side: server. /// The unit vector the entity looks along (`Entity.getViewVector`, from /// its pitch and yaw). API 379. fn entity_view_vector(&self, entity: EntityRef) -> Option<[f64; 3]>; /// Side: both. /// The unit vector that points up out of the entity's head /// (`Entity.getUpVector`): its view vector turned a quarter of a turn /// toward the zenith, so a level look gives straight up and a look down /// leans it forward. From the entity's pitch and yaw. fn entity_up_vector(&self, entity: EntityRef) -> Option<[f64; 3]>; /// Side: server. /// A ray from the entity's eyes along its view vector, `distance` blocks /// long, against block outlines with an empty collision context and either /// `ClipFluid::Any` (`include_fluids = true`) or `ClipFluid::None` (`false`), /// matching `Entity.pick(distance, 1.0F, includeFluids)`. `distance` is signed /// and must be finite. A miss is the hit with `miss` set. This clips blocks /// and fluids only; for entities, use [`LevelRef::ray_trace_nearest_entity`] /// or [`LevelRef::ray_trace_entities`]. Returns `None` for a stale handle, /// a non-finite `distance`, or when `LevelRef::clip` returns an error or /// `ClipOutcome::Unloaded`. fn entity_pick( &self, entity: EntityRef, distance: f64, include_fluids: bool, ) -> Option<ClipHit>;]
             let _ = reply.send(Default::default());
         }
@@ -12516,7 +12516,7 @@ pub fn dispatch_server(cmd: HostCommand) {
             // TODO: bind to real host.item_resource_enchant_randomly(...) [fn item_resource_enchant_randomly( &mut self, stack: &ItemStack, level: LevelRef, power: i32, pool: &Identifier, ) -> Result<Option<ItemStack>, StackWriteError>;]
             let _ = reply.send(Default::default());
         }
-        HostCommand::ItemsBackendMutItemResourceDurabilityToRepairFromXp { stack, points, in_transaction______tx___what_didn_t_fit__fn_container_insert___mut_self__at, reply } => {
+        HostCommand::ItemsBackendMutItemResourceDurabilityToRepairFromXp { stack, points, arg2, reply } => {
             // TODO: bind to real host.item_resource_durability_to_repair_from_xp(...) [fn item_resource_durability_to_repair_from_xp(&mut self, stack: &ItemStack, points: i32) -> u32; /// Side: server. /// Puts up to `amount` of `resource` into slot `slot` of those `at`'s side reaches, as a hopper /// would (`canPlaceItem`, the slot's limit, the same item and components), in transaction /// `tx`; what didn't fit. fn container_insert( &mut self, at: BlockSide, slot: usize, resource: &ItemResource, amount: u32, tx: &TransactionContext, ) -> Result<Option<ItemStack>, StackWriteError>;]
             let _ = reply.send(Default::default());
         }
@@ -12684,7 +12684,7 @@ pub fn dispatch_server(cmd: HostCommand) {
             // TODO: bind to real host.level_invalidate_capabilities(...) [fn level_invalidate_capabilities(&mut self, level: LevelRef, pos: [i32; 3]) -> bool;]
             let _ = reply.send(Default::default());
         }
-        HostCommand::LevelBlockUpdatesBackendMutLevelRegisterCapabilityListener { at, _____Option___std, not_already_delivered__fn_level_set_break_progress___mut_self__level, reply } => {
+        HostCommand::LevelBlockUpdatesBackendMutLevelRegisterCapabilityListener { at, Option___std, arg2, reply } => {
             // TODO: bind to real host.level_register_capability_listener(...) [fn level_register_capability_listener( &mut self, at: BlockSide, ) -> Option<( std::sync::Arc<std::sync::atomic::AtomicBool>, std::sync::Arc<std::sync::atomic::AtomicBool>, )>; /// Side: server. /// Send `ServerLevel.destroyBlockProgress` in this level: stages 0..9 show a crack, /// any other stage removes it. A machine uses a stable negative breaker id. /// Inside a transaction, notices wait for the root commit in call order; abort publishes /// no notice. Outside a transaction this executes immediately. True means accepted or /// queued, not already delivered. fn level_set_break_progress( &mut self, level: LevelRef, breaker: i32, pos: [i32; 3], progress: i32, ) -> bool;]
             let _ = reply.send(Default::default());
         }
@@ -13124,7 +13124,7 @@ pub fn dispatch_server(cmd: HostCommand) {
             // TODO: bind to real host.level_fluid_state(...) [fn level_fluid_state(&self, level: LevelRef, pos: [i32; 3]) -> Option<FluidState>;]
             let _ = reply.send(Default::default());
         }
-        HostCommand::LevelFluidsBackendLevelFluidShape { level, pos, and_a_fluid_with_no_world_form__fn_level_fluid_tick_delay___self__level, reply } => {
+        HostCommand::LevelFluidsBackendLevelFluidShape { level, pos, arg2, reply } => {
             // TODO: bind to real host.level_fluid_shape(...) [fn level_fluid_shape(&self, level: LevelRef, pos: [i32; 3]) -> Option<Vec<[f64; 6]>>; /// Side: server. /// `Fluid.getTickDelay(level)`: the game ticks between a flow step of `fluid` at `pos` and the /// next. Water is 5, lava 30 (10 in the Nether, where it flows fast) and the empty fluid 0; a /// flowing form answers as its source. A mod's world fluid answers what it declared, as its /// `fluid_rules` parts change it at `pos`, floored at 1. None for a stale handle, a client, /// a level parked while the server ticks another, a position that isn't loaded or is outside /// the world, and a fluid with no world form. fn level_fluid_tick_delay( &self, level: LevelRef, fluid: FluidKey, pos: [i32; 3], ) -> Option<i32>;]
             let _ = reply.send(Default::default());
         }
@@ -13424,11 +13424,11 @@ pub fn dispatch_server(cmd: HostCommand) {
             // TODO: bind to real host.level_set_weather_levels(...) [fn level_set_weather_levels(&mut self, level: LevelRef, rain: f32, thunder: f32) -> bool;]
             let _ = reply.send(Default::default());
         }
-        HostCommand::LevelWeatherBackendMutLevelLightningTarget { level, pos, as_summoning_a__minecraft, hurts_and_converts_what_it_hits__a_pig_to_a_____zombified_piglin_____and_every_player_hears_the_thunder__With______visual_only__it_only_flashes_and_sounds___setVisualOnly____The______lightning_strike__hook_hears_it_first_with_the_cause__mod__and_may_____cancel_it__False_for_a_chunk_that_isn_t_loaded_or_a_canceled_strike__fn_level_strike_lightning__mut_self__level, reply } => {
+        HostCommand::LevelWeatherBackendMutLevelLightningTarget { level, pos, as_summoning_a__minecraft, arg3, reply } => {
             // TODO: bind to real host.level_lightning_target(...) [fn level_lightning_target(&mut self, level: LevelRef, pos: [i32; 3]) -> Option<[i32; 3]>; /// Side: server. /// Strikes lightning at `at`, as summoning a `minecraft:lightning_bolt` /// does: it sets fire, hurts and converts what it hits (a pig to a /// zombified piglin...) and every player hears the thunder. With /// `visual_only` it only flashes and sounds (`setVisualOnly`). The /// `lightning_strike` hook hears it first with the cause `mod` and may /// cancel it. False for a chunk that isn't loaded or a canceled strike. fn level_strike_lightning(&mut self, level: LevelRef, at: [f64; 3], visual_only: bool) -> bool;]
             let _ = reply.send(Default::default());
         }
-        HostCommand::LevelWorldBorderBackendLevelWorldBorder { level, implemented_by_the_game_and_reached_through___BackendMut_______hidden, never_this_trait___doc_hidden_____sunrise_mod_api_macros, ____a_closed_level_or_a_client__fn_level_set_world_border_center__mut_self__level, reply } => {
+        HostCommand::LevelWorldBorderBackendLevelWorldBorder { level, arg1, arg2, arg3, reply } => {
             // TODO: bind to real host.level_world_border(...) [fn level_world_border(&self, level: LevelRef) -> Option<[f64; 4]>; } /// The handles' writes of the `level_world_border` area, implemented by the game and reached through [`BackendMut`]. // hidden: a handle's backend, reached through `Backend`; mods call the handle, never this trait #[doc(hidden)] #[sunrise_mod_api_macros::host_area] pub trait LevelWorldBorderBackendMut { /// Side: server. /// Sets the named level's border center (`WorldBorder.setCenter`). Finite centers /// aren't subject to `/worldborder center`'s argument range: the extent itself clips /// its edges to the absolute bounds. Every successful write notifies the level's /// watchers and fires `world_border_center_changed`, including equal-value writes. /// A nested write skips callbacks for this hook already running on this thread. /// Returns `false` and logs the refusal for invalid geometry, a stale handle, /// a closed level or a client. fn level_set_world_border_center(&mut self, level: LevelRef, center: [f64; 2]) -> bool;]
             let _ = reply.send(Default::default());
         }
@@ -13536,7 +13536,7 @@ pub fn dispatch_server(cmd: HostCommand) {
             // TODO: bind to real host.living_is_sleeping(...) [fn living_is_sleeping(&self, living: LivingRef) -> Option<bool>;]
             let _ = reply.send(Default::default());
         }
-        HostCommand::LivingBackendLivingSleepingPos { living, so_both_read_false__None_for_____an_armor_stand_or_the_dragon__fn_living_is_jumping__self__living, reply } => {
+        HostCommand::LivingBackendLivingSleepingPos { living, arg1, reply } => {
             // TODO: bind to real host.living_sleeping_pos(...) [fn living_sleeping_pos(&self, living: LivingRef) -> Option<[i32; 3]>; /// Side: both. /// Whether the entity jumps (`LivingEntity.isJumping`; Paper's /// `LivingEntity#isJumping`): the player in place answers from their /// own jump state. The guests' jump is their client's, and a mob has no /// jump controller in the game's own AI, so both read false. None for /// an armor stand or the dragon. fn living_is_jumping(&self, living: LivingRef) -> Option<bool>;]
             let _ = reply.send(Default::default());
         }
@@ -13640,7 +13640,7 @@ pub fn dispatch_server(cmd: HostCommand) {
             // TODO: bind to real host.living_is_blocking(...) [fn living_is_blocking(&self, living: LivingRef) -> Option<bool>;]
             let _ = reply.send(Default::default());
         }
-        HostCommand::LivingBackendLivingDimensionsForPose { living, pose, _____player_can_use_portal____Entity_canUsePortal_false__, a_____mob_s_walk_gate___mob_can_use_portal____s_read, an_armor_stand_or_the_dragon, reply } => {
+        HostCommand::LivingBackendLivingDimensionsForPose { living, pose, arg2, arg3, an_armor_stand_or_the_dragon, reply } => {
             // TODO: bind to real host.living_dimensions_for_pose(...) [fn living_dimensions_for_pose(&self, living: LivingRef, pose: Pose) -> Option<[f64; 3]>; /// Side: server. /// `Entity.canUsePortal`: the engine's one gate for a player, /// `player_can_use_portal` (`Entity.canUsePortal(false)`: alive, nobody's /// passenger — and not asleep, vanilla `LivingEntity.canUsePortal`'s /// `isSleeping` half; a parity fix: the client's portal entry used to /// skip it), a guest's the same rule over their body and vehicle, a /// mob's walk gate (`mob_can_use_portal`, 's read: not a boss that /// never travels, not a creaking bound to its heart, not asleep in its /// bed, and riding nothing). None for /// a stale handle, an armor stand or the dragon: the portal walk /// carries neither as its own traveller. fn living_can_use_portal(&self, living: LivingRef) -> Option<bool>;]
             let _ = reply.send(Default::default());
         }
@@ -14084,7 +14084,7 @@ pub fn dispatch_server(cmd: HostCommand) {
             // TODO: bind to real host.mob_can_float(...) [fn mob_can_float(&self, mob: MobRef) -> Option<bool>;]
             let _ = reply.send(Default::default());
         }
-        HostCommand::MobsBackendMobWantedPosition { mob, the_dragon_or_a_mob_held_out_of_the_level__fn_mob_speed_modifier__self__mob, reply } => {
+        HostCommand::MobsBackendMobWantedPosition { mob, arg1, reply } => {
             // TODO: bind to real host.mob_wanted_position(...) [fn mob_wanted_position(&self, mob: MobRef) -> Option<[f64; 3]>; /// Side: server. /// `MoveControl.getSpeedModifier`: the stored move-control speed. /// None for a stale mob, a client, the dragon or a mob held out of the level. fn mob_speed_modifier(&self, mob: MobRef) -> Option<f64>;]
             let _ = reply.send(Default::default());
         }
@@ -14124,7 +14124,7 @@ pub fn dispatch_server(cmd: HostCommand) {
             // TODO: bind to real host.mob_ai_paused(...) [fn mob_ai_paused(&self, mob: MobRef) -> Option<bool>;]
             let _ = reply.send(Default::default());
         }
-        HostCommand::MobsBackendMobRestrictCenter { mob, and_the_dragon__fn_mob_restrict_radius__self__mob, reply } => {
+        HostCommand::MobsBackendMobRestrictCenter { mob, arg1, reply } => {
             // TODO: bind to real host.mob_restrict_center(...) [fn mob_restrict_center(&self, mob: MobRef) -> Option<[i32; 3]>; /// Side: server. /// `Mob.getRestrictRadius`: `-1` while the mob has no restriction. /// None for a stale or unavailable mob, a client, and the dragon. fn mob_restrict_radius(&self, mob: MobRef) -> Option<i32>;]
             let _ = reply.send(Default::default());
         }
@@ -14252,7 +14252,7 @@ pub fn dispatch_server(cmd: HostCommand) {
             // TODO: bind to real host.mob_jump(...) [fn mob_jump(&mut self, mob: MobRef) -> bool;]
             let _ = reply.send(Default::default());
         }
-        HostCommand::MobsBackendMutMobDoHurtTarget { mob, target, and_the_dragon__fn_mob_restrict_to__mut_self__mob, reply } => {
+        HostCommand::MobsBackendMutMobDoHurtTarget { mob, target, arg2, reply } => {
             // TODO: bind to real host.mob_do_hurt_target(...) [fn mob_do_hurt_target(&mut self, mob: MobRef, target: EntityRef) -> Result<bool, AttackRefused>; /// Side: server. /// `Mob.restrictTo(pos, radius)`: the home area the mob keeps to — its /// own stroll and wander goals pick their positions inside it, as a /// lead's and a guardian's home do. Radius `-1` clears the restriction /// while keeping `pos` as the center, `clear_restriction`'s shape. The /// area is saved with the mob (`home_pos`, `home_radius`). False for a /// stale or unavailable mob, a client, and the dragon. fn mob_restrict_to(&mut self, mob: MobRef, at: [i32; 3], radius: i32) -> bool;]
             let _ = reply.send(Default::default());
         }
@@ -14772,7 +14772,7 @@ pub fn dispatch_server(cmd: HostCommand) {
             // TODO: bind to real host.player_announced_channels(...) [fn player_announced_channels(&self, player: PlayerRef) -> Option<Arc<[String]>>;]
             let _ = reply.send(Default::default());
         }
-        HostCommand::PlayerSessionBackendPlayerSees { viewer, target, in_milliseconds___ServerCommonPacketListenerImpl_latency_, for_a_fake_player_and_for_an_acting_player_with_no_known_connection______Refuses_with__PlayerWorldRefusal_, and__Stale__for_a_handle_that_no_longer_____identifies_a_player__fn_player_latency__self__player, reply } => {
+        HostCommand::PlayerSessionBackendPlayerSees { viewer, target, arg2, arg3, arg4, reply } => {
             // TODO: bind to real host.player_sees(...) [fn player_sees(&self, viewer: PlayerRef, target: PlayerRef) -> Result<bool, PlayerWorldRefusal>; /// Side: server. /// The ping the Tab list shows, in milliseconds (`ServerCommonPacketListenerImpl.latency`: /// keep-alive round trips averaged three parts old to one part new). 0 until the first /// keep-alive answer, for a fake player and for an acting player with no known connection. /// Refuses with `PlayerWorldRefusal`: `Client`, and `Stale` for a handle that no longer /// identifies a player. fn player_latency(&self, player: PlayerRef) -> Result<i32, PlayerWorldRefusal>;]
             let _ = reply.send(Default::default());
         }
@@ -14784,11 +14784,11 @@ pub fn dispatch_server(cmd: HostCommand) {
             // TODO: bind to real host.player_nickname(...) [fn player_nickname(&self, player: PlayerRef) -> Result<Option<&str>, PlayerWorldRefusal>;]
             let _ = reply.send(Default::default());
         }
-        HostCommand::PlayerSessionBackendPlayerPostEffects { player, implemented_by_the_game_and_reached_through___BackendMut_______hidden, never_this_trait___doc_hidden_____sunrise_mod_api_macros, or_the_send_cannot_be_queued__fn_player_send_ping__mut_self__player, reply } => {
+        HostCommand::PlayerSessionBackendPlayerPostEffects { player, arg1, arg2, arg3, reply } => {
             // TODO: bind to real host.player_post_effects(...) [fn player_post_effects(&self, player: PlayerRef) -> Result<Vec<Identifier>, PlayerWorldRefusal>; } /// The handles' writes of the `player_session` area, implemented by the game and reached through [`BackendMut`]. // hidden: a handle's backend, reached through `Backend`; mods call the handle, never this trait #[doc(hidden)] #[sunrise_mod_api_macros::host_area] pub trait PlayerSessionBackendMut { /// Side: server. /// Queues a play ping with the signed 32-bit `id` for this player's current connection. /// Success means the packet was admitted to the outbound queue (or the current transaction's /// batch), not that it was delivered or answered. An unmodded client echoes the ID in a play /// pong, observable in `player_pong`. This is separate from keep-alive and does not measure /// or change the player's latency. /// Refuses with [`PlayerPingRefusal`] if the handle is stale, the player has no open play /// connection, or the send cannot be queued. fn player_send_ping(&mut self, player: PlayerRef, id: i32) -> Result<(), PlayerPingRefusal>;]
             let _ = reply.send(Default::default());
         }
-        HostCommand::PlayerSessionBackendPlayerDisconnect { player, reason, selectors_and_the_server_s_events__Kept_until_a_mod_____sets_it_again_or_the_server_stops__also_if_they_leave_and_come_back_______Plain_text, ____the_handle_is_stale_or_the_player_isn_t_online__fn_player_set_nickname__mut_self__player, reply } => {
+        HostCommand::PlayerSessionBackendPlayerDisconnect { player, reason, arg2, arg3, reply } => {
             // TODO: bind to real host.player_disconnect(...) [fn player_disconnect(&mut self, player: PlayerRef, reason: Text) -> Result<bool, TextFormError>; /// Side: server. /// Shows `nickname` in place of that player's name in chat (their /// messages, `/me`, `/msg`) and in the Tab list; None shows their name /// again. Hovering the shown name gives the real one, which stays in the /// log, commands, selectors and the server's events. Kept until a mod /// sets it again or the server stops (also if they leave and come back). /// Plain text: the mod checks it (its length, other players' names). False when the server list is unavailable, /// the handle is stale or the player isn't online. fn player_set_nickname(&mut self, player: PlayerRef, nickname: Option<&str>) -> bool;]
             let _ = reply.send(Default::default());
         }
@@ -14948,7 +14948,7 @@ pub fn dispatch_server(cmd: HostCommand) {
             // TODO: bind to real host.fishing_hook_open_water(...) [fn fishing_hook_open_water(&self, hook: FishingHookRef) -> Option<bool>;]
             let _ = reply.send(Default::default());
         }
-        HostCommand::ProjectilesBackendMutProjectileSetOwner { projectile, owner, through__Projectile, then__onDeflection_, a_non_finite_power_or_a_refusal__fn_projectile_deflect___mut_self__projectile, reply } => {
+        HostCommand::ProjectilesBackendMutProjectileSetOwner { projectile, owner, through__Projectile, then__onDeflection, arg4, reply } => {
             // TODO: bind to real host.projectile_set_owner(...) [fn projectile_set_owner(&mut self, projectile: ProjectileRef, owner: Option<EntityRef>) -> bool; /// Side: server. /// `Projectile.deflect(deflection, by, newOwner, byAttack, power)`, with /// `power` per axis, through `Projectile::deflect` for the projectile list /// (the engine path gameplay uses). `REVERSE` draws one float from the /// projectile's own random; `AIM_DEFLECT` uses `by`'s look and /// `MOMENTUM_DEFLECT` its normalized known speed, and both change nothing /// without `by`. The new owner is set, then `onDeflection`: a hurting /// projectile's acceleration power is 0.1 by an attack, else halved. A /// wind charge refuses for its first five ticks, with no change and no /// draw. A trident a player threw and a rocket turn the same way (no /// acceleration power). False, and nothing changed, for a stale projectile, /// `by` or owner, a non-finite power or a refusal. fn projectile_deflect( &mut self, projectile: ProjectileRef, deflection: Deflection, by: Option<EntityRef>, new_owner: Option<EntityRef>, by_attack: bool, power: [f64; 3], ) -> bool;]
             let _ = reply.send(Default::default());
         }
@@ -14968,7 +14968,7 @@ pub fn dispatch_server(cmd: HostCommand) {
             // TODO: bind to real host.projectile_set_critical(...) [fn projectile_set_critical(&mut self, projectile: ProjectileRef, critical: bool) -> bool;]
             let _ = reply.send(Default::default());
         }
-        HostCommand::RaidsBackendRaidCenter { raid, any_value_a_mod_set__fn_raid_omen_level__self__raid, reply } => {
+        HostCommand::RaidsBackendRaidCenter { raid, arg1, reply } => {
             // TODO: bind to real host.raid_center(...) [fn raid_center(&self, raid: RaidRef) -> Option<[i32; 3]>; /// Side: server. /// `Raid.getRaidOmenLevel`: 0 to 5 in play, any value a mod set. fn raid_omen_level(&self, raid: RaidRef) -> Option<i32>;]
             let _ = reply.send(Default::default());
         }
@@ -15420,7 +15420,7 @@ pub fn dispatch_server(cmd: HostCommand) {
             // TODO: bind to real host.level_edit_blocks(...) [fn level_edit_blocks( &mut self, level: LevelRef, edit: &BlockEdit, ) -> Result<u64, BlockEditError>;]
             let _ = reply.send(Default::default());
         }
-        HostCommand::WorldEditBackendMutLevelVisitStructureTemplate { level, id, at, rotation, mirror, visit, _____Result__i32__3___StructureTemplateError_______Side, ____and_entities_are_spawned_as_the_game_spawns_them, ____and_neighbours_of_a_replaced_block_are_not_told__A_template_read_from_structure_NBT_is_____read_by_the_game_s_own_loader_within_vanilla_s_limits___NbtAccounter_unlimitedHeap_______gzipped_or_plain___Refuses_with_nothing_placed_via_a_typed___StructureTemplateError________API__API, reply } => {
+        HostCommand::WorldEditBackendMutLevelVisitStructureTemplate { level, id, at, rotation, mirror, visit, arg6, arg7, arg8, reply } => {
             // TODO: bind to real host.level_visit_structure_template(...) [fn level_visit_structure_template( &mut self, level: LevelRef, id: &str, at: [i32; 3], rotation: StructureRotation, mirror: StructureMirror, visit: &mut dyn for<'a> FnMut(StructureTemplateBlockView<'a>) -> core::ops::ControlFlow<()>, ) -> Result<[i32; 3], StructureTemplateError>; /// Side: server. /// Places structure template `source` at `at` in this server level (active or parked) the /// way `/place template` and a structure block's load place one, with `rotation`, `mirror` /// and `pivot`, the level position the turn and mirroring go around (`at`, which /// `/place template` uses, turns the template about its own origin). Blocks, block-entity /// data and the template's own entities go through vanilla placement, so states are mirrored /// then turned, block entities keep their data and get the loot seed a placement gives them, /// and entities are spawned as the game spawns them: no processor runs, nothing is `strict`, /// and neighbours of a replaced block are not told. A template read from structure NBT is /// read by the game's own loader within vanilla's limits (`NbtAccounter.unlimitedHeap`, /// gzipped or plain). Refuses with nothing placed via a typed [`StructureTemplateError`]. /// API @API:structure_template@. fn level_place_template( &mut self, level: LevelRef, source: &StructureTemplateSource, at: [i32; 3], pivot: [i32; 3], rotation: StructureRotation, mirror: StructureMirror, ) -> Result<(), StructureTemplateError>;]
             let _ = reply.send(Default::default());
         }
@@ -15444,7 +15444,7 @@ pub fn dispatch_client(cmd: HostCommand) {
             // TODO: bind to real host.open_microphone(...) [fn open_microphone(&self, _spec: &MicSpec) -> Result<MicRef, MicRefusal>;]
             let _ = reply.send(Default::default());
         }
-        HostCommand::ClientInputClientHostCursor { _self______f32__2_______Side, rebind_or_reset_any_registered_mapping______Returns___ModKeyRefusal, reply } => {
+        HostCommand::ClientInputClientHostCursor { self______f32__2_______Side, arg1, reply } => {
             // TODO: bind to real host.cursor(...) [fn cursor(&self) -> [f32; 2]; /// Side: client. /// Resolve `owner`'s registered mapping `id` once after registration, usually in `client_setup`. /// Keep the handle for subsequent calls; save the owner and id, not the handle. Any mod can /// resolve, read, rebind or reset any registered mapping. /// Returns [`ModKeyRefusal::NotRegistered`] for an unknown owner or id and /// [`ModKeyRefusal::Unavailable`] when there is no client backend in this host. fn mod_key_mapping(&self, owner: &str, id: &str) -> Result<ModKeyMappingRef, ModKeyRefusal>;]
             let _ = reply.send(Default::default());
         }
@@ -15608,7 +15608,7 @@ pub fn dispatch_client(cmd: HostCommand) {
             // TODO: bind to real host.gui_scale(...) [fn gui_scale(&self) -> Option<u32>;]
             let _ = reply.send(Default::default());
         }
-        HostCommand::ClientOptionsClientHostWindowSize { _self_____Option__u32__2________Side, reply } => {
+        HostCommand::ClientOptionsClientHostWindowSize { self_____Option__u32__2________Side, reply } => {
             // TODO: bind to real host.window_size(...) [fn window_size(&self) -> Option<[u32; 2]>; /// Side: client. /// A snapshot of the current chat preferences. fn chat_options(&self) -> ClientChatOptions;]
             let _ = reply.send(Default::default());
         }
@@ -15760,7 +15760,7 @@ pub fn dispatch_client(cmd: HostCommand) {
             // TODO: bind to real host.gui_ticks(...) [fn gui_ticks(&self) -> i32;]
             let _ = reply.send(Default::default());
         }
-        HostCommand::ClientViewClientHostGuiStatusHeights { _self_____Option__i32__2________Side, as_assigning_NeoForge_s__Hud_leftHeight__and__rightHeight__does, and_add_their_own_height_on_top__A_____layer_placed__Below___minecraft, outside_the_HUD_layer_pass__fn_set_gui_status_heights__self__heights, reply } => {
+        HostCommand::ClientViewClientHostGuiStatusHeights { self_____Option__i32__2________Side, arg1, arg2, arg3, reply } => {
             // TODO: bind to real host.gui_status_heights(...) [fn gui_status_heights(&self) -> Option<[i32; 2]>; /// Side: client. /// Sets the HUD status columns' heights, left and right in GUI pixels above the bottom /// edge, as assigning NeoForge's `Hud.leftHeight` and `rightHeight` does: the vanilla rows /// that draw after the current layer start from them, and add their own height on top. A /// layer placed `Below` `minecraft:vehicle_health` that raises the right column moves the /// mount's hearts and the air row up; a wrapper that sets them before `draw_previous` moves /// the row it wraps. Rows already drawn stay where they are, and both columns go back to 39 /// at the start of each HUD pass. `gui_status_heights` reads the new heights at once. False, /// setting nothing, outside the HUD layer pass. fn set_gui_status_heights(&self, heights: [i32; 2]) -> bool;]
             let _ = reply.send(Default::default());
         }
@@ -15804,7 +15804,7 @@ pub fn dispatch_client(cmd: HostCommand) {
             // TODO: bind to real host.camera(...) [fn camera(&self) -> Option<Camera>;]
             let _ = reply.send(Default::default());
         }
-        HostCommand::ClientViewClientHostProject { at, ticks_used_and_____ticks_left___isUsingItem____getUsedItemHand____getTicksUsingItem________getUseItemRemainingTicks____None_when_the_player_uses_no_item_or_no_client_world_is_open______Does_not_report_input_intercepted_by___crate, reply } => {
+        HostCommand::ClientViewClientHostProject { at, arg1, reply } => {
             // TODO: bind to real host.project(...) [fn project(&self, at: [f64; 3]) -> Option<[f32; 3]>; /// Side: client. /// The local player's ordinary item use as the client sees it: the hand, ticks used and /// ticks left (`isUsingItem`, `getUsedItemHand`, `getTicksUsingItem`, /// `getUseItemRemainingTicks`). None when the player uses no item or no client world is open. /// Does not report input intercepted by [`crate::ClientItemUseBehavior`]. Sends nothing. fn local_item_use(&self) -> Option<ItemUse>;]
             let _ = reply.send(Default::default());
         }
@@ -15896,7 +15896,7 @@ pub fn dispatch_client(cmd: HostCommand) {
             // TODO: bind to real host.clear_particles(...) [fn clear_particles(&self) -> bool;]
             let _ = reply.send(Default::default());
         }
-        HostCommand::EffectsClientHostAddParticle { options, at, velocity, as_for_a_rocket_that_isn_t_silent______Only_the_picture_and_the_sound, or_for_non_finite_input______API__API, reply } => {
+        HostCommand::EffectsClientHostAddParticle { options, at, velocity, arg3, or_for_non_finite_input______API__API, reply } => {
             // TODO: bind to real host.add_particle(...) [fn add_particle(&mut self, options: &ParticleOptions, at: [f64; 3], velocity: [f64; 3]) -> bool; /// Side: client. /// `ClientLevel.createFireworks`: draws a firework's explosions in this client's world as a /// bursting rocket draws them (`FireworkParticles.Starter`): each explosion's shape, colours, /// fade colours, trail and twinkle, one every other tick. The blast, and the crackle after a /// twinkling explosion, play only when `request.audible`, as for a rocket that isn't silent. /// Only the picture and the sound: no entity, no damage, nothing sent to the server, and other /// players see nothing (a mod's server half tells each client half to draw it). True means /// queued; false on a server, without a client player or world, or for non-finite input. /// API @API:client_fireworks@. fn create_fireworks(&mut self, request: &FireworksRequest) -> bool;]
             let _ = reply.send(Default::default());
         }
@@ -15964,7 +15964,7 @@ pub fn dispatch_client(cmd: HostCommand) {
             // TODO: bind to real host.entity_set_on_ground(...) [fn entity_set_on_ground( &mut self, entity: EntityRef, on_ground: bool, ) -> Result<(), MoveWriteError>;]
             let _ = reply.send(Default::default());
         }
-        HostCommand::EntityPositionClientBackendMutEntityMoveBy { entity, delta, cause, _____Result__f64__3___MoveWriteError_______Side, as_vanilla_s______Entity_moveOrInterpolateTo__does, or_____outside_a_client_world__fn_entity_interpolate_to___mut_self__entity, reply } => {
+        HostCommand::EntityPositionClientBackendMutEntityMoveBy { entity, delta, cause, arg3, arg4, arg5, reply } => {
             // TODO: bind to real host.entity_move_by(...) [fn entity_move_by( &mut self, entity: EntityRef, delta: [f64; 3], cause: MoveCause, ) -> Result<[f64; 3], MoveWriteError>; /// Side: client. /// Moves or interpolates an observed remote entity to `position` (and /// optional `[yaw, pitch]` rotation in degrees), as vanilla's /// `Entity.moveOrInterpolateTo` does: routes to the entity family's own /// interpolation handler (its own step count), and falls back to setting /// the position and rotation directly for families without a handler (as /// vanilla's `InterpolationHandler.NO_OP` does). /// /// This updates client display state for bodies the server owns; the next /// server update wins. Returns `false` and changes nothing for a body the /// client simulates (the local player, a vehicle the local player is /// driving, or a `SERVER_AND_CLIENT` body such as an item, primed TNT, /// falling block, projectile, experience orb or dying dragon), for any /// non-finite coordinate or angle, for a stale or untracked handle, or /// outside a client world. fn entity_interpolate_to( &mut self, entity: EntityRef, position: [f64; 3], rotation: Option<[f32; 2]>, ) -> bool;]
             let _ = reply.send(Default::default());
         }
@@ -16020,7 +16020,7 @@ pub fn dispatch_client(cmd: HostCommand) {
             // TODO: bind to real host.local_player(...) [fn local_player(&self) -> Option<PlayerRef>;]
             let _ = reply.send(Default::default());
         }
-        HostCommand::MenusClientBackendMenuSlotBoxes { menu, which_______MenuRef, or_no_window______Built_per_call__read_it_in_the_frame_that_draws_over_it__fn_menu_creative_catalog__self__menu, not_tab_wrappers, reply } => {
+        HostCommand::MenusClientBackendMenuSlotBoxes { menu, which_______MenuRef, arg2, not_tab_wrappers, reply } => {
             // TODO: bind to real host.menu_slot_boxes(...) [fn menu_slot_boxes(&self, menu: MenuRef) -> Option<Vec<Option<[f32; 4]>>>; /// Side: client. /// The creative item or search tab's catalog cells (`ItemPickerMenu`'s 45 /// `CustomCreativeSlot`s, 9 by 5, left to right then top to bottom), which /// [`MenuRef::slot_boxes`] leaves out because they are not `InventoryMenu`'s slots. /// Each cell is its box (`[x, y, width, height]` in GUI pixels, as `slot_boxes` gives: /// `leftPos`/`topPos` plus `9 + column * 18`, `18 + row * 18`, 16x16) and the stack it /// shows from the tab's list scrolled to its first visible row (`scrollTo`: list index /// `first_row * 9 + cell`), components included; `None` for a cell past the list's end. /// `Some` of an empty list on the creative inventory tab, which shows no catalog. /// Returns `None` for a stale menu, another screen, or no window. /// Built per call; read it in the frame that draws over it. fn menu_creative_catalog(&self, menu: MenuRef) -> Option<Vec<([f32; 4], Option<ItemStack>)>>; /// Side: client. /// Slot roles from the client layout and content menu declaration, in menu order. /// The length equals `slot_count`. Machine inputs (including fuel and brewing /// bottle slots) are `Input`; unknown roles are `Other`. Roles describe neither /// server backing nor rules for accepting items. Returns `None` outside /// a world, without an open menu, for stale/foreign menus or missing content types. /// Game types with no known slot count return `None`; workstations without /// classified layouts give all `Other` when their count is known. Creative returns the underlying inventory menu, not tab wrappers: /// read the screen type to distinguish them. Stable until the menu changes. /// Built per call with one Vec allocation and a table lookup; cache for the menu. fn menu_slot_kinds(&self, menu: MenuRef) -> Option<Vec<MenuSlotKind>>;]
             let _ = reply.send(Default::default());
         }
@@ -16228,11 +16228,11 @@ pub fn dispatch_client(cmd: HostCommand) {
             // TODO: bind to real host.set_preset_editor_dimensions(...) [fn set_preset_editor_dimensions(&self, dimensions: Compound) -> bool;]
             let _ = reply.send(Default::default());
         }
-        HostCommand::ScreensClientHostScreenPos { _self_____Option__i32__3________Side, and_where_mods_draw_____over_it, then_whatever__screen_exclusion_areas______adds__Each_is___x__y__width__height___in_GUI_pixels__an_empty_or_____non_finite_one_is_dropped__A_mod_that_lays_out_its_own_panels______a_recipe_viewer__keeps_them_clear_of_these__Client_side__empty_with_____no_screen_up__fn_screen_exclusion__self_____Vec__f32__4________Side, and_while_F1_____hides_the_GUI__and_so_ordinary_toasts___the_now_playing_music_toast_at_the_top_left_is_not_____one_of_them__fn_visible_toasts__self_____Vec__f32__4________Side, reply } => {
+        HostCommand::ScreensClientHostScreenPos { self_____Option__i32__3________Side, and_where_mods_draw_____over_it, arg2, arg3, reply } => {
             // TODO: bind to real host.screen_pos(...) [fn screen_pos(&self) -> Option<[i32; 3]>; /// Side: client. /// Where the open screen draws outside its `rect`, and where mods draw /// over it: the recipe book's panel, the creative tab rows, the active /// effects beside the inventory, then whatever `screen_exclusion_areas` /// adds. Each is `[x, y, width, height]` in GUI pixels; an empty or /// non-finite one is dropped. A mod that lays out its own panels /// (a recipe viewer) keeps them clear of these. Client-side; empty with /// no screen up. fn screen_exclusion(&self) -> Vec<[f32; 4]>; /// Side: client. /// Where the visible toasts are (`ToastManager.visibleToasts`): one `[x, y, width, height]` /// in GUI pixels per toast, in vanilla's draw order, as the last frame drew it, slide-in /// included, so a toast still sliding in is partly or wholly off the right edge. A recipe /// viewer reflows its top-right panel around them. Empty with no toast shown, and while F1 /// hides the GUI (and so ordinary toasts); the now-playing music toast at the top left is not /// one of them. fn visible_toasts(&self) -> Vec<[f32; 4]>; /// Side: client. /// The full stack in the slot under the pointer on the open container or creative screen /// (`AbstractContainerScreen.getHoveredSlot().getItem()`), including creative catalog /// display slots; `None` over no slot, an empty slot, or with no container or creative /// screen open. fn screen_hovered_stack(&self) -> Option<ItemStack>;]
             let _ = reply.send(Default::default());
         }
-        HostCommand::ScreensClientHostScreenSlot { menu, slot, in_menu_order_______AbstractContainerMenu_addStandardInventorySlots__, and_the__player_slots__the_____menu_declared___MenuScreenOpen, ____then_the_hotbar__A_player_slot_starts_at_the_screen_s__inventory_x___inventory_y__grid______A_menu_type_declaring__player_equipment__adds_5_more___equipment___0_otherwise_, then_the_off_hand_at______offhand_x___offhand_y_______From_the_next_frame_the_slot_is_a_vanilla_slot_at_that_position, and_is_neither_a_drag_target_____nor_swapped_by_a_number_key__A_position_outside_the_image_is_allowed__The_change_lasts_for_this_____opening, activate_or_hide_slots_of_the_open_screen_for__menu_______This_is_client_only_and_the_server_never_consults_it, so_a_screen_____callback_may_call_it_every_frame__repeating_a_slot_s_current_place_changes_nothing_and_____costs_no_layout_work__Each___ScreenSlotRefusal___leaves_the_layout_unchanged__fn_set_screen_slot___self__menu, reply } => {
+        HostCommand::ScreensClientHostScreenSlot { menu, slot, arg2, arg3, arg4, arg5, arg6, arg7, arg8, reply } => {
             // TODO: bind to real host.screen_slot(...) [fn screen_slot(&self, menu: &str, slot: usize) -> Option<[f32; 2]>; /// Side: client. /// Moves menu slot `slot` of the open screen of mod menu type `menu` to `pos`, or /// deactivates/hides it with None, as a Java screen that lays its slots out again sets /// `Slot.x`/`Slot.y` or toggles `Slot.isActive()` (Tinkers' station layouts). `slot` /// ranges over `0..(container_len + player_slots + equipment)`, in menu order /// (`AbstractContainerMenu.addStandardInventorySlots`): `0..container_len` indexes /// `MenuScreenLayout::slots` (including slots declared `None` at open, which start /// inactive and may be activated later with `Some([x, y])`), and the `player_slots` the /// menu declared (`MenuScreenOpen::player_slots`) follow: the main inventory's three rows, /// then the hotbar. A player slot starts at the screen's `inventory_x`/`inventory_y` grid. /// A menu type declaring `player_equipment` adds 5 more (`equipment`; 0 otherwise): the /// armour from head to feet, from `armor_x`/`armor_y`, then the off hand at /// `offhand_x`/`offhand_y`. /// From the next frame the slot is a vanilla slot at that position: the hovered slot (the /// 18 by 18 box around it), its highlight, its contents, its empty-slot icon and the /// recipe book's ghost items; a hidden one is none of these, and is neither a drag target /// nor swapped by a number key. A position outside the image is allowed. The change lasts for this /// opening: closing the screen and opening it again (or a replacement, even one that reuses /// the same window id) starts every container and player slot from its declared place, /// shown. Any mod may read, move, activate or hide slots of the open screen for `menu`. /// This is client-only and the server never consults it: a locally hidden slot keeps its /// item and a shift-click from another slot may still fill it, which is the menu's own /// quick-move answer; nothing on the client filters that. It takes `&self`, so a screen /// callback may call it every frame; repeating a slot's current place changes nothing and /// costs no layout work. Each [`ScreenSlotRefusal`] leaves the layout unchanged. fn set_screen_slot( &self, menu: &str, slot: usize, pos: Option<[f32; 2]>, ) -> Result<(), ScreenSlotRefusal>;]
             let _ = reply.send(Default::default());
         }
