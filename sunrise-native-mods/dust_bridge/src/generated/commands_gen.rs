@@ -10318,7 +10318,7 @@ pub enum HostCommand {
 
 /// Dispatch server/both host commands during `server_tick`.
 #[allow(unused_variables)]
-pub fn dispatch_server(cmd: HostCommand) {
+pub fn dispatch_server(cmd: HostCommand, host: &mut dyn mod_api::ServerHost) {
     match cmd {
         HostCommand::AdvancementsServerHostAdvancement { id, reply } => {
             // TODO: bind to real host.advancement(...) [fn advancement(&mut self, id: &Identifier) -> Option<AdvancementInfo>;]
@@ -10933,12 +10933,10 @@ pub fn dispatch_server(cmd: HostCommand) {
             let _ = reply.send(Default::default());
         }
         HostCommand::ConfigServerHostGameTestsEnabled { reply } => {
-            // TODO: bind to real host.game_tests_enabled(...) [fn game_tests_enabled(&self) -> bool;]
-            let _ = reply.send(Default::default());
+            let _ = reply.send(host.game_tests_enabled());
         }
         HostCommand::ConfigServerHostTickStats => {
-            // TODO: bind to real host.tick_stats(...) [fn tick_stats(&self) -> (f32, f64);]
-            
+            host.tick_stats();
         }
         HostCommand::ConfigServerHostVisitTickTimes { visit, reply } => {
             // TODO: bind to real host.visit_tick_times(...) [fn visit_tick_times( &self, visit: &mut dyn FnMut(u64) -> core::ops::ControlFlow<()>, ) -> Result<core::ops::ControlFlow<()>, ServerReadError>;]
@@ -10953,20 +10951,16 @@ pub fn dispatch_server(cmd: HostCommand) {
             let _ = reply.send(Default::default());
         }
         HostCommand::ConfigServerHostServerIsPublished { reply } => {
-            // TODO: bind to real host.server_is_published(...) [fn server_is_published(&self) -> bool;]
-            let _ = reply.send(Default::default());
+            let _ = reply.send(host.server_is_published());
         }
         HostCommand::ConfigServerHostServerSetViewDistance { distance, reply } => {
-            // TODO: bind to real host.server_set_view_distance(...) [fn server_set_view_distance(&mut self, distance: i32) -> bool;]
-            let _ = reply.send(Default::default());
+            let _ = reply.send(host.server_set_view_distance(distance));
         }
         HostCommand::ConfigServerHostServerSetSimulationDistance { distance, reply } => {
-            // TODO: bind to real host.server_set_simulation_distance(...) [fn server_set_simulation_distance(&mut self, distance: i32) -> bool;]
-            let _ = reply.send(Default::default());
+            let _ = reply.send(host.server_set_simulation_distance(distance));
         }
         HostCommand::ConfigServerHostSetTickRate { rate, reply } => {
-            // TODO: bind to real host.set_tick_rate(...) [fn set_tick_rate(&mut self, rate: f32) -> bool;]
-            let _ = reply.send(Default::default());
+            let _ = reply.send(host.set_tick_rate(rate));
         }
         HostCommand::ConfigServerHostTickRateIsFrozen { reply } => {
             // TODO: bind to real host.tick_rate_is_frozen(...) [fn tick_rate_is_frozen(&self) -> Option<bool>;]
@@ -15430,7 +15424,7 @@ pub fn dispatch_server(cmd: HostCommand) {
 
 /// Dispatch client-only host commands on the client thread.
 #[allow(unused_variables)]
-pub fn dispatch_client(cmd: HostCommand) {
+pub fn dispatch_client(cmd: HostCommand, host: &mut dyn mod_api::ClientHost) {
     match cmd {
         HostCommand::AudioClientHostOpenAudioStream { spec, source, reply } => {
             // TODO: bind to real host.open_audio_stream(...) [fn open_audio_stream( &self, _spec: &StreamSpec, _source: Box<dyn AudioStream>, ) -> Result<AudioStreamRef, AudioRefusal>;]
@@ -15449,16 +15443,14 @@ pub fn dispatch_client(cmd: HostCommand) {
             let _ = reply.send(Default::default());
         }
         HostCommand::ClientInputClientHostPlaying { reply } => {
-            // TODO: bind to real host.playing(...) [fn playing(&self) -> bool;]
-            let _ = reply.send(Default::default());
+            let _ = reply.send(host.playing());
         }
         HostCommand::ClientInputClientHostVanillaKeyMapping { name, reply } => {
             // TODO: bind to real host.vanilla_key_mapping(...) [fn vanilla_key_mapping(&self, name: &str) -> Result<VanillaKeyMappingRef, MappingError>;]
             let _ = reply.send(Default::default());
         }
         HostCommand::ClientInputClientHostMillis { reply } => {
-            // TODO: bind to real host.millis(...) [fn millis(&self) -> u64;]
-            let _ = reply.send(Default::default());
+            let _ = reply.send(host.millis());
         }
         HostCommand::ClientInputClientHostModifiers { reply } => {
             // TODO: bind to real host.modifiers(...) [fn modifiers(&self) -> ClientModifiers;]
@@ -15469,8 +15461,7 @@ pub fn dispatch_client(cmd: HostCommand) {
             let _ = reply.send(Default::default());
         }
         HostCommand::ClientInputClientHostSetClipboardText { text, reply } => {
-            // TODO: bind to real host.set_clipboard_text(...) [fn set_clipboard_text(&self, text: &str) -> bool;]
-            let _ = reply.send(Default::default());
+            let _ = reply.send(host.set_clipboard_text(&text));
         }
         HostCommand::ClientInputClientHostConfirmLink { uri, trusted, reply } => {
             // TODO: bind to real host.confirm_link(...) [fn confirm_link(&mut self, uri: &str, trusted: bool) -> Result<(), OpenLinkError>;]
@@ -15481,20 +15472,17 @@ pub fn dispatch_client(cmd: HostCommand) {
             let _ = reply.send(Default::default());
         }
         HostCommand::ClientInputClientHostIsMouseGrabbed { reply } => {
-            // TODO: bind to real host.is_mouse_grabbed(...) [fn is_mouse_grabbed(&self) -> bool;]
-            let _ = reply.send(Default::default());
+            let _ = reply.send(host.is_mouse_grabbed());
         }
         HostCommand::ClientInputClientHostSetMouseGrabbed { grabbed } => {
-            // TODO: bind to real host.set_mouse_grabbed(...) [fn set_mouse_grabbed(&mut self, grabbed: bool);]
-            
+            host.set_mouse_grabbed(grabbed);
         }
         HostCommand::ClientInputClientHostRightClickDelay { reply } => {
             // TODO: bind to real host.right_click_delay(...) [fn right_click_delay(&self) -> Option<u32>;]
             let _ = reply.send(Default::default());
         }
         HostCommand::ClientInputClientHostSetRightClickDelay { ticks, reply } => {
-            // TODO: bind to real host.set_right_click_delay(...) [fn set_right_click_delay(&mut self, ticks: u32) -> bool;]
-            let _ = reply.send(Default::default());
+            let _ = reply.send(host.set_right_click_delay(ticks));
         }
         HostCommand::ClientInputClientHostInjectKey { key, action, modifiers, reply } => {
             // TODO: bind to real host.inject_key(...) [fn inject_key(&mut self, key: &str, action: KeyAction, modifiers: ClientModifiers) -> bool;]
@@ -15505,20 +15493,17 @@ pub fn dispatch_client(cmd: HostCommand) {
             let _ = reply.send(Default::default());
         }
         HostCommand::ClientInputClientHostInjectPointerMove { x, y, reply } => {
-            // TODO: bind to real host.inject_pointer_move(...) [fn inject_pointer_move(&mut self, x: f32, y: f32) -> bool;]
-            let _ = reply.send(Default::default());
+            let _ = reply.send(host.inject_pointer_move(x, y));
         }
         HostCommand::ClientInputClientHostInjectPointerButton { button, pressed, modifiers, reply } => {
             // TODO: bind to real host.inject_pointer_button(...) [fn inject_pointer_button( &mut self, button: i32, pressed: bool, modifiers: ClientModifiers, ) -> bool;]
             let _ = reply.send(Default::default());
         }
         HostCommand::ClientInputClientHostInjectScroll { x, y, dx, dy, reply } => {
-            // TODO: bind to real host.inject_scroll(...) [fn inject_scroll(&mut self, x: f32, y: f32, dx: f32, dy: f32) -> bool;]
-            let _ = reply.send(Default::default());
+            let _ = reply.send(host.inject_scroll(x, y, dx, dy));
         }
         HostCommand::ClientInputClientHostSetOsCursorHidden { hidden, reply } => {
-            // TODO: bind to real host.set_os_cursor_hidden(...) [fn set_os_cursor_hidden(&mut self, hidden: bool) -> bool;]
-            let _ = reply.send(Default::default());
+            let _ = reply.send(host.set_os_cursor_hidden(hidden));
         }
         HostCommand::ClientInputClientHostLastInputType { reply } => {
             // TODO: bind to real host.last_input_type(...) [fn last_input_type(&self) -> InputType;]
@@ -15617,8 +15602,7 @@ pub fn dispatch_client(cmd: HostCommand) {
             let _ = reply.send(Default::default());
         }
         HostCommand::ClientOptionsClientHostShaderPackActive { reply } => {
-            // TODO: bind to real host.shader_pack_active(...) [fn shader_pack_active(&self) -> bool;]
-            let _ = reply.send(Default::default());
+            let _ = reply.send(host.shader_pack_active());
         }
         HostCommand::ClientOptionsClientHostShaderPackState { reply } => {
             // TODO: bind to real host.shader_pack_state(...) [fn shader_pack_state(&self) -> Option<ShaderPackState>;]
@@ -15649,8 +15633,7 @@ pub fn dispatch_client(cmd: HostCommand) {
             let _ = reply.send(Default::default());
         }
         HostCommand::ClientRenderClientHostRefreshRenderVisibility => {
-            // TODO: bind to real host.refresh_render_visibility(...) [fn refresh_render_visibility(&mut self);]
-            
+            host.refresh_render_visibility();
         }
         HostCommand::ClientRenderClientHostSetSectionDirty { section, with_neighbors, reply } => {
             // TODO: bind to real host.set_section_dirty(...) [fn set_section_dirty(&mut self, section: [i32; 3], with_neighbors: bool) -> bool;]
@@ -15665,8 +15648,7 @@ pub fn dispatch_client(cmd: HostCommand) {
             let _ = reply.send(Default::default());
         }
         HostCommand::ClientRenderClientHostRefreshBiomeColors => {
-            // TODO: bind to real host.refresh_biome_colors(...) [fn refresh_biome_colors(&mut self);]
-            
+            host.refresh_biome_colors();
         }
         HostCommand::ClientRenderClientHostCreateDynamicTexture { id, width, height, mip_levels, rgba, reply } => {
             // TODO: bind to real host.create_dynamic_texture(...) [fn create_dynamic_texture( &mut self, id: &Identifier, width: u32, height: u32, mip_levels: u32, rgba: &[u8], ) -> Result<(), DynamicTextureError>;]
@@ -15709,8 +15691,7 @@ pub fn dispatch_client(cmd: HostCommand) {
             let _ = reply.send(Default::default());
         }
         HostCommand::ClientRenderClientHostBlockSpritesVersion { reply } => {
-            // TODO: bind to real host.block_sprites_version(...) [fn block_sprites_version(&self) -> u64;]
-            let _ = reply.send(Default::default());
+            let _ = reply.send(host.block_sprites_version());
         }
         HostCommand::ClientRenderClientHostCreateMesh { desc, reply } => {
             // TODO: bind to real host.create_mesh(...) [fn create_mesh(&self, desc: &MeshDescriptor<'_>) -> Result<MeshRef, MeshError>;]
@@ -15749,16 +15730,14 @@ pub fn dispatch_client(cmd: HostCommand) {
             let _ = reply.send(Default::default());
         }
         HostCommand::ClientTextClientHostLanguageRightToLeft { reply } => {
-            // TODO: bind to real host.language_right_to_left(...) [fn language_right_to_left(&self) -> bool;]
-            let _ = reply.send(Default::default());
+            let _ = reply.send(host.language_right_to_left());
         }
         HostCommand::ClientTextClientHostPrepareText { text, options, reply } => {
             // TODO: bind to real host.prepare_text(...) [fn prepare_text( &self, text: &Text, options: WorldTextOptions, ) -> Result<TextMeshRef, TextMeshError>;]
             let _ = reply.send(Default::default());
         }
         HostCommand::ClientViewClientHostGuiTicks { reply } => {
-            // TODO: bind to real host.gui_ticks(...) [fn gui_ticks(&self) -> i32;]
-            let _ = reply.send(Default::default());
+            let _ = reply.send(host.gui_ticks());
         }
         HostCommand::ClientViewClientHostGuiStatusHeights { self_____Option__i32__2________Side, arg1, arg2, arg3, reply } => {
             // TODO: bind to real host.gui_status_heights(...) [fn gui_status_heights(&self) -> Option<[i32; 2]>; /// Side: client. /// Sets the HUD status columns' heights, left and right in GUI pixels above the bottom /// edge, as assigning NeoForge's `Hud.leftHeight` and `rightHeight` does: the vanilla rows /// that draw after the current layer start from them, and add their own height on top. A /// layer placed `Below` `minecraft:vehicle_health` that raises the right column moves the /// mount's hearts and the air row up; a wrapper that sets them before `draw_previous` moves /// the row it wraps. Rows already drawn stay where they are, and both columns go back to 39 /// at the start of each HUD pass. `gui_status_heights` reads the new heights at once. False, /// setting nothing, outside the HUD layer pass. fn set_gui_status_heights(&self, heights: [i32; 2]) -> bool;]
@@ -15781,8 +15760,7 @@ pub fn dispatch_client(cmd: HostCommand) {
             
         }
         HostCommand::ClientViewClientHostIsPaused { reply } => {
-            // TODO: bind to real host.is_paused(...) [fn is_paused(&self) -> bool;]
-            let _ = reply.send(Default::default());
+            let _ = reply.send(host.is_paused());
         }
         HostCommand::ClientViewClientHostClock { reply } => {
             // TODO: bind to real host.clock(...) [fn clock(&self) -> Option<Clock>;]
@@ -15813,8 +15791,7 @@ pub fn dispatch_client(cmd: HostCommand) {
             let _ = reply.send(Default::default());
         }
         HostCommand::ClientViewClientHostTurnPlayer { dx, dy, reply } => {
-            // TODO: bind to real host.turn_player(...) [fn turn_player(&mut self, dx: f64, dy: f64) -> bool;]
-            let _ = reply.send(Default::default());
+            let _ = reply.send(host.turn_player(dx, dy));
         }
         HostCommand::ClientViewClientHostCameraEntity { reply } => {
             // TODO: bind to real host.camera_entity(...) [fn camera_entity(&self) -> Option<EntityRef>;]
@@ -15833,16 +15810,13 @@ pub fn dispatch_client(cmd: HostCommand) {
             let _ = reply.send(Default::default());
         }
         HostCommand::ClientViewClientHostJumpRidingScale { reply } => {
-            // TODO: bind to real host.jump_riding_scale(...) [fn jump_riding_scale(&self) -> f32;]
-            let _ = reply.send(Default::default());
+            let _ = reply.send(host.jump_riding_scale());
         }
         HostCommand::ClientViewClientHostHasWaypoints { reply } => {
-            // TODO: bind to real host.has_waypoints(...) [fn has_waypoints(&self) -> bool;]
-            let _ = reply.send(Default::default());
+            let _ = reply.send(host.has_waypoints());
         }
         HostCommand::ClientViewClientHostMiningDestroyDelay { reply } => {
-            // TODO: bind to real host.mining_destroy_delay(...) [fn mining_destroy_delay(&self) -> u32;]
-            let _ = reply.send(Default::default());
+            let _ = reply.send(host.mining_destroy_delay());
         }
         HostCommand::ConfigClientHostSetSetting { key, value, reply } => {
             // TODO: bind to real host.set_setting(...) [fn set_setting( &mut self, key: SettingKey, value: SettingValue, ) -> Result<bool, SettingAccessError>;]
@@ -15857,12 +15831,10 @@ pub fn dispatch_client(cmd: HostCommand) {
             let _ = reply.send(Default::default());
         }
         HostCommand::ConfigClientHostClearTranslations => {
-            // TODO: bind to real host.clear_translations(...) [fn clear_translations(&self);]
-            
+            host.clear_translations();
         }
         HostCommand::DrawClientHostFluidName { fluid, reply } => {
-            // TODO: bind to real host.fluid_name(...) [fn fluid_name(&self, fluid: &str) -> String;]
-            let _ = reply.send(Default::default());
+            let _ = reply.send(host.fluid_name(&fluid).to_string());
         }
         HostCommand::DrawClientHostBakeLayer { layer, reply } => {
             // TODO: bind to real host.bake_layer(...) [fn bake_layer(&self, layer: &str) -> Option<ModelPart>;]
@@ -15881,20 +15853,17 @@ pub fn dispatch_client(cmd: HostCommand) {
             let _ = reply.send(Default::default());
         }
         HostCommand::EffectsClientHostSetSoundsPaused { paused } => {
-            // TODO: bind to real host.set_sounds_paused(...) [fn set_sounds_paused(&mut self, paused: bool);]
-            
+            host.set_sounds_paused(paused);
         }
         HostCommand::EffectsClientHostPlayLocalSound { sound, after, reply } => {
             // TODO: bind to real host.play_local_sound(...) [fn play_local_sound(&self, sound: &SoundPlay, after: u32) -> Option<SoundRef>;]
             let _ = reply.send(Default::default());
         }
         HostCommand::EffectsClientHostParticleCount { reply } => {
-            // TODO: bind to real host.particle_count(...) [fn particle_count(&self) -> u32;]
-            let _ = reply.send(Default::default());
+            let _ = reply.send(host.particle_count());
         }
         HostCommand::EffectsClientHostClearParticles { reply } => {
-            // TODO: bind to real host.clear_particles(...) [fn clear_particles(&self) -> bool;]
-            let _ = reply.send(Default::default());
+            let _ = reply.send(host.clear_particles());
         }
         HostCommand::EffectsClientHostAddParticle { options, at, velocity, arg3, or_for_non_finite_input______API__API, reply } => {
             // TODO: bind to real host.add_particle(...) [fn add_particle(&mut self, options: &ParticleOptions, at: [f64; 3], velocity: [f64; 3]) -> bool; /// Side: client. /// `ClientLevel.createFireworks`: draws a firework's explosions in this client's world as a /// bursting rocket draws them (`FireworkParticles.Starter`): each explosion's shape, colours, /// fade colours, trail and twinkle, one every other tick. The blast, and the crackle after a /// twinkling explosion, play only when `request.audible`, as for a rocket that isn't silent. /// Only the picture and the sound: no entity, no damage, nothing sent to the server, and other /// players see nothing (a mod's server half tells each client half to draw it). True means /// queued; false on a server, without a client player or world, or for non-finite input. /// API @API:client_fireworks@. fn create_fireworks(&mut self, request: &FireworksRequest) -> bool;]
@@ -15909,8 +15878,7 @@ pub fn dispatch_client(cmd: HostCommand) {
             let _ = reply.send(Default::default());
         }
         HostCommand::EffectsClientHostAudioDevice { reply } => {
-            // TODO: bind to real host.audio_device(...) [fn audio_device(&self) -> String;]
-            let _ = reply.send(Default::default());
+            let _ = reply.send(host.audio_device().to_string());
         }
         HostCommand::EffectsClientBackendSoundState { sound, reply } => {
             // TODO: bind to real host.sound_state(...) [fn sound_state(&self, sound: SoundRef) -> Option<SoundState>;]
@@ -16065,16 +16033,13 @@ pub fn dispatch_client(cmd: HostCommand) {
             let _ = reply.send(Default::default());
         }
         HostCommand::NetworkClientHostChatRemoveTagged { tag, reply } => {
-            // TODO: bind to real host.chat_remove_tagged(...) [fn chat_remove_tagged(&mut self, tag: &str) -> usize;]
-            let _ = reply.send(Default::default());
+            let _ = reply.send(host.chat_remove_tagged(&tag));
         }
         HostCommand::NetworkClientHostChatHistoryLimit { reply } => {
-            // TODO: bind to real host.chat_history_limit(...) [fn chat_history_limit(&self) -> u32;]
-            let _ = reply.send(Default::default());
+            let _ = reply.send(host.chat_history_limit());
         }
         HostCommand::NetworkClientHostSetChatHistoryLimit { limit } => {
-            // TODO: bind to real host.set_chat_history_limit(...) [fn set_chat_history_limit(&mut self, limit: u32);]
-            
+            host.set_chat_history_limit(limit);
         }
         HostCommand::NetworkClientHostSendChat { message, reply } => {
             // TODO: bind to real host.send_chat(...) [fn send_chat(&mut self, message: &str) -> Result<(), String>;]
@@ -16129,8 +16094,7 @@ pub fn dispatch_client(cmd: HostCommand) {
             let _ = reply.send(Default::default());
         }
         HostCommand::PlayersClientHostStartLocalPlayerGliding { reply } => {
-            // TODO: bind to real host.start_local_player_gliding(...) [fn start_local_player_gliding(&mut self) -> bool;]
-            let _ = reply.send(Default::default());
+            let _ = reply.send(host.start_local_player_gliding());
         }
         HostCommand::PlayersClientHostSelectHotbarSlot { slot, reply } => {
             // TODO: bind to real host.select_hotbar_slot(...) [fn select_hotbar_slot(&mut self, slot: u8) -> Result<(), HotbarSlotError>;]
@@ -16177,8 +16141,7 @@ pub fn dispatch_client(cmd: HostCommand) {
             
         }
         HostCommand::RecipesClientHostPanelSearch { mod_id, text } => {
-            // TODO: bind to real host.panel_search(...) [fn panel_search(&mut self, mod_id: &str, text: &str);]
-            
+            host.panel_search(&mod_id, &text);
         }
         HostCommand::RecipesClientHostPanelRecipes { mod_id, page } => {
             // TODO: bind to real host.panel_recipes(...) [fn panel_recipes(&mut self, mod_id: &str, page: Option<RecipePage>);]
@@ -16193,12 +16156,10 @@ pub fn dispatch_client(cmd: HostCommand) {
             let _ = reply.send(Default::default());
         }
         HostCommand::RecipesClientHostTransferRecipe { book_id } => {
-            // TODO: bind to real host.transfer_recipe(...) [fn transfer_recipe(&mut self, book_id: i32);]
-            
+            host.transfer_recipe(book_id);
         }
         HostCommand::RecipesClientHostTransferRecipeId { recipe, max } => {
-            // TODO: bind to real host.transfer_recipe_id(...) [fn transfer_recipe_id(&mut self, recipe: &str, max: bool);]
-            
+            host.transfer_recipe_id(&recipe, max);
         }
         HostCommand::RecipesClientHostTransferRecipeCheck { recipe, reply } => {
             // TODO: bind to real host.transfer_recipe_check(...) [fn transfer_recipe_check(&mut self, recipe: &str) -> Option<RecipeTransferCheck>;]
@@ -16217,8 +16178,7 @@ pub fn dispatch_client(cmd: HostCommand) {
             let _ = reply.send(Default::default());
         }
         HostCommand::ScreensClientHostSetToastsHeld { held, reply } => {
-            // TODO: bind to real host.set_toasts_held(...) [fn set_toasts_held(&self, held: bool) -> bool;]
-            let _ = reply.send(Default::default());
+            let _ = reply.send(host.set_toasts_held(held));
         }
         HostCommand::ScreensClientHostPresetEditorDimensions { reply } => {
             // TODO: bind to real host.preset_editor_dimensions(...) [fn preset_editor_dimensions(&self) -> Option<Compound>;]
@@ -16237,56 +16197,45 @@ pub fn dispatch_client(cmd: HostCommand) {
             let _ = reply.send(Default::default());
         }
         HostCommand::ScreensClientHostApplyScreenBlur { reply } => {
-            // TODO: bind to real host.apply_screen_blur(...) [fn apply_screen_blur(&self) -> bool;]
-            let _ = reply.send(Default::default());
+            let _ = reply.send(host.apply_screen_blur());
         }
         HostCommand::ScreensClientHostMenuBlurRadius { reply } => {
-            // TODO: bind to real host.menu_blur_radius(...) [fn menu_blur_radius(&self) -> f32;]
-            let _ = reply.send(Default::default());
+            let _ = reply.send(host.menu_blur_radius());
         }
         HostCommand::ScreensClientHostModScreenOpen { mod_id, reply } => {
-            // TODO: bind to real host.mod_screen_open(...) [fn mod_screen_open(&mut self, mod_id: &str) -> bool;]
-            let _ = reply.send(Default::default());
+            let _ = reply.send(host.mod_screen_open(&mod_id));
         }
         HostCommand::ScreensClientHostModScreenOpenChild { mod_id, reply } => {
-            // TODO: bind to real host.mod_screen_open_child(...) [fn mod_screen_open_child(&mut self, mod_id: &str) -> bool;]
-            let _ = reply.send(Default::default());
+            let _ = reply.send(host.mod_screen_open_child(&mod_id));
         }
         HostCommand::ScreensClientHostOpenVanillaScreenChild { target, reply } => {
             // TODO: bind to real host.open_vanilla_screen_child(...) [fn open_vanilla_screen_child(&mut self, target: ScreenTarget) -> bool;]
             let _ = reply.send(Default::default());
         }
         HostCommand::ScreensClientHostModScreenClose { mod_id } => {
-            // TODO: bind to real host.mod_screen_close(...) [fn mod_screen_close(&mut self, mod_id: &str);]
-            
+            host.mod_screen_close(&mod_id);
         }
         HostCommand::ScreensClientHostModScreenOpenOverMenu { mod_id, reply } => {
-            // TODO: bind to real host.mod_screen_open_over_menu(...) [fn mod_screen_open_over_menu(&mut self, mod_id: &str) -> bool;]
-            let _ = reply.send(Default::default());
+            let _ = reply.send(host.mod_screen_open_over_menu(&mod_id));
         }
         HostCommand::ScreensClientHostSetPointerGrab { grab, reply } => {
-            // TODO: bind to real host.set_pointer_grab(...) [fn set_pointer_grab(&self, grab: bool) -> bool;]
-            let _ = reply.send(Default::default());
+            let _ = reply.send(host.set_pointer_grab(grab));
         }
         HostCommand::ScreensClientHostPointerGrabbed { reply } => {
-            // TODO: bind to real host.pointer_grabbed(...) [fn pointer_grabbed(&self) -> bool;]
-            let _ = reply.send(Default::default());
+            let _ = reply.send(host.pointer_grabbed());
         }
         HostCommand::ScreensClientHostOpenContextMenu { at, entries, reply } => {
             // TODO: bind to real host.open_context_menu(...) [fn open_context_menu(&mut self, at: [f32; 2], entries: Vec<ContextMenuEntry>) -> bool;]
             let _ = reply.send(Default::default());
         }
         HostCommand::ScreensClientHostCloseContextMenu { reply } => {
-            // TODO: bind to real host.close_context_menu(...) [fn close_context_menu(&mut self) -> bool;]
-            let _ = reply.send(Default::default());
+            let _ = reply.send(host.close_context_menu());
         }
         HostCommand::ScreensClientHostCloseScreen { reply } => {
-            // TODO: bind to real host.close_screen(...) [fn close_screen(&mut self) -> bool;]
-            let _ = reply.send(Default::default());
+            let _ = reply.send(host.close_screen());
         }
         HostCommand::ScreensClientHostOpenInventory { reply } => {
-            // TODO: bind to real host.open_inventory(...) [fn open_inventory(&mut self) -> bool;]
-            let _ = reply.send(Default::default());
+            let _ = reply.send(host.open_inventory());
         }
         HostCommand::ScreensClientHostScreenWidgets { reply } => {
             // TODO: bind to real host.screen_widgets(...) [fn screen_widgets(&mut self) -> Option<&mut dyn ScreenWidgets>;]
@@ -16305,36 +16254,30 @@ pub fn dispatch_client(cmd: HostCommand) {
             let _ = reply.send(Default::default());
         }
         HostCommand::ScreensClientHostWindowFocused { reply } => {
-            // TODO: bind to real host.window_focused(...) [fn window_focused(&self) -> bool;]
-            let _ = reply.send(Default::default());
+            let _ = reply.send(host.window_focused());
         }
         HostCommand::ScreensClientHostWindowHovered { reply } => {
-            // TODO: bind to real host.window_hovered(...) [fn window_hovered(&self) -> bool;]
-            let _ = reply.send(Default::default());
+            let _ = reply.send(host.window_hovered());
         }
         HostCommand::ScreensClientHostWindowOccluded { reply } => {
-            // TODO: bind to real host.window_occluded(...) [fn window_occluded(&self) -> bool;]
-            let _ = reply.send(Default::default());
+            let _ = reply.send(host.window_occluded());
         }
         HostCommand::ScreensClientHostObservedScreenId { reply } => {
             // TODO: bind to real host.observed_screen_id(...) [fn observed_screen_id(&self) -> Option<ScreenId>;]
             let _ = reply.send(Default::default());
         }
         HostCommand::ScreensClientHostDebugOverlayVisible { reply } => {
-            // TODO: bind to real host.debug_overlay_visible(...) [fn debug_overlay_visible(&self) -> bool;]
-            let _ = reply.send(Default::default());
+            let _ = reply.send(host.debug_overlay_visible());
         }
         HostCommand::ScreensClientHostReloadOverlayVisible { reply } => {
-            // TODO: bind to real host.reload_overlay_visible(...) [fn reload_overlay_visible(&self) -> bool;]
-            let _ = reply.send(Default::default());
+            let _ = reply.send(host.reload_overlay_visible());
         }
         HostCommand::ScreensClientHostSetDebugFpsText { text, reply } => {
             // TODO: bind to real host.set_debug_fps_text(...) [fn set_debug_fps_text(&self, text: Option<&str>) -> bool;]
             let _ = reply.send(Default::default());
         }
         HostCommand::ScreensClientHostIsKeyDown { key, reply } => {
-            // TODO: bind to real host.is_key_down(...) [fn is_key_down(&self, key: &str) -> bool;]
-            let _ = reply.send(Default::default());
+            let _ = reply.send(host.is_key_down(&key));
         }
         HostCommand::ScreensClientHostHudLayerBounds { layer, reply } => {
             // TODO: bind to real host.hud_layer_bounds(...) [fn hud_layer_bounds(&self, layer: &str) -> Result<Option<[f32; 4]>, LevelReadError>; /// Side: client. /// Whether the open screen currently captures keyboard typing in a focused text field or /// input-capturing widget (`Screen.isInputCaptured` / `EditBox.capturesInput`). False when no /// screen is open or while a context menu is open. fn is_input_captured(&self) -> bool;]
@@ -16353,8 +16296,7 @@ pub fn dispatch_client(cmd: HostCommand) {
             let _ = reply.send(Default::default());
         }
         HostCommand::ServicesClientHostRequestClientQuit { reply } => {
-            // TODO: bind to real host.request_client_quit(...) [fn request_client_quit(&self) -> bool;]
-            let _ = reply.send(Default::default());
+            let _ = reply.send(host.request_client_quit());
         }
         HostCommand::ServicesClientHostInstanceGroups { reply } => {
             // TODO: bind to real host.instance_groups(...) [fn instance_groups(&self) -> &dyn InstanceGroups;]

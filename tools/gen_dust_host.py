@@ -197,17 +197,44 @@ def main():
         if ret_cat != "unit":
             pat_fields.append("reply")
         pat = f"HostCommand::{variant} {{ " + ", ".join(pat_fields) + " }" if pat_fields else f"HostCommand::{variant}"
-        reply_stmt = (
-            f"let _ = reply.send(Default::default());"
-            if ret_cat != "unit"
-            else ""
+
+        # Wire real host.<method>(...) calls for clean direct ClientHost/ServerHost methods
+        can_wire = (
+            all_direct
+            and public in ("ClientHost", "ServerHost")
+            and "DrawContext" not in trait
+            and "Identifier" not in sig
+            and "Result<" not in ret
+            and "Option<" not in ret
+            and "(" not in ret.replace("()", "")
         )
-        arm = (
-            f"        {pat} => {{\n"
-            f"            // TODO: bind to real host.{method}(...) [{sig}]\n"
-            f"            {reply_stmt}\n"
-            f"        }}"
-        )
+        if can_wire:
+            call_args = []
+            for sn, ptype, po, pj, pcat in mapped_params:
+                if ptype.strip() == "&str":
+                    call_args.append(f"&{sn}")
+                else:
+                    call_args.append(sn)
+            call_expr = f"host.{method}({', '.join(call_args)})"
+            if ret_cat == "unit":
+                body = f"            {call_expr};"
+            elif ret_cat == "string":
+                body = f"            let _ = reply.send({call_expr}.to_string());"
+            else:
+                body = f"            let _ = reply.send({call_expr});"
+            arm = f"        {pat} => {{\n{body}\n        }}"
+        else:
+            reply_stmt = (
+                "let _ = reply.send(Default::default());"
+                if ret_cat != "unit"
+                else ""
+            )
+            arm = (
+                f"        {pat} => {{\n"
+                f"            // TODO: bind to real host.{method}(...) [{sig}]\n"
+                f"            {reply_stmt}\n"
+                f"        }}"
+            )
         if public == "ClientHost" or side == "client":
             client_arms.append(arm)
         else:
@@ -271,7 +298,7 @@ def main():
         f.write("\n}\n\n")
         f.write("/// Dispatch server/both host commands during `server_tick`.\n")
         f.write("#[allow(unused_variables)]\n")
-        f.write("pub fn dispatch_server(cmd: HostCommand) {\n")
+        f.write("pub fn dispatch_server(cmd: HostCommand, host: &mut dyn mod_api::ServerHost) {\n")
         f.write("    match cmd {\n")
         f.write("\n".join(server_arms))
         f.write("\n        _ => {}\n")
@@ -279,7 +306,7 @@ def main():
         f.write("}\n\n")
         f.write("/// Dispatch client-only host commands on the client thread.\n")
         f.write("#[allow(unused_variables)]\n")
-        f.write("pub fn dispatch_client(cmd: HostCommand) {\n")
+        f.write("pub fn dispatch_client(cmd: HostCommand, host: &mut dyn mod_api::ClientHost) {\n")
         f.write("    match cmd {\n")
         f.write("\n".join(client_arms))
         f.write("\n        _ => {}\n")
