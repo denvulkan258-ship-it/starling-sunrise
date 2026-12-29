@@ -249,7 +249,7 @@ impl Hooks for DustBridge {
     /// - Sem jogador no servidor, o tick não é repassado, mas a JVM continua
     ///   inicializada (para o `game_start` dos mods Java já ter rodado).
     fn server_tick(&self, host: &mut dyn ServerHost, event: &mut ServerTickEvent<'_>) {
-        commands::drain(|_cmd| {});
+        commands::drain(|cmd| generated::commands_gen::dispatch_server(cmd, host));
         if !matches!(event.phase, ServerTickPhase::ServerTickEnd { .. }) {
             return;
         }
@@ -410,6 +410,7 @@ impl Hooks for DustBridge {
     /// Também garante que a JVM esteja ativa no processo do cliente, para que
     /// mods Java possam rodar mesmo quando não há servidor local.
     fn client_tick_post(&self, host: &mut dyn ClientHost, _event: &mut ClientTickPostEvent) {
+        commands::drain(|cmd| generated::commands_gen::dispatch_client(cmd, host));
         if let Err(err) = ensure_runtime() {
             // Avisa uma vez; em ambientes sem JVM (ex.: cliente puro) não trava.
             if !LOGGED.load(Ordering::Relaxed) {
