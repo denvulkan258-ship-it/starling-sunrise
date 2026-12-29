@@ -10943,12 +10943,10 @@ pub fn dispatch_server(cmd: HostCommand, host: &mut dyn mod_api::ServerHost) {
             let _ = reply.send(Default::default());
         }
         HostCommand::ConfigServerHostServerViewDistance { reply } => {
-            // TODO: bind to real host.server_view_distance(...) [fn server_view_distance(&self) -> Option<i32>;]
-            let _ = reply.send(Default::default());
+            let _ = reply.send(crate::handles::format_opt(host.server_view_distance()));
         }
         HostCommand::ConfigServerHostServerSimulationDistance { reply } => {
-            // TODO: bind to real host.server_simulation_distance(...) [fn server_simulation_distance(&self) -> Option<i32>;]
-            let _ = reply.send(Default::default());
+            let _ = reply.send(crate::handles::format_opt(host.server_simulation_distance()));
         }
         HostCommand::ConfigServerHostServerIsPublished { reply } => {
             let _ = reply.send(host.server_is_published());
@@ -10963,8 +10961,7 @@ pub fn dispatch_server(cmd: HostCommand, host: &mut dyn mod_api::ServerHost) {
             let _ = reply.send(host.set_tick_rate(rate));
         }
         HostCommand::ConfigServerHostTickRateIsFrozen { reply } => {
-            // TODO: bind to real host.tick_rate_is_frozen(...) [fn tick_rate_is_frozen(&self) -> Option<bool>;]
-            let _ = reply.send(Default::default());
+            let _ = reply.send(crate::handles::format_opt(host.tick_rate_is_frozen()));
         }
         HostCommand::ConfigServerHostWorldDir { reply } => {
             // TODO: bind to real host.world_dir(...) [fn world_dir(&self) -> Option<PathBuf>;]
@@ -14891,8 +14888,7 @@ pub fn dispatch_server(cmd: HostCommand, host: &mut dyn mod_api::ServerHost) {
             let _ = reply.send(Default::default());
         }
         HostCommand::PlayersServerHostServerMaxPlayers { reply } => {
-            // TODO: bind to real host.server_max_players(...) [fn server_max_players(&self) -> Option<u32>;]
-            let _ = reply.send(Default::default());
+            let _ = reply.send(crate::handles::format_opt(host.server_max_players()));
         }
         HostCommand::PlayersServerHostServerSetMaxPlayers { max_players, reply } => {
             // TODO: bind to real host.server_set_max_players(...) [fn server_set_max_players(&mut self, max_players: u32) -> Result<(), PlayerLimitRefusal>;]
@@ -15457,8 +15453,7 @@ pub fn dispatch_client(cmd: HostCommand, host: &mut dyn mod_api::ClientHost) {
             let _ = reply.send(Default::default());
         }
         HostCommand::ClientInputClientHostClipboardText { reply } => {
-            // TODO: bind to real host.clipboard_text(...) [fn clipboard_text(&self) -> Option<String>;]
-            let _ = reply.send(Default::default());
+            let _ = reply.send(crate::handles::format_opt(host.clipboard_text()));
         }
         HostCommand::ClientInputClientHostSetClipboardText { text, reply } => {
             let _ = reply.send(host.set_clipboard_text(&text));
@@ -15478,8 +15473,7 @@ pub fn dispatch_client(cmd: HostCommand, host: &mut dyn mod_api::ClientHost) {
             host.set_mouse_grabbed(grabbed);
         }
         HostCommand::ClientInputClientHostRightClickDelay { reply } => {
-            // TODO: bind to real host.right_click_delay(...) [fn right_click_delay(&self) -> Option<u32>;]
-            let _ = reply.send(Default::default());
+            let _ = reply.send(crate::handles::format_opt(host.right_click_delay()));
         }
         HostCommand::ClientInputClientHostSetRightClickDelay { ticks, reply } => {
             let _ = reply.send(host.set_right_click_delay(ticks));
@@ -15590,8 +15584,7 @@ pub fn dispatch_client(cmd: HostCommand, host: &mut dyn mod_api::ClientHost) {
             let _ = reply.send(Default::default());
         }
         HostCommand::ClientOptionsClientHostGuiScale { reply } => {
-            // TODO: bind to real host.gui_scale(...) [fn gui_scale(&self) -> Option<u32>;]
-            let _ = reply.send(Default::default());
+            let _ = reply.send(crate::handles::format_opt(host.gui_scale()));
         }
         HostCommand::ClientOptionsClientHostWindowSize { self_____Option__u32__2________Side, reply } => {
             // TODO: bind to real host.window_size(...) [fn window_size(&self) -> Option<[u32; 2]>; /// Side: client. /// A snapshot of the current chat preferences. fn chat_options(&self) -> ClientChatOptions;]
@@ -15823,8 +15816,7 @@ pub fn dispatch_client(cmd: HostCommand, host: &mut dyn mod_api::ClientHost) {
             let _ = reply.send(Default::default());
         }
         HostCommand::ConfigClientHostTranslate { key, reply } => {
-            // TODO: bind to real host.translate(...) [fn translate(&self, key: &str) -> Option<String>;]
-            let _ = reply.send(Default::default());
+            let _ = reply.send(crate::handles::format_opt(host.translate(&key)));
         }
         HostCommand::ConfigClientHostSetTranslations { code, entries, reply } => {
             // TODO: bind to real host.set_translations(...) [fn set_translations(&self, code: &str, entries: Vec<(String, String)>) -> Option<usize>;]
@@ -16246,12 +16238,10 @@ pub fn dispatch_client(cmd: HostCommand, host: &mut dyn mod_api::ClientHost) {
             let _ = reply.send(Default::default());
         }
         HostCommand::ScreensClientHostModScreen { reply } => {
-            // TODO: bind to real host.mod_screen(...) [fn mod_screen(&self) -> Option<&str>;]
-            let _ = reply.send(Default::default());
+            let _ = reply.send(crate::handles::format_opt(host.mod_screen()));
         }
         HostCommand::ScreensClientHostScreenTitle { reply } => {
-            // TODO: bind to real host.screen_title(...) [fn screen_title(&self) -> Option<String>;]
-            let _ = reply.send(Default::default());
+            let _ = reply.send(crate::handles::format_opt(host.screen_title()));
         }
         HostCommand::ScreensClientHostWindowFocused { reply } => {
             let _ = reply.send(host.window_focused());

@@ -200,14 +200,30 @@ def main():
         pat = f"HostCommand::{variant} {{ " + ", ".join(pat_fields) + " }" if pat_fields else f"HostCommand::{variant}"
 
         # Wire real host.<method>(...) calls for clean direct ClientHost/ServerHost methods
+        # plus Option<prim|String> and Result<prim|String, _> using handles codecs.
+        params_direct = all(pcat != "opaque" for _, _, _, _, pcat in mapped_params)
+        r_clean = ret.strip()
+        opt_inner = None
+        if r_clean.startswith("Option<") and r_clean.endswith(">"):
+            inner = r_clean[7:-1].strip()
+            if inner in ("bool", "i8", "i16", "i32", "i64", "u8", "u16", "u32", "u64", "f32", "f64", "usize", "isize", "String", "&str"):
+                opt_inner = inner
+        res_inner = None
+        if r_clean.startswith("Result<") and r_clean.endswith(">") and "," in r_clean:
+            inner = r_clean[7:].split(",", 1)[0].strip()
+            if inner in ("bool", "i8", "i16", "i32", "i64", "u8", "u16", "u32", "u64", "f32", "f64", "usize", "isize", "String", "&str"):
+                res_inner = inner
+
         can_wire = (
-            all_direct
-            and public in ("ClientHost", "ServerHost")
+            public in ("ClientHost", "ServerHost")
             and "DrawContext" not in trait
             and "Identifier" not in sig
-            and "Result<" not in ret
-            and "Option<" not in ret
-            and "(" not in ret.replace("()", "")
+            and params_direct
+            and (
+                (all_direct and "Result<" not in ret and "Option<" not in ret and "(" not in ret.replace("()", ""))
+                or opt_inner is not None
+                or res_inner is not None
+            )
         )
         if can_wire:
             call_args = []
@@ -217,7 +233,11 @@ def main():
                 else:
                     call_args.append(sn)
             call_expr = f"host.{method}({', '.join(call_args)})"
-            if ret_cat == "unit":
+            if opt_inner is not None:
+                body = f"            let _ = reply.send(crate::handles::format_opt({call_expr}));"
+            elif res_inner is not None:
+                body = f"            let _ = reply.send(crate::handles::format_result({call_expr}));"
+            elif ret_cat == "unit":
                 body = f"            {call_expr};"
             elif ret_cat == "string":
                 body = f"            let _ = reply.send({call_expr}.to_string());"
