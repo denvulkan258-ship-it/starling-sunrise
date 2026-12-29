@@ -24,6 +24,8 @@
 mod jni;
 mod commands;
 mod handles;
+mod hook_returns;
+mod parts;
 mod generated;
 
 use std::sync::atomic::{AtomicBool, Ordering};
