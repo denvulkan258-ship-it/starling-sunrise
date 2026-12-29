@@ -225,8 +225,8 @@ def main():
                 else:
                     init_fields.append(f"{sn}: {sn} as {po}")
             else:
-                jni_params.append(f"_{sn}: *mut std::ffi::c_void")
-                init_fields.append(f"{sn}: String::new()")
+                jni_params.append(f"{sn}: *mut std::ffi::c_void")
+                init_fields.append(f"{sn}: crate::jni::jstring_to_string(_env, {sn})")
 
         if ret_cat == "unit":
             ret_sig = ""
@@ -235,9 +235,12 @@ def main():
             ret_sig = f" -> {ret_jni}"
             init_fields.append("reply: tx")
             if ret_cat == "prim":
-                send_block = f"    let _ = rx.recv().unwrap_or_default();\n    0 as {ret_jni}\n"
+                if ret_owned == "bool":
+                    send_block = f"    let res = rx.recv().unwrap_or_default();\n    if res {{ 1 }} else {{ 0 }}\n"
+                else:
+                    send_block = f"    let res = rx.recv().unwrap_or_default();\n    res as {ret_jni}\n"
             else:
-                send_block = "    let _ = rx.recv().unwrap_or_default();\n    std::ptr::null_mut()\n"
+                send_block = "    let res = rx.recv().unwrap_or_default();\n    crate::jni::string_to_jstring(_env, &res)\n"
 
         jni_ret_type = ret_sig if ret_cat != "string" and ret_cat != "opaque" else " -> *mut std::ffi::c_void"
         if ret_cat == "unit":

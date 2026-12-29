@@ -282,6 +282,37 @@ unsafe fn call_static_object_method_a(
     f(env, class, method, args)
 }
 
+pub(crate) fn jstring_to_string(env: *mut c_void, jstr: *mut c_void) -> String {
+    if env.is_null() || jstr.is_null() {
+        return String::new();
+    }
+    unsafe {
+        let chars = get_string_utf_chars(env, jstr);
+        if chars.is_null() {
+            return String::new();
+        }
+        let s = CStr::from_ptr(chars).to_string_lossy().into_owned();
+        release_string_utf_chars(env, jstr, chars);
+        s
+    }
+}
+
+pub(crate) fn string_to_jstring(env: *mut c_void, s: &str) -> *mut c_void {
+    if env.is_null() {
+        return std::ptr::null_mut();
+    }
+    match CString::new(s) {
+        Ok(c) => unsafe { new_string_utf(env, &c) },
+        Err(_) => {
+            let clean = s.replace('\0', "");
+            match CString::new(clean) {
+                Ok(c) => unsafe { new_string_utf(env, &c) },
+                Err(_) => std::ptr::null_mut(),
+            }
+        }
+    }
+}
+
 unsafe fn new_string_utf(env: *mut c_void, text: &CStr) -> *mut c_void {
     let f: unsafe extern "C" fn(*mut c_void, *const c_char) -> *mut c_void =
         slot(env, IDX_NEW_STRING_UTF);
