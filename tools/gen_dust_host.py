@@ -116,7 +116,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--map", required=True, help="Path to sunrise-*.map.jsonl")
     ap.add_argument("--out", required=True, help="Output directory for generated files")
-    ap.add_argument("--java-pkg", default="io/stainedust/api/Host", help="JNI class path")
+    ap.add_argument("--java-pkg", default="io/stainedust/api/HostGenerated", help="JNI class path")
     args = ap.parse_args()
 
     os.makedirs(args.out, exist_ok=True)
