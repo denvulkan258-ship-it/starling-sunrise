@@ -188,6 +188,39 @@ use mod_api::{
     TradeWithVillagerEvent, UseItemOnBlockEvent, VanillaGameEventEvent, VehicleDamageEvent,
     ViewedLevelSoundEvent, VillageSiegeEvent, WeatherChangeEvent, WindBurstEvent,
     WorldgenHost,
+    AddDestroyEffectsEvent, AddHitEffectsEvent, AffectNeighborsAfterRemovalEvent, AnalogOutputEvent,
+    AnimateTickEvent, ApplyEffectTickEvent, ApplyEnchantmentsEvent, BeaconColorMultiplierEvent,
+    BlockEntityClientTickEvent, BlockEntityDataReceivedEvent, BlockEntityLoadAdditionalEvent, BlockEntityOnLoadEvent,
+    BlockEntityPart, BlockEntityRenderBoundingBoxEvent, BlockEntitySaveAdditionalEvent, BlockEntitySubmitEvent,
+    BlockEntityTickEvent, BlockEntityViewDistanceEvent, BlockJumpFactorEvent, BlockPart,
+    BlockRenderVisibilityEvent, BlockSignalEvent, BlockSpeedFactorEvent, BounceOnEvent,
+    BounceRestitutionEvent, BreakProgressPositionsEvent, CanContinueUsingEvent, CanEquipEvent,
+    CanFitInsideContainerItemsEvent, CanGrindstoneRepairEvent, CanHarvestBlockEvent, CanPerformActionEvent,
+    CanRiderInteractEvent, CanStickToEvent, CollisionShapeEvent, ConnectsToEvent,
+    CraftingRemainderEvent, CreatorModIdEvent, DamageItemEvent, EnchantPowerBonusEvent,
+    EntityInsideEvent, EntityPart, FallOnEvent, FallingTickEvent,
+    FluidPart, FluidRulesEvent, FrictionEvent, GeneralEntityHurtEvent,
+    GeneralEntityTickEvent, HasAnalogOutputEvent, InventoryTickEvent, IsBonemealSuccessEvent,
+    IsCombineRepairableEvent, IsFertileEvent, IsLadderEvent, IsNotReplaceableByPickActionEvent,
+    IsPathfindableEvent, IsPiglinCurrencyEvent, IsPrimaryItemForEvent, IsScaffoldingEvent,
+    IsSignalSourceEvent, IsSlimeBlockEvent, IsStickyBlockEvent, ItemAbilityContext,
+    ItemAfterVerticalCollisionEvent, ItemDestroyedEvent, ItemNameEvent, ItemPart,
+    ItemStackedOnOtherEvent, LevelRandomSide, LevelWriteHost, MakesOpenTrapdoorAboveClimbableEvent,
+    MakesPiglinsNeutralEvent, MapColorEvent, MenuButtonEvent, MenuButtonValidEvent,
+    MenuClickedEvent, MenuPart, MenuPickAllEvent, MenuQuickMoveEvent,
+    MenuSlotRulesEvent, MenuSlotTakeEvent, MenuStillValidEvent, MirrorEvent,
+    MobEffectPart, NeighborChangedEvent, OnBlockExplodedEvent, OnBlockPlacedByEvent,
+    OnBlockStateChangeEvent, OnCaughtFireEvent, OnChunkUnloadedEvent, OnDestroyedByPushReactionEvent,
+    OnDroppedByPlayerEvent, OnEntityItemUpdateEvent, OnEntitySwingEvent, OnLeftClickEntityEvent,
+    OnNeighborChangeEvent, OnPlaceEvent, OnShearedEvent, OnStopUsingEvent,
+    OnUseTickEvent, PerformBonemealEvent, PlayBreakSoundEvent, PlayHitSoundEvent,
+    PreRemoveSideEffectsEvent, RailCanMakeSlopesEvent, RailDirectionEvent, RailFlexibleEvent,
+    RailValidShapeEvent, RandomTickEvent, ReleaseUsingEvent, RespawnPositionEvent,
+    RotateEvent, ShouldApplyEffectTickThisTickEvent, ShouldCauseBlockBreakResetEvent, ShouldCheckWeakPowerEvent,
+    ShouldDisplayFluidOverlayEvent, ShouldHideAdjacentFluidFaceEvent, ShouldRedstoneWireConnectToEvent, SoundTypeEvent,
+    SpawnClusterSizeEvent, StateAtViewpointEvent, StatefulBlockEntityEvent, StepOnEvent,
+    TickBlockEvent, ToolModifiedStateEvent, TooltipEvent, UseAnimationEvent,
+    UseDurationEvent, WeakChangesEvent, XpRepairRatioEvent,
 };
 
 /// Caminho padrão dos JARs de runtime (`Dustapi.jar` e `Stardustloader.jar`)
@@ -348,6 +381,8 @@ fn fire_hook_json(name: &str, payload: &str) -> bool {
     }
     cont
 }
+
+include!("generated/parts_impl_gen.rs");
 
 #[mod_api::sunrise_mod]
 impl Hooks for DustBridge {
