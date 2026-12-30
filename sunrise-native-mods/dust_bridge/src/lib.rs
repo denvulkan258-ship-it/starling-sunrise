@@ -383,11 +383,12 @@ impl Hooks for DustBridge {
         // Continue/Cancel: `dispatch_hook` devolve `true` = Continue (nenhum
         // mod cancelou) e `false` = Cancel. Se um mod cancelar o ServerTick,
         // não repassamos o tick ao Java neste ciclo.
-        if !jni::dispatch_hook("server_tick") {
-            return;
-        }
-        if let Some(reply) = hook_returns::take_last_text("server_tick") {
+        let (cont, reply) = jni::dispatch_hook_json("server_tick", r#"{"phase":"end"}"#);
+        if let Some(reply) = reply {
             eprintln!("[DustBridge] hook_return(server_tick): {reply}");
+        }
+        if !cont {
+            return;
         }
         let reg_parts = parts::snapshot();
         if !reg_parts.is_empty() {
