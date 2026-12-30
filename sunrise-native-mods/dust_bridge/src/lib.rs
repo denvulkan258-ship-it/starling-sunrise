@@ -221,6 +221,7 @@ use mod_api::{
     SpawnClusterSizeEvent, StateAtViewpointEvent, StatefulBlockEntityEvent, StepOnEvent,
     TickBlockEvent, ToolModifiedStateEvent, TooltipEvent, UseAnimationEvent,
     UseDurationEvent, WeakChangesEvent, XpRepairRatioEvent,
+    IngredientEvent, IngredientDefinition, ItemFishedEvent, PlayerCommandsSentEvent, CommandTreeSelection, ScreenOpeningEvent, ScreenOpening, SectionVisibilityEvent, SectionVisibility,
 };
 
 /// Caminho padrão dos JARs de runtime (`Dustapi.jar` e `Stardustloader.jar`)
@@ -5032,5 +5033,31 @@ impl Hooks for DustBridge {
             return;
         }
         let _ = fire_hook_json("wind_burst", "{}");
+    }
+
+    // --- Final 5 Hooks methods (100% of impl Hooks for DustBridge covered) ---
+
+    fn ingredient(&self, _context: &dyn DataLoadContext, _event: &mut IngredientEvent<'_>) -> Option<IngredientDefinition> {
+        let _ = fire_hook_json("ingredient", "{}");
+        None
+    }
+
+    fn item_fished(&self, _host: &mut dyn ServerHost, _event: &mut ItemFishedEvent<'_, '_>) -> Flow {
+        if fire_hook_json("item_fished", "{}") { Flow::Continue } else { Flow::Cancel }
+    }
+
+    fn player_commands_sent(&self, _host: &dyn Host, _event: &mut PlayerCommandsSentEvent<'_>) -> Option<CommandTreeSelection> {
+        let _ = fire_hook_json("player_commands_sent", "{}");
+        None
+    }
+
+    fn screen_opening(&self, _host: &dyn ClientHost, _event: &mut ScreenOpeningEvent<'_>) -> Option<ScreenOpening> {
+        let _ = fire_hook_json("screen_opening", "{}");
+        None
+    }
+
+    fn section_visibility(&self, _host: &dyn ClientHost, _event: &mut SectionVisibilityEvent<'_>) -> Option<SectionVisibility> {
+        let _ = fire_hook_json("section_visibility", "{}");
+        None
     }
 }
