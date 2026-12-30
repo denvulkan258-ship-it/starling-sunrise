@@ -1,303 +1,594 @@
-// Auto-generated Java-backed Part trait bridges for dust_bridge
+// Auto-generated Java-backed Part trait bridges for dust_bridge (Phase 3 real bodies)
 
 pub struct DustFluidPart { pub id: String }
 impl FluidPart for DustFluidPart {
-    // fn fluid_rules(&self, level: &dyn LevelHost, event: &mut FluidRulesEvent<'_>)
-    // dispatch: crate::jni::dispatch_hook("fluid_rules")
+    fn fluid_rules(&self, _level: &dyn LevelHost, _event: &mut FluidRulesEvent<'_>) {
+        let payload = format!(r#"{"part":"{}"}"#, self.id);
+        let _ = crate::jni::dispatch_hook_json("fluid_rules", &payload);
+    }
 }
 
 pub struct DustMobEffectPart { pub id: String }
 impl MobEffectPart for DustMobEffectPart {
-    // fn apply_effect_tick(&self, host: &dyn Host, event: &mut ApplyEffectTickEvent<'_>)
-    // dispatch: crate::jni::dispatch_hook("apply_effect_tick")
-    // fn on_effect_added(&self, host: &mut dyn ServerHost, event: &mut OnEffectAddedEvent)
-    // dispatch: crate::jni::dispatch_hook("on_effect_added")
-    // fn should_apply_effect_tick_this_tick(&self, host: &dyn Host, event: &mut ShouldApplyEffectTickThisTickEvent)
-    // dispatch: crate::jni::dispatch_hook("should_apply_effect_tick_this_tick")
+    fn apply_effect_tick(&self, _host: &dyn Host, _event: &mut ApplyEffectTickEvent<'_>) {
+        let payload = format!(r#"{"part":"{}"}"#, self.id);
+        let _ = crate::jni::dispatch_hook_json("apply_effect_tick", &payload);
+    }
+    fn on_effect_added(&self, _host: &mut dyn ServerHost, _event: &mut OnEffectAddedEvent) {
+        let payload = format!(r#"{"part":"{}"}"#, self.id);
+        let _ = crate::jni::dispatch_hook_json("on_effect_added", &payload);
+    }
+    fn should_apply_effect_tick_this_tick(&self, _host: &dyn Host, _event: &mut ShouldApplyEffectTickThisTickEvent) {
+        let payload = format!(r#"{"part":"{}"}"#, self.id);
+        let _ = crate::jni::dispatch_hook_json("should_apply_effect_tick_this_tick", &payload);
+    }
 }
 
 pub struct DustEntityPart { pub id: String }
 impl EntityPart for DustEntityPart {
-    // fn can_rider_interact(&self, event: &mut CanRiderInteractEvent<'_>)
-    // dispatch: crate::jni::dispatch_hook("can_rider_interact")
-    // fn general_entity_hurt(&self, event: &mut GeneralEntityHurtEvent<'_>)
-    // dispatch: crate::jni::dispatch_hook("general_entity_hurt")
-    // fn general_entity_tick(&self, event: &mut GeneralEntityTickEvent<'_>)
-    // dispatch: crate::jni::dispatch_hook("general_entity_tick")
-    // fn on_sheared(&self, host: HostSide, event: &mut OnShearedEvent<'_>)
-    // dispatch: crate::jni::dispatch_hook("on_sheared")
-    // fn register_behaviors(&self, host: &mut dyn ServerHost, event: &mut RegisterBehaviorsEvent<'_, '_>)
-    // dispatch: crate::jni::dispatch_hook("register_behaviors")
-    // fn register_goals(&self, host: &mut dyn ServerHost, event: &mut RegisterGoalsEvent<'_, '_>)
-    // dispatch: crate::jni::dispatch_hook("register_goals")
-    // fn spawn_cluster_size(&self, host: &dyn Host, event: &mut SpawnClusterSizeEvent)
-    // dispatch: crate::jni::dispatch_hook("spawn_cluster_size")
+    fn can_rider_interact(&self, _event: &mut CanRiderInteractEvent<'_>) {
+        let payload = format!(r#"{"part":"{}"}"#, self.id);
+        let _ = crate::jni::dispatch_hook_json("can_rider_interact", &payload);
+    }
+    fn general_entity_hurt(&self, _event: &mut GeneralEntityHurtEvent<'_>) {
+        let payload = format!(r#"{"part":"{}"}"#, self.id);
+        let _ = crate::jni::dispatch_hook_json("general_entity_hurt", &payload);
+    }
+    fn general_entity_tick(&self, _event: &mut GeneralEntityTickEvent<'_>) {
+        let payload = format!(r#"{"part":"{}"}"#, self.id);
+        let _ = crate::jni::dispatch_hook_json("general_entity_tick", &payload);
+    }
+    fn on_sheared(&self, _host: HostSide, _event: &mut OnShearedEvent<'_>) {
+        let payload = format!(r#"{"part":"{}"}"#, self.id);
+        let _ = crate::jni::dispatch_hook_json("on_sheared", &payload);
+    }
+    fn register_behaviors(&self, _host: &mut dyn ServerHost, _event: &mut RegisterBehaviorsEvent<'_, '_>) {
+        let payload = format!(r#"{"part":"{}"}"#, self.id);
+        let _ = crate::jni::dispatch_hook_json("register_behaviors", &payload);
+    }
+    fn register_goals(&self, _host: &mut dyn ServerHost, _event: &mut RegisterGoalsEvent<'_, '_>) {
+        let payload = format!(r#"{"part":"{}"}"#, self.id);
+        let _ = crate::jni::dispatch_hook_json("register_goals", &payload);
+    }
+    fn spawn_cluster_size(&self, _host: &dyn Host, _event: &mut SpawnClusterSizeEvent) {
+        let payload = format!(r#"{"part":"{}"}"#, self.id);
+        let _ = crate::jni::dispatch_hook_json("spawn_cluster_size", &payload);
+    }
 }
 
 pub struct DustMenuPart { pub id: String }
 impl MenuPart for DustMenuPart {
-    // fn menu_button(&self, event: &mut MenuButtonEvent<'_>)
-    // dispatch: crate::jni::dispatch_hook("menu_button")
-    // fn menu_button_valid(&self, host: &dyn Host, event: &mut MenuButtonValidEvent<'_>) -> Flow
-    // dispatch: crate::jni::dispatch_hook("menu_button_valid")
-    // fn menu_clicked(&self, host: &mut dyn ServerHost, event: &mut MenuClickedEvent<'_>) -> Flow
-    // dispatch: crate::jni::dispatch_hook("menu_clicked")
-    // fn menu_pick_all(&self, host: &dyn Host, event: &mut MenuPickAllEvent<'_>)
-    // dispatch: crate::jni::dispatch_hook("menu_pick_all")
-    // fn menu_removed(&self, host: &mut dyn ServerHost, event: &mut MenuRemovedEvent<'_>)
-    // dispatch: crate::jni::dispatch_hook("menu_removed")
-    // fn menu_slot_changed(&self, host: &mut dyn ServerHost, event: &mut MenuSlotChangedEvent<'_>)
-    // dispatch: crate::jni::dispatch_hook("menu_slot_changed")
-    // fn menu_slot_rules(&self, host: &dyn Host, event: &mut MenuSlotRulesEvent<'_>)
-    // dispatch: crate::jni::dispatch_hook("menu_slot_rules")
-    // fn menu_slot_take(&self, event: &mut MenuSlotTakeEvent<'_>)
-    // dispatch: crate::jni::dispatch_hook("menu_slot_take")
-    // fn menu_still_valid(&self, context: &dyn LoopContext, event: &mut MenuStillValidEvent<'_>)
-    // dispatch: crate::jni::dispatch_hook("menu_still_valid")
-    // fn recipe_book_ghost(&self, host: &dyn ClientHost, event: &mut RecipeBookGhostEvent<'_>)
-    // dispatch: crate::jni::dispatch_hook("recipe_book_ghost")
-    // fn recipe_book_place(&self, host: &mut dyn ServerHost, event: &mut RecipeBookPlaceEvent<'_>)
-    // dispatch: crate::jni::dispatch_hook("recipe_book_place")
+    fn menu_button(&self, _event: &mut MenuButtonEvent<'_>) {
+        let payload = format!(r#"{"part":"{}"}"#, self.id);
+        let _ = crate::jni::dispatch_hook_json("menu_button", &payload);
+    }
+    fn menu_button_valid(&self, _host: &dyn Host, _event: &mut MenuButtonValidEvent<'_>) -> Flow {
+        let payload = format!(r#"{"part":"{}"}"#, self.id);
+        let (cont, _reply) = crate::jni::dispatch_hook_json("menu_button_valid", &payload);
+        if cont { Flow::Continue } else { Flow::Cancel }
+    }
+    fn menu_clicked(&self, _host: &mut dyn ServerHost, _event: &mut MenuClickedEvent<'_>) -> Flow {
+        let payload = format!(r#"{"part":"{}"}"#, self.id);
+        let (cont, _reply) = crate::jni::dispatch_hook_json("menu_clicked", &payload);
+        if cont { Flow::Continue } else { Flow::Cancel }
+    }
+    fn menu_pick_all(&self, _host: &dyn Host, _event: &mut MenuPickAllEvent<'_>) {
+        let payload = format!(r#"{"part":"{}"}"#, self.id);
+        let _ = crate::jni::dispatch_hook_json("menu_pick_all", &payload);
+    }
+    fn menu_removed(&self, _host: &mut dyn ServerHost, _event: &mut MenuRemovedEvent<'_>) {
+        let payload = format!(r#"{"part":"{}"}"#, self.id);
+        let _ = crate::jni::dispatch_hook_json("menu_removed", &payload);
+    }
+    fn menu_slot_changed(&self, _host: &mut dyn ServerHost, _event: &mut MenuSlotChangedEvent<'_>) {
+        let payload = format!(r#"{"part":"{}"}"#, self.id);
+        let _ = crate::jni::dispatch_hook_json("menu_slot_changed", &payload);
+    }
+    fn menu_slot_rules(&self, _host: &dyn Host, _event: &mut MenuSlotRulesEvent<'_>) {
+        let payload = format!(r#"{"part":"{}"}"#, self.id);
+        let _ = crate::jni::dispatch_hook_json("menu_slot_rules", &payload);
+    }
+    fn menu_slot_take(&self, _event: &mut MenuSlotTakeEvent<'_>) {
+        let payload = format!(r#"{"part":"{}"}"#, self.id);
+        let _ = crate::jni::dispatch_hook_json("menu_slot_take", &payload);
+    }
+    fn menu_still_valid(&self, _context: &dyn LoopContext, _event: &mut MenuStillValidEvent<'_>) {
+        let payload = format!(r#"{"part":"{}"}"#, self.id);
+        let _ = crate::jni::dispatch_hook_json("menu_still_valid", &payload);
+    }
+    fn recipe_book_ghost(&self, _host: &dyn ClientHost, _event: &mut RecipeBookGhostEvent<'_>) {
+        let payload = format!(r#"{"part":"{}"}"#, self.id);
+        let _ = crate::jni::dispatch_hook_json("recipe_book_ghost", &payload);
+    }
+    fn recipe_book_place(&self, _host: &mut dyn ServerHost, _event: &mut RecipeBookPlaceEvent<'_>) {
+        let payload = format!(r#"{"part":"{}"}"#, self.id);
+        let _ = crate::jni::dispatch_hook_json("recipe_book_place", &payload);
+    }
 }
 
 pub struct DustBlockEntityPart { pub id: String }
 impl BlockEntityPart for DustBlockEntityPart {
-    // fn block_entity_client_tick(&self, event: &mut BlockEntityClientTickEvent<'_>)
-    // dispatch: crate::jni::dispatch_hook("block_entity_client_tick")
-    // fn block_entity_data_received(&self, event: &mut BlockEntityDataReceivedEvent<'_>)
-    // dispatch: crate::jni::dispatch_hook("block_entity_data_received")
-    // fn block_entity_load_additional(&self, event: &mut BlockEntityLoadAdditionalEvent<'_>)
-    // dispatch: crate::jni::dispatch_hook("block_entity_load_additional")
-    // fn block_entity_on_load(&self, event: &mut BlockEntityOnLoadEvent<'_>)
-    // dispatch: crate::jni::dispatch_hook("block_entity_on_load")
-    // fn block_entity_render_bounding_box(&self, host: &dyn ClientHost, event: &mut BlockEntityRenderBoundingBoxEvent<'_>)
-    // dispatch: crate::jni::dispatch_hook("block_entity_render_bounding_box")
-    // fn block_entity_save_additional(&self, level_: &dyn LevelHost, event: &mut BlockEntitySaveAdditionalEvent<'_>)
-    // dispatch: crate::jni::dispatch_hook("block_entity_save_additional")
-    // fn block_entity_submit(&self, host: &dyn ClientHost, event: &mut BlockEntitySubmitEvent<'_>)
-    // dispatch: crate::jni::dispatch_hook("block_entity_submit")
-    // fn block_entity_tick(&self, event: &mut BlockEntityTickEvent<'_>)
-    // dispatch: crate::jni::dispatch_hook("block_entity_tick")
-    // fn block_entity_view_distance(&self, host: &dyn ClientHost, event: &mut BlockEntityViewDistanceEvent<'_>)
-    // dispatch: crate::jni::dispatch_hook("block_entity_view_distance")
-    // fn menu_quick_move(&self, event: &mut MenuQuickMoveEvent<'_>) -> Flow
-    // dispatch: crate::jni::dispatch_hook("menu_quick_move")
-    // fn on_chunk_unloaded(&self, host: HostSide, event: &mut OnChunkUnloadedEvent<'_>)
-    // dispatch: crate::jni::dispatch_hook("on_chunk_unloaded")
-    // fn pre_remove_side_effects(&self, level: &mut dyn LevelRandomHost, event: &mut PreRemoveSideEffectsEvent<'_>)
-    // dispatch: crate::jni::dispatch_hook("pre_remove_side_effects")
-    // fn stateful_block_entity(&self, host: &dyn Host, event: &mut StatefulBlockEntityEvent<'_>)
-    // dispatch: crate::jni::dispatch_hook("stateful_block_entity")
+    fn block_entity_client_tick(&self, _event: &mut BlockEntityClientTickEvent<'_>) {
+        let payload = format!(r#"{"part":"{}"}"#, self.id);
+        let _ = crate::jni::dispatch_hook_json("block_entity_client_tick", &payload);
+    }
+    fn block_entity_data_received(&self, _event: &mut BlockEntityDataReceivedEvent<'_>) {
+        let payload = format!(r#"{"part":"{}"}"#, self.id);
+        let _ = crate::jni::dispatch_hook_json("block_entity_data_received", &payload);
+    }
+    fn block_entity_load_additional(&self, _event: &mut BlockEntityLoadAdditionalEvent<'_>) {
+        let payload = format!(r#"{"part":"{}"}"#, self.id);
+        let _ = crate::jni::dispatch_hook_json("block_entity_load_additional", &payload);
+    }
+    fn block_entity_on_load(&self, _event: &mut BlockEntityOnLoadEvent<'_>) {
+        let payload = format!(r#"{"part":"{}"}"#, self.id);
+        let _ = crate::jni::dispatch_hook_json("block_entity_on_load", &payload);
+    }
+    fn block_entity_render_bounding_box(&self, _host: &dyn ClientHost, _event: &mut BlockEntityRenderBoundingBoxEvent<'_>) {
+        let payload = format!(r#"{"part":"{}"}"#, self.id);
+        let _ = crate::jni::dispatch_hook_json("block_entity_render_bounding_box", &payload);
+    }
+    fn block_entity_save_additional(&self, _level_: &dyn LevelHost, _event: &mut BlockEntitySaveAdditionalEvent<'_>) {
+        let payload = format!(r#"{"part":"{}"}"#, self.id);
+        let _ = crate::jni::dispatch_hook_json("block_entity_save_additional", &payload);
+    }
+    fn block_entity_submit(&self, _host: &dyn ClientHost, _event: &mut BlockEntitySubmitEvent<'_>) {
+        let payload = format!(r#"{"part":"{}"}"#, self.id);
+        let _ = crate::jni::dispatch_hook_json("block_entity_submit", &payload);
+    }
+    fn block_entity_tick(&self, _event: &mut BlockEntityTickEvent<'_>) {
+        let payload = format!(r#"{"part":"{}"}"#, self.id);
+        let _ = crate::jni::dispatch_hook_json("block_entity_tick", &payload);
+    }
+    fn block_entity_view_distance(&self, _host: &dyn ClientHost, _event: &mut BlockEntityViewDistanceEvent<'_>) {
+        let payload = format!(r#"{"part":"{}"}"#, self.id);
+        let _ = crate::jni::dispatch_hook_json("block_entity_view_distance", &payload);
+    }
+    fn menu_quick_move(&self, _event: &mut MenuQuickMoveEvent<'_>) -> Flow {
+        let payload = format!(r#"{"part":"{}"}"#, self.id);
+        let (cont, _reply) = crate::jni::dispatch_hook_json("menu_quick_move", &payload);
+        if cont { Flow::Continue } else { Flow::Cancel }
+    }
+    fn on_chunk_unloaded(&self, _host: HostSide, _event: &mut OnChunkUnloadedEvent<'_>) {
+        let payload = format!(r#"{"part":"{}"}"#, self.id);
+        let _ = crate::jni::dispatch_hook_json("on_chunk_unloaded", &payload);
+    }
+    fn pre_remove_side_effects(&self, _level: &mut dyn LevelRandomHost, _event: &mut PreRemoveSideEffectsEvent<'_>) {
+        let payload = format!(r#"{"part":"{}"}"#, self.id);
+        let _ = crate::jni::dispatch_hook_json("pre_remove_side_effects", &payload);
+    }
+    fn stateful_block_entity(&self, _host: &dyn Host, _event: &mut StatefulBlockEntityEvent<'_>) {
+        let payload = format!(r#"{"part":"{}"}"#, self.id);
+        let _ = crate::jni::dispatch_hook_json("stateful_block_entity", &payload);
+    }
 }
 
 pub struct DustItemPart { pub id: String }
 impl ItemPart for DustItemPart {
-    // fn apply_enchantments(&self, host: &dyn Host, event: &mut ApplyEnchantmentsEvent<'_>)
-    // dispatch: crate::jni::dispatch_hook("apply_enchantments")
-    // fn can_continue_using(&self, host: &dyn Host, event: &mut CanContinueUsingEvent<'_>)
-    // dispatch: crate::jni::dispatch_hook("can_continue_using")
-    // fn can_equip(&self, host: &dyn Host, event: &mut CanEquipEvent<'_>)
-    // dispatch: crate::jni::dispatch_hook("can_equip")
-    // fn can_fit_inside_container_items(&self, context: &dyn LoopContext, event: &mut CanFitInsideContainerItemsEvent<'_>)
-    // dispatch: crate::jni::dispatch_hook("can_fit_inside_container_items")
-    // fn can_grindstone_repair(&self, context: &dyn LoopContext, event: &mut CanGrindstoneRepairEvent<'_>)
-    // dispatch: crate::jni::dispatch_hook("can_grindstone_repair")
-    // fn can_perform_action(&self, context: &ItemAbilityContext<'_>, event: &mut CanPerformActionEvent<'_>)
-    // dispatch: crate::jni::dispatch_hook("can_perform_action")
-    // fn contained_fluid(&self, host: &dyn ClientHost, event: &mut ContainedFluidEvent<'_>)
-    // dispatch: crate::jni::dispatch_hook("contained_fluid")
-    // fn crafting_remainder(&self, host: &dyn Host, event: &mut CraftingRemainderEvent<'_>)
-    // dispatch: crate::jni::dispatch_hook("crafting_remainder")
-    // fn creator_mod_id(&self, host: &dyn Host, event: &mut CreatorModIdEvent<'_>)
-    // dispatch: crate::jni::dispatch_hook("creator_mod_id")
-    // fn damage_item(&self, host: &mut dyn ServerHost, event: &mut DamageItemEvent<'_>) -> Flow
-    // dispatch: crate::jni::dispatch_hook("damage_item")
-    // fn highlight_tip(&self, host: &dyn ClientHost, event: &mut HighlightTipEvent<'_>)
-    // dispatch: crate::jni::dispatch_hook("highlight_tip")
-    // fn hurt_enemy(&self, host: &mut dyn ServerHost, event: &mut HurtEnemyEvent<'_>)
-    // dispatch: crate::jni::dispatch_hook("hurt_enemy")
-    // fn inventory_tick(&self, host: &mut dyn ServerHost, event: &mut InventoryTickEvent<'_>)
-    // dispatch: crate::jni::dispatch_hook("inventory_tick")
-    // fn is_combine_repairable(&self, context: &dyn LoopContext, event: &mut IsCombineRepairableEvent<'_>)
-    // dispatch: crate::jni::dispatch_hook("is_combine_repairable")
-    // fn is_not_replaceable_by_pick_action(&self, host: &dyn Host, event: &mut IsNotReplaceableByPickActionEvent<'_>)
-    // dispatch: crate::jni::dispatch_hook("is_not_replaceable_by_pick_action")
-    // fn is_piglin_currency(&self, host: &dyn Host, event: &mut IsPiglinCurrencyEvent<'_>)
-    // dispatch: crate::jni::dispatch_hook("is_piglin_currency")
-    // fn is_primary_item_for(&self, host: &dyn Host, event: &mut IsPrimaryItemForEvent<'_>)
-    // dispatch: crate::jni::dispatch_hook("is_primary_item_for")
-    // fn item_bar(&self, host: &dyn ClientHost, event: &mut ItemBarEvent<'_>)
-    // dispatch: crate::jni::dispatch_hook("item_bar")
-    // fn item_decorations(&self, host: &dyn ClientHost, event: &mut ItemDecorationsEvent<'_>)
-    // dispatch: crate::jni::dispatch_hook("item_decorations")
-    // fn item_destroyed(&self, host: &mut dyn ServerHost, event: &mut ItemDestroyedEvent<'_, '_>)
-    // dispatch: crate::jni::dispatch_hook("item_destroyed")
-    // fn item_name(&self, context: &dyn LoopContext, event: &mut ItemNameEvent<'_>)
-    // dispatch: crate::jni::dispatch_hook("item_name")
-    // fn item_stacked_on_other(&self, host: HostSide, event: &mut ItemStackedOnOtherEvent<'_, '_>) -> Flow
-    // dispatch: crate::jni::dispatch_hook("item_stacked_on_other")
-    // fn makes_piglins_neutral(&self, host: &dyn Host, event: &mut MakesPiglinsNeutralEvent<'_>)
-    // dispatch: crate::jni::dispatch_hook("makes_piglins_neutral")
-    // fn on_block_placed_by(&self, host: &mut dyn ServerHost, event: &mut OnBlockPlacedByEvent<'_>)
-    // dispatch: crate::jni::dispatch_hook("on_block_placed_by")
-    // fn on_dropped_by_player(&self, host: &dyn Host, event: &mut OnDroppedByPlayerEvent<'_>) -> Flow
-    // dispatch: crate::jni::dispatch_hook("on_dropped_by_player")
-    // fn on_entity_item_update(&self, event: &mut OnEntityItemUpdateEvent<'_>) -> Flow
-    // dispatch: crate::jni::dispatch_hook("on_entity_item_update")
-    // fn on_entity_swing(&self, host: HostSide, event: &mut OnEntitySwingEvent<'_>) -> Flow
-    // dispatch: crate::jni::dispatch_hook("on_entity_swing")
-    // fn on_left_click_entity(&self, host: &mut dyn ServerHost, event: &mut OnLeftClickEntityEvent<'_>) -> Flow
-    // dispatch: crate::jni::dispatch_hook("on_left_click_entity")
-    // fn on_stop_using(&self, host: HostSide, event: &mut OnStopUsingEvent<'_>)
-    // dispatch: crate::jni::dispatch_hook("on_stop_using")
-    // fn on_use_tick(&self, host: HostSide, event: &mut OnUseTickEvent<'_>)
-    // dispatch: crate::jni::dispatch_hook("on_use_tick")
-    // fn release_using(&self, host: HostSide, event: &mut ReleaseUsingEvent<'_>)
-    // dispatch: crate::jni::dispatch_hook("release_using")
-    // fn should_cause_block_break_reset(&self, host: &dyn ClientHost, event: &mut ShouldCauseBlockBreakResetEvent<'_>)
-    // dispatch: crate::jni::dispatch_hook("should_cause_block_break_reset")
-    // fn should_cause_reequip_animation(&self, host: &dyn ClientHost, event: &mut ShouldCauseReequipAnimationEvent<'_>)
-    // dispatch: crate::jni::dispatch_hook("should_cause_reequip_animation")
-    // fn tooltip(&self, host: &dyn ClientHost, event: &mut TooltipEvent<'_, '_>)
-    // dispatch: crate::jni::dispatch_hook("tooltip")
-    // fn use_animation(&self, host: &dyn Host, event: &mut UseAnimationEvent<'_>)
-    // dispatch: crate::jni::dispatch_hook("use_animation")
-    // fn use_duration(&self, host: &dyn Host, event: &mut UseDurationEvent<'_>)
-    // dispatch: crate::jni::dispatch_hook("use_duration")
-    // fn xp_repair_ratio(&self, host: &dyn Host, event: &mut XpRepairRatioEvent<'_>)
-    // dispatch: crate::jni::dispatch_hook("xp_repair_ratio")
+    fn apply_enchantments(&self, _host: &dyn Host, _event: &mut ApplyEnchantmentsEvent<'_>) {
+        let payload = format!(r#"{"part":"{}"}"#, self.id);
+        let _ = crate::jni::dispatch_hook_json("apply_enchantments", &payload);
+    }
+    fn can_continue_using(&self, _host: &dyn Host, _event: &mut CanContinueUsingEvent<'_>) {
+        let payload = format!(r#"{"part":"{}"}"#, self.id);
+        let _ = crate::jni::dispatch_hook_json("can_continue_using", &payload);
+    }
+    fn can_equip(&self, _host: &dyn Host, _event: &mut CanEquipEvent<'_>) {
+        let payload = format!(r#"{"part":"{}"}"#, self.id);
+        let _ = crate::jni::dispatch_hook_json("can_equip", &payload);
+    }
+    fn can_fit_inside_container_items(&self, _context: &dyn LoopContext, _event: &mut CanFitInsideContainerItemsEvent<'_>) {
+        let payload = format!(r#"{"part":"{}"}"#, self.id);
+        let _ = crate::jni::dispatch_hook_json("can_fit_inside_container_items", &payload);
+    }
+    fn can_grindstone_repair(&self, _context: &dyn LoopContext, _event: &mut CanGrindstoneRepairEvent<'_>) {
+        let payload = format!(r#"{"part":"{}"}"#, self.id);
+        let _ = crate::jni::dispatch_hook_json("can_grindstone_repair", &payload);
+    }
+    fn can_perform_action(&self, _context: &ItemAbilityContext<'_>, _event: &mut CanPerformActionEvent<'_>) {
+        let payload = format!(r#"{"part":"{}"}"#, self.id);
+        let _ = crate::jni::dispatch_hook_json("can_perform_action", &payload);
+    }
+    fn contained_fluid(&self, _host: &dyn ClientHost, _event: &mut ContainedFluidEvent<'_>) {
+        let payload = format!(r#"{"part":"{}"}"#, self.id);
+        let _ = crate::jni::dispatch_hook_json("contained_fluid", &payload);
+    }
+    fn crafting_remainder(&self, _host: &dyn Host, _event: &mut CraftingRemainderEvent<'_>) {
+        let payload = format!(r#"{"part":"{}"}"#, self.id);
+        let _ = crate::jni::dispatch_hook_json("crafting_remainder", &payload);
+    }
+    fn creator_mod_id(&self, _host: &dyn Host, _event: &mut CreatorModIdEvent<'_>) {
+        let payload = format!(r#"{"part":"{}"}"#, self.id);
+        let _ = crate::jni::dispatch_hook_json("creator_mod_id", &payload);
+    }
+    fn damage_item(&self, _host: &mut dyn ServerHost, _event: &mut DamageItemEvent<'_>) -> Flow {
+        let payload = format!(r#"{"part":"{}"}"#, self.id);
+        let (cont, _reply) = crate::jni::dispatch_hook_json("damage_item", &payload);
+        if cont { Flow::Continue } else { Flow::Cancel }
+    }
+    fn highlight_tip(&self, _host: &dyn ClientHost, _event: &mut HighlightTipEvent<'_>) {
+        let payload = format!(r#"{"part":"{}"}"#, self.id);
+        let _ = crate::jni::dispatch_hook_json("highlight_tip", &payload);
+    }
+    fn hurt_enemy(&self, _host: &mut dyn ServerHost, _event: &mut HurtEnemyEvent<'_>) {
+        let payload = format!(r#"{"part":"{}"}"#, self.id);
+        let _ = crate::jni::dispatch_hook_json("hurt_enemy", &payload);
+    }
+    fn inventory_tick(&self, _host: &mut dyn ServerHost, _event: &mut InventoryTickEvent<'_>) {
+        let payload = format!(r#"{"part":"{}"}"#, self.id);
+        let _ = crate::jni::dispatch_hook_json("inventory_tick", &payload);
+    }
+    fn is_combine_repairable(&self, _context: &dyn LoopContext, _event: &mut IsCombineRepairableEvent<'_>) {
+        let payload = format!(r#"{"part":"{}"}"#, self.id);
+        let _ = crate::jni::dispatch_hook_json("is_combine_repairable", &payload);
+    }
+    fn is_not_replaceable_by_pick_action(&self, _host: &dyn Host, _event: &mut IsNotReplaceableByPickActionEvent<'_>) {
+        let payload = format!(r#"{"part":"{}"}"#, self.id);
+        let _ = crate::jni::dispatch_hook_json("is_not_replaceable_by_pick_action", &payload);
+    }
+    fn is_piglin_currency(&self, _host: &dyn Host, _event: &mut IsPiglinCurrencyEvent<'_>) {
+        let payload = format!(r#"{"part":"{}"}"#, self.id);
+        let _ = crate::jni::dispatch_hook_json("is_piglin_currency", &payload);
+    }
+    fn is_primary_item_for(&self, _host: &dyn Host, _event: &mut IsPrimaryItemForEvent<'_>) {
+        let payload = format!(r#"{"part":"{}"}"#, self.id);
+        let _ = crate::jni::dispatch_hook_json("is_primary_item_for", &payload);
+    }
+    fn item_bar(&self, _host: &dyn ClientHost, _event: &mut ItemBarEvent<'_>) {
+        let payload = format!(r#"{"part":"{}"}"#, self.id);
+        let _ = crate::jni::dispatch_hook_json("item_bar", &payload);
+    }
+    fn item_decorations(&self, _host: &dyn ClientHost, _event: &mut ItemDecorationsEvent<'_>) {
+        let payload = format!(r#"{"part":"{}"}"#, self.id);
+        let _ = crate::jni::dispatch_hook_json("item_decorations", &payload);
+    }
+    fn item_destroyed(&self, _host: &mut dyn ServerHost, _event: &mut ItemDestroyedEvent<'_, '_>) {
+        let payload = format!(r#"{"part":"{}"}"#, self.id);
+        let _ = crate::jni::dispatch_hook_json("item_destroyed", &payload);
+    }
+    fn item_name(&self, _context: &dyn LoopContext, _event: &mut ItemNameEvent<'_>) {
+        let payload = format!(r#"{"part":"{}"}"#, self.id);
+        let _ = crate::jni::dispatch_hook_json("item_name", &payload);
+    }
+    fn item_stacked_on_other(&self, _host: HostSide, _event: &mut ItemStackedOnOtherEvent<'_, '_>) -> Flow {
+        let payload = format!(r#"{"part":"{}"}"#, self.id);
+        let (cont, _reply) = crate::jni::dispatch_hook_json("item_stacked_on_other", &payload);
+        if cont { Flow::Continue } else { Flow::Cancel }
+    }
+    fn makes_piglins_neutral(&self, _host: &dyn Host, _event: &mut MakesPiglinsNeutralEvent<'_>) {
+        let payload = format!(r#"{"part":"{}"}"#, self.id);
+        let _ = crate::jni::dispatch_hook_json("makes_piglins_neutral", &payload);
+    }
+    fn on_block_placed_by(&self, _host: &mut dyn ServerHost, _event: &mut OnBlockPlacedByEvent<'_>) {
+        let payload = format!(r#"{"part":"{}"}"#, self.id);
+        let _ = crate::jni::dispatch_hook_json("on_block_placed_by", &payload);
+    }
+    fn on_dropped_by_player(&self, _host: &dyn Host, _event: &mut OnDroppedByPlayerEvent<'_>) -> Flow {
+        let payload = format!(r#"{"part":"{}"}"#, self.id);
+        let (cont, _reply) = crate::jni::dispatch_hook_json("on_dropped_by_player", &payload);
+        if cont { Flow::Continue } else { Flow::Cancel }
+    }
+    fn on_entity_item_update(&self, _event: &mut OnEntityItemUpdateEvent<'_>) -> Flow {
+        let payload = format!(r#"{"part":"{}"}"#, self.id);
+        let (cont, _reply) = crate::jni::dispatch_hook_json("on_entity_item_update", &payload);
+        if cont { Flow::Continue } else { Flow::Cancel }
+    }
+    fn on_entity_swing(&self, _host: HostSide, _event: &mut OnEntitySwingEvent<'_>) -> Flow {
+        let payload = format!(r#"{"part":"{}"}"#, self.id);
+        let (cont, _reply) = crate::jni::dispatch_hook_json("on_entity_swing", &payload);
+        if cont { Flow::Continue } else { Flow::Cancel }
+    }
+    fn on_left_click_entity(&self, _host: &mut dyn ServerHost, _event: &mut OnLeftClickEntityEvent<'_>) -> Flow {
+        let payload = format!(r#"{"part":"{}"}"#, self.id);
+        let (cont, _reply) = crate::jni::dispatch_hook_json("on_left_click_entity", &payload);
+        if cont { Flow::Continue } else { Flow::Cancel }
+    }
+    fn on_stop_using(&self, _host: HostSide, _event: &mut OnStopUsingEvent<'_>) {
+        let payload = format!(r#"{"part":"{}"}"#, self.id);
+        let _ = crate::jni::dispatch_hook_json("on_stop_using", &payload);
+    }
+    fn on_use_tick(&self, _host: HostSide, _event: &mut OnUseTickEvent<'_>) {
+        let payload = format!(r#"{"part":"{}"}"#, self.id);
+        let _ = crate::jni::dispatch_hook_json("on_use_tick", &payload);
+    }
+    fn release_using(&self, _host: HostSide, _event: &mut ReleaseUsingEvent<'_>) {
+        let payload = format!(r#"{"part":"{}"}"#, self.id);
+        let _ = crate::jni::dispatch_hook_json("release_using", &payload);
+    }
+    fn should_cause_block_break_reset(&self, _host: &dyn ClientHost, _event: &mut ShouldCauseBlockBreakResetEvent<'_>) {
+        let payload = format!(r#"{"part":"{}"}"#, self.id);
+        let _ = crate::jni::dispatch_hook_json("should_cause_block_break_reset", &payload);
+    }
+    fn should_cause_reequip_animation(&self, _host: &dyn ClientHost, _event: &mut ShouldCauseReequipAnimationEvent<'_>) {
+        let payload = format!(r#"{"part":"{}"}"#, self.id);
+        let _ = crate::jni::dispatch_hook_json("should_cause_reequip_animation", &payload);
+    }
+    fn tooltip(&self, _host: &dyn ClientHost, _event: &mut TooltipEvent<'_, '_>) {
+        let payload = format!(r#"{"part":"{}"}"#, self.id);
+        let _ = crate::jni::dispatch_hook_json("tooltip", &payload);
+    }
+    fn use_animation(&self, _host: &dyn Host, _event: &mut UseAnimationEvent<'_>) {
+        let payload = format!(r#"{"part":"{}"}"#, self.id);
+        let _ = crate::jni::dispatch_hook_json("use_animation", &payload);
+    }
+    fn use_duration(&self, _host: &dyn Host, _event: &mut UseDurationEvent<'_>) {
+        let payload = format!(r#"{"part":"{}"}"#, self.id);
+        let _ = crate::jni::dispatch_hook_json("use_duration", &payload);
+    }
+    fn xp_repair_ratio(&self, _host: &dyn Host, _event: &mut XpRepairRatioEvent<'_>) {
+        let payload = format!(r#"{"part":"{}"}"#, self.id);
+        let _ = crate::jni::dispatch_hook_json("xp_repair_ratio", &payload);
+    }
 }
 
 pub struct DustBlockPart { pub id: String }
 impl BlockPart for DustBlockPart {
-    // fn add_destroy_effects(&self, host: &mut dyn ClientHost, event: &mut AddDestroyEffectsEvent<'_>) -> Flow
-    // dispatch: crate::jni::dispatch_hook("add_destroy_effects")
-    // fn add_hit_effects(&self, host: &mut dyn ClientHost, event: &mut AddHitEffectsEvent<'_>) -> Flow
-    // dispatch: crate::jni::dispatch_hook("add_hit_effects")
-    // fn affect_neighbors_after_removal(&self, level: &dyn LevelHost, event: &mut AffectNeighborsAfterRemovalEvent<'_>)
-    // dispatch: crate::jni::dispatch_hook("affect_neighbors_after_removal")
-    // fn analog_output(&self, level: &mut dyn LevelRandomHost, event: &mut AnalogOutputEvent)
-    // dispatch: crate::jni::dispatch_hook("analog_output")
-    // fn animate_tick(&self, host: &mut dyn ClientHost, event: &mut AnimateTickEvent<'_>)
-    // dispatch: crate::jni::dispatch_hook("animate_tick")
-    // fn beacon_color_multiplier(&self, host: &dyn Host, event: &mut BeaconColorMultiplierEvent<'_>)
-    // dispatch: crate::jni::dispatch_hook("beacon_color_multiplier")
-    // fn block_jump_factor(&self, context: &dyn LoopContext, event: &mut BlockJumpFactorEvent)
-    // dispatch: crate::jni::dispatch_hook("block_jump_factor")
-    // fn block_render_visibility(&self, host: &dyn ClientHost, event: &mut BlockRenderVisibilityEvent)
-    // dispatch: crate::jni::dispatch_hook("block_render_visibility")
-    // fn block_signal(&self, level: &dyn LevelHost, event: &mut BlockSignalEvent)
-    // dispatch: crate::jni::dispatch_hook("block_signal")
-    // fn block_speed_factor(&self, context: &dyn LoopContext, event: &mut BlockSpeedFactorEvent)
-    // dispatch: crate::jni::dispatch_hook("block_speed_factor")
-    // fn bounce_on(&self, level: &mut dyn LevelRandomHost, event: &mut BounceOnEvent<'_>)
-    // dispatch: crate::jni::dispatch_hook("bounce_on")
-    // fn bounce_restitution(&self, level: LevelSide, event: &mut BounceRestitutionEvent<'_>)
-    // dispatch: crate::jni::dispatch_hook("bounce_restitution")
-    // fn break_progress_positions(&self, host: &mut dyn ClientHost, event: &mut BreakProgressPositionsEvent<'_>)
-    // dispatch: crate::jni::dispatch_hook("break_progress_positions")
-    // fn can_harvest_block(&self, host: HostSide, event: &mut CanHarvestBlockEvent)
-    // dispatch: crate::jni::dispatch_hook("can_harvest_block")
-    // fn can_stick_to(&self, level: &dyn LevelHost, event: &mut CanStickToEvent)
-    // dispatch: crate::jni::dispatch_hook("can_stick_to")
-    // fn collision_shape(&self, context: &dyn LoopContext, event: &mut CollisionShapeEvent<'_>)
-    // dispatch: crate::jni::dispatch_hook("collision_shape")
-    // fn connects_to(&self, level: &dyn LevelHost, event: &mut ConnectsToEvent)
-    // dispatch: crate::jni::dispatch_hook("connects_to")
-    // fn contents_changed(&self, host: &mut dyn ServerHost, event: &mut ContentsChangedEvent)
-    // dispatch: crate::jni::dispatch_hook("contents_changed")
-    // fn enchant_power_bonus(&self, host: &dyn Host, event: &mut EnchantPowerBonusEvent)
-    // dispatch: crate::jni::dispatch_hook("enchant_power_bonus")
-    // fn entity_inside(&self, level: &mut dyn LevelRandomHost, event: &mut EntityInsideEvent<'_>)
-    // dispatch: crate::jni::dispatch_hook("entity_inside")
-    // fn fall_on(&self, level: &mut dyn LevelRandomHost, event: &mut FallOnEvent<'_>)
-    // dispatch: crate::jni::dispatch_hook("fall_on")
-    // fn falling_tick(&self, host: &mut dyn ServerHost, event: &mut FallingTickEvent)
-    // dispatch: crate::jni::dispatch_hook("falling_tick")
-    // fn friction(&self, level: LevelSide, event: &mut FrictionEvent)
-    // dispatch: crate::jni::dispatch_hook("friction")
-    // fn has_analog_output(&self, level: &dyn LevelHost, event: &mut HasAnalogOutputEvent)
-    // dispatch: crate::jni::dispatch_hook("has_analog_output")
-    // fn is_bonemeal_success(&self, level: &mut dyn LevelRandomHost, event: &mut IsBonemealSuccessEvent)
-    // dispatch: crate::jni::dispatch_hook("is_bonemeal_success")
-    // fn is_fertile(&self, level: &dyn LevelHost, event: &mut IsFertileEvent)
-    // dispatch: crate::jni::dispatch_hook("is_fertile")
-    // fn is_ladder(&self, context: &dyn LoopContext, event: &mut IsLadderEvent)
-    // dispatch: crate::jni::dispatch_hook("is_ladder")
-    // fn is_pathfindable(&self, host: &dyn Host, event: &mut IsPathfindableEvent)
-    // dispatch: crate::jni::dispatch_hook("is_pathfindable")
-    // fn is_scaffolding(&self, context: &dyn LoopContext, event: &mut IsScaffoldingEvent)
-    // dispatch: crate::jni::dispatch_hook("is_scaffolding")
-    // fn is_signal_source(&self, level: &dyn LevelHost, event: &mut IsSignalSourceEvent)
-    // dispatch: crate::jni::dispatch_hook("is_signal_source")
-    // fn is_slime_block(&self, level: &dyn LevelHost, event: &mut IsSlimeBlockEvent)
-    // dispatch: crate::jni::dispatch_hook("is_slime_block")
-    // fn is_sticky_block(&self, level: &dyn LevelHost, event: &mut IsStickyBlockEvent)
-    // dispatch: crate::jni::dispatch_hook("is_sticky_block")
-    // fn item_after_vertical_collision(&self, host: HostSide, event: &mut ItemAfterVerticalCollisionEvent<'_>) -> Flow
-    // dispatch: crate::jni::dispatch_hook("item_after_vertical_collision")
-    // fn makes_open_trapdoor_above_climbable(&self, context: &dyn LoopContext, event: &mut MakesOpenTrapdoorAboveClimbableEvent)
-    // dispatch: crate::jni::dispatch_hook("makes_open_trapdoor_above_climbable")
-    // fn map_color(&self, host: &dyn Host, event: &mut MapColorEvent)
-    // dispatch: crate::jni::dispatch_hook("map_color")
-    // fn minecart_pass(&self, host: &mut dyn ServerHost, event: &mut MinecartPassEvent)
-    // dispatch: crate::jni::dispatch_hook("minecart_pass")
-    // fn mirror(&self, context: &dyn WorldgenHost, event: &mut MirrorEvent<'_>)
-    // dispatch: crate::jni::dispatch_hook("mirror")
-    // fn neighbor_changed(&self, level: &mut dyn LevelWriteHost, event: &mut NeighborChangedEvent)
-    // dispatch: crate::jni::dispatch_hook("neighbor_changed")
-    // fn on_block_exploded(&self, host: &mut dyn ServerHost, event: &mut OnBlockExplodedEvent<'_>)
-    // dispatch: crate::jni::dispatch_hook("on_block_exploded")
-    // fn on_block_state_change(&self, level: LevelSide, event: &mut OnBlockStateChangeEvent)
-    // dispatch: crate::jni::dispatch_hook("on_block_state_change")
-    // fn on_caught_fire(&self, level: &mut dyn LevelWriteHost, event: &mut OnCaughtFireEvent)
-    // dispatch: crate::jni::dispatch_hook("on_caught_fire")
-    // fn on_destroyed_by_push_reaction(&self, level: &mut dyn LevelWriteHost, event: &mut OnDestroyedByPushReactionEvent)
-    // dispatch: crate::jni::dispatch_hook("on_destroyed_by_push_reaction")
-    // fn on_neighbor_change(&self, level: &dyn LevelHost, event: &mut OnNeighborChangeEvent)
-    // dispatch: crate::jni::dispatch_hook("on_neighbor_change")
-    // fn on_place(&self, level: &mut dyn LevelWriteHost, event: &mut OnPlaceEvent)
-    // dispatch: crate::jni::dispatch_hook("on_place")
-    // fn perform_bonemeal(&self, level: &mut dyn LevelWriteHost, event: &mut PerformBonemealEvent)
-    // dispatch: crate::jni::dispatch_hook("perform_bonemeal")
-    // fn play_break_sound(&self, host: &mut dyn ClientHost, event: &mut PlayBreakSoundEvent) -> Flow
-    // dispatch: crate::jni::dispatch_hook("play_break_sound")
-    // fn play_hit_sound(&self, host: &mut dyn ClientHost, event: &mut PlayHitSoundEvent) -> Flow
-    // dispatch: crate::jni::dispatch_hook("play_hit_sound")
-    // fn rail_can_make_slopes(&self, level: &dyn LevelHost, event: &mut RailCanMakeSlopesEvent)
-    // dispatch: crate::jni::dispatch_hook("rail_can_make_slopes")
-    // fn rail_direction(&self, level: LevelSide, event: &mut RailDirectionEvent<'_>)
-    // dispatch: crate::jni::dispatch_hook("rail_direction")
-    // fn rail_flexible(&self, level: &dyn LevelHost, event: &mut RailFlexibleEvent)
-    // dispatch: crate::jni::dispatch_hook("rail_flexible")
-    // fn rail_valid_shape(&self, level: &dyn LevelHost, event: &mut RailValidShapeEvent)
-    // dispatch: crate::jni::dispatch_hook("rail_valid_shape")
-    // fn random_tick(&self, level: &mut dyn LevelWriteHost, event: &mut RandomTickEvent) -> Flow
-    // dispatch: crate::jni::dispatch_hook("random_tick")
-    // fn respawn_position(&self, host: &dyn Host, event: &mut RespawnPositionEvent<'_>)
-    // dispatch: crate::jni::dispatch_hook("respawn_position")
-    // fn rotate(&self, context: &dyn WorldgenHost, event: &mut RotateEvent<'_>)
-    // dispatch: crate::jni::dispatch_hook("rotate")
-    // fn set_placed_by(&self, host: &mut dyn ServerHost, event: &mut SetPlacedByEvent<'_>)
-    // dispatch: crate::jni::dispatch_hook("set_placed_by")
-    // fn should_check_weak_power(&self, level: &dyn LevelHost, event: &mut ShouldCheckWeakPowerEvent)
-    // dispatch: crate::jni::dispatch_hook("should_check_weak_power")
-    // fn should_display_fluid_overlay(&self, host: &dyn ClientHost, event: &mut ShouldDisplayFluidOverlayEvent)
-    // dispatch: crate::jni::dispatch_hook("should_display_fluid_overlay")
-    // fn should_hide_adjacent_fluid_face(&self, host: &dyn ClientHost, event: &mut ShouldHideAdjacentFluidFaceEvent)
-    // dispatch: crate::jni::dispatch_hook("should_hide_adjacent_fluid_face")
-    // fn should_redstone_wire_connect_to(&self, level: &dyn LevelHost, event: &mut ShouldRedstoneWireConnectToEvent)
-    // dispatch: crate::jni::dispatch_hook("should_redstone_wire_connect_to")
-    // fn sound_type(&self, level: LevelSide, event: &mut SoundTypeEvent<'_>)
-    // dispatch: crate::jni::dispatch_hook("sound_type")
-    // fn state_at_viewpoint(&self, host: &dyn ClientHost, event: &mut StateAtViewpointEvent<'_>)
-    // dispatch: crate::jni::dispatch_hook("state_at_viewpoint")
-    // fn step_on(&self, level: LevelRandomSide, event: &mut StepOnEvent<'_>)
-    // dispatch: crate::jni::dispatch_hook("step_on")
-    // fn tick_block(&self, level: &mut dyn LevelWriteHost, event: &mut TickBlockEvent) -> Flow
-    // dispatch: crate::jni::dispatch_hook("tick_block")
-    // fn tool_modified_state(&self, host: &dyn Host, event: &mut ToolModifiedStateEvent<'_>) -> Flow
-    // dispatch: crate::jni::dispatch_hook("tool_modified_state")
-    // fn weak_changes(&self, level: &dyn LevelHost, event: &mut WeakChangesEvent)
-    // dispatch: crate::jni::dispatch_hook("weak_changes")
+    fn add_destroy_effects(&self, _host: &mut dyn ClientHost, _event: &mut AddDestroyEffectsEvent<'_>) -> Flow {
+        let payload = format!(r#"{"part":"{}"}"#, self.id);
+        let (cont, _reply) = crate::jni::dispatch_hook_json("add_destroy_effects", &payload);
+        if cont { Flow::Continue } else { Flow::Cancel }
+    }
+    fn add_hit_effects(&self, _host: &mut dyn ClientHost, _event: &mut AddHitEffectsEvent<'_>) -> Flow {
+        let payload = format!(r#"{"part":"{}"}"#, self.id);
+        let (cont, _reply) = crate::jni::dispatch_hook_json("add_hit_effects", &payload);
+        if cont { Flow::Continue } else { Flow::Cancel }
+    }
+    fn affect_neighbors_after_removal(&self, _level: &dyn LevelHost, _event: &mut AffectNeighborsAfterRemovalEvent<'_>) {
+        let payload = format!(r#"{"part":"{}"}"#, self.id);
+        let _ = crate::jni::dispatch_hook_json("affect_neighbors_after_removal", &payload);
+    }
+    fn analog_output(&self, _level: &mut dyn LevelRandomHost, _event: &mut AnalogOutputEvent) {
+        let payload = format!(r#"{"part":"{}"}"#, self.id);
+        let _ = crate::jni::dispatch_hook_json("analog_output", &payload);
+    }
+    fn animate_tick(&self, _host: &mut dyn ClientHost, _event: &mut AnimateTickEvent<'_>) {
+        let payload = format!(r#"{"part":"{}"}"#, self.id);
+        let _ = crate::jni::dispatch_hook_json("animate_tick", &payload);
+    }
+    fn beacon_color_multiplier(&self, _host: &dyn Host, _event: &mut BeaconColorMultiplierEvent<'_>) {
+        let payload = format!(r#"{"part":"{}"}"#, self.id);
+        let _ = crate::jni::dispatch_hook_json("beacon_color_multiplier", &payload);
+    }
+    fn block_jump_factor(&self, _context: &dyn LoopContext, _event: &mut BlockJumpFactorEvent) {
+        let payload = format!(r#"{"part":"{}"}"#, self.id);
+        let _ = crate::jni::dispatch_hook_json("block_jump_factor", &payload);
+    }
+    fn block_render_visibility(&self, _host: &dyn ClientHost, _event: &mut BlockRenderVisibilityEvent) {
+        let payload = format!(r#"{"part":"{}"}"#, self.id);
+        let _ = crate::jni::dispatch_hook_json("block_render_visibility", &payload);
+    }
+    fn block_signal(&self, _level: &dyn LevelHost, _event: &mut BlockSignalEvent) {
+        let payload = format!(r#"{"part":"{}"}"#, self.id);
+        let _ = crate::jni::dispatch_hook_json("block_signal", &payload);
+    }
+    fn block_speed_factor(&self, _context: &dyn LoopContext, _event: &mut BlockSpeedFactorEvent) {
+        let payload = format!(r#"{"part":"{}"}"#, self.id);
+        let _ = crate::jni::dispatch_hook_json("block_speed_factor", &payload);
+    }
+    fn bounce_on(&self, _level: &mut dyn LevelRandomHost, _event: &mut BounceOnEvent<'_>) {
+        let payload = format!(r#"{"part":"{}"}"#, self.id);
+        let _ = crate::jni::dispatch_hook_json("bounce_on", &payload);
+    }
+    fn bounce_restitution(&self, _level: LevelSide, _event: &mut BounceRestitutionEvent<'_>) {
+        let payload = format!(r#"{"part":"{}"}"#, self.id);
+        let _ = crate::jni::dispatch_hook_json("bounce_restitution", &payload);
+    }
+    fn break_progress_positions(&self, _host: &mut dyn ClientHost, _event: &mut BreakProgressPositionsEvent<'_>) {
+        let payload = format!(r#"{"part":"{}"}"#, self.id);
+        let _ = crate::jni::dispatch_hook_json("break_progress_positions", &payload);
+    }
+    fn can_harvest_block(&self, _host: HostSide, _event: &mut CanHarvestBlockEvent) {
+        let payload = format!(r#"{"part":"{}"}"#, self.id);
+        let _ = crate::jni::dispatch_hook_json("can_harvest_block", &payload);
+    }
+    fn can_stick_to(&self, _level: &dyn LevelHost, _event: &mut CanStickToEvent) {
+        let payload = format!(r#"{"part":"{}"}"#, self.id);
+        let _ = crate::jni::dispatch_hook_json("can_stick_to", &payload);
+    }
+    fn collision_shape(&self, _context: &dyn LoopContext, _event: &mut CollisionShapeEvent<'_>) {
+        let payload = format!(r#"{"part":"{}"}"#, self.id);
+        let _ = crate::jni::dispatch_hook_json("collision_shape", &payload);
+    }
+    fn connects_to(&self, _level: &dyn LevelHost, _event: &mut ConnectsToEvent) {
+        let payload = format!(r#"{"part":"{}"}"#, self.id);
+        let _ = crate::jni::dispatch_hook_json("connects_to", &payload);
+    }
+    fn contents_changed(&self, _host: &mut dyn ServerHost, _event: &mut ContentsChangedEvent) {
+        let payload = format!(r#"{"part":"{}"}"#, self.id);
+        let _ = crate::jni::dispatch_hook_json("contents_changed", &payload);
+    }
+    fn enchant_power_bonus(&self, _host: &dyn Host, _event: &mut EnchantPowerBonusEvent) {
+        let payload = format!(r#"{"part":"{}"}"#, self.id);
+        let _ = crate::jni::dispatch_hook_json("enchant_power_bonus", &payload);
+    }
+    fn entity_inside(&self, _level: &mut dyn LevelRandomHost, _event: &mut EntityInsideEvent<'_>) {
+        let payload = format!(r#"{"part":"{}"}"#, self.id);
+        let _ = crate::jni::dispatch_hook_json("entity_inside", &payload);
+    }
+    fn fall_on(&self, _level: &mut dyn LevelRandomHost, _event: &mut FallOnEvent<'_>) {
+        let payload = format!(r#"{"part":"{}"}"#, self.id);
+        let _ = crate::jni::dispatch_hook_json("fall_on", &payload);
+    }
+    fn falling_tick(&self, _host: &mut dyn ServerHost, _event: &mut FallingTickEvent) {
+        let payload = format!(r#"{"part":"{}"}"#, self.id);
+        let _ = crate::jni::dispatch_hook_json("falling_tick", &payload);
+    }
+    fn friction(&self, _level: LevelSide, _event: &mut FrictionEvent) {
+        let payload = format!(r#"{"part":"{}"}"#, self.id);
+        let _ = crate::jni::dispatch_hook_json("friction", &payload);
+    }
+    fn has_analog_output(&self, _level: &dyn LevelHost, _event: &mut HasAnalogOutputEvent) {
+        let payload = format!(r#"{"part":"{}"}"#, self.id);
+        let _ = crate::jni::dispatch_hook_json("has_analog_output", &payload);
+    }
+    fn is_bonemeal_success(&self, _level: &mut dyn LevelRandomHost, _event: &mut IsBonemealSuccessEvent) {
+        let payload = format!(r#"{"part":"{}"}"#, self.id);
+        let _ = crate::jni::dispatch_hook_json("is_bonemeal_success", &payload);
+    }
+    fn is_fertile(&self, _level: &dyn LevelHost, _event: &mut IsFertileEvent) {
+        let payload = format!(r#"{"part":"{}"}"#, self.id);
+        let _ = crate::jni::dispatch_hook_json("is_fertile", &payload);
+    }
+    fn is_ladder(&self, _context: &dyn LoopContext, _event: &mut IsLadderEvent) {
+        let payload = format!(r#"{"part":"{}"}"#, self.id);
+        let _ = crate::jni::dispatch_hook_json("is_ladder", &payload);
+    }
+    fn is_pathfindable(&self, _host: &dyn Host, _event: &mut IsPathfindableEvent) {
+        let payload = format!(r#"{"part":"{}"}"#, self.id);
+        let _ = crate::jni::dispatch_hook_json("is_pathfindable", &payload);
+    }
+    fn is_scaffolding(&self, _context: &dyn LoopContext, _event: &mut IsScaffoldingEvent) {
+        let payload = format!(r#"{"part":"{}"}"#, self.id);
+        let _ = crate::jni::dispatch_hook_json("is_scaffolding", &payload);
+    }
+    fn is_signal_source(&self, _level: &dyn LevelHost, _event: &mut IsSignalSourceEvent) {
+        let payload = format!(r#"{"part":"{}"}"#, self.id);
+        let _ = crate::jni::dispatch_hook_json("is_signal_source", &payload);
+    }
+    fn is_slime_block(&self, _level: &dyn LevelHost, _event: &mut IsSlimeBlockEvent) {
+        let payload = format!(r#"{"part":"{}"}"#, self.id);
+        let _ = crate::jni::dispatch_hook_json("is_slime_block", &payload);
+    }
+    fn is_sticky_block(&self, _level: &dyn LevelHost, _event: &mut IsStickyBlockEvent) {
+        let payload = format!(r#"{"part":"{}"}"#, self.id);
+        let _ = crate::jni::dispatch_hook_json("is_sticky_block", &payload);
+    }
+    fn item_after_vertical_collision(&self, _host: HostSide, _event: &mut ItemAfterVerticalCollisionEvent<'_>) -> Flow {
+        let payload = format!(r#"{"part":"{}"}"#, self.id);
+        let (cont, _reply) = crate::jni::dispatch_hook_json("item_after_vertical_collision", &payload);
+        if cont { Flow::Continue } else { Flow::Cancel }
+    }
+    fn makes_open_trapdoor_above_climbable(&self, _context: &dyn LoopContext, _event: &mut MakesOpenTrapdoorAboveClimbableEvent) {
+        let payload = format!(r#"{"part":"{}"}"#, self.id);
+        let _ = crate::jni::dispatch_hook_json("makes_open_trapdoor_above_climbable", &payload);
+    }
+    fn map_color(&self, _host: &dyn Host, _event: &mut MapColorEvent) {
+        let payload = format!(r#"{"part":"{}"}"#, self.id);
+        let _ = crate::jni::dispatch_hook_json("map_color", &payload);
+    }
+    fn minecart_pass(&self, _host: &mut dyn ServerHost, _event: &mut MinecartPassEvent) {
+        let payload = format!(r#"{"part":"{}"}"#, self.id);
+        let _ = crate::jni::dispatch_hook_json("minecart_pass", &payload);
+    }
+    fn mirror(&self, _context: &dyn WorldgenHost, _event: &mut MirrorEvent<'_>) {
+        let payload = format!(r#"{"part":"{}"}"#, self.id);
+        let _ = crate::jni::dispatch_hook_json("mirror", &payload);
+    }
+    fn neighbor_changed(&self, _level: &mut dyn LevelWriteHost, _event: &mut NeighborChangedEvent) {
+        let payload = format!(r#"{"part":"{}"}"#, self.id);
+        let _ = crate::jni::dispatch_hook_json("neighbor_changed", &payload);
+    }
+    fn on_block_exploded(&self, _host: &mut dyn ServerHost, _event: &mut OnBlockExplodedEvent<'_>) {
+        let payload = format!(r#"{"part":"{}"}"#, self.id);
+        let _ = crate::jni::dispatch_hook_json("on_block_exploded", &payload);
+    }
+    fn on_block_state_change(&self, _level: LevelSide, _event: &mut OnBlockStateChangeEvent) {
+        let payload = format!(r#"{"part":"{}"}"#, self.id);
+        let _ = crate::jni::dispatch_hook_json("on_block_state_change", &payload);
+    }
+    fn on_caught_fire(&self, _level: &mut dyn LevelWriteHost, _event: &mut OnCaughtFireEvent) {
+        let payload = format!(r#"{"part":"{}"}"#, self.id);
+        let _ = crate::jni::dispatch_hook_json("on_caught_fire", &payload);
+    }
+    fn on_destroyed_by_push_reaction(&self, _level: &mut dyn LevelWriteHost, _event: &mut OnDestroyedByPushReactionEvent) {
+        let payload = format!(r#"{"part":"{}"}"#, self.id);
+        let _ = crate::jni::dispatch_hook_json("on_destroyed_by_push_reaction", &payload);
+    }
+    fn on_neighbor_change(&self, _level: &dyn LevelHost, _event: &mut OnNeighborChangeEvent) {
+        let payload = format!(r#"{"part":"{}"}"#, self.id);
+        let _ = crate::jni::dispatch_hook_json("on_neighbor_change", &payload);
+    }
+    fn on_place(&self, _level: &mut dyn LevelWriteHost, _event: &mut OnPlaceEvent) {
+        let payload = format!(r#"{"part":"{}"}"#, self.id);
+        let _ = crate::jni::dispatch_hook_json("on_place", &payload);
+    }
+    fn perform_bonemeal(&self, _level: &mut dyn LevelWriteHost, _event: &mut PerformBonemealEvent) {
+        let payload = format!(r#"{"part":"{}"}"#, self.id);
+        let _ = crate::jni::dispatch_hook_json("perform_bonemeal", &payload);
+    }
+    fn play_break_sound(&self, _host: &mut dyn ClientHost, _event: &mut PlayBreakSoundEvent) -> Flow {
+        let payload = format!(r#"{"part":"{}"}"#, self.id);
+        let (cont, _reply) = crate::jni::dispatch_hook_json("play_break_sound", &payload);
+        if cont { Flow::Continue } else { Flow::Cancel }
+    }
+    fn play_hit_sound(&self, _host: &mut dyn ClientHost, _event: &mut PlayHitSoundEvent) -> Flow {
+        let payload = format!(r#"{"part":"{}"}"#, self.id);
+        let (cont, _reply) = crate::jni::dispatch_hook_json("play_hit_sound", &payload);
+        if cont { Flow::Continue } else { Flow::Cancel }
+    }
+    fn rail_can_make_slopes(&self, _level: &dyn LevelHost, _event: &mut RailCanMakeSlopesEvent) {
+        let payload = format!(r#"{"part":"{}"}"#, self.id);
+        let _ = crate::jni::dispatch_hook_json("rail_can_make_slopes", &payload);
+    }
+    fn rail_direction(&self, _level: LevelSide, _event: &mut RailDirectionEvent<'_>) {
+        let payload = format!(r#"{"part":"{}"}"#, self.id);
+        let _ = crate::jni::dispatch_hook_json("rail_direction", &payload);
+    }
+    fn rail_flexible(&self, _level: &dyn LevelHost, _event: &mut RailFlexibleEvent) {
+        let payload = format!(r#"{"part":"{}"}"#, self.id);
+        let _ = crate::jni::dispatch_hook_json("rail_flexible", &payload);
+    }
+    fn rail_valid_shape(&self, _level: &dyn LevelHost, _event: &mut RailValidShapeEvent) {
+        let payload = format!(r#"{"part":"{}"}"#, self.id);
+        let _ = crate::jni::dispatch_hook_json("rail_valid_shape", &payload);
+    }
+    fn random_tick(&self, _level: &mut dyn LevelWriteHost, _event: &mut RandomTickEvent) -> Flow {
+        let payload = format!(r#"{"part":"{}"}"#, self.id);
+        let (cont, _reply) = crate::jni::dispatch_hook_json("random_tick", &payload);
+        if cont { Flow::Continue } else { Flow::Cancel }
+    }
+    fn respawn_position(&self, _host: &dyn Host, _event: &mut RespawnPositionEvent<'_>) {
+        let payload = format!(r#"{"part":"{}"}"#, self.id);
+        let _ = crate::jni::dispatch_hook_json("respawn_position", &payload);
+    }
+    fn rotate(&self, _context: &dyn WorldgenHost, _event: &mut RotateEvent<'_>) {
+        let payload = format!(r#"{"part":"{}"}"#, self.id);
+        let _ = crate::jni::dispatch_hook_json("rotate", &payload);
+    }
+    fn set_placed_by(&self, _host: &mut dyn ServerHost, _event: &mut SetPlacedByEvent<'_>) {
+        let payload = format!(r#"{"part":"{}"}"#, self.id);
+        let _ = crate::jni::dispatch_hook_json("set_placed_by", &payload);
+    }
+    fn should_check_weak_power(&self, _level: &dyn LevelHost, _event: &mut ShouldCheckWeakPowerEvent) {
+        let payload = format!(r#"{"part":"{}"}"#, self.id);
+        let _ = crate::jni::dispatch_hook_json("should_check_weak_power", &payload);
+    }
+    fn should_display_fluid_overlay(&self, _host: &dyn ClientHost, _event: &mut ShouldDisplayFluidOverlayEvent) {
+        let payload = format!(r#"{"part":"{}"}"#, self.id);
+        let _ = crate::jni::dispatch_hook_json("should_display_fluid_overlay", &payload);
+    }
+    fn should_hide_adjacent_fluid_face(&self, _host: &dyn ClientHost, _event: &mut ShouldHideAdjacentFluidFaceEvent) {
+        let payload = format!(r#"{"part":"{}"}"#, self.id);
+        let _ = crate::jni::dispatch_hook_json("should_hide_adjacent_fluid_face", &payload);
+    }
+    fn should_redstone_wire_connect_to(&self, _level: &dyn LevelHost, _event: &mut ShouldRedstoneWireConnectToEvent) {
+        let payload = format!(r#"{"part":"{}"}"#, self.id);
+        let _ = crate::jni::dispatch_hook_json("should_redstone_wire_connect_to", &payload);
+    }
+    fn sound_type(&self, _level: LevelSide, _event: &mut SoundTypeEvent<'_>) {
+        let payload = format!(r#"{"part":"{}"}"#, self.id);
+        let _ = crate::jni::dispatch_hook_json("sound_type", &payload);
+    }
+    fn state_at_viewpoint(&self, _host: &dyn ClientHost, _event: &mut StateAtViewpointEvent<'_>) {
+        let payload = format!(r#"{"part":"{}"}"#, self.id);
+        let _ = crate::jni::dispatch_hook_json("state_at_viewpoint", &payload);
+    }
+    fn step_on(&self, _level: LevelRandomSide, _event: &mut StepOnEvent<'_>) {
+        let payload = format!(r#"{"part":"{}"}"#, self.id);
+        let _ = crate::jni::dispatch_hook_json("step_on", &payload);
+    }
+    fn tick_block(&self, _level: &mut dyn LevelWriteHost, _event: &mut TickBlockEvent) -> Flow {
+        let payload = format!(r#"{"part":"{}"}"#, self.id);
+        let (cont, _reply) = crate::jni::dispatch_hook_json("tick_block", &payload);
+        if cont { Flow::Continue } else { Flow::Cancel }
+    }
+    fn tool_modified_state(&self, _host: &dyn Host, _event: &mut ToolModifiedStateEvent<'_>) -> Flow {
+        let payload = format!(r#"{"part":"{}"}"#, self.id);
+        let (cont, _reply) = crate::jni::dispatch_hook_json("tool_modified_state", &payload);
+        if cont { Flow::Continue } else { Flow::Cancel }
+    }
+    fn weak_changes(&self, _level: &dyn LevelHost, _event: &mut WeakChangesEvent) {
+        let payload = format!(r#"{"part":"{}"}"#, self.id);
+        let _ = crate::jni::dispatch_hook_json("weak_changes", &payload);
+    }
 }
