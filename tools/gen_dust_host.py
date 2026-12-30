@@ -228,12 +228,16 @@ def main():
             else:
                 vec_any = True
 
+        id_params = [sn for sn, ptype, _, _, _ in mapped_params if ptype.strip() == "&Identifier"]
+        params_direct_or_id = all(
+            pcat != "opaque" or ptype.strip() == "&Identifier"
+            for _, ptype, _, _, pcat in mapped_params
+        )
         is_dyn_ret = "dyn " in r_clean
         can_wire = (
             public in ("ClientHost", "ServerHost")
             and "DrawContext" not in trait
-            and "Identifier" not in sig
-            and params_direct
+            and params_direct_or_id
             and not is_dyn_ret
             and (
                 (all_direct and "Result<" not in ret and "Option<" not in ret and "(" not in ret.replace("()", ""))
@@ -251,6 +255,8 @@ def main():
             for sn, ptype, po, pj, pcat in mapped_params:
                 if ptype.strip() == "&str":
                     call_args.append(f"&{sn}")
+                elif ptype.strip() == "&Identifier":
+                    call_args.append(f"&mod_api::Identifier::parse(&{sn}).expect(\"invalid Identifier\")")
                 else:
                     call_args.append(sn)
             call_expr = f"host.{method}({', '.join(call_args)})"

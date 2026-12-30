@@ -10321,8 +10321,7 @@ pub enum HostCommand {
 pub fn dispatch_server(cmd: HostCommand, host: &mut dyn mod_api::ServerHost) {
     match cmd {
         HostCommand::AdvancementsServerHostAdvancement { id, reply } => {
-            // TODO: bind to real host.advancement(...) [fn advancement(&mut self, id: &Identifier) -> Option<AdvancementInfo>;]
-            let _ = reply.send(Default::default());
+            let _ = reply.send(crate::handles::format_debug_opt(host.advancement(&mod_api::Identifier::parse(&id).expect("invalid Identifier"))));
         }
         HostCommand::BlockEntitiesHostBlockEntity { level, pos, reply } => {
             // TODO: bind to real host.block_entity(...) [fn block_entity(&self, level: LevelRef, pos: [i32; 3]) -> Option<BlockEntityRef>;]
@@ -15634,8 +15633,7 @@ pub fn dispatch_client(cmd: HostCommand, host: &mut dyn mod_api::ClientHost) {
             let _ = reply.send(Default::default());
         }
         HostCommand::ClientRenderClientHostReleaseDynamicTexture { id, reply } => {
-            // TODO: bind to real host.release_dynamic_texture(...) [fn release_dynamic_texture(&mut self, id: &Identifier) -> Result<(), DynamicTextureError>;]
-            let _ = reply.send(Default::default());
+            let _ = reply.send(match host.release_dynamic_texture(&mod_api::Identifier::parse(&id).expect("invalid Identifier")) { Ok(()) => "ok".to_string(), Err(e) => format!("err:{e:?}") });
         }
         HostCommand::ClientRenderClientHostBiomeTint { pos, resolver, reply } => {
             // TODO: bind to real host.biome_tint(...) [fn biome_tint(&self, pos: [i32; 3], resolver: ColorResolver) -> Result<u32, LevelReadError>;]
@@ -15658,8 +15656,7 @@ pub fn dispatch_client(cmd: HostCommand, host: &mut dyn mod_api::ClientHost) {
             let _ = reply.send(Default::default());
         }
         HostCommand::ClientRenderClientHostGuiSprite { sprite, reply } => {
-            // TODO: bind to real host.gui_sprite(...) [fn gui_sprite(&self, sprite: &Identifier) -> Option<AtlasRegion>;]
-            let _ = reply.send(Default::default());
+            let _ = reply.send(crate::handles::format_debug_opt(host.gui_sprite(&mod_api::Identifier::parse(&sprite).expect("invalid Identifier"))));
         }
         HostCommand::ClientRenderClientHostBlockSpritesVersion { reply } => {
             let _ = reply.send(host.block_sprites_version());
@@ -15828,8 +15825,7 @@ pub fn dispatch_client(cmd: HostCommand, host: &mut dyn mod_api::ClientHost) {
             let _ = reply.send(Default::default());
         }
         HostCommand::EffectsClientHostSoundEvents { reply } => {
-            // TODO: bind to real host.sound_events(...) [fn sound_events(&self) -> Vec<Identifier>;]
-            let _ = reply.send(Default::default());
+            let _ = reply.send(crate::handles::format_debug_vec(host.sound_events()));
         }
         HostCommand::EffectsClientHostAudioDevices { reply } => {
             let _ = reply.send(crate::handles::format_debug_vec(host.audio_devices()));
