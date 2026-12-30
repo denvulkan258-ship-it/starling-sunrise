@@ -1,7 +1,7 @@
 Total hooks in catalog: 835
-Already wired in lib.rs: 177
-Missing: 659
-Missing by side: {'client': 157, 'both': 182, 'server': 320}
+Already wired in lib.rs: 184
+Missing: 652
+Missing by side: {'client': 157, 'both': 182, 'server': 313}
 
 Sample missing hooks (first 40):
   - add_client_reload_listeners (client, listen)
@@ -15,27 +15,20 @@ Sample missing hooks (first 40):
   - affect_neighbors_after_removal (server, collect)
   - alter_ground (server, collect)
   - analog_output (server, collect)
-  - animal_tame (server, cancel)
   - animate_tick (client, listen)
-  - anvil_craft_pre (server, cancel)
   - anvil_update (both, cancel)
   - apply_enchantments (server, listen)
   - armor_hurt (server, cancel)
   - armor_stand_manipulate (server, cancel)
   - arrow_loose (server, cancel)
   - arrow_nock (server, cancel)
-  - attack_entity (server, cancel)
-  - baby_entity_spawn (server, cancel)
   - beacon_color_multiplier (both, collect)
-  - bell_ring (server, cancel)
   - block_break_progress_update (server, listen)
-  - block_burn (server, cancel)
   - block_changed (server, listen)
   - block_clone_item (both, listen)
   - block_cook (server, listen)
   - block_damage_abort (server, listen)
   - block_dispense_armor (server, listen)
-  - block_drops (server, cancel)
   - block_entity (both, replace)
   - block_entity_client_tick (client, listen)
   - block_entity_data_received (client, listen)
@@ -44,3 +37,10 @@ Sample missing hooks (first 40):
   - block_entity_render_bounding_box (client, collect)
   - block_entity_save_additional (server, listen)
   - block_entity_submit (client, listen)
+  - block_entity_tick (server, listen)
+  - block_entity_type_add_blocks (both, collect)
+  - block_entity_update_tag (server, replace)
+  - block_entity_view_distance (client, collect)
+  - block_extra_models (both, listen)
+  - block_jump_factor (both, listen)
+  - block_speed_factor (both, listen)

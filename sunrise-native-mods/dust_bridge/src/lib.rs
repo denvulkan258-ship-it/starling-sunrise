@@ -2125,4 +2125,53 @@ impl Hooks for DustBridge {
         let _ = jni::dispatch_hook("xp_orb_targeting");
         let _ = host;
     }
+
+    fn animal_tame(&self, _host: &mut dyn ServerHost, _event: &mut AnimalTameEvent<'_>) -> Flow {
+        if ensure_runtime().is_err() {
+            return Flow::Continue;
+        }
+        if jni::dispatch_hook("animal_tame") { Flow::Continue } else { Flow::Cancel }
+    }
+
+    fn anvil_craft_pre(&self, _host: &mut dyn ServerHost, _event: &mut AnvilCraftPreEvent<'_>) -> Flow {
+        if ensure_runtime().is_err() {
+            return Flow::Continue;
+        }
+        if jni::dispatch_hook("anvil_craft_pre") { Flow::Continue } else { Flow::Cancel }
+    }
+
+    fn attack_entity(&self, _host: &mut dyn ServerHost, _event: &mut AttackEntityEvent<'_>) -> Flow {
+        if ensure_runtime().is_err() {
+            return Flow::Continue;
+        }
+        if jni::dispatch_hook("attack_entity") { Flow::Continue } else { Flow::Cancel }
+    }
+
+    fn baby_entity_spawn(&self, _host: &mut dyn ServerHost, _event: &mut BabyEntitySpawnEvent<'_>) -> Flow {
+        if ensure_runtime().is_err() {
+            return Flow::Continue;
+        }
+        if jni::dispatch_hook("baby_entity_spawn") { Flow::Continue } else { Flow::Cancel }
+    }
+
+    fn bell_ring(&self, _level: &dyn LevelHost, _event: &mut BellRingEvent) -> Flow {
+        if ensure_runtime().is_err() {
+            return Flow::Continue;
+        }
+        if jni::dispatch_hook("bell_ring") { Flow::Continue } else { Flow::Cancel }
+    }
+
+    fn block_burn(&self, _level: &dyn LevelHost, _event: &mut BlockBurnEvent) -> Flow {
+        if ensure_runtime().is_err() {
+            return Flow::Continue;
+        }
+        if jni::dispatch_hook("block_burn") { Flow::Continue } else { Flow::Cancel }
+    }
+
+    fn block_drops(&self, _level: &dyn LevelHost, _event: &mut BlockDropsEvent<'_>) -> Flow {
+        if ensure_runtime().is_err() {
+            return Flow::Continue;
+        }
+        if jni::dispatch_hook("block_drops") { Flow::Continue } else { Flow::Cancel }
+    }
 }
