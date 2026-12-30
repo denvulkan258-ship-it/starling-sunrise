@@ -239,6 +239,20 @@ impl DustBridge {
 
 #[mod_api::sunrise_mod]
 impl Hooks for DustBridge {
+    fn register(&self, _r: &mut dyn Registrar, _cx: &RegistrationContext) {
+        if let Err(err) = ensure_runtime() {
+            eprintln!("[DustBridge] Aviso: JVM indisponível na fase register: {err}");
+            return;
+        }
+        let _ = jni::dispatch_hook("register");
+        let reg_parts = parts::snapshot();
+        if !reg_parts.is_empty() {
+            eprintln!("[DustBridge] register: {} part(s) registrados pelo Java", reg_parts.len());
+            for p in &reg_parts {
+                eprintln!("[DustBridge]   part kind={} id={}", p.kind, p.id);
+            }
+        }
+    }
     /// Hook oficial do Sunrise disparado no início e no fim de cada tick do
     /// servidor. Só agimos no fim do tick (`ServerTickEnd`), quando o mundo já
     /// avançou.
