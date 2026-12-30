@@ -31,6 +31,8 @@ mod generated;
 use std::sync::atomic::{AtomicBool, Ordering};
 
 use mod_api::{
+    AnimalTameEvent, AnvilCraftPreEvent, AttackEntityEvent, BabyEntitySpawnEvent,
+    BellRingEvent, BlockBurnEvent, BlockDropsEvent, LevelHost, Registrar, RegistrationContext,
     AddAttributeTooltipsEvent, AnvilCraftPostEvent, AnvilDamagedEvent, ArmPoseTransformEvent,
     BeaconStateChangeEvent, BiomeColorsEvent, BrewingFuelEvent, BrewingStartEvent,
     CalculatePlayerTurnEvent, CameraDistanceEvent, CameraPositionEvent, CameraSubmersionEvent,
