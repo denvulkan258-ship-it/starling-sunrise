@@ -41,8 +41,11 @@ public final class DustApi {
 
         for (RegisteredHook h : list) {
             try {
-                if (h.method().getParameterCount() == 1 && h.method().getParameterTypes()[0] == CallbackInfo.class) {
+                Class<?>[] ptypes = h.method().getParameterTypes();
+                if (ptypes.length == 1 && ptypes[0] == CallbackInfo.class) {
                     h.method().invoke(h.target(), ci);
+                } else if (ptypes.length == 2 && ptypes[0] == CallbackInfo.class && args.length >= 1) {
+                    h.method().invoke(h.target(), ci, args[0]);
                 } else {
                     h.method().invoke(h.target(), args);
                 }

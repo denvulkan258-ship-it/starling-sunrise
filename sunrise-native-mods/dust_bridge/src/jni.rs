@@ -422,6 +422,7 @@ struct JvmHandle {
     tick_mid: *mut c_void,
     /// `StardustLoader.dispatchHook(Ljava/lang/String;)Z`.
     hook_mid: *mut c_void,
+    hook_json_mid: *mut c_void,
     /// `StardustLoader.getLoadedMods()Ljava/lang/String;`.
     mods_mid: *mut c_void,
     loaded: i32,
@@ -683,6 +684,15 @@ unsafe fn start_jvm(classpath: &str, mods_dir: &str) -> Result<JvmHandle, String
         exception_clear(env);
         return Err("StardustLoader.dispatchHook(Ljava/lang/String;)Z não encontrado".to_string());
     }
+    let hook_json_mid = get_static_method_id(
+        env,
+        loader_cls,
+        c"dispatchHookJson",
+        c"(Ljava/lang/String;Ljava/lang/String;)Z",
+    );
+    if hook_json_mid.is_null() && exception_check(env) {
+        exception_clear(env);
+    }
     let mods_mid = get_static_method_id(env, loader_cls, c"getLoadedMods", c"()Ljava/lang/String;");
     if mods_mid.is_null() {
         exception_describe(env);
@@ -708,6 +718,7 @@ unsafe fn start_jvm(classpath: &str, mods_dir: &str) -> Result<JvmHandle, String
         loader_cls,
         tick_mid,
         hook_mid,
+        hook_json_mid,
         mods_mid,
         loaded,
     })
@@ -833,10 +844,49 @@ pub fn dispatch_hook(name: &str) -> bool {
 /// submitted by Java via `Host.submitHookReturn(hook_id, value_json)`.
 #[allow(dead_code)]
 pub fn dispatch_hook_json(name: &str, payload_json: &str) -> (bool, Option<String>) {
-    if !payload_json.is_empty() {
-        eprintln!("[DustBridge][Java] dispatch_hook_json(\"{name}\", {payload_json})");
-    }
-    let cont = dispatch_hook(name);
+    let cont = if let Some(Ok(handle)) = JVM.get() {
+        if !handle.hook_json_mid.is_null() {
+            unsafe {
+                if let Some(env) = env_for(handle.jvm) {
+                    let cname = match CString::new(name) {
+                        Ok(s) => s,
+                        Err(_) => return (false, None),
+                    };
+                    let cpayload = match CString::new(payload_json) {
+                        Ok(s) => s,
+                        Err(_) => return (false, None),
+                    };
+                    let jname = new_string_utf(env, &cname);
+                    let jpayload = new_string_utf(env, &cpayload);
+                    let args = [JValue { l: jname }, JValue { l: jpayload }];
+                    let result = call_static_boolean_method_a(
+                        env,
+                        handle.loader_cls,
+                        handle.hook_json_mid,
+                        args.as_ptr(),
+                    );
+                    delete_local_ref(env, jname);
+                    delete_local_ref(env, jpayload);
+                    if exception_check(env) {
+                        exception_describe(env);
+                        exception_clear(env);
+                        eprintln!(
+                            "[DustBridge][Java] dispatch_hook_json(\"{name}\"): exceção Java, retornando Cancel"
+                        );
+                        false
+                    } else {
+                        result == 0
+                    }
+                } else {
+                    true
+                }
+            }
+        } else {
+            dispatch_hook(name)
+        }
+    } else {
+        true
+    };
     let reply = crate::hook_returns::take_last_text(name);
     (cont, reply)
 }

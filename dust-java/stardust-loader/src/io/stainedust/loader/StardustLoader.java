@@ -100,6 +100,10 @@ public final class StardustLoader {
         return DustApi.dispatch(hookName).isCancelled();
     }
 
+    public static boolean dispatchHookJson(String hookName, String payloadJson) {
+        return DustApi.dispatch(hookName, payloadJson).isCancelled();
+    }
+
     /**
      * Returns the mods loaded so far (for the Mods screen), one per line.
      */
