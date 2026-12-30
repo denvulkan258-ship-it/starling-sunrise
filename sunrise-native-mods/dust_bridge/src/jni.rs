@@ -829,6 +829,18 @@ pub fn dispatch_hook(name: &str) -> bool {
     }
 }
 
+/// Dispatch a hook with an optional JSON event payload and return any value
+/// submitted by Java via `Host.submitHookReturn(hook_id, value_json)`.
+#[allow(dead_code)]
+pub fn dispatch_hook_json(name: &str, payload_json: &str) -> (bool, Option<String>) {
+    if !payload_json.is_empty() {
+        eprintln!("[DustBridge][Java] dispatch_hook_json(\"{name}\", {payload_json})");
+    }
+    let cont = dispatch_hook(name);
+    let reply = crate::hook_returns::take_last_text(name);
+    (cont, reply)
+}
+
 /// Return the mods loaded by Java, one per line.
 pub fn loaded_mods() -> Vec<String> {
     let Some(Ok(handle)) = JVM.get() else {
