@@ -213,6 +213,11 @@ def main():
             inner = r_clean[7:].split(",", 1)[0].strip()
             if inner in ("()", "bool", "i8", "i16", "i32", "i64", "u8", "u16", "u32", "u64", "f32", "f64", "usize", "isize", "String", "&str"):
                 res_inner = inner
+        vec_inner = None
+        if r_clean.startswith("Vec<") and r_clean.endswith(">"):
+            inner = r_clean[4:-1].strip()
+            if inner in ("bool", "i8", "i16", "i32", "i64", "u8", "u16", "u32", "u64", "f32", "f64", "usize", "isize", "String"):
+                vec_inner = inner
 
         can_wire = (
             public in ("ClientHost", "ServerHost")
@@ -223,6 +228,7 @@ def main():
                 (all_direct and "Result<" not in ret and "Option<" not in ret and "(" not in ret.replace("()", ""))
                 or opt_inner is not None
                 or res_inner is not None
+                or vec_inner is not None
             )
         )
         if can_wire:
@@ -239,6 +245,8 @@ def main():
                 body = f"            let _ = reply.send(match {call_expr} {{ Ok(()) => \"ok\".to_string(), Err(e) => format!(\"err:{{e:?}}\") }});"
             elif res_inner is not None:
                 body = f"            let _ = reply.send(crate::handles::format_result({call_expr}));"
+            elif vec_inner is not None:
+                body = f"            let _ = reply.send(crate::handles::format_debug_vec({call_expr}));"
             elif ret_cat == "unit":
                 body = f"            {call_expr};"
             elif ret_cat == "string":

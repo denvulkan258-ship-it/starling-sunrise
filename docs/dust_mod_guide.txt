@@ -1,0 +1,41 @@
+STAINEDUST - Java Mod Guide
+
+1. Dependencies
+- Dustapi.jar (API)
+- Stardustloader.jar (loader)
+
+2. Mod class
+Use @DustMod on the main class:
+  @DustMod(id = "my_mod", name = "My Mod", version = "1.0.0", side = Side.BOTH)
+  public class MyMod { ... }
+
+Side values: CLIENT, SERVER, BOTH.
+
+3. Hooks
+Use @DustHook("hook_name") on methods.
+Hook names come from docs/dust_mappings.txt.
+Method parameters must match the hook event.
+
+Example:
+  @DustHook("game_start")
+  public void onGameStart() {
+      Host.sendMessage("Hello from mod");
+  }
+
+4. Host (Java -> Rust)
+Use static methods in io.stainedust.api.Host:
+  Host.sendMessage(String)
+  Host.getPlayerX/Y/Z()
+  Host.getPlayerHealth()
+  Host.getTickCount()
+  Host.getPlayerName()
+
+5. Build
+  javac -cp Dustapi.jar MyMod.java
+  jar cf mymod.jar com/
+
+6. Install
+Put mymod.jar in SUNRISE_PRIVATE/dustmods/ (or the app mods folder).
+
+7. Cancel events
+Some hooks pass CallbackInfo/CallbackInfoReturnable. Call cancel() or setReturnValue().

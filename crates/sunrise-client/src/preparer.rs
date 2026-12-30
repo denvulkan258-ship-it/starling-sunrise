@@ -161,7 +161,12 @@ fn run(resources: &Path, started: Instant) -> Result<(), String> {
     if !sunrise_prepare::exporters::available(&kit) {
         return Err("The app's exporter bundle is missing, outdated or damaged. Install the current APK again.".into());
     }
-    let jre = home.join("jre25");
+    // STAINEDUST: keep the Java runtime in SUNRISE_PRIVATE/jre25 (not in the preparer's
+    // work folder), so the JVM (dust_bridge) can dlopen libjvm.so at game runtime after
+    // preparing is done. The same JRE serves the preparation and the JVM.
+    let private = crate::logging::private_home();
+    let _ = std::fs::create_dir_all(&private);
+    let jre = private.join("jre25");
     // The APK ships jre25.tar.xz: unpack it locally, no internet needed. If the asset is absent
     // (desktop builds), fall back to downloading it from the pinned URL.
     if !starling_account::java::installed(runtime, &jre) {
@@ -185,8 +190,6 @@ fn run(resources: &Path, started: Instant) -> Result<(), String> {
     // STAINEDUST: unpack the Java mod runtime and the sample mod into SUNRISE_PRIVATE,
     // so dust_bridge finds Dustapi.jar, Stardustloader.jar and dustmods/CoordsMod.jar
     // without Termux paths.
-    let private = crate::logging::private_home();
-    let _ = std::fs::create_dir_all(&private);
     for name in ["Dustapi.jar", "Stardustloader.jar"] {
         if let Some(bytes) = crate::platform::asset(name) {
             let _ = std::fs::write(private.join(name), bytes);
@@ -261,7 +264,8 @@ fn run(resources: &Path, started: Instant) -> Result<(), String> {
     })
     .map_err(|e| format!("Control textures: {e}"))?;
     // Everything the game reads is in the resources now: the runtime and the work files go.
-    for done in [&jre, &kit.join(".local"), &temp] {
+    // Keep `jre` (SUNRISE_PRIVATE/jre25): the JVM (dust_bridge) needs libjvm.so at game runtime.
+    for done in [&kit.join(".local"), &temp] {
         let _ = std::fs::remove_dir_all(done);
     }
     Ok(())

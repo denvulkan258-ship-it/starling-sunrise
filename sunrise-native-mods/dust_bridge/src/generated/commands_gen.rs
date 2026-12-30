@@ -15863,8 +15863,7 @@ pub fn dispatch_client(cmd: HostCommand, host: &mut dyn mod_api::ClientHost) {
             let _ = reply.send(Default::default());
         }
         HostCommand::EffectsClientHostAudioDevices { reply } => {
-            // TODO: bind to real host.audio_devices(...) [fn audio_devices(&self) -> Vec<String>;]
-            let _ = reply.send(Default::default());
+            let _ = reply.send(crate::handles::format_debug_vec(host.audio_devices()));
         }
         HostCommand::EffectsClientHostAudioDevice { reply } => {
             let _ = reply.send(host.audio_device().to_string());

@@ -131,3 +131,39 @@ pub fn format_result<T: ToString, E: std::fmt::Debug>(res: Result<T, E>) -> Stri
         Err(e) => format!("err:{e:?}"),
     }
 }
+
+#[allow(dead_code)]
+pub fn format_debug_opt<T: std::fmt::Debug>(opt: Option<T>) -> String {
+    match opt {
+        Some(v) => format!("{v:?}"),
+        None => String::new(),
+    }
+}
+
+#[allow(dead_code)]
+pub fn format_debug_result<T: std::fmt::Debug, E: std::fmt::Debug>(res: Result<T, E>) -> String {
+    match res {
+        Ok(v) => format!("ok:{v:?}"),
+        Err(e) => format!("err:{e:?}"),
+    }
+}
+
+#[allow(dead_code)]
+pub fn format_debug_vec<T: std::fmt::Debug>(items: Vec<T>) -> String {
+    let parts: Vec<String> = items.iter().map(|v| format!("{v:?}")).collect();
+    format!("[{}]", parts.join(","))
+}
+
+#[allow(dead_code)]
+pub fn format_handle_opt<T: Any + Send>(opt: Option<T>) -> String {
+    match opt {
+        Some(v) => insert(v).to_string(),
+        None => String::new(),
+    }
+}
+
+#[allow(dead_code)]
+pub fn format_handle_vec<T: Any + Send>(items: Vec<T>) -> String {
+    let ids: Vec<String> = items.into_iter().map(|v| insert(v).to_string()).collect();
+    format!("[{}]", ids.join(","))
+}

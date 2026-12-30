@@ -93,6 +93,20 @@ for contents, limits and controls. Before installation or after an early startup
 failure, Diagnostics also opens in a separate window; long-press the app icon to
 reach it without starting the game.
 
+## STAINEDUST (Java mods on Android)
+
+STAINEDUST runs Java mods (`.jar`) on Android through a Rust bridge (`sunrise-native-mods/dust_bridge`) that loads `libjvm.so` via JNI. The app ships `jre25.tar.xz`, `Dustapi.jar`, `Stardustloader.jar` and `CoordsMod.jar`; the preparer unpacks them into `SUNRISE_PRIVATE`.
+
+Progress (real):
+
+- Bridge: JNI in pure Rust, JVM created, `Host` natives registered, StardustLoader init and tick dispatch.
+- Flow wired: `ServerTick`, `ClientTickPre`, `ClientTickPost` (with `Flow` on ticks and player login).
+- Host methods implemented: `sendMessage`, `getPlayerName`, `getPlayerX/Y/Z`, `getPlayerHealth`, `getTickCount`.
+- Hooks wired: 202 of 835 (`listen`, default host). Cancelable/collect/replace and hot-path hooks are parked.
+- JRE kept in `SUNRISE_PRIVATE/jre25` for runtime use by the JVM.
+- Sample mod: `CoordsMod.jar` shipped and extracted to `SUNRISE_PRIVATE/dustmods/`.
+- Not done: Mods tab consuming `loaded_mods()`, remaining ~1529 host methods, full hook coverage, real APK/device test.
+
 ## Mods
 
 Starling runs Sunrise's mods. Install them from the catalog, in the launcher or in the game, or open a mod file with Starling: it shows up in **Options > Mods**.
