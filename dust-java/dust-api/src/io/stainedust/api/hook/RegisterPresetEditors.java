@@ -1,0 +1,24 @@
+package io.stainedust.api.hook;
+
+import io.stainedust.api.DustApi;
+import io.stainedust.api.Side;
+import io.stainedust.api.callback.CallbackInfo;
+
+/**
+ * Sunrise hook: {@code register_preset_editors}.
+ */
+public final class RegisterPresetEditors {
+    public static final String ID = "register_preset_editors";
+    public static final Side SIDE = Side.CLIENT;
+    public static final String CONTRACT = "collect";
+    public static final boolean CANCELLABLE = false;
+    public static final int VERSION = 2;
+    public static final String OWNER_TRAIT = "Hooks";
+    public static final String EVENT = "event:RegisterPresetEditorsEvent";
+
+    private RegisterPresetEditors() {}
+
+    public static CallbackInfo fire(Object... args) {
+        return DustApi.dispatch(ID, args);
+    }
+}

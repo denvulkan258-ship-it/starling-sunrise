@@ -705,9 +705,9 @@ pub extern "system" fn Java_io_stainedust_api_HostGenerated_blockStatesBackendBl
 
 /// `BlockStatesBackend::block_state_class` (both)
 #[unsafe(no_mangle)]
-pub extern "system" fn Java_io_stainedust_api_HostGenerated_blockStatesBackendBlockStateClass(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, state: *mut std::ffi::c_void, class: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
+pub extern "system" fn Java_io_stainedust_api_HostGenerated_blockStatesBackendBlockStateClass(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, state: *mut std::ffi::c_void, arg_class: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (__dust_tx, __dust_rx) = std::sync::mpsc::channel();
-    crate::commands::enqueue(crate::generated::commands_gen::HostCommand::BlockStatesBackendBlockStateClass { state: crate::jni::jstring_to_string(_env, state), class: crate::jni::jstring_to_string(_env, class), reply: __dust_tx });
+    crate::commands::enqueue(crate::generated::commands_gen::HostCommand::BlockStatesBackendBlockStateClass { state: crate::jni::jstring_to_string(_env, state), arg_class: crate::jni::jstring_to_string(_env, arg_class), reply: __dust_tx });
     let res = __dust_rx.recv().unwrap_or_default();
     crate::jni::string_to_jstring(_env, &res)
 }

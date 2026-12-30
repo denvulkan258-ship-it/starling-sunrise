@@ -169,7 +169,7 @@ def main():
             safe_name = re.sub(r"[^a-zA-Z0-9_]", "_", pname).strip("_")
             if not safe_name or safe_name[0].isdigit() or len(safe_name) > 40 or not re.match(r"^[a-zA-Z_][a-zA-Z0-9_]*$", safe_name):
                 safe_name = f"arg{idx}"
-            if safe_name in ("type", "match", "ref", "self", "in", "mod", "fn", "move", "loop", "use", "reply"):
+            if safe_name in ("type", "match", "ref", "self", "in", "mod", "fn", "move", "loop", "use", "reply", "class", "default", "final", "int", "long", "short", "byte", "char", "float", "double", "boolean", "void", "new", "package", "private", "protected", "public", "static", "super", "this", "throws", "try", "catch", "switch", "case", "while", "for", "do", "if", "else", "return", "break", "continue", "import", "extends", "implements", "interface", "enum", "native", "abstract", "synchronized", "volatile", "transient", "null", "true", "false"):
                 safe_name = f"arg_{safe_name}"
             if safe_name in used_names:
                 safe_name = f"{safe_name}_{idx}"

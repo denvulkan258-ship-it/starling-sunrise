@@ -502,7 +502,7 @@ pub enum HostCommand {
     /// `fn block_state_class( &self, state: BlockState, class: BlockClass, ) -> Result<Option<bool>, LevelReadError>;`
     BlockStatesBackendBlockStateClass {
         state: String,
-        class: String,
+        arg_class: String,
         reply: std::sync::mpsc::Sender<String>,
     },
     /// `BlockStatesBackend::block_state_is_liquid_block_container` (both, Host)
@@ -10616,7 +10616,7 @@ pub fn dispatch_server(cmd: HostCommand, host: &mut dyn mod_api::ServerHost) {
             // TODO: bind to real host.block_state_is_valid_spawn(...) [fn block_state_is_valid_spawn(&self, state: BlockState, entity_type: &str) -> Option<bool>;]
             let _ = reply.send(Default::default());
         }
-        HostCommand::BlockStatesBackendBlockStateClass { state, class, reply } => {
+        HostCommand::BlockStatesBackendBlockStateClass { state, arg_class, reply } => {
             // TODO: bind to real host.block_state_class(...) [fn block_state_class( &self, state: BlockState, class: BlockClass, ) -> Result<Option<bool>, LevelReadError>;]
             let _ = reply.send(Default::default());
         }

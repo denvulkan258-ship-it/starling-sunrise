@@ -269,6 +269,13 @@ impl Hooks for DustBridge {
         if !jni::dispatch_hook("server_tick") {
             return;
         }
+        if let Some(reply) = hook_returns::take_last_text("server_tick") {
+            eprintln!("[DustBridge] hook_return(server_tick): {reply}");
+        }
+        let reg_parts = parts::snapshot();
+        if !reg_parts.is_empty() {
+            eprintln!("[DustBridge] parts registered from Java: {}", reg_parts.len());
+        }
 
         // O primeiro jogador real do servidor (em singleplayer é o dono do mundo).
         let players = host.players().server_players();

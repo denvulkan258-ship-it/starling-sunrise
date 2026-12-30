@@ -240,7 +240,7 @@ public final class HostGenerated {
     public static native String blockStatesBackendBlockStateIsValidSpawn(String state, String entity_type);
 
     /** `BlockStatesBackend::block_state_class` (both) */
-    public static native String blockStatesBackendBlockStateClass(String state, String class);
+    public static native String blockStatesBackendBlockStateClass(String state, String arg_class);
 
     /** `BlockStatesBackend::block_state_is_liquid_block_container` (both) */
     public static native String blockStatesBackendBlockStateIsLiquidBlockContainer(String state);

@@ -1,0 +1,13 @@
+package io.stainedust.api.event;
+
+/**
+ * O que `Hooks::<hook>` recebe; cada campo e o argumento de mesmo nome.
+ */
+public class RegisterItemModelsEvent {
+    public static final String EVENT_ID = "RegisterItemModelsEvent";
+    public static final boolean NON_EXHAUSTIVE = true;
+
+    // No fields
+
+    public RegisterItemModelsEvent() {}
+}
