@@ -228,11 +228,13 @@ def main():
             else:
                 vec_any = True
 
+        is_dyn_ret = "dyn " in r_clean
         can_wire = (
             public in ("ClientHost", "ServerHost")
             and "DrawContext" not in trait
             and "Identifier" not in sig
             and params_direct
+            and not is_dyn_ret
             and (
                 (all_direct and "Result<" not in ret and "Option<" not in ret and "(" not in ret.replace("()", ""))
                 or opt_inner is not None
@@ -241,6 +243,7 @@ def main():
                 or res_any
                 or vec_inner is not None
                 or vec_any
+                or (ret_cat == "opaque")
             )
         )
         if can_wire:
@@ -267,6 +270,8 @@ def main():
                 body = f"            {call_expr};"
             elif ret_cat == "string":
                 body = f"            let _ = reply.send({call_expr}.to_string());"
+            elif ret_cat == "opaque":
+                body = f"            let _ = reply.send(format!(\"{{:?}}\", {call_expr}));"
             else:
                 body = f"            let _ = reply.send({call_expr});"
             arm = f"        {pat} => {{\n{body}\n        }}"

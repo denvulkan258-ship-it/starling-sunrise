@@ -14280,8 +14280,7 @@ pub fn dispatch_server(cmd: HostCommand, host: &mut dyn mod_api::ServerHost) {
             let _ = reply.send(Default::default());
         }
         HostCommand::ModStateServerHostTransactionLifecycle { reply } => {
-            // TODO: bind to real host.transaction_lifecycle(...) [fn transaction_lifecycle(&self) -> TransactionLifecycle;]
-            let _ = reply.send(Default::default());
+            let _ = reply.send(format!("{:?}", host.transaction_lifecycle()));
         }
         HostCommand::ModStateServerHostScheduleTask { delay_ticks, task, reply } => {
             // TODO: bind to real host.schedule_task(...) [fn schedule_task( &mut self, delay_ticks: u32, task: Box<dyn FnOnce(&mut dyn ServerHost)>, ) -> Result<TaskId, ScheduleError>;]
@@ -15439,8 +15438,7 @@ pub fn dispatch_client(cmd: HostCommand, host: &mut dyn mod_api::ClientHost) {
             let _ = reply.send(host.millis());
         }
         HostCommand::ClientInputClientHostModifiers { reply } => {
-            // TODO: bind to real host.modifiers(...) [fn modifiers(&self) -> ClientModifiers;]
-            let _ = reply.send(Default::default());
+            let _ = reply.send(format!("{:?}", host.modifiers()));
         }
         HostCommand::ClientInputClientHostClipboardText { reply } => {
             let _ = reply.send(crate::handles::format_opt(host.clipboard_text()));
@@ -15489,8 +15487,7 @@ pub fn dispatch_client(cmd: HostCommand, host: &mut dyn mod_api::ClientHost) {
             let _ = reply.send(host.set_os_cursor_hidden(hidden));
         }
         HostCommand::ClientInputClientHostLastInputType { reply } => {
-            // TODO: bind to real host.last_input_type(...) [fn last_input_type(&self) -> InputType;]
-            let _ = reply.send(Default::default());
+            let _ = reply.send(format!("{:?}", host.last_input_type()));
         }
         HostCommand::ClientInputClientBackendVanillaKeyMappingBinding { mapping, reply } => {
             // TODO: bind to real host.vanilla_key_mapping_binding(...) [fn vanilla_key_mapping_binding( &self, mapping: VanillaKeyMappingRef, ) -> Result<&str, MappingError>;]
@@ -15545,12 +15542,10 @@ pub fn dispatch_client(cmd: HostCommand, host: &mut dyn mod_api::ClientHost) {
             let _ = reply.send(Default::default());
         }
         HostCommand::ClientOptionsClientHostInputOptions { reply } => {
-            // TODO: bind to real host.input_options(...) [fn input_options(&self) -> ClientInputOptions;]
-            let _ = reply.send(Default::default());
+            let _ = reply.send(format!("{:?}", host.input_options()));
         }
         HostCommand::ClientOptionsClientHostGraphicsOptions { reply } => {
-            // TODO: bind to real host.graphics_options(...) [fn graphics_options(&self) -> ClientGraphicsOptions;]
-            let _ = reply.send(Default::default());
+            let _ = reply.send(format!("{:?}", host.graphics_options()));
         }
         HostCommand::ClientOptionsClientHostSetSessionVsync { vsync } => {
             // TODO: bind to real host.set_session_vsync(...) [fn set_session_vsync(&mut self, vsync: Option<bool>);]
@@ -15565,12 +15560,10 @@ pub fn dispatch_client(cmd: HostCommand, host: &mut dyn mod_api::ClientHost) {
             
         }
         HostCommand::ClientOptionsClientHostCloudStatus { reply } => {
-            // TODO: bind to real host.cloud_status(...) [fn cloud_status(&self) -> CloudStatus;]
-            let _ = reply.send(Default::default());
+            let _ = reply.send(format!("{:?}", host.cloud_status()));
         }
         HostCommand::ClientOptionsClientHostGuiOptions { reply } => {
-            // TODO: bind to real host.gui_options(...) [fn gui_options(&self) -> ClientGuiOptions;]
-            let _ = reply.send(Default::default());
+            let _ = reply.send(format!("{:?}", host.gui_options()));
         }
         HostCommand::ClientOptionsClientHostGuiScale { reply } => {
             let _ = reply.send(crate::handles::format_opt(host.gui_scale()));
@@ -15580,8 +15573,7 @@ pub fn dispatch_client(cmd: HostCommand, host: &mut dyn mod_api::ClientHost) {
             let _ = reply.send(Default::default());
         }
         HostCommand::ClientOptionsClientHostAudioOptions { reply } => {
-            // TODO: bind to real host.audio_options(...) [fn audio_options(&self) -> ClientAudioOptions;]
-            let _ = reply.send(Default::default());
+            let _ = reply.send(format!("{:?}", host.audio_options()));
         }
         HostCommand::ClientOptionsClientHostShaderPackActive { reply } => {
             let _ = reply.send(host.shader_pack_active());
@@ -15590,12 +15582,10 @@ pub fn dispatch_client(cmd: HostCommand, host: &mut dyn mod_api::ClientHost) {
             let _ = reply.send(crate::handles::format_debug_opt(host.shader_pack_state()));
         }
         HostCommand::ClientOptionsClientHostRenderControls { reply } => {
-            // TODO: bind to real host.render_controls(...) [fn render_controls(&self) -> RenderControlsState;]
-            let _ = reply.send(Default::default());
+            let _ = reply.send(format!("{:?}", host.render_controls()));
         }
         HostCommand::ClientOptionsClientHostRenderControlCapabilities { reply } => {
-            // TODO: bind to real host.render_control_capabilities(...) [fn render_control_capabilities(&self) -> RenderControlCapabilities;]
-            let _ = reply.send(Default::default());
+            let _ = reply.send(format!("{:?}", host.render_control_capabilities()));
         }
         HostCommand::ClientOptionsClientHostApplyRenderControls { change } => {
             // TODO: bind to real host.apply_render_controls(...) [fn apply_render_controls(&mut self, change: &RenderControlsChange);]
@@ -15691,8 +15681,7 @@ pub fn dispatch_client(cmd: HostCommand, host: &mut dyn mod_api::ClientHost) {
             let _ = reply.send(Default::default());
         }
         HostCommand::ClientRenderClientHostRenderCapabilities { reply } => {
-            // TODO: bind to real host.render_capabilities(...) [fn render_capabilities(&self) -> RenderCapabilities;]
-            let _ = reply.send(Default::default());
+            let _ = reply.send(format!("{:?}", host.render_capabilities()));
         }
         HostCommand::ClientTextClientHostVisitTextVisualOrder { text, visit, reply } => {
             // TODO: bind to real host.visit_text_visual_order(...) [fn visit_text_visual_order( &self, text: &Text, visit: &mut dyn FnMut(VisualTextCharacterRef<'_>) -> bool, ) -> bool;]
@@ -15725,8 +15714,7 @@ pub fn dispatch_client(cmd: HostCommand, host: &mut dyn mod_api::ClientHost) {
             let _ = reply.send(Default::default());
         }
         HostCommand::ClientViewClientHostHudMode { reply } => {
-            // TODO: bind to real host.hud_mode(...) [fn hud_mode(&self) -> HudMode;]
-            let _ = reply.send(Default::default());
+            let _ = reply.send(format!("{:?}", host.hud_mode()));
         }
         HostCommand::ClientViewClientHostSetHudMode { mode } => {
             // TODO: bind to real host.set_hud_mode(...) [fn set_hud_mode(&mut self, mode: HudMode);]
@@ -16123,11 +16111,11 @@ pub fn dispatch_client(cmd: HostCommand, host: &mut dyn mod_api::ClientHost) {
             let _ = reply.send(crate::handles::format_debug_opt(host.transfer_recipe_check(&recipe)));
         }
         HostCommand::RecipesClientHostRecipeBookIds { recipe_id, reply } => {
-            // TODO: bind to real host.recipe_book_ids(...) [fn recipe_book_ids(&mut self, recipe_id: &str) -> Arc<[i32]>;]
-            let _ = reply.send(Default::default());
+            let _ = reply.send(format!("{:?}", host.recipe_book_ids(&recipe_id)));
         }
         HostCommand::ScoreboardClientHostClientScoreboard { reply } => {
-            let _ = reply.send(crate::handles::format_debug_result(host.client_scoreboard()));
+            // TODO: bind to real host.client_scoreboard(...) [fn client_scoreboard(&self) -> Result<Option<&dyn ClientScoreboard>, ClientSessionReadError>;]
+            let _ = reply.send(Default::default());
         }
         HostCommand::ScreensClientHostAddToast { toast, reply } => {
             // TODO: bind to real host.add_toast(...) [fn add_toast(&self, toast: ModToast) -> Result<(), AddToastError>;]
@@ -16193,7 +16181,8 @@ pub fn dispatch_client(cmd: HostCommand, host: &mut dyn mod_api::ClientHost) {
             let _ = reply.send(host.open_inventory());
         }
         HostCommand::ScreensClientHostScreenWidgets { reply } => {
-            let _ = reply.send(crate::handles::format_debug_opt(host.screen_widgets()));
+            // TODO: bind to real host.screen_widgets(...) [fn screen_widgets(&mut self) -> Option<&mut dyn ScreenWidgets>;]
+            let _ = reply.send(Default::default());
         }
         HostCommand::ScreensClientHostSignEditor { reply } => {
             let _ = reply.send(crate::handles::format_debug_opt(host.sign_editor()));
@@ -16237,8 +16226,7 @@ pub fn dispatch_client(cmd: HostCommand, host: &mut dyn mod_api::ClientHost) {
             let _ = reply.send(crate::handles::format_debug_opt(host.screen_focus()));
         }
         HostCommand::ScreensClientHostScreenTargets { reply } => {
-            // TODO: bind to real host.screen_targets(...) [fn screen_targets(&self) -> ScreenTargets;]
-            let _ = reply.send(Default::default());
+            let _ = reply.send(format!("{:?}", host.screen_targets()));
         }
         HostCommand::ServicesClientHostClientExecutor { reply } => {
             let _ = reply.send(crate::handles::format_debug_opt(host.client_executor()));
