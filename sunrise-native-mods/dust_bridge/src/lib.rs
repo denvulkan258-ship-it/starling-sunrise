@@ -2174,4 +2174,6 @@ impl Hooks for DustBridge {
         }
         if jni::dispatch_hook("block_drops") { Flow::Continue } else { Flow::Cancel }
     }
+
+    include!("generated/hooks_impl_gen.rs");
 }
