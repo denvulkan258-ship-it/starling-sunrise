@@ -8,6 +8,10 @@ public record EntityRef(String handle) {
         return handle != null && !handle.isEmpty();
     }
 
+    public String toJson() {
+        return "{\"entity\":\"" + (handle == null ? "" : handle) + "\"}";
+    }
+
     @Override
     public String toString() {
         return handle == null ? "" : handle;

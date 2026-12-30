@@ -30,4 +30,12 @@ public record Vec3(double x, double y, double z) {
     public double lengthSquared() {
         return x * x + y * y + z * z;
     }
+
+    public BlockPos toBlockPos() {
+        return new BlockPos((int) Math.floor(x), (int) Math.floor(y), (int) Math.floor(z));
+    }
+
+    public String toJson() {
+        return "{\"x\":" + x + ",\"y\":" + y + ",\"z\":" + z + "}";
+    }
 }
