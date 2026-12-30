@@ -473,7 +473,7 @@ impl Hooks for DustBridge {
         // Limitação atual da ponte: `dispatchHook` só recebe o nome do hook,
         // sem argumentos — `player` (UUID) e `name` ainda não atravessam para
         // o Java; mods leem o estado pelos métodos nativos de `Host`.
-        let _ = jni::dispatch_hook("player_logged_in");
+        let _ = fire_hook_json("player_logged_in", "{}");
     }
 
     /// `player` (`name`) foi admitido pelo servidor, mas ainda não foi colocado
@@ -514,7 +514,7 @@ impl Hooks for DustBridge {
             return Flow::Continue;
         }
         // Java `true` (cancelado) → `dispatch_hook` devolve `false` → Cancel.
-        if !jni::dispatch_hook("player_login") {
+        if !fire_hook_json("player_login", "{}") {
             return Flow::Cancel;
         }
         Flow::Continue
@@ -532,7 +532,7 @@ impl Hooks for DustBridge {
         // Chave canônica do hook (snake_case): `ClientTickPre.fire()` no Java
         // despacha `client_tick_pre`. `true` = Continue, `false` = Cancel —
         // cancelado, não seguimos processando o tick no cliente.
-        if !jni::dispatch_hook("client_tick_pre") {
+        if !fire_hook_json("client_tick_pre", "{}") {
             return;
         }
         let _ = host;
@@ -557,7 +557,7 @@ impl Hooks for DustBridge {
         // despacha `client_tick_post`. `true` = Continue, `false` = Cancel: se
         // um mod cancelar o ClientTickPost, não drenamos as mensagens neste
         // ciclo.
-        if !jni::dispatch_hook("client_tick_post") {
+        if !fire_hook_json("client_tick_post", "{}") {
             return;
         }
 
@@ -574,7 +574,7 @@ impl Hooks for DustBridge {
             }
             return;
         }
-        if !jni::dispatch_hook("client_stopped") {
+        if !fire_hook_json("client_stopped", "{}") {
             return;
         }
         let _ = host;
@@ -587,7 +587,7 @@ impl Hooks for DustBridge {
             }
             return;
         }
-        if !jni::dispatch_hook("client_stopping") {
+        if !fire_hook_json("client_stopping", "{}") {
             return;
         }
         let _ = host;
@@ -597,7 +597,7 @@ impl Hooks for DustBridge {
         if let Err(err) = ensure_runtime() {
             return;
         }
-        if !jni::dispatch_hook("left_click_empty") {
+        if !fire_hook_json("left_click_empty", "{}") {
             return;
         }
         let _ = host;
@@ -611,7 +611,7 @@ impl Hooks for DustBridge {
         if let Err(err) = ensure_runtime() {
             return;
         }
-        if !jni::dispatch_hook("model_baking_completed") {
+        if !fire_hook_json("model_baking_completed", "{}") {
             return;
         }
         let _ = host;
@@ -625,7 +625,7 @@ impl Hooks for DustBridge {
         if let Err(err) = ensure_runtime() {
             return;
         }
-        if !jni::dispatch_hook("server_tick_rate_changed") {
+        if !fire_hook_json("server_tick_rate_changed", "{}") {
             return;
         }
         let _ = host;
@@ -639,7 +639,7 @@ impl Hooks for DustBridge {
         if ensure_runtime().is_err() {
             return;
         }
-        let _ = jni::dispatch_hook("add_attribute_tooltips");
+        let _ = fire_hook_json("add_attribute_tooltips", "{}");
         let _ = host;
     }
 
@@ -647,7 +647,7 @@ impl Hooks for DustBridge {
         if ensure_runtime().is_err() {
             return;
         }
-        let _ = jni::dispatch_hook("anvil_craft_post");
+        let _ = fire_hook_json("anvil_craft_post", "{}");
         let _ = host;
     }
 
@@ -655,7 +655,7 @@ impl Hooks for DustBridge {
         if ensure_runtime().is_err() {
             return;
         }
-        let _ = jni::dispatch_hook("anvil_damaged");
+        let _ = fire_hook_json("anvil_damaged", "{}");
         let _ = host;
     }
 
@@ -663,7 +663,7 @@ impl Hooks for DustBridge {
         if ensure_runtime().is_err() {
             return;
         }
-        let _ = jni::dispatch_hook("arm_pose_transform");
+        let _ = fire_hook_json("arm_pose_transform", "{}");
         let _ = host;
     }
 
@@ -675,7 +675,7 @@ impl Hooks for DustBridge {
         if ensure_runtime().is_err() {
             return;
         }
-        let _ = jni::dispatch_hook("beacon_state_change");
+        let _ = fire_hook_json("beacon_state_change", "{}");
         let _ = host;
     }
 
@@ -683,7 +683,7 @@ impl Hooks for DustBridge {
         if ensure_runtime().is_err() {
             return;
         }
-        let _ = jni::dispatch_hook("biome_colors");
+        let _ = fire_hook_json("biome_colors", "{}");
         let _ = host;
     }
 
@@ -691,7 +691,7 @@ impl Hooks for DustBridge {
         if ensure_runtime().is_err() {
             return;
         }
-        let _ = jni::dispatch_hook("brewing_fuel");
+        let _ = fire_hook_json("brewing_fuel", "{}");
         let _ = host;
     }
 
@@ -699,7 +699,7 @@ impl Hooks for DustBridge {
         if ensure_runtime().is_err() {
             return;
         }
-        let _ = jni::dispatch_hook("brewing_start");
+        let _ = fire_hook_json("brewing_start", "{}");
         let _ = host;
     }
 
@@ -707,7 +707,7 @@ impl Hooks for DustBridge {
         if ensure_runtime().is_err() {
             return;
         }
-        let _ = jni::dispatch_hook("calculate_player_turn");
+        let _ = fire_hook_json("calculate_player_turn", "{}");
         let _ = host;
     }
 
@@ -715,7 +715,7 @@ impl Hooks for DustBridge {
         if ensure_runtime().is_err() {
             return;
         }
-        let _ = jni::dispatch_hook("camera_distance");
+        let _ = fire_hook_json("camera_distance", "{}");
         let _ = host;
     }
 
@@ -723,7 +723,7 @@ impl Hooks for DustBridge {
         if ensure_runtime().is_err() {
             return;
         }
-        let _ = jni::dispatch_hook("camera_position");
+        let _ = fire_hook_json("camera_position", "{}");
         let _ = host;
     }
 
@@ -731,7 +731,7 @@ impl Hooks for DustBridge {
         if ensure_runtime().is_err() {
             return;
         }
-        let _ = jni::dispatch_hook("camera_submersion");
+        let _ = fire_hook_json("camera_submersion", "{}");
         let _ = host;
     }
 
@@ -739,7 +739,7 @@ impl Hooks for DustBridge {
         if ensure_runtime().is_err() {
             return;
         }
-        let _ = jni::dispatch_hook("camera_type_cycle");
+        let _ = fire_hook_json("camera_type_cycle", "{}");
         let _ = host;
     }
 
@@ -747,7 +747,7 @@ impl Hooks for DustBridge {
         if ensure_runtime().is_err() {
             return;
         }
-        let _ = jni::dispatch_hook("campfire_start");
+        let _ = fire_hook_json("campfire_start", "{}");
         let _ = host;
     }
 
@@ -755,7 +755,7 @@ impl Hooks for DustBridge {
         if ensure_runtime().is_err() {
             return;
         }
-        let _ = jni::dispatch_hook("can_player_sleep");
+        let _ = fire_hook_json("can_player_sleep", "{}");
         let _ = host;
     }
 
@@ -767,7 +767,7 @@ impl Hooks for DustBridge {
         if ensure_runtime().is_err() {
             return;
         }
-        let _ = jni::dispatch_hook("chat_suggestion_applied");
+        let _ = fire_hook_json("chat_suggestion_applied", "{}");
         let _ = host;
     }
 
@@ -779,7 +779,7 @@ impl Hooks for DustBridge {
         if ensure_runtime().is_err() {
             return;
         }
-        let _ = jni::dispatch_hook("client_break_progress");
+        let _ = fire_hook_json("client_break_progress", "{}");
         let _ = host;
     }
 
@@ -791,7 +791,7 @@ impl Hooks for DustBridge {
         if ensure_runtime().is_err() {
             return;
         }
-        let _ = jni::dispatch_hook("client_information_updated");
+        let _ = fire_hook_json("client_information_updated", "{}");
         let _ = host;
     }
 
@@ -799,7 +799,7 @@ impl Hooks for DustBridge {
         if ensure_runtime().is_err() {
             return;
         }
-        let _ = jni::dispatch_hook("client_packet");
+        let _ = fire_hook_json("client_packet", "{}");
         let _ = host;
     }
 
@@ -811,7 +811,7 @@ impl Hooks for DustBridge {
         if ensure_runtime().is_err() {
             return;
         }
-        let _ = jni::dispatch_hook("client_pause_change_post");
+        let _ = fire_hook_json("client_pause_change_post", "{}");
         let _ = host;
     }
 
@@ -823,7 +823,7 @@ impl Hooks for DustBridge {
         if ensure_runtime().is_err() {
             return;
         }
-        let _ = jni::dispatch_hook("client_player_change_game_type");
+        let _ = fire_hook_json("client_player_change_game_type", "{}");
         let _ = host;
     }
 
@@ -831,7 +831,7 @@ impl Hooks for DustBridge {
         if ensure_runtime().is_err() {
             return;
         }
-        let _ = jni::dispatch_hook("client_player_clone");
+        let _ = fire_hook_json("client_player_clone", "{}");
         let _ = host;
     }
 
@@ -843,7 +843,7 @@ impl Hooks for DustBridge {
         if ensure_runtime().is_err() {
             return;
         }
-        let _ = jni::dispatch_hook("client_player_logging_in");
+        let _ = fire_hook_json("client_player_logging_in", "{}");
         let _ = host;
     }
 
@@ -855,7 +855,7 @@ impl Hooks for DustBridge {
         if ensure_runtime().is_err() {
             return;
         }
-        let _ = jni::dispatch_hook("client_player_logging_out");
+        let _ = fire_hook_json("client_player_logging_out", "{}");
         let _ = host;
     }
 
@@ -863,7 +863,7 @@ impl Hooks for DustBridge {
         if ensure_runtime().is_err() {
             return;
         }
-        let _ = jni::dispatch_hook("compost_item");
+        let _ = fire_hook_json("compost_item", "{}");
         let _ = host;
     }
 
@@ -871,7 +871,7 @@ impl Hooks for DustBridge {
         if ensure_runtime().is_err() {
             return;
         }
-        let _ = jni::dispatch_hook("compute_camera_angles");
+        let _ = fire_hook_json("compute_camera_angles", "{}");
         let _ = host;
     }
 
@@ -879,7 +879,7 @@ impl Hooks for DustBridge {
         if ensure_runtime().is_err() {
             return;
         }
-        let _ = jni::dispatch_hook("compute_fog_color");
+        let _ = fire_hook_json("compute_fog_color", "{}");
         let _ = host;
     }
 
@@ -887,7 +887,7 @@ impl Hooks for DustBridge {
         if ensure_runtime().is_err() {
             return;
         }
-        let _ = jni::dispatch_hook("compute_fov");
+        let _ = fire_hook_json("compute_fov", "{}");
         let _ = host;
     }
 
@@ -895,7 +895,7 @@ impl Hooks for DustBridge {
         if ensure_runtime().is_err() {
             return;
         }
-        let _ = jni::dispatch_hook("compute_fov_modifier");
+        let _ = fire_hook_json("compute_fov_modifier", "{}");
         let _ = host;
     }
 
@@ -903,7 +903,7 @@ impl Hooks for DustBridge {
         if ensure_runtime().is_err() {
             return;
         }
-        let _ = jni::dispatch_hook("console_line");
+        let _ = fire_hook_json("console_line", "{}");
         let _ = host;
     }
 
@@ -911,7 +911,7 @@ impl Hooks for DustBridge {
         if ensure_runtime().is_err() {
             return;
         }
-        let _ = jni::dispatch_hook("consume_effect");
+        let _ = fire_hook_json("consume_effect", "{}");
         let _ = host;
     }
 
@@ -919,7 +919,7 @@ impl Hooks for DustBridge {
         if ensure_runtime().is_err() {
             return;
         }
-        let _ = jni::dispatch_hook("crafter_craft");
+        let _ = fire_hook_json("crafter_craft", "{}");
         let _ = host;
     }
 
@@ -927,7 +927,7 @@ impl Hooks for DustBridge {
         if ensure_runtime().is_err() {
             return;
         }
-        let _ = jni::dispatch_hook("creeper_ignite");
+        let _ = fire_hook_json("creeper_ignite", "{}");
         let _ = host;
     }
 
@@ -935,7 +935,7 @@ impl Hooks for DustBridge {
         if ensure_runtime().is_err() {
             return;
         }
-        let _ = jni::dispatch_hook("creeper_power");
+        let _ = fire_hook_json("creeper_power", "{}");
         let _ = host;
     }
 
@@ -947,7 +947,7 @@ impl Hooks for DustBridge {
         if ensure_runtime().is_err() {
             return;
         }
-        let _ = jni::dispatch_hook("customize_chat_overlay");
+        let _ = fire_hook_json("customize_chat_overlay", "{}");
         let _ = host;
     }
 
@@ -959,7 +959,7 @@ impl Hooks for DustBridge {
         if ensure_runtime().is_err() {
             return;
         }
-        let _ = jni::dispatch_hook("difficulty_changed");
+        let _ = fire_hook_json("difficulty_changed", "{}");
         let _ = host;
     }
 
@@ -967,7 +967,7 @@ impl Hooks for DustBridge {
         if ensure_runtime().is_err() {
             return;
         }
-        let _ = jni::dispatch_hook("dragon_respawn_stage");
+        let _ = fire_hook_json("dragon_respawn_stage", "{}");
         let _ = host;
     }
 
@@ -975,7 +975,7 @@ impl Hooks for DustBridge {
         if ensure_runtime().is_err() {
             return;
         }
-        let _ = jni::dispatch_hook("enchant_item");
+        let _ = fire_hook_json("enchant_item", "{}");
         let _ = host;
     }
 
@@ -987,7 +987,7 @@ impl Hooks for DustBridge {
         if ensure_runtime().is_err() {
             return;
         }
-        let _ = jni::dispatch_hook("end_crystal_destroyed");
+        let _ = fire_hook_json("end_crystal_destroyed", "{}");
         let _ = host;
     }
 
@@ -995,7 +995,7 @@ impl Hooks for DustBridge {
         if ensure_runtime().is_err() {
             return;
         }
-        let _ = jni::dispatch_hook("entities_load");
+        let _ = fire_hook_json("entities_load", "{}");
         let _ = host;
     }
 
@@ -1003,7 +1003,7 @@ impl Hooks for DustBridge {
         if ensure_runtime().is_err() {
             return;
         }
-        let _ = jni::dispatch_hook("entities_unload");
+        let _ = fire_hook_json("entities_unload", "{}");
         let _ = host;
     }
 
@@ -1011,7 +1011,7 @@ impl Hooks for DustBridge {
         if ensure_runtime().is_err() {
             return;
         }
-        let _ = jni::dispatch_hook("exp_bottle");
+        let _ = fire_hook_json("exp_bottle", "{}");
         let _ = host;
     }
 
@@ -1023,7 +1023,7 @@ impl Hooks for DustBridge {
         if ensure_runtime().is_err() {
             return;
         }
-        let _ = jni::dispatch_hook("experience_orb_can_merge");
+        let _ = fire_hook_json("experience_orb_can_merge", "{}");
         let _ = host;
     }
 
@@ -1031,7 +1031,7 @@ impl Hooks for DustBridge {
         if ensure_runtime().is_err() {
             return;
         }
-        let _ = jni::dispatch_hook("explosion_prime");
+        let _ = fire_hook_json("explosion_prime", "{}");
         let _ = host;
     }
 
@@ -1039,7 +1039,7 @@ impl Hooks for DustBridge {
         if ensure_runtime().is_err() {
             return;
         }
-        let _ = jni::dispatch_hook("firework_explode");
+        let _ = fire_hook_json("firework_explode", "{}");
         let _ = host;
     }
 
@@ -1047,7 +1047,7 @@ impl Hooks for DustBridge {
         if ensure_runtime().is_err() {
             return;
         }
-        let _ = jni::dispatch_hook("fluid_tooltip");
+        let _ = fire_hook_json("fluid_tooltip", "{}");
         let _ = host;
     }
 
@@ -1055,7 +1055,7 @@ impl Hooks for DustBridge {
         if ensure_runtime().is_err() {
             return;
         }
-        let _ = jni::dispatch_hook("furnace_burn");
+        let _ = fire_hook_json("furnace_burn", "{}");
         let _ = host;
     }
 
@@ -1063,7 +1063,7 @@ impl Hooks for DustBridge {
         if ensure_runtime().is_err() {
             return;
         }
-        let _ = jni::dispatch_hook("furnace_smelt");
+        let _ = fire_hook_json("furnace_smelt", "{}");
         let _ = host;
     }
 
@@ -1075,7 +1075,7 @@ impl Hooks for DustBridge {
         if ensure_runtime().is_err() {
             return;
         }
-        let _ = jni::dispatch_hook("furnace_start_smelt");
+        let _ = fire_hook_json("furnace_start_smelt", "{}");
         let _ = host;
     }
 
@@ -1083,7 +1083,7 @@ impl Hooks for DustBridge {
         if ensure_runtime().is_err() {
             return;
         }
-        let _ = jni::dispatch_hook("game_rule_changed");
+        let _ = fire_hook_json("game_rule_changed", "{}");
         let _ = host;
     }
 
@@ -1095,7 +1095,7 @@ impl Hooks for DustBridge {
         if ensure_runtime().is_err() {
             return;
         }
-        let _ = jni::dispatch_hook("gather_effect_screen_tooltips");
+        let _ = fire_hook_json("gather_effect_screen_tooltips", "{}");
         let _ = host;
     }
 
@@ -1107,7 +1107,7 @@ impl Hooks for DustBridge {
         if ensure_runtime().is_err() {
             return;
         }
-        let _ = jni::dispatch_hook("gather_skipped_attribute_tooltips");
+        let _ = fire_hook_json("gather_skipped_attribute_tooltips", "{}");
         let _ = host;
     }
 
@@ -1119,7 +1119,7 @@ impl Hooks for DustBridge {
         if ensure_runtime().is_err() {
             return;
         }
-        let _ = jni::dispatch_hook("get_equipment_drop_chance");
+        let _ = fire_hook_json("get_equipment_drop_chance", "{}");
         let _ = host;
     }
 
@@ -1127,7 +1127,7 @@ impl Hooks for DustBridge {
         if ensure_runtime().is_err() {
             return;
         }
-        let _ = jni::dispatch_hook("gui_layer_post");
+        let _ = fire_hook_json("gui_layer_post", "{}");
         let _ = host;
     }
 
@@ -1139,7 +1139,7 @@ impl Hooks for DustBridge {
         if ensure_runtime().is_err() {
             return;
         }
-        let _ = jni::dispatch_hook("hopper_inventory_search");
+        let _ = fire_hook_json("hopper_inventory_search", "{}");
         let _ = host;
     }
 
@@ -1151,7 +1151,7 @@ impl Hooks for DustBridge {
         if ensure_runtime().is_err() {
             return;
         }
-        let _ = jni::dispatch_hook("hotbar_attack_indicator_progress");
+        let _ = fire_hook_json("hotbar_attack_indicator_progress", "{}");
         let _ = host;
     }
 
@@ -1159,7 +1159,7 @@ impl Hooks for DustBridge {
         if ensure_runtime().is_err() {
             return;
         }
-        let _ = jni::dispatch_hook("humanoid_setup_anim");
+        let _ = fire_hook_json("humanoid_setup_anim", "{}");
         let _ = host;
     }
 
@@ -1167,7 +1167,7 @@ impl Hooks for DustBridge {
         if ensure_runtime().is_err() {
             return;
         }
-        let _ = jni::dispatch_hook("input_key");
+        let _ = fire_hook_json("input_key", "{}");
         let _ = host;
     }
 
@@ -1175,7 +1175,7 @@ impl Hooks for DustBridge {
         if ensure_runtime().is_err() {
             return;
         }
-        let _ = jni::dispatch_hook("item_crafted");
+        let _ = fire_hook_json("item_crafted", "{}");
         let _ = host;
     }
 
@@ -1183,7 +1183,7 @@ impl Hooks for DustBridge {
         if ensure_runtime().is_err() {
             return;
         }
-        let _ = jni::dispatch_hook("item_expire");
+        let _ = fire_hook_json("item_expire", "{}");
         let _ = host;
     }
 
@@ -1191,7 +1191,7 @@ impl Hooks for DustBridge {
         if ensure_runtime().is_err() {
             return;
         }
-        let _ = jni::dispatch_hook("item_model_property");
+        let _ = fire_hook_json("item_model_property", "{}");
         let _ = host;
     }
 
@@ -1199,7 +1199,7 @@ impl Hooks for DustBridge {
         if ensure_runtime().is_err() {
             return;
         }
-        let _ = jni::dispatch_hook("item_picked_up");
+        let _ = fire_hook_json("item_picked_up", "{}");
         let _ = host;
     }
 
@@ -1211,7 +1211,7 @@ impl Hooks for DustBridge {
         if ensure_runtime().is_err() {
             return;
         }
-        let _ = jni::dispatch_hook("item_picked_up_post");
+        let _ = fire_hook_json("item_picked_up_post", "{}");
         let _ = host;
     }
 
@@ -1219,7 +1219,7 @@ impl Hooks for DustBridge {
         if ensure_runtime().is_err() {
             return;
         }
-        let _ = jni::dispatch_hook("item_spawn");
+        let _ = fire_hook_json("item_spawn", "{}");
         let _ = host;
     }
 
@@ -1227,7 +1227,7 @@ impl Hooks for DustBridge {
         if ensure_runtime().is_err() {
             return;
         }
-        let _ = jni::dispatch_hook("item_tooltip");
+        let _ = fire_hook_json("item_tooltip", "{}");
         let _ = host;
     }
 
@@ -1235,7 +1235,7 @@ impl Hooks for DustBridge {
         if ensure_runtime().is_err() {
             return;
         }
-        let _ = jni::dispatch_hook("living_breathe");
+        let _ = fire_hook_json("living_breathe", "{}");
         let _ = host;
     }
 
@@ -1247,7 +1247,7 @@ impl Hooks for DustBridge {
         if ensure_runtime().is_err() {
             return;
         }
-        let _ = jni::dispatch_hook("living_conversion_post");
+        let _ = fire_hook_json("living_conversion_post", "{}");
         let _ = host;
     }
 
@@ -1255,7 +1255,7 @@ impl Hooks for DustBridge {
         if ensure_runtime().is_err() {
             return;
         }
-        let _ = jni::dispatch_hook("living_death_post");
+        let _ = fire_hook_json("living_death_post", "{}");
         let _ = host;
     }
 
@@ -1267,7 +1267,7 @@ impl Hooks for DustBridge {
         if ensure_runtime().is_err() {
             return;
         }
-        let _ = jni::dispatch_hook("living_equipment_change");
+        let _ = fire_hook_json("living_equipment_change", "{}");
         let _ = host;
     }
 
@@ -1275,7 +1275,7 @@ impl Hooks for DustBridge {
         if ensure_runtime().is_err() {
             return;
         }
-        let _ = jni::dispatch_hook("menu_background");
+        let _ = fire_hook_json("menu_background", "{}");
         let _ = host;
     }
 
@@ -1283,7 +1283,7 @@ impl Hooks for DustBridge {
         if ensure_runtime().is_err() {
             return;
         }
-        let _ = jni::dispatch_hook("mob_effect_added");
+        let _ = fire_hook_json("mob_effect_added", "{}");
         let _ = host;
     }
 
@@ -1295,7 +1295,7 @@ impl Hooks for DustBridge {
         if ensure_runtime().is_err() {
             return;
         }
-        let _ = jni::dispatch_hook("mod_container_viewers");
+        let _ = fire_hook_json("mod_container_viewers", "{}");
         let _ = host;
     }
 
@@ -1303,7 +1303,7 @@ impl Hooks for DustBridge {
         if ensure_runtime().is_err() {
             return;
         }
-        let _ = jni::dispatch_hook("mouse_button_post");
+        let _ = fire_hook_json("mouse_button_post", "{}");
         let _ = host;
     }
 
@@ -1315,7 +1315,7 @@ impl Hooks for DustBridge {
         if ensure_runtime().is_err() {
             return;
         }
-        let _ = jni::dispatch_hook("movement_input_update");
+        let _ = fire_hook_json("movement_input_update", "{}");
         let _ = host;
     }
 
@@ -1323,7 +1323,7 @@ impl Hooks for DustBridge {
         if ensure_runtime().is_err() {
             return;
         }
-        let _ = jni::dispatch_hook("music");
+        let _ = fire_hook_json("music", "{}");
         let _ = host;
     }
 
@@ -1331,7 +1331,7 @@ impl Hooks for DustBridge {
         if ensure_runtime().is_err() {
             return;
         }
-        let _ = jni::dispatch_hook("panel_event");
+        let _ = fire_hook_json("panel_event", "{}");
         let _ = host;
     }
 
@@ -1339,7 +1339,7 @@ impl Hooks for DustBridge {
         if ensure_runtime().is_err() {
             return;
         }
-        let _ = jni::dispatch_hook("play_sound");
+        let _ = fire_hook_json("play_sound", "{}");
         let _ = host;
     }
 
@@ -1351,7 +1351,7 @@ impl Hooks for DustBridge {
         if ensure_runtime().is_err() {
             return;
         }
-        let _ = jni::dispatch_hook("player_advancement_done");
+        let _ = fire_hook_json("player_advancement_done", "{}");
         let _ = host;
     }
 
@@ -1363,7 +1363,7 @@ impl Hooks for DustBridge {
         if ensure_runtime().is_err() {
             return;
         }
-        let _ = jni::dispatch_hook("player_advancement_progress");
+        let _ = fire_hook_json("player_advancement_progress", "{}");
         let _ = host;
     }
 
@@ -1371,7 +1371,7 @@ impl Hooks for DustBridge {
         if ensure_runtime().is_err() {
             return;
         }
-        let _ = jni::dispatch_hook("player_bed_leave");
+        let _ = fire_hook_json("player_bed_leave", "{}");
         let _ = host;
     }
 
@@ -1383,7 +1383,7 @@ impl Hooks for DustBridge {
         if ensure_runtime().is_err() {
             return;
         }
-        let _ = jni::dispatch_hook("player_brewed_potion");
+        let _ = fire_hook_json("player_brewed_potion", "{}");
         let _ = host;
     }
 
@@ -1395,7 +1395,7 @@ impl Hooks for DustBridge {
         if ensure_runtime().is_err() {
             return;
         }
-        let _ = jni::dispatch_hook("player_bundle_item_select");
+        let _ = fire_hook_json("player_bundle_item_select", "{}");
         let _ = host;
     }
 
@@ -1407,7 +1407,7 @@ impl Hooks for DustBridge {
         if ensure_runtime().is_err() {
             return;
         }
-        let _ = jni::dispatch_hook("player_change_beacon_effect");
+        let _ = fire_hook_json("player_change_beacon_effect", "{}");
         let _ = host;
     }
 
@@ -1419,7 +1419,7 @@ impl Hooks for DustBridge {
         if ensure_runtime().is_err() {
             return;
         }
-        let _ = jni::dispatch_hook("player_changed_dimension");
+        let _ = fire_hook_json("player_changed_dimension", "{}");
         let _ = host;
     }
 
@@ -1431,7 +1431,7 @@ impl Hooks for DustBridge {
         if ensure_runtime().is_err() {
             return;
         }
-        let _ = jni::dispatch_hook("player_client_loaded_world");
+        let _ = fire_hook_json("player_client_loaded_world", "{}");
         let _ = host;
     }
 
@@ -1439,7 +1439,7 @@ impl Hooks for DustBridge {
         if ensure_runtime().is_err() {
             return;
         }
-        let _ = jni::dispatch_hook("player_clone");
+        let _ = fire_hook_json("player_clone", "{}");
         let _ = host;
     }
 
@@ -1451,7 +1451,7 @@ impl Hooks for DustBridge {
         if ensure_runtime().is_err() {
             return;
         }
-        let _ = jni::dispatch_hook("player_container_close");
+        let _ = fire_hook_json("player_container_close", "{}");
         let _ = host;
     }
 
@@ -1463,7 +1463,7 @@ impl Hooks for DustBridge {
         if ensure_runtime().is_err() {
             return;
         }
-        let _ = jni::dispatch_hook("player_container_open");
+        let _ = fire_hook_json("player_container_open", "{}");
         let _ = host;
     }
 
@@ -1471,7 +1471,7 @@ impl Hooks for DustBridge {
         if ensure_runtime().is_err() {
             return;
         }
-        let _ = jni::dispatch_hook("player_deep_sleep");
+        let _ = fire_hook_json("player_deep_sleep", "{}");
         let _ = host;
     }
 
@@ -1479,7 +1479,7 @@ impl Hooks for DustBridge {
         if ensure_runtime().is_err() {
             return;
         }
-        let _ = jni::dispatch_hook("player_egg_throw");
+        let _ = fire_hook_json("player_egg_throw", "{}");
         let _ = host;
     }
 
@@ -1491,7 +1491,7 @@ impl Hooks for DustBridge {
         if ensure_runtime().is_err() {
             return;
         }
-        let _ = jni::dispatch_hook("player_elytra_boost");
+        let _ = fire_hook_json("player_elytra_boost", "{}");
         let _ = host;
     }
 
@@ -1503,7 +1503,7 @@ impl Hooks for DustBridge {
         if ensure_runtime().is_err() {
             return;
         }
-        let _ = jni::dispatch_hook("player_enchant_item");
+        let _ = fire_hook_json("player_enchant_item", "{}");
         let _ = host;
     }
 
@@ -1515,7 +1515,7 @@ impl Hooks for DustBridge {
         if ensure_runtime().is_err() {
             return;
         }
-        let _ = jni::dispatch_hook("player_flower_pot_manipulate");
+        let _ = fire_hook_json("player_flower_pot_manipulate", "{}");
         let _ = host;
     }
 
@@ -1527,7 +1527,7 @@ impl Hooks for DustBridge {
         if ensure_runtime().is_err() {
             return;
         }
-        let _ = jni::dispatch_hook("player_flyable_fall");
+        let _ = fire_hook_json("player_flyable_fall", "{}");
         let _ = host;
     }
 
@@ -1539,7 +1539,7 @@ impl Hooks for DustBridge {
         if ensure_runtime().is_err() {
             return;
         }
-        let _ = jni::dispatch_hook("player_insert_lectern_book");
+        let _ = fire_hook_json("player_insert_lectern_book", "{}");
         let _ = host;
     }
 
@@ -1551,7 +1551,7 @@ impl Hooks for DustBridge {
         if ensure_runtime().is_err() {
             return;
         }
-        let _ = jni::dispatch_hook("player_inventory_changed");
+        let _ = fire_hook_json("player_inventory_changed", "{}");
         let _ = host;
     }
 
@@ -1559,7 +1559,7 @@ impl Hooks for DustBridge {
         if ensure_runtime().is_err() {
             return;
         }
-        let _ = jni::dispatch_hook("player_item_mend");
+        let _ = fire_hook_json("player_item_mend", "{}");
         let _ = host;
     }
 
@@ -1571,7 +1571,7 @@ impl Hooks for DustBridge {
         if ensure_runtime().is_err() {
             return;
         }
-        let _ = jni::dispatch_hook("player_item_smithed");
+        let _ = fire_hook_json("player_item_smithed", "{}");
         let _ = host;
     }
 
@@ -1579,7 +1579,7 @@ impl Hooks for DustBridge {
         if ensure_runtime().is_err() {
             return;
         }
-        let _ = jni::dispatch_hook("player_kicked");
+        let _ = fire_hook_json("player_kicked", "{}");
         let _ = host;
     }
 
@@ -1591,7 +1591,7 @@ impl Hooks for DustBridge {
         if ensure_runtime().is_err() {
             return;
         }
-        let _ = jni::dispatch_hook("player_lectern_page_change");
+        let _ = fire_hook_json("player_lectern_page_change", "{}");
         let _ = host;
     }
 
@@ -1603,7 +1603,7 @@ impl Hooks for DustBridge {
         if ensure_runtime().is_err() {
             return;
         }
-        let _ = jni::dispatch_hook("player_load_from_file");
+        let _ = fire_hook_json("player_load_from_file", "{}");
         let _ = host;
     }
 
@@ -1611,7 +1611,7 @@ impl Hooks for DustBridge {
         if ensure_runtime().is_err() {
             return;
         }
-        let _ = jni::dispatch_hook("player_logged_out");
+        let _ = fire_hook_json("player_logged_out", "{}");
         let _ = host;
     }
 
@@ -1623,7 +1623,7 @@ impl Hooks for DustBridge {
         if ensure_runtime().is_err() {
             return;
         }
-        let _ = jni::dispatch_hook("player_loom_pattern_select");
+        let _ = fire_hook_json("player_loom_pattern_select", "{}");
         let _ = host;
     }
 
@@ -1631,7 +1631,7 @@ impl Hooks for DustBridge {
         if ensure_runtime().is_err() {
             return;
         }
-        let _ = jni::dispatch_hook("player_map_filled");
+        let _ = fire_hook_json("player_map_filled", "{}");
         let _ = host;
     }
 
@@ -1639,7 +1639,7 @@ impl Hooks for DustBridge {
         if ensure_runtime().is_err() {
             return;
         }
-        let _ = jni::dispatch_hook("player_open_sign");
+        let _ = fire_hook_json("player_open_sign", "{}");
         let _ = host;
     }
 
@@ -1651,7 +1651,7 @@ impl Hooks for DustBridge {
         if ensure_runtime().is_err() {
             return;
         }
-        let _ = jni::dispatch_hook("player_pickup_arrow");
+        let _ = fire_hook_json("player_pickup_arrow", "{}");
         let _ = host;
     }
 
@@ -1659,7 +1659,7 @@ impl Hooks for DustBridge {
         if ensure_runtime().is_err() {
             return;
         }
-        let _ = jni::dispatch_hook("player_pong");
+        let _ = fire_hook_json("player_pong", "{}");
         let _ = host;
     }
 
@@ -1671,7 +1671,7 @@ impl Hooks for DustBridge {
         if ensure_runtime().is_err() {
             return;
         }
-        let _ = jni::dispatch_hook("player_recipe_book_click");
+        let _ = fire_hook_json("player_recipe_book_click", "{}");
         let _ = host;
     }
 
@@ -1683,7 +1683,7 @@ impl Hooks for DustBridge {
         if ensure_runtime().is_err() {
             return;
         }
-        let _ = jni::dispatch_hook("player_recipe_book_settings_change");
+        let _ = fire_hook_json("player_recipe_book_settings_change", "{}");
         let _ = host;
     }
 
@@ -1695,7 +1695,7 @@ impl Hooks for DustBridge {
         if ensure_runtime().is_err() {
             return;
         }
-        let _ = jni::dispatch_hook("player_respawn_position");
+        let _ = fire_hook_json("player_respawn_position", "{}");
         let _ = host;
     }
 
@@ -1703,7 +1703,7 @@ impl Hooks for DustBridge {
         if ensure_runtime().is_err() {
             return;
         }
-        let _ = jni::dispatch_hook("player_respawned");
+        let _ = fire_hook_json("player_respawned", "{}");
         let _ = host;
     }
 
@@ -1711,7 +1711,7 @@ impl Hooks for DustBridge {
         if ensure_runtime().is_err() {
             return;
         }
-        let _ = jni::dispatch_hook("player_riptide");
+        let _ = fire_hook_json("player_riptide", "{}");
         let _ = host;
     }
 
@@ -1723,7 +1723,7 @@ impl Hooks for DustBridge {
         if ensure_runtime().is_err() {
             return;
         }
-        let _ = jni::dispatch_hook("player_save_to_file");
+        let _ = fire_hook_json("player_save_to_file", "{}");
         let _ = host;
     }
 
@@ -1735,7 +1735,7 @@ impl Hooks for DustBridge {
         if ensure_runtime().is_err() {
             return;
         }
-        let _ = jni::dispatch_hook("player_shield_disable");
+        let _ = fire_hook_json("player_shield_disable", "{}");
         let _ = host;
     }
 
@@ -1743,7 +1743,7 @@ impl Hooks for DustBridge {
         if ensure_runtime().is_err() {
             return;
         }
-        let _ = jni::dispatch_hook("player_sprint");
+        let _ = fire_hook_json("player_sprint", "{}");
         let _ = host;
     }
 
@@ -1755,7 +1755,7 @@ impl Hooks for DustBridge {
         if ensure_runtime().is_err() {
             return;
         }
-        let _ = jni::dispatch_hook("player_stonecutter_recipe_select");
+        let _ = fire_hook_json("player_stonecutter_recipe_select", "{}");
         let _ = host;
     }
 
@@ -1767,7 +1767,7 @@ impl Hooks for DustBridge {
         if ensure_runtime().is_err() {
             return;
         }
-        let _ = jni::dispatch_hook("player_swap_with_equipment_slot");
+        let _ = fire_hook_json("player_swap_with_equipment_slot", "{}");
         let _ = host;
     }
 
@@ -1779,7 +1779,7 @@ impl Hooks for DustBridge {
         if ensure_runtime().is_err() {
             return;
         }
-        let _ = jni::dispatch_hook("player_switch_hotbar_slot_post");
+        let _ = fire_hook_json("player_switch_hotbar_slot_post", "{}");
         let _ = host;
     }
 
@@ -1791,7 +1791,7 @@ impl Hooks for DustBridge {
         if ensure_runtime().is_err() {
             return;
         }
-        let _ = jni::dispatch_hook("player_take_lectern_book");
+        let _ = fire_hook_json("player_take_lectern_book", "{}");
         let _ = host;
     }
 
@@ -1799,7 +1799,7 @@ impl Hooks for DustBridge {
         if ensure_runtime().is_err() {
             return;
         }
-        let _ = jni::dispatch_hook("player_teleported");
+        let _ = fire_hook_json("player_teleported", "{}");
         let _ = host;
     }
 
@@ -1811,7 +1811,7 @@ impl Hooks for DustBridge {
         if ensure_runtime().is_err() {
             return;
         }
-        let _ = jni::dispatch_hook("player_toggle_sneak");
+        let _ = fire_hook_json("player_toggle_sneak", "{}");
         let _ = host;
     }
 
@@ -1819,7 +1819,7 @@ impl Hooks for DustBridge {
         if ensure_runtime().is_err() {
             return;
         }
-        let _ = jni::dispatch_hook("portal_create");
+        let _ = fire_hook_json("portal_create", "{}");
         let _ = host;
     }
 
@@ -1827,7 +1827,7 @@ impl Hooks for DustBridge {
         if ensure_runtime().is_err() {
             return;
         }
-        let _ = jni::dispatch_hook("potion_brew_post");
+        let _ = fire_hook_json("potion_brew_post", "{}");
         let _ = host;
     }
 
@@ -1835,7 +1835,7 @@ impl Hooks for DustBridge {
         if ensure_runtime().is_err() {
             return;
         }
-        let _ = jni::dispatch_hook("potion_splash");
+        let _ = fire_hook_json("potion_splash", "{}");
         let _ = host;
     }
 
@@ -1847,7 +1847,7 @@ impl Hooks for DustBridge {
         if ensure_runtime().is_err() {
             return;
         }
-        let _ = jni::dispatch_hook("prepare_hopper_transfer");
+        let _ = fire_hook_json("prepare_hopper_transfer", "{}");
         let _ = host;
     }
 
@@ -1859,7 +1859,7 @@ impl Hooks for DustBridge {
         if ensure_runtime().is_err() {
             return;
         }
-        let _ = jni::dispatch_hook("prepare_item_enchant");
+        let _ = fire_hook_json("prepare_item_enchant", "{}");
         let _ = host;
     }
 
@@ -1867,7 +1867,7 @@ impl Hooks for DustBridge {
         if ensure_runtime().is_err() {
             return;
         }
-        let _ = jni::dispatch_hook("raid_spawn_wave");
+        let _ = fire_hook_json("raid_spawn_wave", "{}");
         let _ = host;
     }
 
@@ -1875,7 +1875,7 @@ impl Hooks for DustBridge {
         if ensure_runtime().is_err() {
             return;
         }
-        let _ = jni::dispatch_hook("raid_state_change");
+        let _ = fire_hook_json("raid_state_change", "{}");
         let _ = host;
     }
 
@@ -1883,7 +1883,7 @@ impl Hooks for DustBridge {
         if ensure_runtime().is_err() {
             return;
         }
-        let _ = jni::dispatch_hook("recipes_received");
+        let _ = fire_hook_json("recipes_received", "{}");
         let _ = host;
     }
 
@@ -1895,7 +1895,7 @@ impl Hooks for DustBridge {
         if ensure_runtime().is_err() {
             return;
         }
-        let _ = jni::dispatch_hook("register_configuration_tasks");
+        let _ = fire_hook_json("register_configuration_tasks", "{}");
         let _ = host;
     }
 
@@ -1907,7 +1907,7 @@ impl Hooks for DustBridge {
         if ensure_runtime().is_err() {
             return;
         }
-        let _ = jni::dispatch_hook("resource_pack_status");
+        let _ = fire_hook_json("resource_pack_status", "{}");
         let _ = host;
     }
 
@@ -1915,7 +1915,7 @@ impl Hooks for DustBridge {
         if ensure_runtime().is_err() {
             return;
         }
-        let _ = jni::dispatch_hook("right_click_empty");
+        let _ = fire_hook_json("right_click_empty", "{}");
         let _ = host;
     }
 
@@ -1927,7 +1927,7 @@ impl Hooks for DustBridge {
         if ensure_runtime().is_err() {
             return;
         }
-        let _ = jni::dispatch_hook("screen_char_typed_post");
+        let _ = fire_hook_json("screen_char_typed_post", "{}");
         let _ = host;
     }
 
@@ -1935,7 +1935,7 @@ impl Hooks for DustBridge {
         if ensure_runtime().is_err() {
             return;
         }
-        let _ = jni::dispatch_hook("screen_closing");
+        let _ = fire_hook_json("screen_closing", "{}");
         let _ = host;
     }
 
@@ -1943,7 +1943,7 @@ impl Hooks for DustBridge {
         if ensure_runtime().is_err() {
             return;
         }
-        let _ = jni::dispatch_hook("screen_files_dropped");
+        let _ = fire_hook_json("screen_files_dropped", "{}");
         let _ = host;
     }
 
@@ -1951,7 +1951,7 @@ impl Hooks for DustBridge {
         if ensure_runtime().is_err() {
             return;
         }
-        let _ = jni::dispatch_hook("screen_init_post");
+        let _ = fire_hook_json("screen_init_post", "{}");
         let _ = host;
     }
 
@@ -1963,7 +1963,7 @@ impl Hooks for DustBridge {
         if ensure_runtime().is_err() {
             return;
         }
-        let _ = jni::dispatch_hook("screen_mouse_dragged_post");
+        let _ = fire_hook_json("screen_mouse_dragged_post", "{}");
         let _ = host;
     }
 
@@ -1975,7 +1975,7 @@ impl Hooks for DustBridge {
         if ensure_runtime().is_err() {
             return;
         }
-        let _ = jni::dispatch_hook("screen_mouse_scrolled_post");
+        let _ = fire_hook_json("screen_mouse_scrolled_post", "{}");
         let _ = host;
     }
 
@@ -1987,7 +1987,7 @@ impl Hooks for DustBridge {
         if ensure_runtime().is_err() {
             return;
         }
-        let _ = jni::dispatch_hook("screen_pointer_motion");
+        let _ = fire_hook_json("screen_pointer_motion", "{}");
         let _ = host;
     }
 
@@ -1995,7 +1995,7 @@ impl Hooks for DustBridge {
         if ensure_runtime().is_err() {
             return;
         }
-        let _ = jni::dispatch_hook("screen_preedit_post");
+        let _ = fire_hook_json("screen_preedit_post", "{}");
         let _ = host;
     }
 
@@ -2003,7 +2003,7 @@ impl Hooks for DustBridge {
         if ensure_runtime().is_err() {
             return;
         }
-        let _ = jni::dispatch_hook("sculk_bloom");
+        let _ = fire_hook_json("sculk_bloom", "{}");
         let _ = host;
     }
 
@@ -2015,7 +2015,7 @@ impl Hooks for DustBridge {
         if ensure_runtime().is_err() {
             return;
         }
-        let _ = jni::dispatch_hook("server_about_to_start");
+        let _ = fire_hook_json("server_about_to_start", "{}");
         let _ = host;
     }
 
@@ -2023,7 +2023,7 @@ impl Hooks for DustBridge {
         if ensure_runtime().is_err() {
             return;
         }
-        let _ = jni::dispatch_hook("server_started");
+        let _ = fire_hook_json("server_started", "{}");
         let _ = host;
     }
 
@@ -2031,7 +2031,7 @@ impl Hooks for DustBridge {
         if ensure_runtime().is_err() {
             return;
         }
-        let _ = jni::dispatch_hook("server_starting");
+        let _ = fire_hook_json("server_starting", "{}");
         let _ = host;
     }
 
@@ -2039,7 +2039,7 @@ impl Hooks for DustBridge {
         if ensure_runtime().is_err() {
             return;
         }
-        let _ = jni::dispatch_hook("server_stopped");
+        let _ = fire_hook_json("server_stopped", "{}");
         let _ = host;
     }
 
@@ -2047,7 +2047,7 @@ impl Hooks for DustBridge {
         if ensure_runtime().is_err() {
             return;
         }
-        let _ = jni::dispatch_hook("server_stopping");
+        let _ = fire_hook_json("server_stopping", "{}");
         let _ = host;
     }
 
@@ -2055,7 +2055,7 @@ impl Hooks for DustBridge {
         if ensure_runtime().is_err() {
             return;
         }
-        let _ = jni::dispatch_hook("shader_params");
+        let _ = fire_hook_json("shader_params", "{}");
         let _ = host;
     }
 
@@ -2063,7 +2063,7 @@ impl Hooks for DustBridge {
         if ensure_runtime().is_err() {
             return;
         }
-        let _ = jni::dispatch_hook("spawn_change");
+        let _ = fire_hook_json("spawn_change", "{}");
         let _ = host;
     }
 
@@ -2075,7 +2075,7 @@ impl Hooks for DustBridge {
         if ensure_runtime().is_err() {
             return;
         }
-        let _ = jni::dispatch_hook("submit_custom_geometry");
+        let _ = fire_hook_json("submit_custom_geometry", "{}");
         let _ = host;
     }
 
@@ -2083,7 +2083,7 @@ impl Hooks for DustBridge {
         if ensure_runtime().is_err() {
             return;
         }
-        let _ = jni::dispatch_hook("target_hit");
+        let _ = fire_hook_json("target_hit", "{}");
         let _ = host;
     }
 
@@ -2095,7 +2095,7 @@ impl Hooks for DustBridge {
         if ensure_runtime().is_err() {
             return;
         }
-        let _ = jni::dispatch_hook("texture_atlas_stitched");
+        let _ = fire_hook_json("texture_atlas_stitched", "{}");
         let _ = host;
     }
 
@@ -2103,7 +2103,7 @@ impl Hooks for DustBridge {
         if ensure_runtime().is_err() {
             return;
         }
-        let _ = jni::dispatch_hook("trade_select");
+        let _ = fire_hook_json("trade_select", "{}");
         let _ = host;
     }
 
@@ -2115,7 +2115,7 @@ impl Hooks for DustBridge {
         if ensure_runtime().is_err() {
             return;
         }
-        let _ = jni::dispatch_hook("vault_change_state");
+        let _ = fire_hook_json("vault_change_state", "{}");
         let _ = host;
     }
 
@@ -2123,7 +2123,7 @@ impl Hooks for DustBridge {
         if ensure_runtime().is_err() {
             return;
         }
-        let _ = jni::dispatch_hook("vault_loot");
+        let _ = fire_hook_json("vault_loot", "{}");
         let _ = host;
     }
 
@@ -2131,7 +2131,7 @@ impl Hooks for DustBridge {
         if ensure_runtime().is_err() {
             return;
         }
-        let _ = jni::dispatch_hook("vehicle_create");
+        let _ = fire_hook_json("vehicle_create", "{}");
         let _ = host;
     }
 
@@ -2139,7 +2139,7 @@ impl Hooks for DustBridge {
         if ensure_runtime().is_err() {
             return;
         }
-        let _ = jni::dispatch_hook("vehicle_destroy");
+        let _ = fire_hook_json("vehicle_destroy", "{}");
         let _ = host;
     }
 
@@ -2147,7 +2147,7 @@ impl Hooks for DustBridge {
         if ensure_runtime().is_err() {
             return;
         }
-        let _ = jni::dispatch_hook("vehicle_moved");
+        let _ = fire_hook_json("vehicle_moved", "{}");
         let _ = host;
     }
 
@@ -2155,7 +2155,7 @@ impl Hooks for DustBridge {
         if ensure_runtime().is_err() {
             return;
         }
-        let _ = jni::dispatch_hook("visuals");
+        let _ = fire_hook_json("visuals", "{}");
         let _ = host;
     }
 
@@ -2167,7 +2167,7 @@ impl Hooks for DustBridge {
         if ensure_runtime().is_err() {
             return;
         }
-        let _ = jni::dispatch_hook("whitelist_state_update");
+        let _ = fire_hook_json("whitelist_state_update", "{}");
         let _ = host;
     }
 
@@ -2175,7 +2175,7 @@ impl Hooks for DustBridge {
         if ensure_runtime().is_err() {
             return;
         }
-        let _ = jni::dispatch_hook("window_resize");
+        let _ = fire_hook_json("window_resize", "{}");
         let _ = host;
     }
 
@@ -2187,7 +2187,7 @@ impl Hooks for DustBridge {
         if ensure_runtime().is_err() {
             return;
         }
-        let _ = jni::dispatch_hook("world_border_bounds_change_finish");
+        let _ = fire_hook_json("world_border_bounds_change_finish", "{}");
         let _ = host;
     }
 
@@ -2199,7 +2199,7 @@ impl Hooks for DustBridge {
         if ensure_runtime().is_err() {
             return;
         }
-        let _ = jni::dispatch_hook("world_border_bounds_changed");
+        let _ = fire_hook_json("world_border_bounds_changed", "{}");
         let _ = host;
     }
 
@@ -2211,7 +2211,7 @@ impl Hooks for DustBridge {
         if ensure_runtime().is_err() {
             return;
         }
-        let _ = jni::dispatch_hook("world_border_center_changed");
+        let _ = fire_hook_json("world_border_center_changed", "{}");
         let _ = host;
     }
 
@@ -2219,7 +2219,7 @@ impl Hooks for DustBridge {
         if ensure_runtime().is_err() {
             return;
         }
-        let _ = jni::dispatch_hook("world_save_start");
+        let _ = fire_hook_json("world_save_start", "{}");
         let _ = host;
     }
 
@@ -2227,7 +2227,7 @@ impl Hooks for DustBridge {
         if ensure_runtime().is_err() {
             return;
         }
-        let _ = jni::dispatch_hook("world_saved");
+        let _ = fire_hook_json("world_saved", "{}");
         let _ = host;
     }
 
@@ -2235,7 +2235,7 @@ impl Hooks for DustBridge {
         if ensure_runtime().is_err() {
             return;
         }
-        let _ = jni::dispatch_hook("xp_orb_targeting");
+        let _ = fire_hook_json("xp_orb_targeting", "{}");
         let _ = host;
     }
 
@@ -2243,49 +2243,49 @@ impl Hooks for DustBridge {
         if ensure_runtime().is_err() {
             return Flow::Continue;
         }
-        if jni::dispatch_hook("animal_tame") { Flow::Continue } else { Flow::Cancel }
+        if fire_hook_json("animal_tame", "{}") { Flow::Continue } else { Flow::Cancel }
     }
 
     fn anvil_craft_pre(&self, _host: &mut dyn ServerHost, _event: &mut AnvilCraftPreEvent<'_>) -> Flow {
         if ensure_runtime().is_err() {
             return Flow::Continue;
         }
-        if jni::dispatch_hook("anvil_craft_pre") { Flow::Continue } else { Flow::Cancel }
+        if fire_hook_json("anvil_craft_pre", "{}") { Flow::Continue } else { Flow::Cancel }
     }
 
     fn attack_entity(&self, _host: &mut dyn ServerHost, _event: &mut AttackEntityEvent<'_>) -> Flow {
         if ensure_runtime().is_err() {
             return Flow::Continue;
         }
-        if jni::dispatch_hook("attack_entity") { Flow::Continue } else { Flow::Cancel }
+        if fire_hook_json("attack_entity", "{}") { Flow::Continue } else { Flow::Cancel }
     }
 
     fn baby_entity_spawn(&self, _host: &mut dyn ServerHost, _event: &mut BabyEntitySpawnEvent<'_>) -> Flow {
         if ensure_runtime().is_err() {
             return Flow::Continue;
         }
-        if jni::dispatch_hook("baby_entity_spawn") { Flow::Continue } else { Flow::Cancel }
+        if fire_hook_json("baby_entity_spawn", "{}") { Flow::Continue } else { Flow::Cancel }
     }
 
     fn bell_ring(&self, _level: &dyn LevelHost, _event: &mut BellRingEvent) -> Flow {
         if ensure_runtime().is_err() {
             return Flow::Continue;
         }
-        if jni::dispatch_hook("bell_ring") { Flow::Continue } else { Flow::Cancel }
+        if fire_hook_json("bell_ring", "{}") { Flow::Continue } else { Flow::Cancel }
     }
 
     fn block_burn(&self, _level: &dyn LevelHost, _event: &mut BlockBurnEvent) -> Flow {
         if ensure_runtime().is_err() {
             return Flow::Continue;
         }
-        if jni::dispatch_hook("block_burn") { Flow::Continue } else { Flow::Cancel }
+        if fire_hook_json("block_burn", "{}") { Flow::Continue } else { Flow::Cancel }
     }
 
     fn block_drops(&self, _level: &dyn LevelHost, _event: &mut BlockDropsEvent<'_>) -> Flow {
         if ensure_runtime().is_err() {
             return Flow::Continue;
         }
-        if jni::dispatch_hook("block_drops") { Flow::Continue } else { Flow::Cancel }
+        if fire_hook_json("block_drops", "{}") { Flow::Continue } else { Flow::Cancel }
     }
 
     // --- Phase 1: 387 validated Hooks methods (listen / collect / cancel) ---
@@ -2294,2708 +2294,2708 @@ impl Hooks for DustBridge {
         if ensure_runtime().is_err() {
             return;
         }
-        let _ = jni::dispatch_hook("add_client_reload_listeners");
+        let _ = fire_hook_json("add_client_reload_listeners", "{}");
     }
 
     fn add_pack_finders(&self, _context: &mut dyn PackDiscoveryContext, _event: &mut AddPackFindersEvent<'_>) {
         if ensure_runtime().is_err() {
             return;
         }
-        let _ = jni::dispatch_hook("add_pack_finders");
+        let _ = fire_hook_json("add_pack_finders", "{}");
     }
 
     fn add_section_geometry(&self, _context: &RegistrationContext, _event: &mut AddSectionGeometryEvent<'_>) {
         if ensure_runtime().is_err() {
             return;
         }
-        let _ = jni::dispatch_hook("add_section_geometry");
+        let _ = fire_hook_json("add_section_geometry", "{}");
     }
 
     fn add_server_reload_listeners(&self, _context: &dyn ReloadContext, _event: &mut AddServerReloadListenersEvent<'_>) {
         if ensure_runtime().is_err() {
             return;
         }
-        let _ = jni::dispatch_hook("add_server_reload_listeners");
+        let _ = fire_hook_json("add_server_reload_listeners", "{}");
     }
 
     fn alter_ground(&self, _context: &dyn WorldgenHost, _event: &mut AlterGroundEvent<'_>) {
         if ensure_runtime().is_err() {
             return;
         }
-        let _ = jni::dispatch_hook("alter_ground");
+        let _ = fire_hook_json("alter_ground", "{}");
     }
 
     fn anvil_update(&self, _host: HostSide, _event: &mut AnvilUpdateEvent<'_>) -> Flow {
         if ensure_runtime().is_err() {
             return Flow::Continue;
         }
-        if jni::dispatch_hook("anvil_update") { Flow::Continue } else { Flow::Cancel }
+        if fire_hook_json("anvil_update", "{}") { Flow::Continue } else { Flow::Cancel }
     }
 
     fn armor_hurt(&self, _host: &mut dyn ServerHost, _event: &mut ArmorHurtEvent<'_>) -> Flow {
         if ensure_runtime().is_err() {
             return Flow::Continue;
         }
-        if jni::dispatch_hook("armor_hurt") { Flow::Continue } else { Flow::Cancel }
+        if fire_hook_json("armor_hurt", "{}") { Flow::Continue } else { Flow::Cancel }
     }
 
     fn armor_stand_manipulate(&self, _host: &mut dyn ServerHost, _event: &mut ArmorStandManipulateEvent<'_>) -> Flow {
         if ensure_runtime().is_err() {
             return Flow::Continue;
         }
-        if jni::dispatch_hook("armor_stand_manipulate") { Flow::Continue } else { Flow::Cancel }
+        if fire_hook_json("armor_stand_manipulate", "{}") { Flow::Continue } else { Flow::Cancel }
     }
 
     fn arrow_loose(&self, _host: &mut dyn ServerHost, _event: &mut ArrowLooseEvent<'_>) -> Flow {
         if ensure_runtime().is_err() {
             return Flow::Continue;
         }
-        if jni::dispatch_hook("arrow_loose") { Flow::Continue } else { Flow::Cancel }
+        if fire_hook_json("arrow_loose", "{}") { Flow::Continue } else { Flow::Cancel }
     }
 
     fn arrow_nock(&self, _host: &mut dyn ServerHost, _event: &mut ArrowNockEvent<'_>) -> Flow {
         if ensure_runtime().is_err() {
             return Flow::Continue;
         }
-        if jni::dispatch_hook("arrow_nock") { Flow::Continue } else { Flow::Cancel }
+        if fire_hook_json("arrow_nock", "{}") { Flow::Continue } else { Flow::Cancel }
     }
 
     fn block_break_progress_update(&self, _host: &mut dyn ServerHost, _event: &mut BlockBreakProgressUpdateEvent<'_>) {
         if ensure_runtime().is_err() {
             return;
         }
-        let _ = jni::dispatch_hook("block_break_progress_update");
+        let _ = fire_hook_json("block_break_progress_update", "{}");
     }
 
     fn block_changed(&self, _level: &dyn LevelHost, _event: &mut BlockChangedEvent) {
         if ensure_runtime().is_err() {
             return;
         }
-        let _ = jni::dispatch_hook("block_changed");
+        let _ = fire_hook_json("block_changed", "{}");
     }
 
     fn block_cook(&self, _host: &mut dyn ServerHost, _event: &mut BlockCookEvent<'_>) {
         if ensure_runtime().is_err() {
             return;
         }
-        let _ = jni::dispatch_hook("block_cook");
+        let _ = fire_hook_json("block_cook", "{}");
     }
 
     fn block_damage_abort(&self, _host: &mut dyn ServerHost, _event: &mut BlockDamageAbortEvent<'_>) {
         if ensure_runtime().is_err() {
             return;
         }
-        let _ = jni::dispatch_hook("block_damage_abort");
+        let _ = fire_hook_json("block_damage_abort", "{}");
     }
 
     fn block_dispense_armor(&self, _host: &mut dyn ServerHost, _event: &mut BlockDispenseArmorEvent<'_>) {
         if ensure_runtime().is_err() {
             return;
         }
-        let _ = jni::dispatch_hook("block_dispense_armor");
+        let _ = fire_hook_json("block_dispense_armor", "{}");
     }
 
     fn block_entity_type_add_blocks(&self, _context: &RegistrationContext, _event: &mut BlockEntityTypeAddBlocksEvent<'_>) {
         if ensure_runtime().is_err() {
             return;
         }
-        let _ = jni::dispatch_hook("block_entity_type_add_blocks");
+        let _ = fire_hook_json("block_entity_type_add_blocks", "{}");
     }
 
     fn block_fade(&self, _level: &dyn LevelHost, _event: &mut BlockFadeEvent) -> Flow {
         if ensure_runtime().is_err() {
             return Flow::Continue;
         }
-        if jni::dispatch_hook("block_fade") { Flow::Continue } else { Flow::Cancel }
+        if fire_hook_json("block_fade", "{}") { Flow::Continue } else { Flow::Cancel }
     }
 
     fn block_failed_dispense(&self, _host: &mut dyn ServerHost, _event: &mut BlockFailedDispenseEvent<'_>) {
         if ensure_runtime().is_err() {
             return;
         }
-        let _ = jni::dispatch_hook("block_failed_dispense");
+        let _ = fire_hook_json("block_failed_dispense", "{}");
     }
 
     fn block_form(&self, _level: &dyn LevelHost, _event: &mut BlockFormEvent) -> Flow {
         if ensure_runtime().is_err() {
             return Flow::Continue;
         }
-        if jni::dispatch_hook("block_form") { Flow::Continue } else { Flow::Cancel }
+        if fire_hook_json("block_form", "{}") { Flow::Continue } else { Flow::Cancel }
     }
 
     fn block_grow_feature(&self, _level: &mut dyn LevelRandomHost, _event: &mut BlockGrowFeatureEvent<'_>) -> Flow {
         if ensure_runtime().is_err() {
             return Flow::Continue;
         }
-        if jni::dispatch_hook("block_grow_feature") { Flow::Continue } else { Flow::Cancel }
+        if fire_hook_json("block_grow_feature", "{}") { Flow::Continue } else { Flow::Cancel }
     }
 
     fn block_highlight(&self, _host: &dyn ClientHost, _event: &mut BlockHighlightEvent) -> Flow {
         if ensure_runtime().is_err() {
             return Flow::Continue;
         }
-        if jni::dispatch_hook("block_highlight") { Flow::Continue } else { Flow::Cancel }
+        if fire_hook_json("block_highlight", "{}") { Flow::Continue } else { Flow::Cancel }
     }
 
     fn block_ignite(&self, _level: &dyn LevelHost, _event: &mut BlockIgniteEvent<'_>) -> Flow {
         if ensure_runtime().is_err() {
             return Flow::Continue;
         }
-        if jni::dispatch_hook("block_ignite") { Flow::Continue } else { Flow::Cancel }
+        if fire_hook_json("block_ignite", "{}") { Flow::Continue } else { Flow::Cancel }
     }
 
     fn block_interaction_range(&self, _context: &dyn LoopContext, _event: &mut BlockInteractionRangeEvent) {
         if ensure_runtime().is_err() {
             return;
         }
-        let _ = jni::dispatch_hook("block_interaction_range");
+        let _ = fire_hook_json("block_interaction_range", "{}");
     }
 
     fn block_lock_check(&self, _host: &mut dyn ServerHost, _event: &mut BlockLockCheckEvent<'_>) -> Flow {
         if ensure_runtime().is_err() {
             return Flow::Continue;
         }
-        if jni::dispatch_hook("block_lock_check") { Flow::Continue } else { Flow::Cancel }
+        if fire_hook_json("block_lock_check", "{}") { Flow::Continue } else { Flow::Cancel }
     }
 
     fn block_receive_game(&self, _host: &mut dyn ServerHost, _event_: &mut BlockReceiveGameEvent<'_>) -> Flow {
         if ensure_runtime().is_err() {
             return Flow::Continue;
         }
-        if jni::dispatch_hook("block_receive_game") { Flow::Continue } else { Flow::Cancel }
+        if fire_hook_json("block_receive_game", "{}") { Flow::Continue } else { Flow::Cancel }
     }
 
     fn block_shear_entity(&self, _host: &mut dyn ServerHost, _event: &mut BlockShearEntityEvent<'_>) {
         if ensure_runtime().is_err() {
             return;
         }
-        let _ = jni::dispatch_hook("block_shear_entity");
+        let _ = fire_hook_json("block_shear_entity", "{}");
     }
 
     fn block_spread(&self, _level: &dyn LevelHost, _event: &mut BlockSpreadEvent<'_>) -> Flow {
         if ensure_runtime().is_err() {
             return Flow::Continue;
         }
-        if jni::dispatch_hook("block_spread") { Flow::Continue } else { Flow::Cancel }
+        if fire_hook_json("block_spread", "{}") { Flow::Continue } else { Flow::Cancel }
     }
 
     fn block_tool_modification(&self, _host: &dyn Host, _event: &mut BlockToolModificationEvent<'_>) -> Flow {
         if ensure_runtime().is_err() {
             return Flow::Continue;
         }
-        if jni::dispatch_hook("block_tool_modification") { Flow::Continue } else { Flow::Cancel }
+        if fire_hook_json("block_tool_modification", "{}") { Flow::Continue } else { Flow::Cancel }
     }
 
     fn blocks(&self, _context: &RegistrationContext, _event: &mut BlocksEvent<'_>) {
         if ensure_runtime().is_err() {
             return;
         }
-        let _ = jni::dispatch_hook("blocks");
+        let _ = fire_hook_json("blocks", "{}");
     }
 
     fn bonemeal(&self, _host: HostSide, _event: &mut BonemealEvent<'_>) -> Flow {
         if ensure_runtime().is_err() {
             return Flow::Continue;
         }
-        if jni::dispatch_hook("bonemeal") { Flow::Continue } else { Flow::Cancel }
+        if fire_hook_json("bonemeal", "{}") { Flow::Continue } else { Flow::Cancel }
     }
 
     fn break_block(&self, _host: &mut dyn ServerHost, _event: &mut BreakBlockEvent<'_>) -> Flow {
         if ensure_runtime().is_err() {
             return Flow::Continue;
         }
-        if jni::dispatch_hook("break_block") { Flow::Continue } else { Flow::Cancel }
+        if fire_hook_json("break_block", "{}") { Flow::Continue } else { Flow::Cancel }
     }
 
     fn broadcast_message(&self, _host: &dyn Host, _event: &mut BroadcastMessageEvent<'_>) -> Flow {
         if ensure_runtime().is_err() {
             return Flow::Continue;
         }
-        if jni::dispatch_hook("broadcast_message") { Flow::Continue } else { Flow::Cancel }
+        if fire_hook_json("broadcast_message", "{}") { Flow::Continue } else { Flow::Cancel }
     }
 
     fn bucket_empty(&self, _host: &mut dyn ServerHost, _event: &mut BucketEmptyEvent<'_>) -> Flow {
         if ensure_runtime().is_err() {
             return Flow::Continue;
         }
-        if jni::dispatch_hook("bucket_empty") { Flow::Continue } else { Flow::Cancel }
+        if fire_hook_json("bucket_empty", "{}") { Flow::Continue } else { Flow::Cancel }
     }
 
     fn build_creative_mode_tab_contents(&self, _host: HostSide, _event: &mut BuildCreativeModeTabContentsEvent<'_>) {
         if ensure_runtime().is_err() {
             return;
         }
-        let _ = jni::dispatch_hook("build_creative_mode_tab_contents");
+        let _ = fire_hook_json("build_creative_mode_tab_contents", "{}");
     }
 
     fn cauldron_level_changed(&self, _level: &dyn LevelHost, _event: &mut CauldronLevelChangedEvent<'_>) -> Flow {
         if ensure_runtime().is_err() {
             return Flow::Continue;
         }
-        if jni::dispatch_hook("cauldron_level_changed") { Flow::Continue } else { Flow::Cancel }
+        if fire_hook_json("cauldron_level_changed", "{}") { Flow::Continue } else { Flow::Cancel }
     }
 
     fn chat_recipient(&self, _host: &mut dyn ServerHost, _event: &mut ChatRecipientEvent<'_>) -> Flow {
         if ensure_runtime().is_err() {
             return Flow::Continue;
         }
-        if jni::dispatch_hook("chat_recipient") { Flow::Continue } else { Flow::Cancel }
+        if fire_hook_json("chat_recipient", "{}") { Flow::Continue } else { Flow::Cancel }
     }
 
     fn chunk_data_load(&self, _context: &dyn ChunkDiskHost, _event: &mut ChunkDataLoadEvent<'_>) {
         if ensure_runtime().is_err() {
             return;
         }
-        let _ = jni::dispatch_hook("chunk_data_load");
+        let _ = fire_hook_json("chunk_data_load", "{}");
     }
 
     fn chunk_data_save(&self, _context: &dyn ChunkDiskHost, _event: &mut ChunkDataSaveEvent<'_>) {
         if ensure_runtime().is_err() {
             return;
         }
-        let _ = jni::dispatch_hook("chunk_data_save");
+        let _ = fire_hook_json("chunk_data_save", "{}");
     }
 
     fn chunk_load(&self, _host: &mut dyn ServerHost, _event: &mut ChunkLoadEvent<'_>) {
         if ensure_runtime().is_err() {
             return;
         }
-        let _ = jni::dispatch_hook("chunk_load");
+        let _ = fire_hook_json("chunk_load", "{}");
     }
 
     fn chunk_sent(&self, _host: &mut dyn ServerHost, _event: &mut ChunkSentEvent) {
         if ensure_runtime().is_err() {
             return;
         }
-        let _ = jni::dispatch_hook("chunk_sent");
+        let _ = fire_hook_json("chunk_sent", "{}");
     }
 
     fn chunk_ticket_level_updated(&self, _host: &mut dyn ServerHost, _event: &mut ChunkTicketLevelUpdatedEvent) {
         if ensure_runtime().is_err() {
             return;
         }
-        let _ = jni::dispatch_hook("chunk_ticket_level_updated");
+        let _ = fire_hook_json("chunk_ticket_level_updated", "{}");
     }
 
     fn chunk_unload(&self, _host: &mut dyn ServerHost, _event: &mut ChunkUnloadEvent<'_>) {
         if ensure_runtime().is_err() {
             return;
         }
-        let _ = jni::dispatch_hook("chunk_unload");
+        let _ = fire_hook_json("chunk_unload", "{}");
     }
 
     fn chunk_unwatch(&self, _host: &mut dyn ServerHost, _event: &mut ChunkUnwatchEvent) {
         if ensure_runtime().is_err() {
             return;
         }
-        let _ = jni::dispatch_hook("chunk_unwatch");
+        let _ = fire_hook_json("chunk_unwatch", "{}");
     }
 
     fn chunk_watch(&self, _host: &mut dyn ServerHost, _event: &mut ChunkWatchEvent) {
         if ensure_runtime().is_err() {
             return;
         }
-        let _ = jni::dispatch_hook("chunk_watch");
+        let _ = fire_hook_json("chunk_watch", "{}");
     }
 
     fn client_attack_target(&self, _host: &mut dyn ClientHost, _event: &mut ClientAttackTargetEvent<'_>) -> Flow {
         if ensure_runtime().is_err() {
             return Flow::Continue;
         }
-        if jni::dispatch_hook("client_attack_target") { Flow::Continue } else { Flow::Cancel }
+        if fire_hook_json("client_attack_target", "{}") { Flow::Continue } else { Flow::Cancel }
     }
 
     fn client_block_changed(&self, _host: &dyn ClientHost, _event: &mut ClientBlockChangedEvent<'_>) {
         if ensure_runtime().is_err() {
             return;
         }
-        let _ = jni::dispatch_hook("client_block_changed");
+        let _ = fire_hook_json("client_block_changed", "{}");
     }
 
     fn client_chat(&self, _host: &mut dyn ClientHost, _event: &mut ClientChatEvent<'_>) -> Flow {
         if ensure_runtime().is_err() {
             return Flow::Continue;
         }
-        if jni::dispatch_hook("client_chat") { Flow::Continue } else { Flow::Cancel }
+        if fire_hook_json("client_chat", "{}") { Flow::Continue } else { Flow::Cancel }
     }
 
     fn client_chat_received(&self, _host: &mut dyn ClientHost, _event: &mut ClientChatReceivedEvent<'_>) -> Flow {
         if ensure_runtime().is_err() {
             return Flow::Continue;
         }
-        if jni::dispatch_hook("client_chat_received") { Flow::Continue } else { Flow::Cancel }
+        if fire_hook_json("client_chat_received", "{}") { Flow::Continue } else { Flow::Cancel }
     }
 
     fn client_chunk_load(&self, _host: &mut dyn ClientHost, _event: &mut ClientChunkLoadEvent<'_>) {
         if ensure_runtime().is_err() {
             return;
         }
-        let _ = jni::dispatch_hook("client_chunk_load");
+        let _ = fire_hook_json("client_chunk_load", "{}");
     }
 
     fn client_chunk_unload(&self, _host: &mut dyn ClientHost, _event: &mut ClientChunkUnloadEvent<'_>) {
         if ensure_runtime().is_err() {
             return;
         }
-        let _ = jni::dispatch_hook("client_chunk_unload");
+        let _ = fire_hook_json("client_chunk_unload", "{}");
     }
 
     fn client_level_load(&self, _host: &mut dyn ClientHost, _event: &mut ClientLevelLoadEvent<'_>) {
         if ensure_runtime().is_err() {
             return;
         }
-        let _ = jni::dispatch_hook("client_level_load");
+        let _ = fire_hook_json("client_level_load", "{}");
     }
 
     fn client_level_unload(&self, _host: &mut dyn ClientHost, _event: &mut ClientLevelUnloadEvent<'_>) {
         if ensure_runtime().is_err() {
             return;
         }
-        let _ = jni::dispatch_hook("client_level_unload");
+        let _ = fire_hook_json("client_level_unload", "{}");
     }
 
     fn client_mining_predict(&self, _host: &dyn ClientHost, _event: &mut ClientMiningPredictEvent) -> Flow {
         if ensure_runtime().is_err() {
             return Flow::Continue;
         }
-        if jni::dispatch_hook("client_mining_predict") { Flow::Continue } else { Flow::Cancel }
+        if fire_hook_json("client_mining_predict", "{}") { Flow::Continue } else { Flow::Cancel }
     }
 
     fn client_packet_send(&self, _host: &dyn ClientHost, _event: &mut ClientPacketSendEvent<'_>) -> Flow {
         if ensure_runtime().is_err() {
             return Flow::Continue;
         }
-        if jni::dispatch_hook("client_packet_send") { Flow::Continue } else { Flow::Cancel }
+        if fire_hook_json("client_packet_send", "{}") { Flow::Continue } else { Flow::Cancel }
     }
 
     fn client_particle_add(&self, _event: &mut ClientParticleAddEvent<'_>) -> Flow {
         if ensure_runtime().is_err() {
             return Flow::Continue;
         }
-        if jni::dispatch_hook("client_particle_add") { Flow::Continue } else { Flow::Cancel }
+        if fire_hook_json("client_particle_add", "{}") { Flow::Continue } else { Flow::Cancel }
     }
 
     fn client_pause_change_pre(&self, _host: &mut dyn ClientHost, _event: &mut ClientPauseChangePreEvent) -> Flow {
         if ensure_runtime().is_err() {
             return Flow::Continue;
         }
-        if jni::dispatch_hook("client_pause_change_pre") { Flow::Continue } else { Flow::Cancel }
+        if fire_hook_json("client_pause_change_pre", "{}") { Flow::Continue } else { Flow::Cancel }
     }
 
     fn client_pick(&self, _host: &mut dyn ClientHost, _event: &mut ClientPickEvent<'_>) {
         if ensure_runtime().is_err() {
             return;
         }
-        let _ = jni::dispatch_hook("client_pick");
+        let _ = fire_hook_json("client_pick", "{}");
     }
 
     fn client_resources_reloaded(&self, _context: &dyn ClientReloadHost, _event: &mut ClientResourcesReloadedEvent) {
         if ensure_runtime().is_err() {
             return;
         }
-        let _ = jni::dispatch_hook("client_resources_reloaded");
+        let _ = fire_hook_json("client_resources_reloaded", "{}");
     }
 
     fn client_setup(&self, _context: &mut dyn ClientSetupContext, _event: &mut ClientSetupEvent) {
         if ensure_runtime().is_err() {
             return;
         }
-        let _ = jni::dispatch_hook("client_setup");
+        let _ = fire_hook_json("client_setup", "{}");
     }
 
     fn client_take_item_entity(&self, _host: &dyn ClientHost, _event: &mut ClientTakeItemEntityEvent) {
         if ensure_runtime().is_err() {
             return;
         }
-        let _ = jni::dispatch_hook("client_take_item_entity");
+        let _ = fire_hook_json("client_take_item_entity", "{}");
     }
 
     fn component_hover(&self, _host: &dyn ClientHost, _event: &mut ComponentHoverEvent<'_>) -> Flow {
         if ensure_runtime().is_err() {
             return Flow::Continue;
         }
-        if jni::dispatch_hook("component_hover") { Flow::Continue } else { Flow::Cancel }
+        if fire_hook_json("component_hover", "{}") { Flow::Continue } else { Flow::Cancel }
     }
 
     fn component_types(&self, _context: &RegistrationContext, _event: &mut ComponentTypesEvent<'_>) {
         if ensure_runtime().is_err() {
             return;
         }
-        let _ = jni::dispatch_hook("component_types");
+        let _ = fire_hook_json("component_types", "{}");
     }
 
     fn container_loot_filled(&self, _level: &dyn LevelHost, _event: &mut ContainerLootFilledEvent<'_, '_>) {
         if ensure_runtime().is_err() {
             return;
         }
-        let _ = jni::dispatch_hook("container_loot_filled");
+        let _ = fire_hook_json("container_loot_filled", "{}");
     }
 
     fn container_opened(&self, _host: &mut dyn ServerHost, _event: &mut ContainerOpenedEvent<'_>) -> Flow {
         if ensure_runtime().is_err() {
             return Flow::Continue;
         }
-        if jni::dispatch_hook("container_opened") { Flow::Continue } else { Flow::Cancel }
+        if fire_hook_json("container_opened", "{}") { Flow::Continue } else { Flow::Cancel }
     }
 
     fn create_fluid_source(&self, _level: &dyn LevelHost, _event: &mut CreateFluidSourceEvent) {
         if ensure_runtime().is_err() {
             return;
         }
-        let _ = jni::dispatch_hook("create_fluid_source");
+        let _ = fire_hook_json("create_fluid_source", "{}");
     }
 
     fn create_skull_models(&self, _context: &RegistrationContext, _event: &mut CreateSkullModelsEvent<'_>) {
         if ensure_runtime().is_err() {
             return;
         }
-        let _ = jni::dispatch_hook("create_skull_models");
+        let _ = fire_hook_json("create_skull_models", "{}");
     }
 
     fn create_spawn_position(&self, _host: &mut dyn ServerHost, _event: &mut CreateSpawnPositionEvent<'_>) -> Flow {
         if ensure_runtime().is_err() {
             return Flow::Continue;
         }
-        if jni::dispatch_hook("create_spawn_position") { Flow::Continue } else { Flow::Cancel }
+        if fire_hook_json("create_spawn_position", "{}") { Flow::Continue } else { Flow::Cancel }
     }
 
     fn creative_slot(&self, _host: &mut dyn ServerHost, _event: &mut CreativeSlotEvent<'_>) -> Flow {
         if ensure_runtime().is_err() {
             return Flow::Continue;
         }
-        if jni::dispatch_hook("creative_slot") { Flow::Continue } else { Flow::Cancel }
+        if fire_hook_json("creative_slot", "{}") { Flow::Continue } else { Flow::Cancel }
     }
 
     fn critical_hit(&self, _host: HostSide, _event: &mut CriticalHitEvent<'_>) {
         if ensure_runtime().is_err() {
             return;
         }
-        let _ = jni::dispatch_hook("critical_hit");
+        let _ = fire_hook_json("critical_hit", "{}");
     }
 
     fn crop_grow_post(&self, _level: &mut dyn LevelRandomHost, _event: &mut CropGrowPostEvent) {
         if ensure_runtime().is_err() {
             return;
         }
-        let _ = jni::dispatch_hook("crop_grow_post");
+        let _ = fire_hook_json("crop_grow_post", "{}");
     }
 
     fn crop_grow_pre(&self, _level: &mut dyn LevelRandomHost, _event: &mut CropGrowPreEvent<'_>) {
         if ensure_runtime().is_err() {
             return;
         }
-        let _ = jni::dispatch_hook("crop_grow_pre");
+        let _ = fire_hook_json("crop_grow_pre", "{}");
     }
 
     fn custom_click_action(&self, _host: &mut dyn ServerHost, _event: &mut CustomClickActionEvent<'_>) -> Flow {
         if ensure_runtime().is_err() {
             return Flow::Continue;
         }
-        if jni::dispatch_hook("custom_click_action") { Flow::Continue } else { Flow::Cancel }
+        if fire_hook_json("custom_click_action", "{}") { Flow::Continue } else { Flow::Cancel }
     }
 
     fn customize_boss_event_progress(&self, _host: &dyn ClientHost, _event: &mut CustomizeBossEventProgressEvent<'_>) -> Flow {
         if ensure_runtime().is_err() {
             return Flow::Continue;
         }
-        if jni::dispatch_hook("customize_boss_event_progress") { Flow::Continue } else { Flow::Cancel }
+        if fire_hook_json("customize_boss_event_progress", "{}") { Flow::Continue } else { Flow::Cancel }
     }
 
     fn data_maps_updated(&self, _context: &dyn ReloadContext, _event: &mut DataMapsUpdatedEvent<'_>) {
         if ensure_runtime().is_err() {
             return;
         }
-        let _ = jni::dispatch_hook("data_maps_updated");
+        let _ = fire_hook_json("data_maps_updated", "{}");
     }
 
     fn data_pack_files(&self, _host: &mut dyn ServerHost, _event: &mut DataPackFilesEvent<'_>) {
         if ensure_runtime().is_err() {
             return;
         }
-        let _ = jni::dispatch_hook("data_pack_files");
+        let _ = fire_hook_json("data_pack_files", "{}");
     }
 
     fn datapack_sync(&self, _host: &mut dyn ServerHost, _event: &mut DatapackSyncEvent<'_>) {
         if ensure_runtime().is_err() {
             return;
         }
-        let _ = jni::dispatch_hook("datapack_sync");
+        let _ = fire_hook_json("datapack_sync", "{}");
     }
 
     fn default_components_bound(&self, _context: &dyn ReloadContext, _event: &mut DefaultComponentsBoundEvent) {
         if ensure_runtime().is_err() {
             return;
         }
-        let _ = jni::dispatch_hook("default_components_bound");
+        let _ = fire_hook_json("default_components_bound", "{}");
     }
 
     fn dragon_fight_tick(&self, _host: &mut dyn ServerHost, _event: &mut DragonFightTickEvent) -> Flow {
         if ensure_runtime().is_err() {
             return Flow::Continue;
         }
-        if jni::dispatch_hook("dragon_fight_tick") { Flow::Continue } else { Flow::Cancel }
+        if fire_hook_json("dragon_fight_tick", "{}") { Flow::Continue } else { Flow::Cancel }
     }
 
     fn effect_particle_modification(&self, _host: &dyn Host, _event: &mut EffectParticleModificationEvent<'_>) {
         if ensure_runtime().is_err() {
             return;
         }
-        let _ = jni::dispatch_hook("effect_particle_modification");
+        let _ = fire_hook_json("effect_particle_modification", "{}");
     }
 
     fn emissive(&self, _context: &RegistrationContext, _event: &mut EmissiveEvent<'_>) {
         if ensure_runtime().is_err() {
             return;
         }
-        let _ = jni::dispatch_hook("emissive");
+        let _ = fire_hook_json("emissive", "{}");
     }
 
     fn enchanted_block_loot(&self, _level_: &dyn LevelHost, _event: &mut EnchantedBlockLootEvent<'_>) {
         if ensure_runtime().is_err() {
             return;
         }
-        let _ = jni::dispatch_hook("enchanted_block_loot");
+        let _ = fire_hook_json("enchanted_block_loot", "{}");
     }
 
     fn enchanted_entity_loot(&self, _host: &mut dyn ServerHost, _event: &mut EnchantedEntityLootEvent<'_>) {
         if ensure_runtime().is_err() {
             return;
         }
-        let _ = jni::dispatch_hook("enchanted_entity_loot");
+        let _ = fire_hook_json("enchanted_entity_loot", "{}");
     }
 
     fn enchantment_level_set(&self, _host: &mut dyn ServerHost, _event: &mut EnchantmentLevelSetEvent<'_>) {
         if ensure_runtime().is_err() {
             return;
         }
-        let _ = jni::dispatch_hook("enchantment_level_set");
+        let _ = fire_hook_json("enchantment_level_set", "{}");
     }
 
     fn ender_entity_teleport(&self, _context: &dyn LoopContext, _event: &mut EnderEntityTeleportEvent<'_>) -> Flow {
         if ensure_runtime().is_err() {
             return Flow::Continue;
         }
-        if jni::dispatch_hook("ender_entity_teleport") { Flow::Continue } else { Flow::Cancel }
+        if fire_hook_json("ender_entity_teleport", "{}") { Flow::Continue } else { Flow::Cancel }
     }
 
     fn ender_pearl_teleport(&self, _host: &mut dyn ServerHost, _event: &mut EnderPearlTeleportEvent<'_>) -> Flow {
         if ensure_runtime().is_err() {
             return Flow::Continue;
         }
-        if jni::dispatch_hook("ender_pearl_teleport") { Flow::Continue } else { Flow::Cancel }
+        if fire_hook_json("ender_pearl_teleport", "{}") { Flow::Continue } else { Flow::Cancel }
     }
 
     fn enderman_anger(&self, _host: &dyn Host, _event: &mut EndermanAngerEvent) -> Flow {
         if ensure_runtime().is_err() {
             return Flow::Continue;
         }
-        if jni::dispatch_hook("enderman_anger") { Flow::Continue } else { Flow::Cancel }
+        if fire_hook_json("enderman_anger", "{}") { Flow::Continue } else { Flow::Cancel }
     }
 
     fn entity_break_door(&self, _host: &mut dyn ServerHost, _event: &mut EntityBreakDoorEvent<'_>) {
         if ensure_runtime().is_err() {
             return;
         }
-        let _ = jni::dispatch_hook("entity_break_door");
+        let _ = fire_hook_json("entity_break_door", "{}");
     }
 
     fn entity_breed(&self, _host: &mut dyn ServerHost, _event: &mut EntityBreedEvent) {
         if ensure_runtime().is_err() {
             return;
         }
-        let _ = jni::dispatch_hook("entity_breed");
+        let _ = fire_hook_json("entity_breed", "{}");
     }
 
     fn entity_change_block(&self, _host: &mut dyn ServerHost, _event: &mut EntityChangeBlockEvent<'_>) {
         if ensure_runtime().is_err() {
             return;
         }
-        let _ = jni::dispatch_hook("entity_change_block");
+        let _ = fire_hook_json("entity_change_block", "{}");
     }
 
     fn entity_change_block_pre(&self, _host: &mut dyn ServerHost, _event: &mut EntityChangeBlockPreEvent<'_>) -> Flow {
         if ensure_runtime().is_err() {
             return Flow::Continue;
         }
-        if jni::dispatch_hook("entity_change_block_pre") { Flow::Continue } else { Flow::Cancel }
+        if fire_hook_json("entity_change_block_pre", "{}") { Flow::Continue } else { Flow::Cancel }
     }
 
     fn entity_constructing(&self, _host: HostSide, _event: &mut EntityConstructingEvent<'_>) {
         if ensure_runtime().is_err() {
             return;
         }
-        let _ = jni::dispatch_hook("entity_constructing");
+        let _ = fire_hook_json("entity_constructing", "{}");
     }
 
     fn entity_drop_item(&self, _host: &mut dyn ServerHost, _event: &mut EntityDropItemEvent<'_>) {
         if ensure_runtime().is_err() {
             return;
         }
-        let _ = jni::dispatch_hook("entity_drop_item");
+        let _ = fire_hook_json("entity_drop_item", "{}");
     }
 
     fn entity_enter_block(&self, _host: &mut dyn ServerHost, _event: &mut EntityEnterBlockEvent<'_>) {
         if ensure_runtime().is_err() {
             return;
         }
-        let _ = jni::dispatch_hook("entity_enter_block");
+        let _ = fire_hook_json("entity_enter_block", "{}");
     }
 
     fn entity_enter_love_mode(&self, _host: &mut dyn ServerHost, _event: &mut EntityEnterLoveModeEvent<'_>) {
         if ensure_runtime().is_err() {
             return;
         }
-        let _ = jni::dispatch_hook("entity_enter_love_mode");
+        let _ = fire_hook_json("entity_enter_love_mode", "{}");
     }
 
     fn entity_entering_section(&self, _host: HostSide, _event: &mut EntityEnteringSectionEvent) {
         if ensure_runtime().is_err() {
             return;
         }
-        let _ = jni::dispatch_hook("entity_entering_section");
+        let _ = fire_hook_json("entity_entering_section", "{}");
     }
 
     fn entity_interact_specific(&self, _host: &mut dyn ServerHost, _event: &mut EntityInteractSpecificEvent<'_>) -> Flow {
         if ensure_runtime().is_err() {
             return Flow::Continue;
         }
-        if jni::dispatch_hook("entity_interact_specific") { Flow::Continue } else { Flow::Cancel }
+        if fire_hook_json("entity_interact_specific", "{}") { Flow::Continue } else { Flow::Cancel }
     }
 
     fn entity_invulnerability_check(&self, _level: LevelSide, _event: &mut EntityInvulnerabilityCheckEvent<'_>) {
         if ensure_runtime().is_err() {
             return;
         }
-        let _ = jni::dispatch_hook("entity_invulnerability_check");
+        let _ = fire_hook_json("entity_invulnerability_check", "{}");
     }
 
     fn entity_join_level(&self, _host: &mut dyn ServerHost, _event: &mut EntityJoinLevelEvent<'_>) -> Flow {
         if ensure_runtime().is_err() {
             return Flow::Continue;
         }
-        if jni::dispatch_hook("entity_join_level") { Flow::Continue } else { Flow::Cancel }
+        if fire_hook_json("entity_join_level", "{}") { Flow::Continue } else { Flow::Cancel }
     }
 
     fn entity_leave_level(&self, _host: HostSide, _event: &mut EntityLeaveLevelEvent<'_>) {
         if ensure_runtime().is_err() {
             return;
         }
-        let _ = jni::dispatch_hook("entity_leave_level");
+        let _ = fire_hook_json("entity_leave_level", "{}");
     }
 
     fn entity_mob_griefing(&self, _host: &dyn Host, _event: &mut EntityMobGriefingEvent) {
         if ensure_runtime().is_err() {
             return;
         }
-        let _ = jni::dispatch_hook("entity_mob_griefing");
+        let _ = fire_hook_json("entity_mob_griefing", "{}");
     }
 
     fn entity_mount(&self, _host: &mut dyn ServerHost, _event: &mut EntityMountEvent<'_>) -> Flow {
         if ensure_runtime().is_err() {
             return Flow::Continue;
         }
-        if jni::dispatch_hook("entity_mount") { Flow::Continue } else { Flow::Cancel }
+        if fire_hook_json("entity_mount", "{}") { Flow::Continue } else { Flow::Cancel }
     }
 
     fn entity_move(&self, _context: &dyn LoopContext, _event: &mut EntityMoveEvent<'_>) -> Flow {
         if ensure_runtime().is_err() {
             return Flow::Continue;
         }
-        if jni::dispatch_hook("entity_move") { Flow::Continue } else { Flow::Cancel }
+        if fire_hook_json("entity_move", "{}") { Flow::Continue } else { Flow::Cancel }
     }
 
     fn entity_outline(&self, _host: &dyn ClientHost, _event: &mut EntityOutlineEvent<'_>) {
         if ensure_runtime().is_err() {
             return;
         }
-        let _ = jni::dispatch_hook("entity_outline");
+        let _ = fire_hook_json("entity_outline", "{}");
     }
 
     fn entity_place(&self, _host: &mut dyn ServerHost, _event: &mut EntityPlaceEvent) -> Flow {
         if ensure_runtime().is_err() {
             return Flow::Continue;
         }
-        if jni::dispatch_hook("entity_place") { Flow::Continue } else { Flow::Cancel }
+        if fire_hook_json("entity_place", "{}") { Flow::Continue } else { Flow::Cancel }
     }
 
     fn entity_portal(&self, _host: &mut dyn ServerHost, _event: &mut EntityPortalEvent<'_>) {
         if ensure_runtime().is_err() {
             return;
         }
-        let _ = jni::dispatch_hook("entity_portal");
+        let _ = fire_hook_json("entity_portal", "{}");
     }
 
     fn entity_pose_change(&self, _host: &mut dyn ServerHost, _event: &mut EntityPoseChangeEvent<'_>) {
         if ensure_runtime().is_err() {
             return;
         }
-        let _ = jni::dispatch_hook("entity_pose_change");
+        let _ = fire_hook_json("entity_pose_change", "{}");
     }
 
     fn entity_size(&self, _host: &dyn Host, _event: &mut EntitySizeEvent<'_>) {
         if ensure_runtime().is_err() {
             return;
         }
-        let _ = jni::dispatch_hook("entity_size");
+        let _ = fire_hook_json("entity_size", "{}");
     }
 
     fn entity_struck_by_lightning(&self, _host: &mut dyn ServerHost, _event: &mut EntityStruckByLightningEvent) -> Flow {
         if ensure_runtime().is_err() {
             return Flow::Continue;
         }
-        if jni::dispatch_hook("entity_struck_by_lightning") { Flow::Continue } else { Flow::Cancel }
+        if fire_hook_json("entity_struck_by_lightning", "{}") { Flow::Continue } else { Flow::Cancel }
     }
 
     fn entity_tame(&self, _host: &mut dyn ServerHost, _event: &mut EntityTameEvent<'_>) {
         if ensure_runtime().is_err() {
             return;
         }
-        let _ = jni::dispatch_hook("entity_tame");
+        let _ = fire_hook_json("entity_tame", "{}");
     }
 
     fn entity_teleport(&self, _host: &mut dyn ServerHost, _event: &mut EntityTeleportEvent<'_>) {
         if ensure_runtime().is_err() {
             return;
         }
-        let _ = jni::dispatch_hook("entity_teleport");
+        let _ = fire_hook_json("entity_teleport", "{}");
     }
 
     fn entity_tick_post(&self, _host: HostSide, _event: &mut EntityTickPostEvent<'_>) {
         if ensure_runtime().is_err() {
             return;
         }
-        let _ = jni::dispatch_hook("entity_tick_post");
+        let _ = fire_hook_json("entity_tick_post", "{}");
     }
 
     fn entity_tick_pre(&self, _host: HostSide, _event: &mut EntityTickPreEvent<'_>) -> Flow {
         if ensure_runtime().is_err() {
             return Flow::Continue;
         }
-        if jni::dispatch_hook("entity_tick_pre") { Flow::Continue } else { Flow::Cancel }
+        if fire_hook_json("entity_tick_pre", "{}") { Flow::Continue } else { Flow::Cancel }
     }
 
     fn entity_toggle_glide(&self, _host: &mut dyn ServerHost, _event: &mut EntityToggleGlideEvent<'_>) {
         if ensure_runtime().is_err() {
             return;
         }
-        let _ = jni::dispatch_hook("entity_toggle_glide");
+        let _ = fire_hook_json("entity_toggle_glide", "{}");
     }
 
     fn entity_travel_to_dimension(&self, _host: &mut dyn ServerHost, _event: &mut EntityTravelToDimensionEvent<'_>) -> Flow {
         if ensure_runtime().is_err() {
             return Flow::Continue;
         }
-        if jni::dispatch_hook("entity_travel_to_dimension") { Flow::Continue } else { Flow::Cancel }
+        if fire_hook_json("entity_travel_to_dimension", "{}") { Flow::Continue } else { Flow::Cancel }
     }
 
     fn entity_unleash(&self, _host: &mut dyn ServerHost, _event: &mut EntityUnleashEvent<'_>) {
         if ensure_runtime().is_err() {
             return;
         }
-        let _ = jni::dispatch_hook("entity_unleash");
+        let _ = fire_hook_json("entity_unleash", "{}");
     }
 
     fn experience_orb_merge(&self, _host: &mut dyn ServerHost, _event: &mut ExperienceOrbMergeEvent<'_>) -> Flow {
         if ensure_runtime().is_err() {
             return Flow::Continue;
         }
-        if jni::dispatch_hook("experience_orb_merge") { Flow::Continue } else { Flow::Cancel }
+        if fire_hook_json("experience_orb_merge", "{}") { Flow::Continue } else { Flow::Cancel }
     }
 
     fn explosion_detonate(&self, _host: &mut dyn ServerHost, _event: &mut ExplosionDetonateEvent<'_>) {
         if ensure_runtime().is_err() {
             return;
         }
-        let _ = jni::dispatch_hook("explosion_detonate");
+        let _ = fire_hook_json("explosion_detonate", "{}");
     }
 
     fn explosion_knockback(&self, _host: &mut dyn ServerHost, _event: &mut ExplosionKnockbackEvent<'_>) {
         if ensure_runtime().is_err() {
             return;
         }
-        let _ = jni::dispatch_hook("explosion_knockback");
+        let _ = fire_hook_json("explosion_knockback", "{}");
     }
 
     fn explosion_start(&self, _host: &mut dyn ServerHost, _event: &mut ExplosionStartEvent<'_>) -> Flow {
         if ensure_runtime().is_err() {
             return Flow::Continue;
         }
-        if jni::dispatch_hook("explosion_start") { Flow::Continue } else { Flow::Cancel }
+        if fire_hook_json("explosion_start", "{}") { Flow::Continue } else { Flow::Cancel }
     }
 
     fn extend_poi_types(&self, _context: &RegistrationContext, _event: &mut ExtendPoiTypesEvent<'_>) {
         if ensure_runtime().is_err() {
             return;
         }
-        let _ = jni::dispatch_hook("extend_poi_types");
+        let _ = fire_hook_json("extend_poi_types", "{}");
     }
 
     fn extract_block_screen_effect(&self, _host: &dyn ClientHost, _event: &mut ExtractBlockScreenEffectEvent<'_>) -> Flow {
         if ensure_runtime().is_err() {
             return Flow::Continue;
         }
-        if jni::dispatch_hook("extract_block_screen_effect") { Flow::Continue } else { Flow::Cancel }
+        if fire_hook_json("extract_block_screen_effect", "{}") { Flow::Continue } else { Flow::Cancel }
     }
 
     fn farmland_trample(&self, _host: &mut dyn ServerHost, _event: &mut FarmlandTrampleEvent) -> Flow {
         if ensure_runtime().is_err() {
             return Flow::Continue;
         }
-        if jni::dispatch_hook("farmland_trample") { Flow::Continue } else { Flow::Cancel }
+        if fire_hook_json("farmland_trample", "{}") { Flow::Continue } else { Flow::Cancel }
     }
 
     fn fill_bucket(&self, _host: &mut dyn ServerHost, _event: &mut FillBucketEvent<'_>) -> Flow {
         if ensure_runtime().is_err() {
             return Flow::Continue;
         }
-        if jni::dispatch_hook("fill_bucket") { Flow::Continue } else { Flow::Cancel }
+        if fire_hook_json("fill_bucket", "{}") { Flow::Continue } else { Flow::Cancel }
     }
 
     fn finalize_spawn(&self, _host: &dyn Host, _event: &mut FinalizeSpawnEvent<'_>) -> Flow {
         if ensure_runtime().is_err() {
             return Flow::Continue;
         }
-        if jni::dispatch_hook("finalize_spawn") { Flow::Continue } else { Flow::Cancel }
+        if fire_hook_json("finalize_spawn", "{}") { Flow::Continue } else { Flow::Cancel }
     }
 
     fn flip_frame(&self, _host: &mut dyn ClientHost, _event: &mut FlipFrameEvent) {
         if ensure_runtime().is_err() {
             return;
         }
-        let _ = jni::dispatch_hook("flip_frame");
+        let _ = fire_hook_json("flip_frame", "{}");
     }
 
     fn fluid_flow(&self, _context: &dyn LoopContext, _event: &mut FluidFlowEvent<'_>) {
         if ensure_runtime().is_err() {
             return;
         }
-        let _ = jni::dispatch_hook("fluid_flow");
+        let _ = fire_hook_json("fluid_flow", "{}");
     }
 
     fn fluid_level_change(&self, _level: &dyn LevelHost, _event: &mut FluidLevelChangeEvent<'_>) -> Flow {
         if ensure_runtime().is_err() {
             return Flow::Continue;
         }
-        if jni::dispatch_hook("fluid_level_change") { Flow::Continue } else { Flow::Cancel }
+        if fire_hook_json("fluid_level_change", "{}") { Flow::Continue } else { Flow::Cancel }
     }
 
     fn fluid_passage(&self, _level: &dyn LevelHost, _event: &mut FluidPassageEvent<'_>) {
         if ensure_runtime().is_err() {
             return;
         }
-        let _ = jni::dispatch_hook("fluid_passage");
+        let _ = fire_hook_json("fluid_passage", "{}");
     }
 
     fn fluid_place_block(&self, _level: &dyn LevelHost, _event: &mut FluidPlaceBlockEvent<'_>) -> Flow {
         if ensure_runtime().is_err() {
             return Flow::Continue;
         }
-        if jni::dispatch_hook("fluid_place_block") { Flow::Continue } else { Flow::Cancel }
+        if fire_hook_json("fluid_place_block", "{}") { Flow::Continue } else { Flow::Cancel }
     }
 
     fn fluid_tick(&self, _level: &dyn LevelHost, _event: &mut FluidTickEvent<'_>) -> Flow {
         if ensure_runtime().is_err() {
             return Flow::Continue;
         }
-        if jni::dispatch_hook("fluid_tick") { Flow::Continue } else { Flow::Cancel }
+        if fire_hook_json("fluid_tick", "{}") { Flow::Continue } else { Flow::Cancel }
     }
 
     fn food_level_changed(&self, _host: &mut dyn ServerHost, _event: &mut FoodLevelChangedEvent<'_>) -> Flow {
         if ensure_runtime().is_err() {
             return Flow::Continue;
         }
-        if jni::dispatch_hook("food_level_changed") { Flow::Continue } else { Flow::Cancel }
+        if fire_hook_json("food_level_changed", "{}") { Flow::Continue } else { Flow::Cancel }
     }
 
     fn frame_graph_setup(&self, _host: &dyn ClientHost, _event: &mut FrameGraphSetupEvent<'_>) {
         if ensure_runtime().is_err() {
             return;
         }
-        let _ = jni::dispatch_hook("frame_graph_setup");
+        let _ = fire_hook_json("frame_graph_setup", "{}");
     }
 
     fn framerate_limit(&self, _host: &dyn ClientHost, _event: &mut FramerateLimitEvent) {
         if ensure_runtime().is_err() {
             return;
         }
-        let _ = jni::dispatch_hook("framerate_limit");
+        let _ = fire_hook_json("framerate_limit", "{}");
     }
 
     fn game_shutting_down(&self, _host: HostSide, _event: &mut GameShuttingDownEvent) {
         if ensure_runtime().is_err() {
             return;
         }
-        let _ = jni::dispatch_hook("game_shutting_down");
+        let _ = fire_hook_json("game_shutting_down", "{}");
     }
 
     fn gaze_disguise(&self, _host: &dyn Host, _event: &mut GazeDisguiseEvent) {
         if ensure_runtime().is_err() {
             return;
         }
-        let _ = jni::dispatch_hook("gaze_disguise");
+        let _ = fire_hook_json("gaze_disguise", "{}");
     }
 
     fn get_enchantment_level(&self, _event: &mut GetEnchantmentLevelEvent<'_>) {
         if ensure_runtime().is_err() {
             return;
         }
-        let _ = jni::dispatch_hook("get_enchantment_level");
+        let _ = fire_hook_json("get_enchantment_level", "{}");
     }
 
     fn grindstone_place(&self, _host: &mut dyn ServerHost, _event: &mut GrindstonePlaceEvent<'_>) -> Flow {
         if ensure_runtime().is_err() {
             return Flow::Continue;
         }
-        if jni::dispatch_hook("grindstone_place") { Flow::Continue } else { Flow::Cancel }
+        if fire_hook_json("grindstone_place", "{}") { Flow::Continue } else { Flow::Cancel }
     }
 
     fn grindstone_take(&self, _host: &mut dyn ServerHost, _event: &mut GrindstoneTakeEvent<'_>) -> Flow {
         if ensure_runtime().is_err() {
             return Flow::Continue;
         }
-        if jni::dispatch_hook("grindstone_take") { Flow::Continue } else { Flow::Cancel }
+        if fire_hook_json("grindstone_take", "{}") { Flow::Continue } else { Flow::Cancel }
     }
 
     fn gui_layer_pre(&self, _host: &dyn ClientHost, _event: &mut GuiLayerPreEvent<'_>) -> Flow {
         if ensure_runtime().is_err() {
             return Flow::Continue;
         }
-        if jni::dispatch_hook("gui_layer_pre") { Flow::Continue } else { Flow::Cancel }
+        if fire_hook_json("gui_layer_pre", "{}") { Flow::Continue } else { Flow::Cancel }
     }
 
     fn hanging_break(&self, _host: &mut dyn ServerHost, _event: &mut HangingBreakEvent<'_>) -> Flow {
         if ensure_runtime().is_err() {
             return Flow::Continue;
         }
-        if jni::dispatch_hook("hanging_break") { Flow::Continue } else { Flow::Cancel }
+        if fire_hook_json("hanging_break", "{}") { Flow::Continue } else { Flow::Cancel }
     }
 
     fn hanging_place(&self, _host: &mut dyn ServerHost, _event: &mut HangingPlaceEvent<'_>) -> Flow {
         if ensure_runtime().is_err() {
             return Flow::Continue;
         }
-        if jni::dispatch_hook("hanging_place") { Flow::Continue } else { Flow::Cancel }
+        if fire_hook_json("hanging_place", "{}") { Flow::Continue } else { Flow::Cancel }
     }
 
     fn hopper_pickup_item(&self, _level: &dyn LevelHost, _event: &mut HopperPickupItemEvent<'_>) -> Flow {
         if ensure_runtime().is_err() {
             return Flow::Continue;
         }
-        if jni::dispatch_hook("hopper_pickup_item") { Flow::Continue } else { Flow::Cancel }
+        if fire_hook_json("hopper_pickup_item", "{}") { Flow::Continue } else { Flow::Cancel }
     }
 
     fn interaction_key_mapping_triggered(&self, _host: &mut dyn ClientHost, _event: &mut InteractionKeyMappingTriggeredEvent) -> Flow {
         if ensure_runtime().is_err() {
             return Flow::Continue;
         }
-        if jni::dispatch_hook("interaction_key_mapping_triggered") { Flow::Continue } else { Flow::Cancel }
+        if fire_hook_json("interaction_key_mapping_triggered", "{}") { Flow::Continue } else { Flow::Cancel }
     }
 
     fn inventory_block_start(&self, _host: &mut dyn ServerHost, _event: &mut InventoryBlockStartEvent<'_>) -> Flow {
         if ensure_runtime().is_err() {
             return Flow::Continue;
         }
-        if jni::dispatch_hook("inventory_block_start") { Flow::Continue } else { Flow::Cancel }
+        if fire_hook_json("inventory_block_start", "{}") { Flow::Continue } else { Flow::Cancel }
     }
 
     fn inventory_move_item(&self, _host: &dyn Host, _event: &mut InventoryMoveItemEvent<'_>) -> Flow {
         if ensure_runtime().is_err() {
             return Flow::Continue;
         }
-        if jni::dispatch_hook("inventory_move_item") { Flow::Continue } else { Flow::Cancel }
+        if fire_hook_json("inventory_move_item", "{}") { Flow::Continue } else { Flow::Cancel }
     }
 
     fn is_valid_book_shelf(&self, _host: &dyn Host, _event: &mut IsValidBookShelfEvent) {
         if ensure_runtime().is_err() {
             return;
         }
-        let _ = jni::dispatch_hook("is_valid_book_shelf");
+        let _ = fire_hook_json("is_valid_book_shelf", "{}");
     }
 
     fn item_attribute_modifier(&self, _event: &mut ItemAttributeModifierEvent<'_>) {
         if ensure_runtime().is_err() {
             return;
         }
-        let _ = jni::dispatch_hook("item_attribute_modifier");
+        let _ = fire_hook_json("item_attribute_modifier", "{}");
     }
 
     fn item_consumption_teleport(&self, _host: &mut dyn ServerHost, _event: &mut ItemConsumptionTeleportEvent<'_>) -> Flow {
         if ensure_runtime().is_err() {
             return Flow::Continue;
         }
-        if jni::dispatch_hook("item_consumption_teleport") { Flow::Continue } else { Flow::Cancel }
+        if fire_hook_json("item_consumption_teleport", "{}") { Flow::Continue } else { Flow::Cancel }
     }
 
     fn item_smelted(&self, _host: HostSide, _event: &mut ItemSmeltedEvent<'_>) {
         if ensure_runtime().is_err() {
             return;
         }
-        let _ = jni::dispatch_hook("item_smelted");
+        let _ = fire_hook_json("item_smelted", "{}");
     }
 
     fn item_toss(&self, _host: &mut dyn ServerHost, _event: &mut ItemTossEvent) -> Flow {
         if ensure_runtime().is_err() {
             return Flow::Continue;
         }
-        if jni::dispatch_hook("item_toss") { Flow::Continue } else { Flow::Cancel }
+        if fire_hook_json("item_toss", "{}") { Flow::Continue } else { Flow::Cancel }
     }
 
     fn items(&self, _context: &RegistrationContext, _event: &mut ItemsEvent<'_>) {
         if ensure_runtime().is_err() {
             return;
         }
-        let _ = jni::dispatch_hook("items");
+        let _ = fire_hook_json("items", "{}");
     }
 
     fn key_mapping_pre(&self, _host: &mut dyn ClientHost, _event: &mut KeyMappingPreEvent<'_>) -> Flow {
         if ensure_runtime().is_err() {
             return Flow::Continue;
         }
-        if jni::dispatch_hook("key_mapping_pre") { Flow::Continue } else { Flow::Cancel }
+        if fire_hook_json("key_mapping_pre", "{}") { Flow::Continue } else { Flow::Cancel }
     }
 
     fn leaves_decay(&self, _level: &dyn LevelHost, _event: &mut LeavesDecayEvent) -> Flow {
         if ensure_runtime().is_err() {
             return Flow::Continue;
         }
-        if jni::dispatch_hook("leaves_decay") { Flow::Continue } else { Flow::Cancel }
+        if fire_hook_json("leaves_decay", "{}") { Flow::Continue } else { Flow::Cancel }
     }
 
     fn left_click_block(&self, _host: &mut dyn ServerHost, _event: &mut LeftClickBlockEvent) -> Flow {
         if ensure_runtime().is_err() {
             return Flow::Continue;
         }
-        if jni::dispatch_hook("left_click_block") { Flow::Continue } else { Flow::Cancel }
+        if fire_hook_json("left_click_block", "{}") { Flow::Continue } else { Flow::Cancel }
     }
 
     fn level_load(&self, _host: &mut dyn ServerHost, _event: &mut LevelLoadEvent<'_>) {
         if ensure_runtime().is_err() {
             return;
         }
-        let _ = jni::dispatch_hook("level_load");
+        let _ = fire_hook_json("level_load", "{}");
     }
 
     fn level_save(&self, _host: &mut dyn ServerHost, _event: &mut LevelSaveEvent<'_>) {
         if ensure_runtime().is_err() {
             return;
         }
-        let _ = jni::dispatch_hook("level_save");
+        let _ = fire_hook_json("level_save", "{}");
     }
 
     fn level_tick_post(&self, _host: HostSide, _event: &mut LevelTickPostEvent) {
         if ensure_runtime().is_err() {
             return;
         }
-        let _ = jni::dispatch_hook("level_tick_post");
+        let _ = fire_hook_json("level_tick_post", "{}");
     }
 
     fn level_tick_pre(&self, _host: HostSide, _event: &mut LevelTickPreEvent) {
         if ensure_runtime().is_err() {
             return;
         }
-        let _ = jni::dispatch_hook("level_tick_pre");
+        let _ = fire_hook_json("level_tick_pre", "{}");
     }
 
     fn level_unload(&self, _host: &mut dyn ServerHost, _event: &mut LevelUnloadEvent<'_>) {
         if ensure_runtime().is_err() {
             return;
         }
-        let _ = jni::dispatch_hook("level_unload");
+        let _ = fire_hook_json("level_unload", "{}");
     }
 
     fn lightning_strike(&self, _host: &mut dyn ServerHost, _event: &mut LightningStrikeEvent<'_>) -> Flow {
         if ensure_runtime().is_err() {
             return Flow::Continue;
         }
-        if jni::dispatch_hook("lightning_strike") { Flow::Continue } else { Flow::Cancel }
+        if fire_hook_json("lightning_strike", "{}") { Flow::Continue } else { Flow::Cancel }
     }
 
     fn living_change_target(&self, _host: &dyn Host, _event: &mut LivingChangeTargetEvent<'_>) -> Flow {
         if ensure_runtime().is_err() {
             return Flow::Continue;
         }
-        if jni::dispatch_hook("living_change_target") { Flow::Continue } else { Flow::Cancel }
+        if fire_hook_json("living_change_target", "{}") { Flow::Continue } else { Flow::Cancel }
     }
 
     fn living_conversion_pre(&self, _host: &mut dyn ServerHost, _event: &mut LivingConversionPreEvent<'_>) -> Flow {
         if ensure_runtime().is_err() {
             return Flow::Continue;
         }
-        if jni::dispatch_hook("living_conversion_pre") { Flow::Continue } else { Flow::Cancel }
+        if fire_hook_json("living_conversion_pre", "{}") { Flow::Continue } else { Flow::Cancel }
     }
 
     fn living_damage_post(&self, _level: &mut dyn HitHost, _event: &mut LivingDamagePostEvent<'_>) {
         if ensure_runtime().is_err() {
             return;
         }
-        let _ = jni::dispatch_hook("living_damage_post");
+        let _ = fire_hook_json("living_damage_post", "{}");
     }
 
     fn living_damage_pre(&self, _level: &mut dyn HitHost, _event: &mut LivingDamagePreEvent<'_>) {
         if ensure_runtime().is_err() {
             return;
         }
-        let _ = jni::dispatch_hook("living_damage_pre");
+        let _ = fire_hook_json("living_damage_pre", "{}");
     }
 
     fn living_death(&self, _host: &mut dyn ServerHost, _event: &mut LivingDeathEvent<'_>) -> Flow {
         if ensure_runtime().is_err() {
             return Flow::Continue;
         }
-        if jni::dispatch_hook("living_death") { Flow::Continue } else { Flow::Cancel }
+        if fire_hook_json("living_death", "{}") { Flow::Continue } else { Flow::Cancel }
     }
 
     fn living_death_message(&self, _host: &mut dyn ServerHost, _event: &mut LivingDeathMessageEvent<'_>) {
         if ensure_runtime().is_err() {
             return;
         }
-        let _ = jni::dispatch_hook("living_death_message");
+        let _ = fire_hook_json("living_death_message", "{}");
     }
 
     fn living_death_protection(&self, _level: &mut dyn HitHost, _event: &mut LivingDeathProtectionEvent<'_>) {
         if ensure_runtime().is_err() {
             return;
         }
-        let _ = jni::dispatch_hook("living_death_protection");
+        let _ = fire_hook_json("living_death_protection", "{}");
     }
 
     fn living_destroy_block(&self, _host: &mut dyn ServerHost, _event: &mut LivingDestroyBlockEvent<'_>) -> Flow {
         if ensure_runtime().is_err() {
             return Flow::Continue;
         }
-        if jni::dispatch_hook("living_destroy_block") { Flow::Continue } else { Flow::Cancel }
+        if fire_hook_json("living_destroy_block", "{}") { Flow::Continue } else { Flow::Cancel }
     }
 
     fn living_drops(&self, _host: &mut dyn ServerHost, _event: &mut LivingDropsEvent<'_>) -> Flow {
         if ensure_runtime().is_err() {
             return Flow::Continue;
         }
-        if jni::dispatch_hook("living_drops") { Flow::Continue } else { Flow::Cancel }
+        if fire_hook_json("living_drops", "{}") { Flow::Continue } else { Flow::Cancel }
     }
 
     fn living_drown(&self, _context: &dyn LoopContext, _event: &mut LivingDrownEvent<'_>) -> Flow {
         if ensure_runtime().is_err() {
             return Flow::Continue;
         }
-        if jni::dispatch_hook("living_drown") { Flow::Continue } else { Flow::Cancel }
+        if fire_hook_json("living_drown", "{}") { Flow::Continue } else { Flow::Cancel }
     }
 
     fn living_entity_use_item_finish(&self, _host: HostSide, _event: &mut LivingEntityUseItemFinishEvent<'_>) {
         if ensure_runtime().is_err() {
             return;
         }
-        let _ = jni::dispatch_hook("living_entity_use_item_finish");
+        let _ = fire_hook_json("living_entity_use_item_finish", "{}");
     }
 
     fn living_entity_use_item_start(&self, _host: HostSide, _event: &mut LivingEntityUseItemStartEvent<'_>) -> Flow {
         if ensure_runtime().is_err() {
             return Flow::Continue;
         }
-        if jni::dispatch_hook("living_entity_use_item_start") { Flow::Continue } else { Flow::Cancel }
+        if fire_hook_json("living_entity_use_item_start", "{}") { Flow::Continue } else { Flow::Cancel }
     }
 
     fn living_entity_use_item_stop(&self, _host: HostSide, _event: &mut LivingEntityUseItemStopEvent<'_>) -> Flow {
         if ensure_runtime().is_err() {
             return Flow::Continue;
         }
-        if jni::dispatch_hook("living_entity_use_item_stop") { Flow::Continue } else { Flow::Cancel }
+        if fire_hook_json("living_entity_use_item_stop", "{}") { Flow::Continue } else { Flow::Cancel }
     }
 
     fn living_entity_use_item_tick(&self, _host: HostSide, _event: &mut LivingEntityUseItemTickEvent<'_>) -> Flow {
         if ensure_runtime().is_err() {
             return Flow::Continue;
         }
-        if jni::dispatch_hook("living_entity_use_item_tick") { Flow::Continue } else { Flow::Cancel }
+        if fire_hook_json("living_entity_use_item_tick", "{}") { Flow::Continue } else { Flow::Cancel }
     }
 
     fn living_experience_drop(&self, _host: &mut dyn ServerHost, _event: &mut LivingExperienceDropEvent<'_>) -> Flow {
         if ensure_runtime().is_err() {
             return Flow::Continue;
         }
-        if jni::dispatch_hook("living_experience_drop") { Flow::Continue } else { Flow::Cancel }
+        if fire_hook_json("living_experience_drop", "{}") { Flow::Continue } else { Flow::Cancel }
     }
 
     fn living_fall(&self, _context: &dyn LoopContext, _event: &mut LivingFallEvent<'_>) -> Flow {
         if ensure_runtime().is_err() {
             return Flow::Continue;
         }
-        if jni::dispatch_hook("living_fall") { Flow::Continue } else { Flow::Cancel }
+        if fire_hook_json("living_fall", "{}") { Flow::Continue } else { Flow::Cancel }
     }
 
     fn living_flying_speed(&self, _context: &dyn LoopContext, _event: &mut LivingFlyingSpeedEvent<'_>) {
         if ensure_runtime().is_err() {
             return;
         }
-        let _ = jni::dispatch_hook("living_flying_speed");
+        let _ = fire_hook_json("living_flying_speed", "{}");
     }
 
     fn living_get_projectile(&self, _host: HostSide, _event: &mut LivingGetProjectileEvent<'_>) {
         if ensure_runtime().is_err() {
             return;
         }
-        let _ = jni::dispatch_hook("living_get_projectile");
+        let _ = fire_hook_json("living_get_projectile", "{}");
     }
 
     fn living_heal(&self, _context: &dyn LoopContext, _event: &mut LivingHealEvent<'_>) -> Flow {
         if ensure_runtime().is_err() {
             return Flow::Continue;
         }
-        if jni::dispatch_hook("living_heal") { Flow::Continue } else { Flow::Cancel }
+        if fire_hook_json("living_heal", "{}") { Flow::Continue } else { Flow::Cancel }
     }
 
     fn living_incoming_damage(&self, _level: &mut dyn HitHost, _event: &mut LivingIncomingDamageEvent<'_>) -> Flow {
         if ensure_runtime().is_err() {
             return Flow::Continue;
         }
-        if jni::dispatch_hook("living_incoming_damage") { Flow::Continue } else { Flow::Cancel }
+        if fire_hook_json("living_incoming_damage", "{}") { Flow::Continue } else { Flow::Cancel }
     }
 
     fn living_jump(&self, _context: &dyn LoopContext, _event: &mut LivingJumpEvent<'_>) {
         if ensure_runtime().is_err() {
             return;
         }
-        let _ = jni::dispatch_hook("living_jump");
+        let _ = fire_hook_json("living_jump", "{}");
     }
 
     fn living_jump_power(&self, _context: &dyn LoopContext, _event: &mut LivingJumpPowerEvent<'_>) {
         if ensure_runtime().is_err() {
             return;
         }
-        let _ = jni::dispatch_hook("living_jump_power");
+        let _ = fire_hook_json("living_jump_power", "{}");
     }
 
     fn living_knockback(&self, _level: &mut dyn LevelRandomHost, _event: &mut LivingKnockbackEvent<'_>) -> Flow {
         if ensure_runtime().is_err() {
             return Flow::Continue;
         }
-        if jni::dispatch_hook("living_knockback") { Flow::Continue } else { Flow::Cancel }
+        if fire_hook_json("living_knockback", "{}") { Flow::Continue } else { Flow::Cancel }
     }
 
     fn living_model_posed(&self, _context: &dyn LoopContext, _event: &mut LivingModelPosedEvent<'_>) {
         if ensure_runtime().is_err() {
             return;
         }
-        let _ = jni::dispatch_hook("living_model_posed");
+        let _ = fire_hook_json("living_model_posed", "{}");
     }
 
     fn living_shield_block(&self, _level: &mut dyn HitHost, _event: &mut LivingShieldBlockEvent<'_>) {
         if ensure_runtime().is_err() {
             return;
         }
-        let _ = jni::dispatch_hook("living_shield_block");
+        let _ = fire_hook_json("living_shield_block", "{}");
     }
 
     fn living_speed(&self, _context: &dyn LoopContext, _event: &mut LivingSpeedEvent<'_>) {
         if ensure_runtime().is_err() {
             return;
         }
-        let _ = jni::dispatch_hook("living_speed");
+        let _ = fire_hook_json("living_speed", "{}");
     }
 
     fn living_travel(&self, _context: &dyn LoopContext, _event: &mut LivingTravelEvent<'_>) -> Flow {
         if ensure_runtime().is_err() {
             return Flow::Continue;
         }
-        if jni::dispatch_hook("living_travel") { Flow::Continue } else { Flow::Cancel }
+        if fire_hook_json("living_travel", "{}") { Flow::Continue } else { Flow::Cancel }
     }
 
     fn living_travel_moved(&self, _context: &dyn LoopContext, _event: &mut LivingTravelMovedEvent<'_>) {
         if ensure_runtime().is_err() {
             return;
         }
-        let _ = jni::dispatch_hook("living_travel_moved");
+        let _ = fire_hook_json("living_travel_moved", "{}");
     }
 
     fn living_use_totem(&self, _level: &mut dyn HitHost, _event: &mut LivingUseTotemEvent<'_>) -> Flow {
         if ensure_runtime().is_err() {
             return Flow::Continue;
         }
-        if jni::dispatch_hook("living_use_totem") { Flow::Continue } else { Flow::Cancel }
+        if fire_hook_json("living_use_totem", "{}") { Flow::Continue } else { Flow::Cancel }
     }
 
     fn living_visibility(&self, _host: &dyn Host, _event: &mut LivingVisibilityEvent) {
         if ensure_runtime().is_err() {
             return;
         }
-        let _ = jni::dispatch_hook("living_visibility");
+        let _ = fire_hook_json("living_visibility", "{}");
     }
 
     fn loot_drops(&self, _host: &mut dyn ServerHost, _event: &mut LootDropsEvent<'_, '_>) {
         if ensure_runtime().is_err() {
             return;
         }
-        let _ = jni::dispatch_hook("loot_drops");
+        let _ = fire_hook_json("loot_drops", "{}");
     }
 
     fn loot_table_load(&self, _context: &dyn DataLoadContext, _event: &mut LootTableLoadEvent<'_>) {
         if ensure_runtime().is_err() {
             return;
         }
-        let _ = jni::dispatch_hook("loot_table_load");
+        let _ = fire_hook_json("loot_table_load", "{}");
     }
 
     fn map_decoration_types(&self, _context: &RegistrationContext, _event: &mut MapDecorationTypesEvent<'_>) {
         if ensure_runtime().is_err() {
             return;
         }
-        let _ = jni::dispatch_hook("map_decoration_types");
+        let _ = fire_hook_json("map_decoration_types", "{}");
     }
 
     fn map_decorations(&self, _host: &dyn ClientHost, _event: &mut MapDecorationsEvent<'_>) {
         if ensure_runtime().is_err() {
             return;
         }
-        let _ = jni::dispatch_hook("map_decorations");
+        let _ = fire_hook_json("map_decorations", "{}");
     }
 
     fn menu_links(&self, _host: &mut dyn ServerHost, _event: &mut MenuLinksEvent<'_>) {
         if ensure_runtime().is_err() {
             return;
         }
-        let _ = jni::dispatch_hook("menu_links");
+        let _ = fire_hook_json("menu_links", "{}");
     }
 
     fn mob_despawn(&self, _host: &dyn Host, _event: &mut MobDespawnEvent<'_>) {
         if ensure_runtime().is_err() {
             return;
         }
-        let _ = jni::dispatch_hook("mob_despawn");
+        let _ = fire_hook_json("mob_despawn", "{}");
     }
 
     fn mob_effect_expired(&self, _host: &dyn Host, _event: &mut MobEffectExpiredEvent) -> Flow {
         if ensure_runtime().is_err() {
             return Flow::Continue;
         }
-        if jni::dispatch_hook("mob_effect_expired") { Flow::Continue } else { Flow::Cancel }
+        if fire_hook_json("mob_effect_expired", "{}") { Flow::Continue } else { Flow::Cancel }
     }
 
     fn mob_effect_remove(&self, _host: &mut dyn ServerHost, _event: &mut MobEffectRemoveEvent) -> Flow {
         if ensure_runtime().is_err() {
             return Flow::Continue;
         }
-        if jni::dispatch_hook("mob_effect_remove") { Flow::Continue } else { Flow::Cancel }
+        if fire_hook_json("mob_effect_remove", "{}") { Flow::Continue } else { Flow::Cancel }
     }
 
     fn mob_spawn_placement_check(&self, _host: &dyn Host, _event: &mut MobSpawnPlacementCheckEvent<'_>) {
         if ensure_runtime().is_err() {
             return;
         }
-        let _ = jni::dispatch_hook("mob_spawn_placement_check");
+        let _ = fire_hook_json("mob_spawn_placement_check", "{}");
     }
 
     fn mob_spawn_position_check(&self, _host: &dyn Host, _event: &mut MobSpawnPositionCheckEvent<'_>) {
         if ensure_runtime().is_err() {
             return;
         }
-        let _ = jni::dispatch_hook("mob_spawn_position_check");
+        let _ = fire_hook_json("mob_spawn_position_check", "{}");
     }
 
     fn mob_split(&self, _host: &mut dyn ServerHost, _event: &mut MobSplitEvent<'_>) -> Flow {
         if ensure_runtime().is_err() {
             return Flow::Continue;
         }
-        if jni::dispatch_hook("mob_split") { Flow::Continue } else { Flow::Cancel }
+        if fire_hook_json("mob_split", "{}") { Flow::Continue } else { Flow::Cancel }
     }
 
     fn mod_mismatch(&self, _host: HostSide, _event: &mut ModMismatchEvent<'_>) {
         if ensure_runtime().is_err() {
             return;
         }
-        let _ = jni::dispatch_hook("mod_mismatch");
+        let _ = fire_hook_json("mod_mismatch", "{}");
     }
 
     fn modify_custom_spawners(&self, _host: &dyn Host, _event: &mut ModifyCustomSpawnersEvent<'_>) {
         if ensure_runtime().is_err() {
             return;
         }
-        let _ = jni::dispatch_hook("modify_custom_spawners");
+        let _ = fire_hook_json("modify_custom_spawners", "{}");
     }
 
     fn modify_default_components(&self, _context: &dyn DataLoadContext, _event: &mut ModifyDefaultComponentsEvent<'_>) {
         if ensure_runtime().is_err() {
             return;
         }
-        let _ = jni::dispatch_hook("modify_default_components");
+        let _ = fire_hook_json("modify_default_components", "{}");
     }
 
     fn moisture_change(&self, _level: &dyn LevelHost, _event: &mut MoistureChangeEvent) -> Flow {
         if ensure_runtime().is_err() {
             return Flow::Continue;
         }
-        if jni::dispatch_hook("moisture_change") { Flow::Continue } else { Flow::Cancel }
+        if fire_hook_json("moisture_change", "{}") { Flow::Continue } else { Flow::Cancel }
     }
 
     fn mouse_button_pre(&self, _host: &mut dyn ClientHost, _event: &mut MouseButtonPreEvent) -> Flow {
         if ensure_runtime().is_err() {
             return Flow::Continue;
         }
-        if jni::dispatch_hook("mouse_button_pre") { Flow::Continue } else { Flow::Cancel }
+        if fire_hook_json("mouse_button_pre", "{}") { Flow::Continue } else { Flow::Cancel }
     }
 
     fn mouse_scrolling(&self, _host: &mut dyn ClientHost, _event: &mut MouseScrollingEvent) -> Flow {
         if ensure_runtime().is_err() {
             return Flow::Continue;
         }
-        if jni::dispatch_hook("mouse_scrolling") { Flow::Continue } else { Flow::Cancel }
+        if fire_hook_json("mouse_scrolling", "{}") { Flow::Continue } else { Flow::Cancel }
     }
 
     fn music_layers(&self, _host: &dyn ClientHost, _event: &mut MusicLayersEvent<'_>) {
         if ensure_runtime().is_err() {
             return;
         }
-        let _ = jni::dispatch_hook("music_layers");
+        let _ = fire_hook_json("music_layers", "{}");
     }
 
     fn neighbor_notify(&self, _level: &dyn LevelHost, _event: &mut NeighborNotifyEvent) -> Flow {
         if ensure_runtime().is_err() {
             return Flow::Continue;
         }
-        if jni::dispatch_hook("neighbor_notify") { Flow::Continue } else { Flow::Cancel }
+        if fire_hook_json("neighbor_notify", "{}") { Flow::Continue } else { Flow::Cancel }
     }
 
     fn note_block_change(&self, _level: &dyn LevelHost, _event: &mut NoteBlockChangeEvent<'_>) -> Flow {
         if ensure_runtime().is_err() {
             return Flow::Continue;
         }
-        if jni::dispatch_hook("note_block_change") { Flow::Continue } else { Flow::Cancel }
+        if fire_hook_json("note_block_change", "{}") { Flow::Continue } else { Flow::Cancel }
     }
 
     fn note_block_play(&self, _level: &dyn LevelHost, _event: &mut NoteBlockPlayEvent<'_>) -> Flow {
         if ensure_runtime().is_err() {
             return Flow::Continue;
         }
-        if jni::dispatch_hook("note_block_play") { Flow::Continue } else { Flow::Cancel }
+        if fire_hook_json("note_block_play", "{}") { Flow::Continue } else { Flow::Cancel }
     }
 
     fn permissions_changed(&self, _host: &mut dyn ServerHost, _event: &mut PermissionsChangedEvent<'_>) -> Flow {
         if ensure_runtime().is_err() {
             return Flow::Continue;
         }
-        if jni::dispatch_hook("permissions_changed") { Flow::Continue } else { Flow::Cancel }
+        if fire_hook_json("permissions_changed", "{}") { Flow::Continue } else { Flow::Cancel }
     }
 
     fn pickup_xp(&self, _host: &mut dyn ServerHost, _event: &mut PickupXpEvent<'_>) -> Flow {
         if ensure_runtime().is_err() {
             return Flow::Continue;
         }
-        if jni::dispatch_hook("pickup_xp") { Flow::Continue } else { Flow::Cancel }
+        if fire_hook_json("pickup_xp", "{}") { Flow::Continue } else { Flow::Cancel }
     }
 
     fn piston_post(&self, _level: &dyn LevelHost, _event: &mut PistonPostEvent<'_>) {
         if ensure_runtime().is_err() {
             return;
         }
-        let _ = jni::dispatch_hook("piston_post");
+        let _ = fire_hook_json("piston_post", "{}");
     }
 
     fn piston_pre(&self, _level: &dyn LevelHost, _event: &mut PistonPreEvent<'_>) -> Flow {
         if ensure_runtime().is_err() {
             return Flow::Continue;
         }
-        if jni::dispatch_hook("piston_pre") { Flow::Continue } else { Flow::Cancel }
+        if fire_hook_json("piston_pre", "{}") { Flow::Continue } else { Flow::Cancel }
     }
 
     fn play_level_sound_at_entity(&self, _host: HostSide, _event: &mut PlayLevelSoundAtEntityEvent<'_>) -> Flow {
         if ensure_runtime().is_err() {
             return Flow::Continue;
         }
-        if jni::dispatch_hook("play_level_sound_at_entity") { Flow::Continue } else { Flow::Cancel }
+        if fire_hook_json("play_level_sound_at_entity", "{}") { Flow::Continue } else { Flow::Cancel }
     }
 
     fn play_level_sound_at_position(&self, _host: HostSide, _event: &mut PlayLevelSoundAtPositionEvent<'_>) -> Flow {
         if ensure_runtime().is_err() {
             return Flow::Continue;
         }
-        if jni::dispatch_hook("play_level_sound_at_position") { Flow::Continue } else { Flow::Cancel }
+        if fire_hook_json("play_level_sound_at_position", "{}") { Flow::Continue } else { Flow::Cancel }
     }
 
     fn play_sound_source(&self, _context: &dyn LoopContext, _event: &mut PlaySoundSourceEvent<'_>) {
         if ensure_runtime().is_err() {
             return;
         }
-        let _ = jni::dispatch_hook("play_sound_source");
+        let _ = fire_hook_json("play_sound_source", "{}");
     }
 
     fn play_streaming_source(&self, _context: &dyn LoopContext, _event: &mut PlayStreamingSourceEvent<'_>) {
         if ensure_runtime().is_err() {
             return;
         }
-        let _ = jni::dispatch_hook("play_streaming_source");
+        let _ = fire_hook_json("play_streaming_source", "{}");
     }
 
     fn player_arm_swing(&self, _host: &mut dyn ServerHost, _event: &mut PlayerArmSwingEvent<'_>) {
         if ensure_runtime().is_err() {
             return;
         }
-        let _ = jni::dispatch_hook("player_arm_swing");
+        let _ = fire_hook_json("player_arm_swing", "{}");
     }
 
     fn player_attack_cooldown_reset(&self, _host: &mut dyn ServerHost, _event: &mut PlayerAttackCooldownResetEvent<'_>) {
         if ensure_runtime().is_err() {
             return;
         }
-        let _ = jni::dispatch_hook("player_attack_cooldown_reset");
+        let _ = fire_hook_json("player_attack_cooldown_reset", "{}");
     }
 
     fn player_bed_enter(&self, _host: &mut dyn ServerHost, _event: &mut PlayerBedEnterEvent<'_>) -> Flow {
         if ensure_runtime().is_err() {
             return Flow::Continue;
         }
-        if jni::dispatch_hook("player_bed_enter") { Flow::Continue } else { Flow::Cancel }
+        if fire_hook_json("player_bed_enter", "{}") { Flow::Continue } else { Flow::Cancel }
     }
 
     fn player_break_speed(&self, _host: HostSide, _event: &mut PlayerBreakSpeedEvent) -> Flow {
         if ensure_runtime().is_err() {
             return Flow::Continue;
         }
-        if jni::dispatch_hook("player_break_speed") { Flow::Continue } else { Flow::Cancel }
+        if fire_hook_json("player_break_speed", "{}") { Flow::Continue } else { Flow::Cancel }
     }
 
     fn player_bucket_entity(&self, _host: &mut dyn ServerHost, _event: &mut PlayerBucketEntityEvent<'_>) {
         if ensure_runtime().is_err() {
             return;
         }
-        let _ = jni::dispatch_hook("player_bucket_entity");
+        let _ = fire_hook_json("player_bucket_entity", "{}");
     }
 
     fn player_command(&self, _host: &mut dyn ServerHost, _event: &mut PlayerCommandEvent<'_, '_>) -> Flow {
         if ensure_runtime().is_err() {
             return Flow::Continue;
         }
-        if jni::dispatch_hook("player_command") { Flow::Continue } else { Flow::Cancel }
+        if fire_hook_json("player_command", "{}") { Flow::Continue } else { Flow::Cancel }
     }
 
     fn player_destroy_item(&self, _host: HostSide, _event: &mut PlayerDestroyItemEvent<'_>) {
         if ensure_runtime().is_err() {
             return;
         }
-        let _ = jni::dispatch_hook("player_destroy_item");
+        let _ = fire_hook_json("player_destroy_item", "{}");
     }
 
     fn player_destroyed_block(&self, _host: HostSide, _event: &mut PlayerDestroyedBlockEvent) {
         if ensure_runtime().is_err() {
             return;
         }
-        let _ = jni::dispatch_hook("player_destroyed_block");
+        let _ = fire_hook_json("player_destroyed_block", "{}");
     }
 
     fn player_edit_book(&self, _host: &mut dyn ServerHost, _event: &mut PlayerEditBookEvent<'_>) -> Flow {
         if ensure_runtime().is_err() {
             return Flow::Continue;
         }
-        if jni::dispatch_hook("player_edit_book") { Flow::Continue } else { Flow::Cancel }
+        if fire_hook_json("player_edit_book", "{}") { Flow::Continue } else { Flow::Cancel }
     }
 
     fn player_exp_cooldown_change(&self, _host: &mut dyn ServerHost, _event: &mut PlayerExpCooldownChangeEvent<'_>) {
         if ensure_runtime().is_err() {
             return;
         }
-        let _ = jni::dispatch_hook("player_exp_cooldown_change");
+        let _ = fire_hook_json("player_exp_cooldown_change", "{}");
     }
 
     fn player_fish(&self, _host: &mut dyn ServerHost, _event: &mut PlayerFishEvent<'_>) -> Flow {
         if ensure_runtime().is_err() {
             return Flow::Continue;
         }
-        if jni::dispatch_hook("player_fish") { Flow::Continue } else { Flow::Cancel }
+        if fire_hook_json("player_fish", "{}") { Flow::Continue } else { Flow::Cancel }
     }
 
     fn player_game_mode_changed(&self, _host: &mut dyn ServerHost, _event: &mut PlayerGameModeChangedEvent<'_>) -> Flow {
         if ensure_runtime().is_err() {
             return Flow::Continue;
         }
-        if jni::dispatch_hook("player_game_mode_changed") { Flow::Continue } else { Flow::Cancel }
+        if fire_hook_json("player_game_mode_changed", "{}") { Flow::Continue } else { Flow::Cancel }
     }
 
     fn player_handshake(&self, _host: &mut dyn ServerHost, _event: &mut PlayerHandshakeEvent<'_>) -> Flow {
         if ensure_runtime().is_err() {
             return Flow::Continue;
         }
-        if jni::dispatch_hook("player_handshake") { Flow::Continue } else { Flow::Cancel }
+        if fire_hook_json("player_handshake", "{}") { Flow::Continue } else { Flow::Cancel }
     }
 
     fn player_harvest_check(&self, _host: HostSide, _event: &mut PlayerHarvestCheckEvent) {
         if ensure_runtime().is_err() {
             return;
         }
-        let _ = jni::dispatch_hook("player_harvest_check");
+        let _ = fire_hook_json("player_harvest_check", "{}");
     }
 
     fn player_heart_type(&self, _host: &mut dyn ClientHost, _event: &mut PlayerHeartTypeEvent<'_>) {
         if ensure_runtime().is_err() {
             return;
         }
-        let _ = jni::dispatch_hook("player_heart_type");
+        let _ = fire_hook_json("player_heart_type", "{}");
     }
 
     fn player_input(&self, _host: &mut dyn ServerHost, _event: &mut PlayerInputEvent<'_>) {
         if ensure_runtime().is_err() {
             return;
         }
-        let _ = jni::dispatch_hook("player_input");
+        let _ = fire_hook_json("player_input", "{}");
     }
 
     fn player_item_cooldown(&self, _host: &mut dyn ServerHost, _event: &mut PlayerItemCooldownEvent<'_>) -> Flow {
         if ensure_runtime().is_err() {
             return Flow::Continue;
         }
-        if jni::dispatch_hook("player_item_cooldown") { Flow::Continue } else { Flow::Cancel }
+        if fire_hook_json("player_item_cooldown", "{}") { Flow::Continue } else { Flow::Cancel }
     }
 
     fn player_item_frame_change(&self, _host: &mut dyn ServerHost, _event: &mut PlayerItemFrameChangeEvent<'_>) {
         if ensure_runtime().is_err() {
             return;
         }
-        let _ = jni::dispatch_hook("player_item_frame_change");
+        let _ = fire_hook_json("player_item_frame_change", "{}");
     }
 
     fn player_level_change(&self, _host: &mut dyn ServerHost, _event: &mut PlayerLevelChangeEvent<'_>) {
         if ensure_runtime().is_err() {
             return;
         }
-        let _ = jni::dispatch_hook("player_level_change");
+        let _ = fire_hook_json("player_level_change", "{}");
     }
 
     fn player_login_profile(&self, _host: &mut dyn ServerHost, _event: &mut PlayerLoginProfileEvent<'_>) {
         if ensure_runtime().is_err() {
             return;
         }
-        let _ = jni::dispatch_hook("player_login_profile");
+        let _ = fire_hook_json("player_login_profile", "{}");
     }
 
     fn player_move(&self, _host: &mut dyn ServerHost, _event: &mut PlayerMoveEvent) -> Flow {
         if ensure_runtime().is_err() {
             return Flow::Continue;
         }
-        if jni::dispatch_hook("player_move") { Flow::Continue } else { Flow::Cancel }
+        if fire_hook_json("player_move", "{}") { Flow::Continue } else { Flow::Cancel }
     }
 
     fn player_name_entity(&self, _host: &mut dyn ServerHost, _event: &mut PlayerNameEntityEvent<'_>) {
         if ensure_runtime().is_err() {
             return;
         }
-        let _ = jni::dispatch_hook("player_name_entity");
+        let _ = fire_hook_json("player_name_entity", "{}");
     }
 
     fn player_name_format(&self, _context: &dyn LoopContext, _event: &mut PlayerNameFormatEvent<'_>) {
         if ensure_runtime().is_err() {
             return;
         }
-        let _ = jni::dispatch_hook("player_name_format");
+        let _ = fire_hook_json("player_name_format", "{}");
     }
 
     fn player_passage_cross(&self, _host: &mut dyn ServerHost, _event: &mut PlayerPassageCrossEvent) -> Flow {
         if ensure_runtime().is_err() {
             return Flow::Continue;
         }
-        if jni::dispatch_hook("player_passage_cross") { Flow::Continue } else { Flow::Cancel }
+        if fire_hook_json("player_passage_cross", "{}") { Flow::Continue } else { Flow::Cancel }
     }
 
     fn player_pick_item(&self, _host: &mut dyn ServerHost, _event: &mut PlayerPickItemEvent<'_>) -> Flow {
         if ensure_runtime().is_err() {
             return Flow::Continue;
         }
-        if jni::dispatch_hook("player_pick_item") { Flow::Continue } else { Flow::Cancel }
+        if fire_hook_json("player_pick_item", "{}") { Flow::Continue } else { Flow::Cancel }
     }
 
     fn player_recipe_discovered(&self, _host: &mut dyn ServerHost, _event: &mut PlayerRecipeDiscoveredEvent<'_>) -> Flow {
         if ensure_runtime().is_err() {
             return Flow::Continue;
         }
-        if jni::dispatch_hook("player_recipe_discovered") { Flow::Continue } else { Flow::Cancel }
+        if fire_hook_json("player_recipe_discovered", "{}") { Flow::Continue } else { Flow::Cancel }
     }
 
     fn player_set_spawn(&self, _host: &mut dyn ServerHost, _event: &mut PlayerSetSpawnEvent<'_>) -> Flow {
         if ensure_runtime().is_err() {
             return Flow::Continue;
         }
-        if jni::dispatch_hook("player_set_spawn") { Flow::Continue } else { Flow::Cancel }
+        if fire_hook_json("player_set_spawn", "{}") { Flow::Continue } else { Flow::Cancel }
     }
 
     fn player_shear_entity(&self, _host: &mut dyn ServerHost, _event: &mut PlayerShearEntityEvent<'_>) -> Flow {
         if ensure_runtime().is_err() {
             return Flow::Continue;
         }
-        if jni::dispatch_hook("player_shear_entity") { Flow::Continue } else { Flow::Cancel }
+        if fire_hook_json("player_shear_entity", "{}") { Flow::Continue } else { Flow::Cancel }
     }
 
     fn player_start_spectating_entity(&self, _host: &mut dyn ServerHost, _event: &mut PlayerStartSpectatingEntityEvent<'_>) {
         if ensure_runtime().is_err() {
             return;
         }
-        let _ = jni::dispatch_hook("player_start_spectating_entity");
+        let _ = fire_hook_json("player_start_spectating_entity", "{}");
     }
 
     fn player_start_tracking(&self, _host: &mut dyn ServerHost, _event: &mut PlayerStartTrackingEvent<'_>) {
         if ensure_runtime().is_err() {
             return;
         }
-        let _ = jni::dispatch_hook("player_start_tracking");
+        let _ = fire_hook_json("player_start_tracking", "{}");
     }
 
     fn player_stat_award(&self, _host: &mut dyn ServerHost, _event: &mut PlayerStatAwardEvent<'_>) -> Flow {
         if ensure_runtime().is_err() {
             return Flow::Continue;
         }
-        if jni::dispatch_hook("player_stat_award") { Flow::Continue } else { Flow::Cancel }
+        if fire_hook_json("player_stat_award", "{}") { Flow::Continue } else { Flow::Cancel }
     }
 
     fn player_stays_on_ground_surface(&self, _context: &dyn LoopContext, _event: &mut PlayerStaysOnGroundSurfaceEvent) {
         if ensure_runtime().is_err() {
             return;
         }
-        let _ = jni::dispatch_hook("player_stays_on_ground_surface");
+        let _ = fire_hook_json("player_stays_on_ground_surface", "{}");
     }
 
     fn player_stop_spectating_entity(&self, _host: &mut dyn ServerHost, _event: &mut PlayerStopSpectatingEntityEvent<'_>) {
         if ensure_runtime().is_err() {
             return;
         }
-        let _ = jni::dispatch_hook("player_stop_spectating_entity");
+        let _ = fire_hook_json("player_stop_spectating_entity", "{}");
     }
 
     fn player_stop_tracking(&self, _host: &mut dyn ServerHost, _event: &mut PlayerStopTrackingEvent<'_>) {
         if ensure_runtime().is_err() {
             return;
         }
-        let _ = jni::dispatch_hook("player_stop_tracking");
+        let _ = fire_hook_json("player_stop_tracking", "{}");
     }
 
     fn player_swap_hands(&self, _host: &mut dyn ServerHost, _event: &mut PlayerSwapHandsEvent<'_>) -> Flow {
         if ensure_runtime().is_err() {
             return Flow::Continue;
         }
-        if jni::dispatch_hook("player_swap_hands") { Flow::Continue } else { Flow::Cancel }
+        if fire_hook_json("player_swap_hands", "{}") { Flow::Continue } else { Flow::Cancel }
     }
 
     fn player_switch_hotbar_slot_pre(&self, _host: &mut dyn ServerHost, _event: &mut PlayerSwitchHotbarSlotPreEvent) -> Flow {
         if ensure_runtime().is_err() {
             return Flow::Continue;
         }
-        if jni::dispatch_hook("player_switch_hotbar_slot_pre") { Flow::Continue } else { Flow::Cancel }
+        if fire_hook_json("player_switch_hotbar_slot_pre", "{}") { Flow::Continue } else { Flow::Cancel }
     }
 
     fn player_tab_list_name_format(&self, _context: &dyn LoopContext, _event: &mut PlayerTabListNameFormatEvent<'_>) {
         if ensure_runtime().is_err() {
             return;
         }
-        let _ = jni::dispatch_hook("player_tab_list_name_format");
+        let _ = fire_hook_json("player_tab_list_name_format", "{}");
     }
 
     fn player_teleport_end_gateway(&self, _host: &mut dyn ServerHost, _event: &mut PlayerTeleportEndGatewayEvent<'_>) -> Flow {
         if ensure_runtime().is_err() {
             return Flow::Continue;
         }
-        if jni::dispatch_hook("player_teleport_end_gateway") { Flow::Continue } else { Flow::Cancel }
+        if fire_hook_json("player_teleport_end_gateway", "{}") { Flow::Continue } else { Flow::Cancel }
     }
 
     fn player_tick_post(&self, _host: HostSide, _event: &mut PlayerTickPostEvent) {
         if ensure_runtime().is_err() {
             return;
         }
-        let _ = jni::dispatch_hook("player_tick_post");
+        let _ = fire_hook_json("player_tick_post", "{}");
     }
 
     fn player_tick_pre(&self, _host: HostSide, _event: &mut PlayerTickPreEvent) {
         if ensure_runtime().is_err() {
             return;
         }
-        let _ = jni::dispatch_hook("player_tick_pre");
+        let _ = fire_hook_json("player_tick_pre", "{}");
     }
 
     fn player_toggle_entity_age_lock(&self, _host: &mut dyn ServerHost, _event: &mut PlayerToggleEntityAgeLockEvent<'_>) {
         if ensure_runtime().is_err() {
             return;
         }
-        let _ = jni::dispatch_hook("player_toggle_entity_age_lock");
+        let _ = fire_hook_json("player_toggle_entity_age_lock", "{}");
     }
 
     fn player_toggle_flight(&self, _host: &mut dyn ServerHost, _event: &mut PlayerToggleFlightEvent<'_>) -> Flow {
         if ensure_runtime().is_err() {
             return Flow::Continue;
         }
-        if jni::dispatch_hook("player_toggle_flight") { Flow::Continue } else { Flow::Cancel }
+        if fire_hook_json("player_toggle_flight", "{}") { Flow::Continue } else { Flow::Cancel }
     }
 
     fn player_turn(&self, _host: &dyn ClientHost, _event: &mut PlayerTurnEvent) {
         if ensure_runtime().is_err() {
             return;
         }
-        let _ = jni::dispatch_hook("player_turn");
+        let _ = fire_hook_json("player_turn", "{}");
     }
 
     fn player_unleash_entity(&self, _host: &mut dyn ServerHost, _event: &mut PlayerUnleashEntityEvent<'_>) {
         if ensure_runtime().is_err() {
             return;
         }
-        let _ = jni::dispatch_hook("player_unleash_entity");
+        let _ = fire_hook_json("player_unleash_entity", "{}");
     }
 
     fn player_velocity(&self, _host: &mut dyn ServerHost, _event: &mut PlayerVelocityEvent<'_>) {
         if ensure_runtime().is_err() {
             return;
         }
-        let _ = jni::dispatch_hook("player_velocity");
+        let _ = fire_hook_json("player_velocity", "{}");
     }
 
     fn player_xp_change(&self, _host: &mut dyn ServerHost, _event: &mut PlayerXpChangeEvent<'_>) -> Flow {
         if ensure_runtime().is_err() {
             return Flow::Continue;
         }
-        if jni::dispatch_hook("player_xp_change") { Flow::Continue } else { Flow::Cancel }
+        if fire_hook_json("player_xp_change", "{}") { Flow::Continue } else { Flow::Cancel }
     }
 
     fn player_xp_level_change(&self, _host: &mut dyn ServerHost, _event: &mut PlayerXpLevelChangeEvent<'_>) -> Flow {
         if ensure_runtime().is_err() {
             return Flow::Continue;
         }
-        if jni::dispatch_hook("player_xp_level_change") { Flow::Continue } else { Flow::Cancel }
+        if fire_hook_json("player_xp_level_change", "{}") { Flow::Continue } else { Flow::Cancel }
     }
 
     fn portal_spawn(&self, _level: &dyn LevelHost, _event: &mut PortalSpawnEvent) -> Flow {
         if ensure_runtime().is_err() {
             return Flow::Continue;
         }
-        if jni::dispatch_hook("portal_spawn") { Flow::Continue } else { Flow::Cancel }
+        if fire_hook_json("portal_spawn", "{}") { Flow::Continue } else { Flow::Cancel }
     }
 
     fn potential_spawns(&self, _host: &dyn Host, _event: &mut PotentialSpawnsEvent<'_>) -> Flow {
         if ensure_runtime().is_err() {
             return Flow::Continue;
         }
-        if jni::dispatch_hook("potential_spawns") { Flow::Continue } else { Flow::Cancel }
+        if fire_hook_json("potential_spawns", "{}") { Flow::Continue } else { Flow::Cancel }
     }
 
     fn potion_brew_pre(&self, _host: &mut dyn ServerHost, _event: &mut PotionBrewPreEvent<'_, '_>) -> Flow {
         if ensure_runtime().is_err() {
             return Flow::Continue;
         }
-        if jni::dispatch_hook("potion_brew_pre") { Flow::Continue } else { Flow::Cancel }
+        if fire_hook_json("potion_brew_pre", "{}") { Flow::Continue } else { Flow::Cancel }
     }
 
     fn prepare_render_buffers(&self, _host: &dyn ClientHost, _event: &mut PrepareRenderBuffersEvent<'_>) {
         if ensure_runtime().is_err() {
             return;
         }
-        let _ = jni::dispatch_hook("prepare_render_buffers");
+        let _ = fire_hook_json("prepare_render_buffers", "{}");
     }
 
     fn projectile_impact(&self, _host: &mut dyn ServerHost, _event: &mut ProjectileImpactEvent<'_>) -> Flow {
         if ensure_runtime().is_err() {
             return Flow::Continue;
         }
-        if jni::dispatch_hook("projectile_impact") { Flow::Continue } else { Flow::Cancel }
+        if fire_hook_json("projectile_impact", "{}") { Flow::Continue } else { Flow::Cancel }
     }
 
     fn recipe_book_categories(&self, _host: HostSide, _event: &mut RecipeBookCategoriesEvent<'_>) {
         if ensure_runtime().is_err() {
             return;
         }
-        let _ = jni::dispatch_hook("recipe_book_categories");
+        let _ = fire_hook_json("recipe_book_categories", "{}");
     }
 
     fn recipe_property_sets(&self, _context: &dyn DataLoadContext, _event: &mut RecipePropertySetsEvent<'_>) {
         if ensure_runtime().is_err() {
             return;
         }
-        let _ = jni::dispatch_hook("recipe_property_sets");
+        let _ = fire_hook_json("recipe_property_sets", "{}");
     }
 
     fn recipe_sources(&self, _host: &mut dyn ServerHost, _event: &mut RecipeSourcesEvent<'_>) {
         if ensure_runtime().is_err() {
             return;
         }
-        let _ = jni::dispatch_hook("recipe_sources");
+        let _ = fire_hook_json("recipe_sources", "{}");
     }
 
     fn register_block_state_models(&self, _context: &RegistrationContext, _event: &mut RegisterBlockStateModelsEvent<'_>) {
         if ensure_runtime().is_err() {
             return;
         }
-        let _ = jni::dispatch_hook("register_block_state_models");
+        let _ = fire_hook_json("register_block_state_models", "{}");
     }
 
     fn register_block_tint_sources(&self, _context: &RegistrationContext, _event: &mut RegisterBlockTintSourcesEvent<'_>) {
         if ensure_runtime().is_err() {
             return;
         }
-        let _ = jni::dispatch_hook("register_block_tint_sources");
+        let _ = fire_hook_json("register_block_tint_sources", "{}");
     }
 
     fn register_cauldron_fluid_content(&self, _context: &RegistrationContext, _event: &mut RegisterCauldronFluidContentEvent<'_>) {
         if ensure_runtime().is_err() {
             return;
         }
-        let _ = jni::dispatch_hook("register_cauldron_fluid_content");
+        let _ = fire_hook_json("register_cauldron_fluid_content", "{}");
     }
 
     fn register_cauldron_interaction(&self, _context: &RegistrationContext, _event: &mut RegisterCauldronInteractionEvent<'_>) {
         if ensure_runtime().is_err() {
             return;
         }
-        let _ = jni::dispatch_hook("register_cauldron_interaction");
+        let _ = fire_hook_json("register_cauldron_interaction", "{}");
     }
 
     fn register_client_commands(&self, _host: &mut dyn ClientHost, _event: &mut RegisterClientCommandsEvent<'_>) {
         if ensure_runtime().is_err() {
             return;
         }
-        let _ = jni::dispatch_hook("register_client_commands");
+        let _ = fire_hook_json("register_client_commands", "{}");
     }
 
     fn register_client_item_extensions(&self, _context: &RegistrationContext, _event: &mut RegisterClientItemExtensionsEvent<'_>) {
         if ensure_runtime().is_err() {
             return;
         }
-        let _ = jni::dispatch_hook("register_client_item_extensions");
+        let _ = fire_hook_json("register_client_item_extensions", "{}");
     }
 
     fn register_client_tooltip_component_factories(&self, _context: &RegistrationContext, _event: &mut RegisterClientTooltipComponentFactoriesEvent<'_>) {
         if ensure_runtime().is_err() {
             return;
         }
-        let _ = jni::dispatch_hook("register_client_tooltip_component_factories");
+        let _ = fire_hook_json("register_client_tooltip_component_factories", "{}");
     }
 
     fn register_color_resolvers(&self, _context: &RegistrationContext, _event: &mut RegisterColorResolversEvent<'_>) {
         if ensure_runtime().is_err() {
             return;
         }
-        let _ = jni::dispatch_hook("register_color_resolvers");
+        let _ = fire_hook_json("register_color_resolvers", "{}");
     }
 
     fn register_commands(&self, _host: &mut dyn ServerHost, _event: &mut RegisterCommandsEvent<'_>) {
         if ensure_runtime().is_err() {
             return;
         }
-        let _ = jni::dispatch_hook("register_commands");
+        let _ = fire_hook_json("register_commands", "{}");
     }
 
     fn register_debug_entries(&self, _context: &RegistrationContext, _event: &mut RegisterDebugEntriesEvent<'_>) {
         if ensure_runtime().is_err() {
             return;
         }
-        let _ = jni::dispatch_hook("register_debug_entries");
+        let _ = fire_hook_json("register_debug_entries", "{}");
     }
 
     fn register_debug_renderers(&self, _context: &RegistrationContext, _event: &mut RegisterDebugRenderersEvent<'_>) {
         if ensure_runtime().is_err() {
             return;
         }
-        let _ = jni::dispatch_hook("register_debug_renderers");
+        let _ = fire_hook_json("register_debug_renderers", "{}");
     }
 
     fn register_dimension_transition_screen(&self, _context: &RegistrationContext, _event: &mut RegisterDimensionTransitionScreenEvent<'_>) {
         if ensure_runtime().is_err() {
             return;
         }
-        let _ = jni::dispatch_hook("register_dimension_transition_screen");
+        let _ = fire_hook_json("register_dimension_transition_screen", "{}");
     }
 
     fn register_enchantment_effects(&self, _context: &RegistrationContext, _event: &mut RegisterEnchantmentEffectsEvent<'_>) {
         if ensure_runtime().is_err() {
             return;
         }
-        let _ = jni::dispatch_hook("register_enchantment_effects");
+        let _ = fire_hook_json("register_enchantment_effects", "{}");
     }
 
     fn register_entity_layers(&self, _context: &RegistrationContext, _event: &mut RegisterEntityLayersEvent<'_>) {
         if ensure_runtime().is_err() {
             return;
         }
-        let _ = jni::dispatch_hook("register_entity_layers");
+        let _ = fire_hook_json("register_entity_layers", "{}");
     }
 
     fn register_entity_renderers(&self, _context: &RegistrationContext, _event: &mut RegisterEntityRenderersEvent<'_>) {
         if ensure_runtime().is_err() {
             return;
         }
-        let _ = jni::dispatch_hook("register_entity_renderers");
+        let _ = fire_hook_json("register_entity_renderers", "{}");
     }
 
     fn register_entity_spectator_shaders(&self, _context: &RegistrationContext, _event: &mut RegisterEntitySpectatorShadersEvent<'_>) {
         if ensure_runtime().is_err() {
             return;
         }
-        let _ = jni::dispatch_hook("register_entity_spectator_shaders");
+        let _ = fire_hook_json("register_entity_spectator_shaders", "{}");
     }
 
     fn register_fluid_models(&self, _context: &RegistrationContext, _event: &mut RegisterFluidModelsEvent<'_>) {
         if ensure_runtime().is_err() {
             return;
         }
-        let _ = jni::dispatch_hook("register_fluid_models");
+        let _ = fire_hook_json("register_fluid_models", "{}");
     }
 
     fn register_game_tests(&self, _host: &dyn Host, _event: &mut RegisterGameTestsEvent<'_>) {
         if ensure_runtime().is_err() {
             return;
         }
-        let _ = jni::dispatch_hook("register_game_tests");
+        let _ = fire_hook_json("register_game_tests", "{}");
     }
 
     fn register_gui_layers(&self, _context: &RegistrationContext, _event: &mut RegisterGuiLayersEvent<'_>) {
         if ensure_runtime().is_err() {
             return;
         }
-        let _ = jni::dispatch_hook("register_gui_layers");
+        let _ = fire_hook_json("register_gui_layers", "{}");
     }
 
     fn register_item_models(&self, _context: &RegistrationContext, _event: &mut RegisterItemModelsEvent<'_>) {
         if ensure_runtime().is_err() {
             return;
         }
-        let _ = jni::dispatch_hook("register_item_models");
+        let _ = fire_hook_json("register_item_models", "{}");
     }
 
     fn register_item_tint_sources(&self, _context: &RegistrationContext, _event: &mut RegisterItemTintSourcesEvent<'_>) {
         if ensure_runtime().is_err() {
             return;
         }
-        let _ = jni::dispatch_hook("register_item_tint_sources");
+        let _ = fire_hook_json("register_item_tint_sources", "{}");
     }
 
     fn register_json_animation_types(&self, _context: &RegistrationContext, _event: &mut RegisterJsonAnimationTypesEvent<'_>) {
         if ensure_runtime().is_err() {
             return;
         }
-        let _ = jni::dispatch_hook("register_json_animation_types");
+        let _ = fire_hook_json("register_json_animation_types", "{}");
     }
 
     fn register_layer_definitions(&self, _context: &RegistrationContext, _event: &mut RegisterLayerDefinitionsEvent<'_>) {
         if ensure_runtime().is_err() {
             return;
         }
-        let _ = jni::dispatch_hook("register_layer_definitions");
+        let _ = fire_hook_json("register_layer_definitions", "{}");
     }
 
     fn register_model_loaders(&self, _context: &RegistrationContext, _event: &mut RegisterModelLoadersEvent<'_>) {
         if ensure_runtime().is_err() {
             return;
         }
-        let _ = jni::dispatch_hook("register_model_loaders");
+        let _ = fire_hook_json("register_model_loaders", "{}");
     }
 
     fn register_particle_groups(&self, _context: &RegistrationContext, _event: &mut RegisterParticleGroupsEvent<'_>) {
         if ensure_runtime().is_err() {
             return;
         }
-        let _ = jni::dispatch_hook("register_particle_groups");
+        let _ = fire_hook_json("register_particle_groups", "{}");
     }
 
     fn register_particle_providers(&self, _context: &RegistrationContext, _event: &mut RegisterParticleProvidersEvent<'_>) {
         if ensure_runtime().is_err() {
             return;
         }
-        let _ = jni::dispatch_hook("register_particle_providers");
+        let _ = fire_hook_json("register_particle_providers", "{}");
     }
 
     fn register_pipeline_modifiers(&self, _context: &RegistrationContext, _event: &mut RegisterPipelineModifiersEvent<'_>) {
         if ensure_runtime().is_err() {
             return;
         }
-        let _ = jni::dispatch_hook("register_pipeline_modifiers");
+        let _ = fire_hook_json("register_pipeline_modifiers", "{}");
     }
 
     fn register_preset_editors(&self, _context: &RegistrationContext, _event: &mut RegisterPresetEditorsEvent<'_>) {
         if ensure_runtime().is_err() {
             return;
         }
-        let _ = jni::dispatch_hook("register_preset_editors");
+        let _ = fire_hook_json("register_preset_editors", "{}");
     }
 
     fn register_range_select_item_model_property(&self, _context: &RegistrationContext, _event: &mut RegisterRangeSelectItemModelPropertyEvent<'_>) {
         if ensure_runtime().is_err() {
             return;
         }
-        let _ = jni::dispatch_hook("register_range_select_item_model_property");
+        let _ = fire_hook_json("register_range_select_item_model_property", "{}");
     }
 
     fn register_render_controls(&self, _context: &RegistrationContext, _event: &mut RegisterRenderControlsEvent<'_>) {
         if ensure_runtime().is_err() {
             return;
         }
-        let _ = jni::dispatch_hook("register_render_controls");
+        let _ = fire_hook_json("register_render_controls", "{}");
     }
 
     fn register_render_pipelines(&self, _context: &RegistrationContext, _event: &mut RegisterRenderPipelinesEvent<'_>) {
         if ensure_runtime().is_err() {
             return;
         }
-        let _ = jni::dispatch_hook("register_render_pipelines");
+        let _ = fire_hook_json("register_render_pipelines", "{}");
     }
 
     fn register_render_state_modifiers(&self, _context: &RegistrationContext, _event: &mut RegisterRenderStateModifiersEvent<'_>) {
         if ensure_runtime().is_err() {
             return;
         }
-        let _ = jni::dispatch_hook("register_render_state_modifiers");
+        let _ = fire_hook_json("register_render_state_modifiers", "{}");
     }
 
     fn register_select_item_model_property(&self, _context: &RegistrationContext, _event: &mut RegisterSelectItemModelPropertyEvent<'_>) {
         if ensure_runtime().is_err() {
             return;
         }
-        let _ = jni::dispatch_hook("register_select_item_model_property");
+        let _ = fire_hook_json("register_select_item_model_property", "{}");
     }
 
     fn register_special_model_renderer(&self, _context: &RegistrationContext, _event: &mut RegisterSpecialModelRendererEvent<'_>) {
         if ensure_runtime().is_err() {
             return;
         }
-        let _ = jni::dispatch_hook("register_special_model_renderer");
+        let _ = fire_hook_json("register_special_model_renderer", "{}");
     }
 
     fn register_sprite_sources(&self, _context: &RegistrationContext, _event: &mut RegisterSpriteSourcesEvent<'_>) {
         if ensure_runtime().is_err() {
             return;
         }
-        let _ = jni::dispatch_hook("register_sprite_sources");
+        let _ = fire_hook_json("register_sprite_sources", "{}");
     }
 
     fn register_texture_atlases(&self, _context: &RegistrationContext, _event: &mut RegisterTextureAtlasesEvent<'_>) {
         if ensure_runtime().is_err() {
             return;
         }
-        let _ = jni::dispatch_hook("register_texture_atlases");
+        let _ = fire_hook_json("register_texture_atlases", "{}");
     }
 
     fn register_villager_professions(&self, _context: &RegistrationContext, _event: &mut RegisterVillagerProfessionsEvent<'_>) {
         if ensure_runtime().is_err() {
             return;
         }
-        let _ = jni::dispatch_hook("register_villager_professions");
+        let _ = fire_hook_json("register_villager_professions", "{}");
     }
 
     fn render_arm(&self, _host: &dyn ClientHost, _event: &mut RenderArmEvent<'_>) -> Flow {
         if ensure_runtime().is_err() {
             return Flow::Continue;
         }
-        if jni::dispatch_hook("render_arm") { Flow::Continue } else { Flow::Cancel }
+        if fire_hook_json("render_arm", "{}") { Flow::Continue } else { Flow::Cancel }
     }
 
     fn render_fog(&self, _host: &dyn ClientHost, _event: &mut RenderFogEvent<'_>) {
         if ensure_runtime().is_err() {
             return;
         }
-        let _ = jni::dispatch_hook("render_fog");
+        let _ = fire_hook_json("render_fog", "{}");
     }
 
     fn render_frame_post(&self, _host: &mut dyn ClientHost, _event: &mut RenderFramePostEvent) {
         if ensure_runtime().is_err() {
             return;
         }
-        let _ = jni::dispatch_hook("render_frame_post");
+        let _ = fire_hook_json("render_frame_post", "{}");
     }
 
     fn render_frame_pre(&self, _host: &mut dyn ClientHost, _event: &mut RenderFramePreEvent) {
         if ensure_runtime().is_err() {
             return;
         }
-        let _ = jni::dispatch_hook("render_frame_pre");
+        let _ = fire_hook_json("render_frame_pre", "{}");
     }
 
     fn render_gui_post(&self, _host: &dyn ClientHost, _event: &mut RenderGuiPostEvent<'_>) {
         if ensure_runtime().is_err() {
             return;
         }
-        let _ = jni::dispatch_hook("render_gui_post");
+        let _ = fire_hook_json("render_gui_post", "{}");
     }
 
     fn render_gui_pre(&self, _host: &dyn ClientHost, _event: &mut RenderGuiPreEvent) -> Flow {
         if ensure_runtime().is_err() {
             return Flow::Continue;
         }
-        if jni::dispatch_hook("render_gui_pre") { Flow::Continue } else { Flow::Cancel }
+        if fire_hook_json("render_gui_pre", "{}") { Flow::Continue } else { Flow::Cancel }
     }
 
     fn render_hand(&self, _host: &dyn ClientHost, _event: &mut RenderHandEvent<'_, '_>) -> Flow {
         if ensure_runtime().is_err() {
             return Flow::Continue;
         }
-        if jni::dispatch_hook("render_hand") { Flow::Continue } else { Flow::Cancel }
+        if fire_hook_json("render_hand", "{}") { Flow::Continue } else { Flow::Cancel }
     }
 
     fn render_item_in_frame(&self, _host: &dyn ClientHost, _event: &mut RenderItemInFrameEvent<'_>) -> Flow {
         if ensure_runtime().is_err() {
             return Flow::Continue;
         }
-        if jni::dispatch_hook("render_item_in_frame") { Flow::Continue } else { Flow::Cancel }
+        if fire_hook_json("render_item_in_frame", "{}") { Flow::Continue } else { Flow::Cancel }
     }
 
     fn render_level_stage(&self, _host: &dyn ClientHost, _event: &mut RenderLevelStageEvent<'_>) {
         if ensure_runtime().is_err() {
             return;
         }
-        let _ = jni::dispatch_hook("render_level_stage");
+        let _ = fire_hook_json("render_level_stage", "{}");
     }
 
     fn render_living_post(&self, _host: &dyn ClientHost, _event: &mut RenderLivingPostEvent<'_>) {
         if ensure_runtime().is_err() {
             return;
         }
-        let _ = jni::dispatch_hook("render_living_post");
+        let _ = fire_hook_json("render_living_post", "{}");
     }
 
     fn render_living_pre(&self, _host: &dyn ClientHost, _event: &mut RenderLivingPreEvent<'_>) -> Flow {
         if ensure_runtime().is_err() {
             return Flow::Continue;
         }
-        if jni::dispatch_hook("render_living_pre") { Flow::Continue } else { Flow::Cancel }
+        if fire_hook_json("render_living_pre", "{}") { Flow::Continue } else { Flow::Cancel }
     }
 
     fn render_name_tag_can_render(&self, _host: &dyn ClientHost, _event: &mut RenderNameTagCanRenderEvent<'_>) {
         if ensure_runtime().is_err() {
             return;
         }
-        let _ = jni::dispatch_hook("render_name_tag_can_render");
+        let _ = fire_hook_json("render_name_tag_can_render", "{}");
     }
 
     fn render_name_tag_do_render(&self, _host: &dyn ClientHost, _event: &mut RenderNameTagDoRenderEvent<'_>) -> Flow {
         if ensure_runtime().is_err() {
             return Flow::Continue;
         }
-        if jni::dispatch_hook("render_name_tag_do_render") { Flow::Continue } else { Flow::Cancel }
+        if fire_hook_json("render_name_tag_do_render", "{}") { Flow::Continue } else { Flow::Cancel }
     }
 
     fn render_player_post(&self, _host: &dyn ClientHost, _event: &mut RenderPlayerPostEvent<'_>) {
         if ensure_runtime().is_err() {
             return;
         }
-        let _ = jni::dispatch_hook("render_player_post");
+        let _ = fire_hook_json("render_player_post", "{}");
     }
 
     fn render_player_pre(&self, _host: &dyn ClientHost, _event: &mut RenderPlayerPreEvent<'_>) -> Flow {
         if ensure_runtime().is_err() {
             return Flow::Continue;
         }
-        if jni::dispatch_hook("render_player_pre") { Flow::Continue } else { Flow::Cancel }
+        if fire_hook_json("render_player_pre", "{}") { Flow::Continue } else { Flow::Cancel }
     }
 
     fn render_tooltip_gather_components(&self, _host: &dyn ClientHost, _event: &mut RenderTooltipGatherComponentsEvent<'_>) -> Flow {
         if ensure_runtime().is_err() {
             return Flow::Continue;
         }
-        if jni::dispatch_hook("render_tooltip_gather_components") { Flow::Continue } else { Flow::Cancel }
+        if fire_hook_json("render_tooltip_gather_components", "{}") { Flow::Continue } else { Flow::Cancel }
     }
 
     fn render_tooltip_pre(&self, _host: &dyn ClientHost, _event: &mut RenderTooltipPreEvent<'_>) -> Flow {
         if ensure_runtime().is_err() {
             return Flow::Continue;
         }
-        if jni::dispatch_hook("render_tooltip_pre") { Flow::Continue } else { Flow::Cancel }
+        if fire_hook_json("render_tooltip_pre", "{}") { Flow::Continue } else { Flow::Cancel }
     }
 
     fn render_tooltip_texture(&self, _host: &dyn ClientHost, _event: &mut RenderTooltipTextureEvent<'_>) {
         if ensure_runtime().is_err() {
             return;
         }
-        let _ = jni::dispatch_hook("render_tooltip_texture");
+        let _ = fire_hook_json("render_tooltip_texture", "{}");
     }
 
     fn render_view_transform(&self, _host: &dyn ClientHost, _event: &mut RenderViewTransformEvent<'_, '_>) {
         if ensure_runtime().is_err() {
             return;
         }
-        let _ = jni::dispatch_hook("render_view_transform");
+        let _ = fire_hook_json("render_view_transform", "{}");
     }
 
     fn resolve_player_skin(&self, _host: &dyn ClientHost, _event: &mut ResolvePlayerSkinEvent<'_>) {
         if ensure_runtime().is_err() {
             return;
         }
-        let _ = jni::dispatch_hook("resolve_player_skin");
+        let _ = fire_hook_json("resolve_player_skin", "{}");
     }
 
     fn right_click_block(&self, _host: HostSide, _event: &mut RightClickBlockEvent<'_>) -> Flow {
         if ensure_runtime().is_err() {
             return Flow::Continue;
         }
-        if jni::dispatch_hook("right_click_block") { Flow::Continue } else { Flow::Cancel }
+        if fire_hook_json("right_click_block", "{}") { Flow::Continue } else { Flow::Cancel }
     }
 
     fn right_click_item(&self, _host: HostSide, _event: &mut RightClickItemEvent<'_>) -> Flow {
         if ensure_runtime().is_err() {
             return Flow::Continue;
         }
-        if jni::dispatch_hook("right_click_item") { Flow::Continue } else { Flow::Cancel }
+        if fire_hook_json("right_click_item", "{}") { Flow::Continue } else { Flow::Cancel }
     }
 
     fn screen_char_typed_pre(&self, _host: &mut dyn ClientHost, _event: &mut ScreenCharTypedPreEvent<'_>) -> Flow {
         if ensure_runtime().is_err() {
             return Flow::Continue;
         }
-        if jni::dispatch_hook("screen_char_typed_pre") { Flow::Continue } else { Flow::Cancel }
+        if fire_hook_json("screen_char_typed_pre", "{}") { Flow::Continue } else { Flow::Cancel }
     }
 
     fn screen_exclusion_areas(&self, _host: &dyn ClientHost, _event: &mut ScreenExclusionAreasEvent<'_>) {
         if ensure_runtime().is_err() {
             return;
         }
-        let _ = jni::dispatch_hook("screen_exclusion_areas");
+        let _ = fire_hook_json("screen_exclusion_areas", "{}");
     }
 
     fn screen_init_pre(&self, _host: &dyn ClientHost, _event: &mut ScreenInitPreEvent<'_>) -> Flow {
         if ensure_runtime().is_err() {
             return Flow::Continue;
         }
-        if jni::dispatch_hook("screen_init_pre") { Flow::Continue } else { Flow::Cancel }
+        if fire_hook_json("screen_init_pre", "{}") { Flow::Continue } else { Flow::Cancel }
     }
 
     fn screen_key_pressed_post(&self, _host: &mut dyn ClientHost, _event: &mut ScreenKeyPressedPostEvent<'_>) -> Flow {
         if ensure_runtime().is_err() {
             return Flow::Continue;
         }
-        if jni::dispatch_hook("screen_key_pressed_post") { Flow::Continue } else { Flow::Cancel }
+        if fire_hook_json("screen_key_pressed_post", "{}") { Flow::Continue } else { Flow::Cancel }
     }
 
     fn screen_key_pressed_pre(&self, _host: &mut dyn ClientHost, _event: &mut ScreenKeyPressedPreEvent<'_>) -> Flow {
         if ensure_runtime().is_err() {
             return Flow::Continue;
         }
-        if jni::dispatch_hook("screen_key_pressed_pre") { Flow::Continue } else { Flow::Cancel }
+        if fire_hook_json("screen_key_pressed_pre", "{}") { Flow::Continue } else { Flow::Cancel }
     }
 
     fn screen_key_released_post(&self, _host: &mut dyn ClientHost, _event: &mut ScreenKeyReleasedPostEvent<'_>) -> Flow {
         if ensure_runtime().is_err() {
             return Flow::Continue;
         }
-        if jni::dispatch_hook("screen_key_released_post") { Flow::Continue } else { Flow::Cancel }
+        if fire_hook_json("screen_key_released_post", "{}") { Flow::Continue } else { Flow::Cancel }
     }
 
     fn screen_key_released_pre(&self, _host: &mut dyn ClientHost, _event: &mut ScreenKeyReleasedPreEvent<'_>) -> Flow {
         if ensure_runtime().is_err() {
             return Flow::Continue;
         }
-        if jni::dispatch_hook("screen_key_released_pre") { Flow::Continue } else { Flow::Cancel }
+        if fire_hook_json("screen_key_released_pre", "{}") { Flow::Continue } else { Flow::Cancel }
     }
 
     fn screen_mouse_button_pressed_post(&self, _host: &mut dyn ClientHost, _event: &mut ScreenMouseButtonPressedPostEvent<'_>) {
         if ensure_runtime().is_err() {
             return;
         }
-        let _ = jni::dispatch_hook("screen_mouse_button_pressed_post");
+        let _ = fire_hook_json("screen_mouse_button_pressed_post", "{}");
     }
 
     fn screen_mouse_button_pressed_pre(&self, _host: &mut dyn ClientHost, _event: &mut ScreenMouseButtonPressedPreEvent<'_>) -> Flow {
         if ensure_runtime().is_err() {
             return Flow::Continue;
         }
-        if jni::dispatch_hook("screen_mouse_button_pressed_pre") { Flow::Continue } else { Flow::Cancel }
+        if fire_hook_json("screen_mouse_button_pressed_pre", "{}") { Flow::Continue } else { Flow::Cancel }
     }
 
     fn screen_mouse_button_released_post(&self, _host: &mut dyn ClientHost, _event: &mut ScreenMouseButtonReleasedPostEvent<'_>) {
         if ensure_runtime().is_err() {
             return;
         }
-        let _ = jni::dispatch_hook("screen_mouse_button_released_post");
+        let _ = fire_hook_json("screen_mouse_button_released_post", "{}");
     }
 
     fn screen_mouse_button_released_pre(&self, _host: &mut dyn ClientHost, _event: &mut ScreenMouseButtonReleasedPreEvent<'_>) -> Flow {
         if ensure_runtime().is_err() {
             return Flow::Continue;
         }
-        if jni::dispatch_hook("screen_mouse_button_released_pre") { Flow::Continue } else { Flow::Cancel }
+        if fire_hook_json("screen_mouse_button_released_pre", "{}") { Flow::Continue } else { Flow::Cancel }
     }
 
     fn screen_mouse_dragged_pre(&self, _host: &mut dyn ClientHost, _event: &mut ScreenMouseDraggedPreEvent<'_>) -> Flow {
         if ensure_runtime().is_err() {
             return Flow::Continue;
         }
-        if jni::dispatch_hook("screen_mouse_dragged_pre") { Flow::Continue } else { Flow::Cancel }
+        if fire_hook_json("screen_mouse_dragged_pre", "{}") { Flow::Continue } else { Flow::Cancel }
     }
 
     fn screen_mouse_moved_pre(&self, _host: &mut dyn ClientHost, _event: &mut ScreenMouseMovedPreEvent<'_>) -> Flow {
         if ensure_runtime().is_err() {
             return Flow::Continue;
         }
-        if jni::dispatch_hook("screen_mouse_moved_pre") { Flow::Continue } else { Flow::Cancel }
+        if fire_hook_json("screen_mouse_moved_pre", "{}") { Flow::Continue } else { Flow::Cancel }
     }
 
     fn screen_mouse_scrolled_pre(&self, _host: &mut dyn ClientHost, _event: &mut ScreenMouseScrolledPreEvent<'_>) -> Flow {
         if ensure_runtime().is_err() {
             return Flow::Continue;
         }
-        if jni::dispatch_hook("screen_mouse_scrolled_pre") { Flow::Continue } else { Flow::Cancel }
+        if fire_hook_json("screen_mouse_scrolled_pre", "{}") { Flow::Continue } else { Flow::Cancel }
     }
 
     fn screen_preedit_pre(&self, _host: &dyn ClientHost, _event: &mut ScreenPreeditPreEvent<'_>) -> Flow {
         if ensure_runtime().is_err() {
             return Flow::Continue;
         }
-        if jni::dispatch_hook("screen_preedit_pre") { Flow::Continue } else { Flow::Cancel }
+        if fire_hook_json("screen_preedit_pre", "{}") { Flow::Continue } else { Flow::Cancel }
     }
 
     fn screen_render_background(&self, _host: &dyn ClientHost, _event: &mut ScreenRenderBackgroundEvent<'_>) {
         if ensure_runtime().is_err() {
             return;
         }
-        let _ = jni::dispatch_hook("screen_render_background");
+        let _ = fire_hook_json("screen_render_background", "{}");
     }
 
     fn screen_render_foreground(&self, _host: &dyn ClientHost, _event: &mut ScreenRenderForegroundEvent<'_>) {
         if ensure_runtime().is_err() {
             return;
         }
-        let _ = jni::dispatch_hook("screen_render_foreground");
+        let _ = fire_hook_json("screen_render_foreground", "{}");
     }
 
     fn screen_render_inventory_mob_effects(&self, _host: &dyn ClientHost, _event: &mut ScreenRenderInventoryMobEffectsEvent<'_>) -> Flow {
         if ensure_runtime().is_err() {
             return Flow::Continue;
         }
-        if jni::dispatch_hook("screen_render_inventory_mob_effects") { Flow::Continue } else { Flow::Cancel }
+        if fire_hook_json("screen_render_inventory_mob_effects", "{}") { Flow::Continue } else { Flow::Cancel }
     }
 
     fn screen_render_post(&self, _host: &dyn ClientHost, _event: &mut ScreenRenderPostEvent<'_>) {
         if ensure_runtime().is_err() {
             return;
         }
-        let _ = jni::dispatch_hook("screen_render_post");
+        let _ = fire_hook_json("screen_render_post", "{}");
     }
 
     fn screen_render_pre(&self, _host: &dyn ClientHost, _event: &mut ScreenRenderPreEvent<'_>) -> Flow {
         if ensure_runtime().is_err() {
             return Flow::Continue;
         }
-        if jni::dispatch_hook("screen_render_pre") { Flow::Continue } else { Flow::Cancel }
+        if fire_hook_json("screen_render_pre", "{}") { Flow::Continue } else { Flow::Cancel }
     }
 
     fn screen_room(&self, _host: &dyn ClientHost, _event: &mut ScreenRoomEvent<'_>) {
         if ensure_runtime().is_err() {
             return;
         }
-        let _ = jni::dispatch_hook("screen_room");
+        let _ = fire_hook_json("screen_room", "{}");
     }
 
     fn screen_transparent_background(&self, _host: &dyn ClientHost, _event: &mut ScreenTransparentBackgroundEvent<'_>) -> Flow {
         if ensure_runtime().is_err() {
             return Flow::Continue;
         }
-        if jni::dispatch_hook("screen_transparent_background") { Flow::Continue } else { Flow::Cancel }
+        if fire_hook_json("screen_transparent_background", "{}") { Flow::Continue } else { Flow::Cancel }
     }
 
     fn screenshot(&self, _host: &mut dyn ClientHost, _event: &mut ScreenshotEvent<'_>) -> Flow {
         if ensure_runtime().is_err() {
             return Flow::Continue;
         }
-        if jni::dispatch_hook("screenshot") { Flow::Continue } else { Flow::Cancel }
+        if fire_hook_json("screenshot", "{}") { Flow::Continue } else { Flow::Cancel }
     }
 
     fn server_chat(&self, _host: &mut dyn ServerHost, _event: &mut ServerChatEvent<'_>) -> Flow {
         if ensure_runtime().is_err() {
             return Flow::Continue;
         }
-        if jni::dispatch_hook("server_chat") { Flow::Continue } else { Flow::Cancel }
+        if fire_hook_json("server_chat", "{}") { Flow::Continue } else { Flow::Cancel }
     }
 
     fn server_level_event(&self, _host: &mut dyn ServerHost, _event: &mut ServerLevelEventEvent<'_>) -> Flow {
         if ensure_runtime().is_err() {
             return Flow::Continue;
         }
-        if jni::dispatch_hook("server_level_event") { Flow::Continue } else { Flow::Cancel }
+        if fire_hook_json("server_level_event", "{}") { Flow::Continue } else { Flow::Cancel }
     }
 
     fn setting_changed(&self, _host: &dyn Host, _event: &mut SettingChangedEvent<'_>) {
         if ensure_runtime().is_err() {
             return;
         }
-        let _ = jni::dispatch_hook("setting_changed");
+        let _ = fire_hook_json("setting_changed", "{}");
     }
 
     fn sign_changed(&self, _host: &mut dyn ServerHost, _event: &mut SignChangedEvent<'_>) -> Flow {
         if ensure_runtime().is_err() {
             return Flow::Continue;
         }
-        if jni::dispatch_hook("sign_changed") { Flow::Continue } else { Flow::Cancel }
+        if fire_hook_json("sign_changed", "{}") { Flow::Continue } else { Flow::Cancel }
     }
 
     fn sleep_finished_time(&self, _host: &mut dyn ServerHost, _event: &mut SleepFinishedTimeEvent<'_>) -> Flow {
         if ensure_runtime().is_err() {
             return Flow::Continue;
         }
-        if jni::dispatch_hook("sleep_finished_time") { Flow::Continue } else { Flow::Cancel }
+        if fire_hook_json("sleep_finished_time", "{}") { Flow::Continue } else { Flow::Cancel }
     }
 
     fn sleep_skip_night(&self, _host: &mut dyn ServerHost, _event: &mut SleepSkipNightEvent<'_>) -> Flow {
         if ensure_runtime().is_err() {
             return Flow::Continue;
         }
-        if jni::dispatch_hook("sleep_skip_night") { Flow::Continue } else { Flow::Cancel }
+        if fire_hook_json("sleep_skip_night", "{}") { Flow::Continue } else { Flow::Cancel }
     }
 
     fn sleep_status_announce(&self, _host: &mut dyn ServerHost, _event: &mut SleepStatusAnnounceEvent<'_>) -> Flow {
         if ensure_runtime().is_err() {
             return Flow::Continue;
         }
-        if jni::dispatch_hook("sleep_status_announce") { Flow::Continue } else { Flow::Cancel }
+        if fire_hook_json("sleep_status_announce", "{}") { Flow::Continue } else { Flow::Cancel }
     }
 
     fn sleepers_needed(&self, _host: &dyn Host, _event: &mut SleepersNeededEvent<'_>) {
         if ensure_runtime().is_err() {
             return;
         }
-        let _ = jni::dispatch_hook("sleepers_needed");
+        let _ = fire_hook_json("sleepers_needed", "{}");
     }
 
     fn sound_engine_load(&self, _context: &dyn LoopContext, _event: &mut SoundEngineLoadEvent) {
         if ensure_runtime().is_err() {
             return;
         }
-        let _ = jni::dispatch_hook("sound_engine_load");
+        let _ = fire_hook_json("sound_engine_load", "{}");
     }
 
     fn spawner_active(&self, _host: &dyn Host, _event: &mut SpawnerActiveEvent<'_>) {
         if ensure_runtime().is_err() {
             return;
         }
-        let _ = jni::dispatch_hook("spawner_active");
+        let _ = fire_hook_json("spawner_active", "{}");
     }
 
     fn sponge_absorb(&self, _level: &dyn LevelHost, _event: &mut SpongeAbsorbEvent) {
         if ensure_runtime().is_err() {
             return;
         }
-        let _ = jni::dispatch_hook("sponge_absorb");
+        let _ = fire_hook_json("sponge_absorb", "{}");
     }
 
     fn spread_players_teleport(&self, _host: &mut dyn ServerHost, _event: &mut SpreadPlayersTeleportEvent<'_>) -> Flow {
         if ensure_runtime().is_err() {
             return Flow::Continue;
         }
-        if jni::dispatch_hook("spread_players_teleport") { Flow::Continue } else { Flow::Cancel }
+        if fire_hook_json("spread_players_teleport", "{}") { Flow::Continue } else { Flow::Cancel }
     }
 
     fn standalone_models(&self, _context: &RegistrationContext, _event: &mut StandaloneModelsEvent<'_>) {
         if ensure_runtime().is_err() {
             return;
         }
-        let _ = jni::dispatch_hook("standalone_models");
+        let _ = fire_hook_json("standalone_models", "{}");
     }
 
     fn substitute_inline_images(&self, _host: &dyn ClientHost, _event: &mut SubstituteInlineImagesEvent<'_>) {
         if ensure_runtime().is_err() {
             return;
         }
-        let _ = jni::dispatch_hook("substitute_inline_images");
+        let _ = fire_hook_json("substitute_inline_images", "{}");
     }
 
     fn sweep_attack(&self, _host: HostSide, _event: &mut SweepAttackEvent<'_>) -> Flow {
         if ensure_runtime().is_err() {
             return Flow::Continue;
         }
-        if jni::dispatch_hook("sweep_attack") { Flow::Continue } else { Flow::Cancel }
+        if fire_hook_json("sweep_attack", "{}") { Flow::Continue } else { Flow::Cancel }
     }
 
     fn tab_complete(&self, _host: &mut dyn ServerHost, _event: &mut TabCompleteEvent<'_, '_>) {
         if ensure_runtime().is_err() {
             return;
         }
-        let _ = jni::dispatch_hook("tab_complete");
+        let _ = fire_hook_json("tab_complete", "{}");
     }
 
     fn tags_updated(&self, _context: &dyn ReloadContext, _event: &mut TagsUpdatedEvent) {
         if ensure_runtime().is_err() {
             return;
         }
-        let _ = jni::dispatch_hook("tags_updated");
+        let _ = fire_hook_json("tags_updated", "{}");
     }
 
     fn teleport_command(&self, _host: &mut dyn ServerHost, _event: &mut TeleportCommandEvent<'_>) -> Flow {
         if ensure_runtime().is_err() {
             return Flow::Continue;
         }
-        if jni::dispatch_hook("teleport_command") { Flow::Continue } else { Flow::Cancel }
+        if fire_hook_json("teleport_command", "{}") { Flow::Continue } else { Flow::Cancel }
     }
 
     fn tick_target_millis(&self, _host: &dyn ClientHost, _event: &mut TickTargetMillisEvent) {
         if ensure_runtime().is_err() {
             return;
         }
-        let _ = jni::dispatch_hook("tick_target_millis");
+        let _ = fire_hook_json("tick_target_millis", "{}");
     }
 
     fn tick_weather_effects(&self, _host: &dyn ClientHost, _event: &mut TickWeatherEffectsEvent<'_>) -> Flow {
         if ensure_runtime().is_err() {
             return Flow::Continue;
         }
-        if jni::dispatch_hook("tick_weather_effects") { Flow::Continue } else { Flow::Cancel }
+        if fire_hook_json("tick_weather_effects", "{}") { Flow::Continue } else { Flow::Cancel }
     }
 
     fn time_skip(&self, _host: &mut dyn ServerHost, _event: &mut TimeSkipEvent<'_>) -> Flow {
         if ensure_runtime().is_err() {
             return Flow::Continue;
         }
-        if jni::dispatch_hook("time_skip") { Flow::Continue } else { Flow::Cancel }
+        if fire_hook_json("time_skip", "{}") { Flow::Continue } else { Flow::Cancel }
     }
 
     fn tnt_primed(&self, _host: &mut dyn ServerHost, _event: &mut TntPrimedEvent) -> Flow {
         if ensure_runtime().is_err() {
             return Flow::Continue;
         }
-        if jni::dispatch_hook("tnt_primed") { Flow::Continue } else { Flow::Cancel }
+        if fire_hook_json("tnt_primed", "{}") { Flow::Continue } else { Flow::Cancel }
     }
 
     fn toast_add(&self, _host: &dyn ClientHost, _event: &mut ToastAddEvent<'_>) -> Flow {
         if ensure_runtime().is_err() {
             return Flow::Continue;
         }
-        if jni::dispatch_hook("toast_add") { Flow::Continue } else { Flow::Cancel }
+        if fire_hook_json("toast_add", "{}") { Flow::Continue } else { Flow::Cancel }
     }
 
     fn trade_with_villager(&self, _host: &mut dyn ServerHost, _event: &mut TradeWithVillagerEvent<'_>) {
         if ensure_runtime().is_err() {
             return;
         }
-        let _ = jni::dispatch_hook("trade_with_villager");
+        let _ = fire_hook_json("trade_with_villager", "{}");
     }
 
     fn use_item_on_block(&self, _host: HostSide, _event: &mut UseItemOnBlockEvent<'_>) -> Flow {
         if ensure_runtime().is_err() {
             return Flow::Continue;
         }
-        if jni::dispatch_hook("use_item_on_block") { Flow::Continue } else { Flow::Cancel }
+        if fire_hook_json("use_item_on_block", "{}") { Flow::Continue } else { Flow::Cancel }
     }
 
     fn vanilla_game_event(&self, _host: &mut dyn ServerHost, _event_: &mut VanillaGameEventEvent<'_>) -> Flow {
         if ensure_runtime().is_err() {
             return Flow::Continue;
         }
-        if jni::dispatch_hook("vanilla_game_event") { Flow::Continue } else { Flow::Cancel }
+        if fire_hook_json("vanilla_game_event", "{}") { Flow::Continue } else { Flow::Cancel }
     }
 
     fn vehicle_damage(&self, _host: &mut dyn ServerHost, _event: &mut VehicleDamageEvent<'_>) -> Flow {
         if ensure_runtime().is_err() {
             return Flow::Continue;
         }
-        if jni::dispatch_hook("vehicle_damage") { Flow::Continue } else { Flow::Cancel }
+        if fire_hook_json("vehicle_damage", "{}") { Flow::Continue } else { Flow::Cancel }
     }
 
     fn viewed_level_sound(&self, _host: &mut dyn ClientHost, _event: &mut ViewedLevelSoundEvent<'_>) {
         if ensure_runtime().is_err() {
             return;
         }
-        let _ = jni::dispatch_hook("viewed_level_sound");
+        let _ = fire_hook_json("viewed_level_sound", "{}");
     }
 
     fn village_siege(&self, _host: &mut dyn ServerHost, _event: &mut VillageSiegeEvent<'_>) -> Flow {
         if ensure_runtime().is_err() {
             return Flow::Continue;
         }
-        if jni::dispatch_hook("village_siege") { Flow::Continue } else { Flow::Cancel }
+        if fire_hook_json("village_siege", "{}") { Flow::Continue } else { Flow::Cancel }
     }
 
     fn weather_change(&self, _host: &mut dyn ServerHost, _event: &mut WeatherChangeEvent<'_>) -> Flow {
         if ensure_runtime().is_err() {
             return Flow::Continue;
         }
-        if jni::dispatch_hook("weather_change") { Flow::Continue } else { Flow::Cancel }
+        if fire_hook_json("weather_change", "{}") { Flow::Continue } else { Flow::Cancel }
     }
 
     fn wind_burst(&self, _host: &mut dyn ServerHost, _event: &mut WindBurstEvent<'_>) {
         if ensure_runtime().is_err() {
             return;
         }
-        let _ = jni::dispatch_hook("wind_burst");
+        let _ = fire_hook_json("wind_burst", "{}");
     }
 }
