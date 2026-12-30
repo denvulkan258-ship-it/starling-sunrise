@@ -228,6 +228,19 @@ def main():
             else:
                 vec_any = True
 
+        SUBTRAIT_GETTERS = {
+            "Commands": ("ServerHost", "host.commands()"),
+            "Levels": ("ServerHost", "host.levels()"),
+            "Messages": ("ServerHost", "host.messages()"),
+            "Players": ("ServerHost", "host.players()"),
+            "Profiles": ("ServerHost", "host.profiles()"),
+            "RuntimeLevels": ("ServerHost", "host.runtime_levels()"),
+            "InstanceGroups": ("ClientHost", "host.instance_groups()"),
+            "ClientSession": ("ClientHost", "host.client_session()"),
+            "RenderAssets": ("ClientHost", "host.render_assets()"),
+        }
+        sub_receiver = SUBTRAIT_GETTERS.get(trait)
+        receiver_expr = sub_receiver[1] if sub_receiver is not None else "host"
         id_params = [sn for sn, ptype, _, _, _ in mapped_params if ptype.strip() == "&Identifier"]
         params_direct_or_id = all(
             pcat != "opaque" or ptype.strip() == "&Identifier"
@@ -235,7 +248,7 @@ def main():
         )
         is_dyn_ret = "dyn " in r_clean
         can_wire = (
-            public in ("ClientHost", "ServerHost")
+            (public in ("ClientHost", "ServerHost") or sub_receiver is not None)
             and "DrawContext" not in trait
             and params_direct_or_id
             and not is_dyn_ret
@@ -259,7 +272,7 @@ def main():
                     call_args.append(f"&mod_api::Identifier::parse(&{sn}).expect(\"invalid Identifier\")")
                 else:
                     call_args.append(sn)
-            call_expr = f"host.{method}({', '.join(call_args)})"
+            call_expr = f"{receiver_expr}.{method}({', '.join(call_args)})"
             if opt_inner is not None:
                 body = f"            let _ = reply.send(crate::handles::format_opt({call_expr}));"
             elif opt_any:

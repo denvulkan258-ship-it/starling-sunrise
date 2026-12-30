@@ -15281,12 +15281,10 @@ pub fn dispatch_server(cmd: HostCommand, host: &mut dyn mod_api::ServerHost) {
             let _ = reply.send(Default::default());
         }
         HostCommand::ClientSessionClientFishingHook { reply } => {
-            // TODO: bind to real host.client_fishing_hook(...) [fn client_fishing_hook(&self) -> Option<ClientFishingHook>;]
-            let _ = reply.send(Default::default());
+            let _ = reply.send(crate::handles::format_debug_opt(host.client_session().client_fishing_hook()));
         }
         HostCommand::CommandsRefreshCommands => {
-            // TODO: bind to real host.refresh_commands(...) [fn refresh_commands(&mut self);]
-            
+            host.commands().refresh_commands();
         }
         HostCommand::CommandsFeedback { line, broadcast_to_admins, reply } => {
             // TODO: bind to real host.feedback(...) [fn feedback(&mut self, line: Text, broadcast_to_admins: bool) -> Result<(), TextFormError>;]
@@ -15297,12 +15295,10 @@ pub fn dispatch_server(cmd: HostCommand, host: &mut dyn mod_api::ServerHost) {
             let _ = reply.send(Default::default());
         }
         HostCommand::CommandsRunCommand { line, reply } => {
-            // TODO: bind to real host.run_command(...) [fn run_command(&mut self, line: &str) -> bool;]
-            let _ = reply.send(Default::default());
+            let _ = reply.send(host.commands().run_command(&line));
         }
         HostCommand::CommandsRunCommandWithOutput { line, reply } => {
-            // TODO: bind to real host.run_command_with_output(...) [fn run_command_with_output(&mut self, line: &str) -> CommandResult;]
-            let _ = reply.send(Default::default());
+            let _ = reply.send(format!("{:?}", host.commands().run_command_with_output(&line)));
         }
         HostCommand::CommandsRunCommandWithFeedback { line, output, reply } => {
             // TODO: bind to real host.run_command_with_feedback(...) [fn run_command_with_feedback( &mut self, line: &str, output: Sender<Result<CommandFeedback, TextFormError>>, ) -> bool;]
@@ -15317,36 +15313,30 @@ pub fn dispatch_server(cmd: HostCommand, host: &mut dyn mod_api::ServerHost) {
             let _ = reply.send(Default::default());
         }
         HostCommand::PlayersServerPlayers { reply } => {
-            // TODO: bind to real host.server_players(...) [fn server_players(&self) -> Vec<PlayerRef>;]
-            let _ = reply.send(Default::default());
+            let _ = reply.send(crate::handles::format_debug_vec(host.players().server_players()));
         }
         HostCommand::PlayersPlayerByName { name, reply } => {
-            // TODO: bind to real host.player_by_name(...) [fn player_by_name(&self, name: &str) -> Option<PlayerRef>;]
-            let _ = reply.send(Default::default());
+            let _ = reply.send(crate::handles::format_debug_opt(host.players().player_by_name(&name)));
         }
         HostCommand::PlayersProfileByUuid { uuid, reply } => {
             // TODO: bind to real host.profile_by_uuid(...) [fn profile_by_uuid(&self, uuid: u128) -> Option<GameProfile<'_>>;]
             let _ = reply.send(Default::default());
         }
         HostCommand::PlayersProfileByName { name, reply } => {
-            // TODO: bind to real host.profile_by_name(...) [fn profile_by_name(&self, name: &str) -> Option<GameProfile<'_>>;]
-            let _ = reply.send(Default::default());
+            let _ = reply.send(crate::handles::format_debug_opt(host.players().profile_by_name(&name)));
         }
         HostCommand::PlayersProfilePermissionLevel { uuid, name, reply } => {
             // TODO: bind to real host.profile_permission_level(...) [fn profile_permission_level(&self, uuid: u128, name: &str) -> PermissionLevel;]
             let _ = reply.send(Default::default());
         }
         HostCommand::PlayersActingPlayer { reply } => {
-            // TODO: bind to real host.acting_player(...) [fn acting_player(&self) -> Option<PlayerRef>;]
-            let _ = reply.send(Default::default());
+            let _ = reply.send(crate::handles::format_debug_opt(host.players().acting_player()));
         }
         HostCommand::PlayersSingleplayerProfile { reply } => {
-            // TODO: bind to real host.singleplayer_profile(...) [fn singleplayer_profile(&self) -> Option<GameProfile<'_>>;]
-            let _ = reply.send(Default::default());
+            let _ = reply.send(crate::handles::format_debug_opt(host.players().singleplayer_profile()));
         }
         HostCommand::ProfilesResolveName { name, reply } => {
-            // TODO: bind to real host.resolve_name(...) [fn resolve_name(&self, name: &str) -> ProfileResolution;]
-            let _ = reply.send(Default::default());
+            let _ = reply.send(format!("{:?}", host.profiles().resolve_name(&name)));
         }
         HostCommand::ProfilesResolveId { uuid, reply } => {
             // TODO: bind to real host.resolve_id(...) [fn resolve_id(&self, uuid: u128) -> ProfileResolution;]
@@ -15357,16 +15347,13 @@ pub fn dispatch_server(cmd: HostCommand, host: &mut dyn mod_api::ServerHost) {
             let _ = reply.send(Default::default());
         }
         HostCommand::RuntimeLevelsUnload { id, reply } => {
-            // TODO: bind to real host.unload(...) [fn unload(&mut self, id: &str) -> Result<(), RuntimeLevelError>;]
-            let _ = reply.send(Default::default());
+            let _ = reply.send(match host.runtime_levels().unload(&id) { Ok(()) => "ok".to_string(), Err(e) => format!("err:{e:?}") });
         }
         HostCommand::RuntimeLevelsDelete { id, reply } => {
-            // TODO: bind to real host.delete(...) [fn delete(&mut self, id: &str) -> Result<(), RuntimeLevelError>;]
-            let _ = reply.send(Default::default());
+            let _ = reply.send(match host.runtime_levels().delete(&id) { Ok(()) => "ok".to_string(), Err(e) => format!("err:{e:?}") });
         }
         HostCommand::RuntimeLevelsIsOpen { id, reply } => {
-            // TODO: bind to real host.is_open(...) [fn is_open(&mut self, id: &str) -> bool;]
-            let _ = reply.send(Default::default());
+            let _ = reply.send(host.runtime_levels().is_open(&id));
         }
         HostCommand::InstanceGroupsCreateGroup { model, capacity, reply } => {
             // TODO: bind to real host.create_group(...) [fn create_group(&self, model: ModelRef, capacity: u32) -> Result<InstanceGroupRef, GroupError>;]
@@ -16243,76 +16230,59 @@ pub fn dispatch_client(cmd: HostCommand, host: &mut dyn mod_api::ClientHost) {
             let _ = reply.send(Default::default());
         }
         HostCommand::ClientSessionClientServer { reply } => {
-            // TODO: bind to real host.client_server(...) [fn client_server(&self) -> Option<ClientServer<'_>>;]
-            let _ = reply.send(Default::default());
+            let _ = reply.send(crate::handles::format_debug_opt(host.client_session().client_server()));
         }
         HostCommand::ClientSessionClientLanguage { reply } => {
-            // TODO: bind to real host.client_language(...) [fn client_language(&self) -> Option<Arc<str>>;]
-            let _ = reply.send(Default::default());
+            let _ = reply.send(crate::handles::format_debug_opt(host.client_session().client_language()));
         }
         HostCommand::ClientSessionClientLatency { reply } => {
-            // TODO: bind to real host.client_latency(...) [fn client_latency(&self) -> Option<u32>;]
-            let _ = reply.send(Default::default());
+            let _ = reply.send(crate::handles::format_opt(host.client_session().client_latency()));
         }
         HostCommand::ClientSessionClientTabList { reply } => {
             // TODO: bind to real host.client_tab_list(...) [fn client_tab_list(&self) -> Result<Option<&dyn ClientTabList>, ClientSessionReadError>;]
             let _ = reply.send(Default::default());
         }
         HostCommand::ClientSessionClientWaypoints { reply } => {
-            // TODO: bind to real host.client_waypoints(...) [fn client_waypoints(&self) -> Option<ClientWaypoints>;]
-            let _ = reply.send(Default::default());
+            let _ = reply.send(crate::handles::format_debug_opt(host.client_session().client_waypoints()));
         }
         HostCommand::ClientSessionClientPlayerSkins { reply } => {
-            // TODO: bind to real host.client_player_skins(...) [fn client_player_skins(&self) -> Option<ClientPlayerSkins>;]
-            let _ = reply.send(Default::default());
+            let _ = reply.send(crate::handles::format_debug_opt(host.client_session().client_player_skins()));
         }
         HostCommand::ClientSessionClientFrameStats { reply } => {
-            // TODO: bind to real host.client_frame_stats(...) [fn client_frame_stats(&self) -> Option<ClientFrameStats>;]
-            let _ = reply.send(Default::default());
+            let _ = reply.send(crate::handles::format_debug_opt(host.client_session().client_frame_stats()));
         }
         HostCommand::ClientSessionClientTitles { reply } => {
-            // TODO: bind to real host.client_titles(...) [fn client_titles(&self) -> Result<Option<ClientTitles>, ClientSessionReadError>;]
-            let _ = reply.send(Default::default());
+            let _ = reply.send(crate::handles::format_debug_result(host.client_session().client_titles()));
         }
         HostCommand::ClientSessionClientBossBars { reply } => {
-            // TODO: bind to real host.client_boss_bars(...) [fn client_boss_bars(&self) -> Result<Option<Vec<ClientBossBarEntry>>, ClientSessionReadError>;]
-            let _ = reply.send(Default::default());
+            let _ = reply.send(crate::handles::format_debug_result(host.client_session().client_boss_bars()));
         }
         HostCommand::RenderAssetsModel { id, reply } => {
-            // TODO: bind to real host.model(...) [fn model(&self, id: &Identifier) -> Result<ModelRef, ModelError>;]
-            let _ = reply.send(Default::default());
+            let _ = reply.send(crate::handles::format_debug_result(host.render_assets().model(&mod_api::Identifier::parse(&id).expect("invalid Identifier"))));
         }
         HostCommand::RenderAssetsRenderPipeline { id, reply } => {
-            // TODO: bind to real host.render_pipeline(...) [fn render_pipeline(&self, id: &Identifier) -> Result<RenderPipelineRef, RenderPipelineError>;]
-            let _ = reply.send(Default::default());
+            let _ = reply.send(crate::handles::format_debug_result(host.render_assets().render_pipeline(&mod_api::Identifier::parse(&id).expect("invalid Identifier"))));
         }
         HostCommand::RenderAssetsRenderType { id, reply } => {
-            // TODO: bind to real host.render_type(...) [fn render_type(&self, id: &Identifier) -> Result<RenderTypeRef, RenderTypeError>;]
-            let _ = reply.send(Default::default());
+            let _ = reply.send(crate::handles::format_debug_result(host.render_assets().render_type(&mod_api::Identifier::parse(&id).expect("invalid Identifier"))));
         }
         HostCommand::RenderAssetsEntitySolid { texture, reply } => {
-            // TODO: bind to real host.entity_solid(...) [fn entity_solid(&self, texture: &Identifier) -> Result<RenderTypeRef, RenderTypeError>;]
-            let _ = reply.send(Default::default());
+            let _ = reply.send(crate::handles::format_debug_result(host.render_assets().entity_solid(&mod_api::Identifier::parse(&texture).expect("invalid Identifier"))));
         }
         HostCommand::RenderAssetsEntityCutout { texture, reply } => {
-            // TODO: bind to real host.entity_cutout(...) [fn entity_cutout(&self, texture: &Identifier) -> Result<RenderTypeRef, RenderTypeError>;]
-            let _ = reply.send(Default::default());
+            let _ = reply.send(crate::handles::format_debug_result(host.render_assets().entity_cutout(&mod_api::Identifier::parse(&texture).expect("invalid Identifier"))));
         }
         HostCommand::RenderAssetsEntityTranslucent { texture, reply } => {
-            // TODO: bind to real host.entity_translucent(...) [fn entity_translucent(&self, texture: &Identifier) -> Result<RenderTypeRef, RenderTypeError>;]
-            let _ = reply.send(Default::default());
+            let _ = reply.send(crate::handles::format_debug_result(host.render_assets().entity_translucent(&mod_api::Identifier::parse(&texture).expect("invalid Identifier"))));
         }
         HostCommand::RenderAssetsComputePipeline { id, reply } => {
-            // TODO: bind to real host.compute_pipeline(...) [fn compute_pipeline( &self, id: &Identifier, ) -> Result<ComputePipelineRef, ComputePipelineError>;]
-            let _ = reply.send(Default::default());
+            let _ = reply.send(crate::handles::format_debug_result(host.render_assets().compute_pipeline(&mod_api::Identifier::parse(&id).expect("invalid Identifier"))));
         }
         HostCommand::RenderAssetsPipelineModifier { id, reply } => {
-            // TODO: bind to real host.pipeline_modifier(...) [fn pipeline_modifier( &self, id: &Identifier, ) -> Result<PipelineModifierRef, RenderPipelineError>;]
-            let _ = reply.send(Default::default());
+            let _ = reply.send(crate::handles::format_debug_result(host.render_assets().pipeline_modifier(&mod_api::Identifier::parse(&id).expect("invalid Identifier"))));
         }
         HostCommand::RenderAssetsAnimation { id, reply } => {
-            // TODO: bind to real host.animation(...) [fn animation(&self, id: &Identifier) -> Option<AnimationHolder>;]
-            let _ = reply.send(Default::default());
+            let _ = reply.send(crate::handles::format_debug_opt(host.render_assets().animation(&mod_api::Identifier::parse(&id).expect("invalid Identifier"))));
         }
         HostCommand::RenderAssetsBlockStateModel { state, reply } => {
             // TODO: bind to real host.block_state_model(...) [fn block_state_model(&self, state: BlockState) -> Result<ModelRef, ModelError>;]
