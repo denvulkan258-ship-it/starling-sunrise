@@ -204,20 +204,29 @@ def main():
         params_direct = all(pcat != "opaque" for _, _, _, _, pcat in mapped_params)
         r_clean = ret.strip()
         opt_inner = None
+        opt_any = False
         if r_clean.startswith("Option<") and r_clean.endswith(">"):
             inner = r_clean[7:-1].strip()
             if inner in ("bool", "i8", "i16", "i32", "i64", "u8", "u16", "u32", "u64", "f32", "f64", "usize", "isize", "String", "&str"):
                 opt_inner = inner
+            else:
+                opt_any = True
         res_inner = None
+        res_any = False
         if r_clean.startswith("Result<") and r_clean.endswith(">") and "," in r_clean:
             inner = r_clean[7:].split(",", 1)[0].strip()
             if inner in ("()", "bool", "i8", "i16", "i32", "i64", "u8", "u16", "u32", "u64", "f32", "f64", "usize", "isize", "String", "&str"):
                 res_inner = inner
+            else:
+                res_any = True
         vec_inner = None
+        vec_any = False
         if r_clean.startswith("Vec<") and r_clean.endswith(">"):
             inner = r_clean[4:-1].strip()
             if inner in ("bool", "i8", "i16", "i32", "i64", "u8", "u16", "u32", "u64", "f32", "f64", "usize", "isize", "String"):
                 vec_inner = inner
+            else:
+                vec_any = True
 
         can_wire = (
             public in ("ClientHost", "ServerHost")
@@ -227,8 +236,11 @@ def main():
             and (
                 (all_direct and "Result<" not in ret and "Option<" not in ret and "(" not in ret.replace("()", ""))
                 or opt_inner is not None
+                or opt_any
                 or res_inner is not None
+                or res_any
                 or vec_inner is not None
+                or vec_any
             )
         )
         if can_wire:
@@ -241,11 +253,15 @@ def main():
             call_expr = f"host.{method}({', '.join(call_args)})"
             if opt_inner is not None:
                 body = f"            let _ = reply.send(crate::handles::format_opt({call_expr}));"
+            elif opt_any:
+                body = f"            let _ = reply.send(crate::handles::format_debug_opt({call_expr}));"
             elif res_inner == "()":
                 body = f"            let _ = reply.send(match {call_expr} {{ Ok(()) => \"ok\".to_string(), Err(e) => format!(\"err:{{e:?}}\") }});"
             elif res_inner is not None:
                 body = f"            let _ = reply.send(crate::handles::format_result({call_expr}));"
-            elif vec_inner is not None:
+            elif res_any:
+                body = f"            let _ = reply.send(crate::handles::format_debug_result({call_expr}));"
+            elif vec_inner is not None or vec_any:
                 body = f"            let _ = reply.send(crate::handles::format_debug_vec({call_expr}));"
             elif ret_cat == "unit":
                 body = f"            {call_expr};"
