@@ -340,6 +340,15 @@ impl DustBridge {
     }
 }
 
+#[allow(dead_code)]
+fn fire_hook_json(name: &str, payload: &str) -> bool {
+    let (cont, reply) = jni::dispatch_hook_json(name, payload);
+    if let Some(reply) = reply {
+        eprintln!("[DustBridge] hook_return({name}): {reply}");
+    }
+    cont
+}
+
 #[mod_api::sunrise_mod]
 impl Hooks for DustBridge {
     fn register(&self, _r: &mut dyn Registrar, _cx: &RegistrationContext) {
@@ -347,7 +356,7 @@ impl Hooks for DustBridge {
             eprintln!("[DustBridge] Aviso: JVM indisponível na fase register: {err}");
             return;
         }
-        let _ = jni::dispatch_hook("register");
+        let _ = fire_hook_json("register", r#"{"phase":"register"}"#);
         let reg_parts = parts::snapshot();
         if !reg_parts.is_empty() {
             eprintln!("[DustBridge] register: {} part(s) registrados pelo Java", reg_parts.len());
