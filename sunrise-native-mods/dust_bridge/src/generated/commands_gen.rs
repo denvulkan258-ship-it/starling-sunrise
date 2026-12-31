@@ -11964,13 +11964,16 @@ pub fn dispatch_server(cmd: HostCommand, host: &mut dyn mod_api::ServerHost) {
             let _ = reply.send(Default::default());
         }
         HostCommand::EntitiesServerHostExperienceOrbCount { orb, reply } => {
-            let _ = reply.send(crate::handles::format_result(host.experience_orb_count(crate::handles::parse_ref::<mod_api::ExperienceOrbRef>(&orb).expect("unknown handle"))));
+            // TODO: bind to real host.experience_orb_count(...) [fn experience_orb_count(&self, orb: ExperienceOrbRef) -> Result<u32, LevelReadError>;]
+            let _ = reply.send(Default::default());
         }
         HostCommand::EntitiesServerHostExperienceOrbAge { orb, reply } => {
-            let _ = reply.send(crate::handles::format_result(host.experience_orb_age(crate::handles::parse_ref::<mod_api::ExperienceOrbRef>(&orb).expect("unknown handle"))));
+            // TODO: bind to real host.experience_orb_age(...) [fn experience_orb_age(&self, orb: ExperienceOrbRef) -> Result<i32, LevelReadError>;]
+            let _ = reply.send(Default::default());
         }
         HostCommand::EntitiesServerHostEntityResidency { entity, reply } => {
-            let _ = reply.send(format!("{:?}", host.entity_residency(crate::handles::parse_ref::<mod_api::EntityRef>(&entity).expect("unknown handle"))));
+            // TODO: bind to real host.entity_residency(...) [fn entity_residency(&self, entity: EntityRef) -> EntityResidency;]
+            let _ = reply.send(Default::default());
         }
         HostCommand::EntitiesBackendMutExperienceOrbSetValue { orb, value, reply } => {
             if let Some(__b) = mod_api::backend_mut_of(host) {
@@ -15895,7 +15898,8 @@ pub fn dispatch_server(cmd: HostCommand, host: &mut dyn mod_api::ServerHost) {
             let _ = reply.send(Default::default());
         }
         HostCommand::ModStateHostAttachmentReadScope { reply } => {
-            let _ = reply.send(crate::handles::format_debug_result(host.attachment_read_scope()));
+            // TODO: bind to real host.attachment_read_scope(...) [fn attachment_read_scope(&self) -> Result<AttachmentReadScope<'_>, AttachmentRowError>;]
+            let _ = reply.send(Default::default());
         }
         HostCommand::ModStateHostAttachments { reply } => {
             // TODO: bind to real host.attachments(...) [fn attachments(&mut self) -> &mut dyn AttachmentStore;]

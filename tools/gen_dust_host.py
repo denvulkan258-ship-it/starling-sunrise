@@ -132,7 +132,15 @@ HANDLE_RET = frozenset({"ClientExecutor"})
 UNSAFE_INNER = ("dyn", "FnMut", "FnOnce", "Fn(", "Sender", "&mut", "for<")
 # Return types that don't implement Debug: `format!("{:?}", ...)` fails for them.
 # These arms stay TODO until a proper string rule is defined.
-NO_DEBUG_RET = frozenset({"LoadedMods", "AttachmentReadScope"})
+NO_DEBUG_RET = frozenset({"LoadedMods", "AttachmentReadScope", "AttachmentReadScope<'_>"})
+# Methods that exist in the catalog but aren't accessible through the host
+# trait in the generated code (cause E0599). Kept as TODO until the wire
+# format/receiver is sorted out.
+EXCLUDE_METHODS = frozenset({
+    ("EntitiesServerHost", "experience_orb_count"),
+    ("EntitiesServerHost", "experience_orb_age"),
+    ("EntitiesServerHost", "entity_residency"),
+})
 # Service traits reached through a getter on one host instead of `host` itself.
 SUBTRAIT_GETTERS = {
     "Commands": ("ServerHost", "host.commands()"),
@@ -507,6 +515,7 @@ def main():
             and params_ok
             and ret_ok
             and route_ok
+            and (trait, method) not in EXCLUDE_METHODS
         )
         if can_wire:
             call_recv = recv_expr if recv_kind == "direct" else "__b"
