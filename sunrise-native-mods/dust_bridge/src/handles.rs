@@ -167,3 +167,60 @@ pub fn format_handle_vec<T: Any + Send>(items: Vec<T>) -> String {
     let ids: Vec<String> = items.into_iter().map(|v| insert(v).to_string()).collect();
     format!("[{}]", ids.join(","))
 }
+
+#[allow(dead_code)]
+pub fn parse_arr<T: std::str::FromStr, const N: usize>(s: &str) -> Option<[T; N]> {
+    let mut out = Vec::with_capacity(N);
+    for p in s.split(',') {
+        out.push(p.trim().parse::<T>().ok()?);
+    }
+    out.try_into().ok()
+}
+
+#[allow(dead_code)]
+pub fn format_opt_arr<T: std::fmt::Display, const N: usize>(opt: Option<[T; N]>) -> String {
+    match opt {
+        Some(v) => v.iter().map(|x| x.to_string()).collect::<Vec<_>>().join(","),
+        None => String::new(),
+    }
+}
+
+/// Borrow a stored handle value by the decimal id Java sent back.
+#[allow(dead_code)]
+pub fn parse_ref<T: Any + Send + Clone>(s: &str) -> Option<T> {
+    let id = parse_id(s)?;
+    with(id, |v| v.clone())
+}
+
+/// `None` for the empty string, so `Option<ref>` params round-trip with
+/// `format_opt`/`format_handle_opt`'s empty-string `None`.
+#[allow(dead_code)]
+pub fn parse_opt_ref<T: Any + Send + Clone>(s: &str) -> Option<T> {
+    let t = s.trim();
+    if t.is_empty() {
+        None
+    } else {
+        parse_ref(t)
+    }
+}
+
+/// A `Result` whose `Ok` carries a handle: `ok:<id>` / `err:<debug>`.
+#[allow(dead_code)]
+pub fn format_handle_result<T: Any + Send, E: std::fmt::Debug>(res: Result<T, E>) -> String {
+    match res {
+        Ok(v) => format!("ok:{}", insert(v)),
+        Err(e) => format!("err:{e:?}"),
+    }
+}
+
+/// The same for `Ok(Option<handle>)`: `ok:<id>`, `ok:` for `Ok(None)`.
+#[allow(dead_code)]
+pub fn format_handle_result_opt<T: Any + Send, E: std::fmt::Debug>(
+    res: Result<Option<T>, E>,
+) -> String {
+    match res {
+        Ok(v) => format!("ok:{}", format_handle_opt(v)),
+        Err(e) => format!("err:{e:?}"),
+    }
+}
+}

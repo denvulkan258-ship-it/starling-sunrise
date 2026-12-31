@@ -112,6 +112,183 @@ def map_type(rust_ty: str):
     return ("String", "jstring", "opaque")
 
 
+# ---------------------------------------------------------------------------
+# Wire rules: Java sends every non-primitive as a string, so each HostCommand
+# String field is parsed back into the value the host method takes, and each
+# return value is formatted into the string the JNI stub hands to Java.
+# Handles (refs, BlockState, ItemStack) ride as the decimal id `handles.rs`
+# stored the value under; positions ride as "x,y,z".
+# ---------------------------------------------------------------------------
+
+PRIMS = frozenset(
+    {"bool", "i8", "i16", "i32", "i64", "u8", "u16", "u32", "u64", "usize", "f32", "f64"}
+)
+REF_RE = re.compile(r"^[A-Z][A-Za-z0-9]*Ref$")
+ARR_RE = re.compile(r"^\[([A-Za-z0-9_]+);\s*(\d+)\]$")
+# Handle-backed return types with no Debug impl of their own.
+HANDLE_RET = frozenset({"ClientExecutor"})
+# Inner shapes no string rule exists for (trait objects, closures, channels):
+# those arms stay TODO rather than emit code that cannot compile.
+UNSAFE_INNER = ("dyn", "FnMut", "FnOnce", "Fn(", "Sender", "&mut", "for<")
+# Service traits reached through a getter on one host instead of `host` itself.
+SUBTRAIT_GETTERS = {
+    "Commands": ("ServerHost", "host.commands()"),
+    "Levels": ("ServerHost", "host.levels()"),
+    "Messages": ("ServerHost", "host.messages()"),
+    "Players": ("ServerHost", "host.players()"),
+    "Profiles": ("ServerHost", "host.profiles()"),
+    "RuntimeLevels": ("ServerHost", "host.runtime_levels()"),
+    "InstanceGroups": ("ClientHost", "host.instance_groups()"),
+    "ClientSession": ("ClientHost", "host.client_session()"),
+    "RenderAssets": ("ClientHost", "host.render_assets()"),
+}
+
+
+def norm_sig(sig: str) -> str:
+    return " ".join(sig.split())
+
+
+def sig_is_single_fn(sig: str) -> bool:
+    """A catalog `sig` may bleed into the next item's docs; only a clean,
+    single `fn` line parses into trustworthy params and return type."""
+    n = norm_sig(sig)
+    return n.startswith("fn ") and "///" not in n and len(re.findall(r"\bfn\s", n)) == 1
+
+
+def receiver_self(sig: str):
+    m = re.match(r"fn\s+\w+\s*\(\s*(&mut self|&self|self)\b", norm_sig(sig))
+    return m.group(1) if m else None
+
+
+def split_top_level(s: str):
+    parts, depth, buf = [], 0, []
+    for ch in s:
+        if ch in "<([":
+            depth += 1
+            buf.append(ch)
+        elif ch in ">)]":
+            depth = max(0, depth - 1)
+            buf.append(ch)
+        elif ch == "," and depth == 0:
+            parts.append("".join(buf).strip())
+            buf = []
+        else:
+            buf.append(ch)
+    tail = "".join(buf).strip()
+    if tail:
+        parts.append(tail)
+    return parts
+
+
+def is_handle_type(t: str) -> bool:
+    """Types stored in `handles.rs` and passed back as a decimal id string."""
+    return bool(REF_RE.match(t)) or t in ("BlockState", "ItemStack")
+
+
+def param_conv(ptype: str, sn: str):
+    """(statements before the call, expression) for one command field, or None
+    when no Java string format exists for the type (the arm stays TODO)."""
+    t = ptype.strip()
+    if t in PRIMS:
+        return [], sn
+    if t == "&str":
+        return [], f"&{sn}"
+    if t == "String":
+        return [], sn
+    if t == "&Identifier":
+        return [], f"&mod_api::Identifier::parse(&{sn}).expect(\"invalid Identifier\")"
+    if t == "&[u8]":
+        return [], f"{sn}.as_bytes()"
+    if t == "u128":
+        return [], f"{sn}.parse::<u128>().expect(\"invalid u128\")"
+    if is_handle_type(t):
+        return [], f"crate::handles::parse_ref::<mod_api::{t}>(&{sn}).expect(\"unknown handle\")"
+    if t == "&ItemStack":
+        v = f"__p_{sn}"
+        return (
+            [f"let {v} = crate::handles::parse_ref::<mod_api::ItemStack>(&{sn}).expect(\"unknown handle\");"],
+            f"&{v}",
+        )
+    m = ARR_RE.match(t)
+    if m and m.group(1) in PRIMS:
+        return [], f"crate::handles::parse_arr::<{m.group(1)}, {m.group(2)}>(&{sn}).expect(\"invalid array\")"
+    if t.startswith("Option<") and t.endswith(">"):
+        inner = t[7:-1].strip()
+        if is_handle_type(inner):
+            return [], f"crate::handles::parse_opt_ref::<mod_api::{inner}>(&{sn})"
+        if inner == "&ItemStack":
+            v = f"__p_{sn}"
+            return (
+                [f"let {v} = crate::handles::parse_opt_ref::<mod_api::ItemStack>(&{sn});"],
+                f"{v}.as_ref()",
+            )
+        if inner == "&Identifier":
+            v = f"__p_{sn}"
+            return (
+                [f"let {v} = if {sn}.is_empty() {{ None }} else {{ Some(mod_api::Identifier::parse(&{sn}).expect(\"invalid Identifier\")) }};"],
+                f"{v}.as_ref()",
+            )
+        if inner in ("bool", "i32", "i64", "f32", "f64"):
+            return [], f"crate::handles::parse_opt_{inner}(&{sn})"
+        if inner in PRIMS:
+            return [], f"(if {sn}.is_empty() {{ None }} else {{ Some({sn}.parse().expect(\"invalid {inner}\")) }})"
+        if inner == "&str":
+            return [], f"(if {sn}.is_empty() {{ None }} else {{ Some({sn}.as_str()) }})"
+        if inner == "String":
+            return [], f"(if {sn}.is_empty() {{ None }} else {{ Some({sn}.clone()) }})"
+        return None
+    return None
+
+
+def ret_stmts(ret: str, call: str):
+    """Statements (indentation added by the caller) that send `call`'s value on
+    the reply channel, or None when the return shape has no string rule."""
+    t = ret.strip()
+    if t == "()":
+        return [f"{call};"]
+    if t in PRIMS:
+        return [f"let _ = reply.send({call});"]
+    if t in ("String", "&str", "&'static str"):
+        return [f"let _ = reply.send({call}.to_string());"]
+    if any(b in t for b in UNSAFE_INNER):
+        return None
+    if t.startswith("Option<") and t.endswith(">"):
+        inner = t[7:-1].strip()
+        if inner in PRIMS or inner in ("String", "&str", "&'static str", "Identifier"):
+            return [f"let _ = reply.send(crate::handles::format_opt({call}));"]
+        if is_handle_type(inner) or inner in HANDLE_RET:
+            return [f"let _ = reply.send(crate::handles::format_handle_opt({call}));"]
+        m = ARR_RE.match(inner)
+        if m and m.group(1) in PRIMS:
+            return [f"let _ = reply.send(crate::handles::format_opt_arr({call}));"]
+        return [f"let _ = reply.send(crate::handles::format_debug_opt({call}));"]
+    if t.startswith("Result<") and t.endswith(">"):
+        parts = split_top_level(t[7:-1])
+        if len(parts) != 2:
+            return None
+        ok, err = parts
+        if any(b in err for b in UNSAFE_INNER):
+            return None
+        if ok == "()":
+            return [
+                f"let _ = reply.send(match {call} {{ Ok(()) => \"ok\".to_string(), Err(e) => format!(\"err:{{e:?}}\") }});"
+            ]
+        if ok in PRIMS or ok in ("String", "&str", "&'static str"):
+            return [f"let _ = reply.send(crate::handles::format_result({call}));"]
+        if is_handle_type(ok):
+            return [f"let _ = reply.send(crate::handles::format_handle_result({call}));"]
+        if ok.startswith("Option<") and ok.endswith(">") and is_handle_type(ok[7:-1].strip()):
+            return [f"let _ = reply.send(crate::handles::format_handle_result_opt({call}));"]
+        return [f"let _ = reply.send(crate::handles::format_debug_result({call}));"]
+    if t.startswith("Vec<") and t.endswith(">"):
+        if is_handle_type(t[4:-1].strip()):
+            return [f"let _ = reply.send(crate::handles::format_handle_vec({call}));"]
+        return [f"let _ = reply.send(crate::handles::format_debug_vec({call}));"]
+    if is_handle_type(t):
+        return [f"let _ = reply.send(crate::handles::insert({call}).to_string());"]
+    return [f"let _ = reply.send(format!(\"{{:?}}\", {call}));"]
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--map", required=True, help="Path to sunrise-*.map.jsonl")
@@ -122,6 +299,7 @@ def main():
     os.makedirs(args.out, exist_ok=True)
 
     hosts = []
+    area_of = {}  # area trait -> which host trait exposes it as a supertrait
     with open(args.map, "r", encoding="utf-8") as f:
         for line in f:
             line = line.strip()
@@ -130,6 +308,9 @@ def main():
             obj = json.loads(line)
             if obj.get("k") == "host":
                 hosts.append(obj)
+            elif obj.get("k") == "host_trait":
+                for area in obj.get("areas", []):
+                    area_of[area] = obj.get("trait")
 
     by_side = Counter(h.get("side", "unknown") for h in hosts)
     by_public = Counter(h.get("public", "unknown") for h in hosts)
@@ -199,116 +380,45 @@ def main():
             pat_fields.append("reply")
         pat = f"HostCommand::{variant} {{ " + ", ".join(pat_fields) + " }" if pat_fields else f"HostCommand::{variant}"
 
-        # Wire real host.<method>(...) calls for clean direct ClientHost/ServerHost methods
-        # plus Option<prim|String> and Result<prim|String, _> using handles codecs.
-        params_direct = all(pcat != "opaque" for _, _, _, _, pcat in mapped_params)
-        r_clean = ret.strip()
-        opt_inner = None
-        opt_any = False
-        if r_clean.startswith("Option<") and r_clean.endswith(">"):
-            inner = r_clean[7:-1].strip()
-            if inner in ("bool", "i8", "i16", "i32", "i64", "u8", "u16", "u32", "u64", "f32", "f64", "usize", "isize", "String", "&str"):
-                opt_inner = inner
-            else:
-                opt_any = True
-        res_inner = None
-        res_any = False
-        if r_clean.startswith("Result<") and r_clean.endswith(">") and "," in r_clean:
-            inner = r_clean[7:].split(",", 1)[0].strip()
-            if inner in ("()", "bool", "i8", "i16", "i32", "i64", "u8", "u16", "u32", "u64", "f32", "f64", "usize", "isize", "String", "&str"):
-                res_inner = inner
-            else:
-                res_any = True
-        vec_inner = None
-        vec_any = False
-        if r_clean.startswith("Vec<") and r_clean.endswith(">"):
-            inner = r_clean[4:-1].strip()
-            if inner in ("bool", "i8", "i16", "i32", "i64", "u8", "u16", "u32", "u64", "f32", "f64", "usize", "isize", "String"):
-                vec_inner = inner
-            else:
-                vec_any = True
-
-        SUBTRAIT_GETTERS = {
-            "Commands": ("ServerHost", "host.commands()"),
-            "Levels": ("ServerHost", "host.levels()"),
-            "Messages": ("ServerHost", "host.messages()"),
-            "Players": ("ServerHost", "host.players()"),
-            "Profiles": ("ServerHost", "host.profiles()"),
-            "RuntimeLevels": ("ServerHost", "host.runtime_levels()"),
-            "InstanceGroups": ("ClientHost", "host.instance_groups()"),
-            "ClientSession": ("ClientHost", "host.client_session()"),
-            "RenderAssets": ("ClientHost", "host.render_assets()"),
-        }
+        # ---- wire the arm to the real host --------------------------------
+        # The receiver decides how the arm reaches the method: a host area
+        # trait sits on `host`, a service trait behind a getter, and a backend
+        # bundle behind backend_of/backend_mut_of/client_backend_mut_of.
+        single_fn = sig_is_single_fn(sig)
+        recv_self = receiver_self(sig) if single_fn else None
+        area = area_of.get(trait)
         sub_receiver = SUBTRAIT_GETTERS.get(trait)
-        receiver_expr = sub_receiver[1] if sub_receiver is not None else "host"
-        id_params = [sn for sn, ptype, _, _, _ in mapped_params if ptype.strip() == "&Identifier"]
-        params_direct_or_id = all(
-            pcat != "opaque" or ptype.strip() == "&Identifier"
-            for _, ptype, _, _, pcat in mapped_params
-        )
-        is_dyn_ret = "dyn " in r_clean
-        can_wire = (
-            (public in ("ClientHost", "ServerHost") or sub_receiver is not None)
-            and "DrawContext" not in trait
-            and params_direct_or_id
-            and not is_dyn_ret
-            and (
-                (all_direct and "Result<" not in ret and "Option<" not in ret and "(" not in ret.replace("()", ""))
-                or opt_inner is not None
-                or opt_any
-                or res_inner is not None
-                or res_any
-                or vec_inner is not None
-                or vec_any
-                or (ret_cat == "opaque")
-            )
-        )
-        if can_wire:
-            call_args = []
-            for sn, ptype, po, pj, pcat in mapped_params:
-                if ptype.strip() == "&str":
-                    call_args.append(f"&{sn}")
-                elif ptype.strip() == "&Identifier":
-                    call_args.append(f"&mod_api::Identifier::parse(&{sn}).expect(\"invalid Identifier\")")
-                else:
-                    call_args.append(sn)
-            call_expr = f"{receiver_expr}.{method}({', '.join(call_args)})"
-            if opt_inner is not None:
-                body = f"            let _ = reply.send(crate::handles::format_opt({call_expr}));"
-            elif opt_any:
-                # ClientExecutor has no Debug impl: hand Java the opaque handle
-                # (it is Any + Send, so handles::insert keeps the real value).
-                fmt = "format_handle_opt" if inner == "ClientExecutor" else "format_debug_opt"
-                body = f"            let _ = reply.send(crate::handles::{fmt}({call_expr}));"
-            elif res_inner == "()":
-                body = f"            let _ = reply.send(match {call_expr} {{ Ok(()) => \"ok\".to_string(), Err(e) => format!(\"err:{{e:?}}\") }});"
-            elif res_inner is not None:
-                body = f"            let _ = reply.send(crate::handles::format_result({call_expr}));"
-            elif res_any:
-                body = f"            let _ = reply.send(crate::handles::format_debug_result({call_expr}));"
-            elif vec_inner is not None or vec_any:
-                body = f"            let _ = reply.send(crate::handles::format_debug_vec({call_expr}));"
-            elif ret_cat == "unit":
-                body = f"            {call_expr};"
-            elif ret_cat == "string":
-                body = f"            let _ = reply.send({call_expr}.to_string());"
-            elif ret_cat == "opaque":
-                body = f"            let _ = reply.send(format!(\"{{:?}}\", {call_expr}));"
-            else:
-                body = f"            let _ = reply.send({call_expr});"
-            arm = f"        {pat} => {{\n{body}\n        }}"
+        if sub_receiver is not None:
+            recv_kind, recv_expr = "direct", sub_receiver[1]
+        elif area is not None:
+            recv_kind, recv_expr = "direct", "host"
+        elif trait.endswith("ClientBackendMut") and recv_self == "&mut self":
+            recv_kind, recv_expr = "client_mut", None
+        elif trait.endswith("BackendMut") and recv_self == "&mut self":
+            recv_kind, recv_expr = "server_mut", None
+        elif trait.endswith("Backend") and recv_self == "&self":
+            recv_kind, recv_expr = "backend", None
+        elif trait.endswith("Backend") and recv_self == "&mut self":
+            # the write twin `XBackendMut` carries it in the mutable bundle
+            recv_kind, recv_expr = "server_mut", None
         else:
-            reply_stmt = (
-                "let _ = reply.send(Default::default());"
-                if ret_cat != "unit"
-                else ""
-            )
-            arm = (
-                f"        {pat} => {{\n"
-                f"            // TODO: bind to real host.{method}(...) [{sig}]\n"
-                f"            {reply_stmt}\n"
-                f"        }}"
-            )
+            recv_kind, recv_expr = None, None
+
+        # Java sends every non-primitive as a string: parse each field back.
+        pre_lines = []
+        call_args = []
+        params_ok = single_fn
+        if params_ok:
+            for sn, ptype, _, _, _ in mapped_params:
+                conv = param_conv(ptype, sn)
+                if conv is None:
+                    params_ok = False
+                    break
+                pre, expr = conv
+                pre_lines.extend(pre)
+                call_args.append(expr)
+        ret_ok = ret_stmts(ret, "x") is not None
+
         # Route by the receiver the arm actually needs: a sub-trait getter lives on
         # one host only (e.g. ClientSession is reached through ClientHost), so that
         # host decides which dispatcher runs the arm; direct methods fall back to
@@ -321,6 +431,52 @@ def main():
             route_client = False
         else:
             route_client = side == "client"
+        # The accessor has to exist on the host that dispatcher holds.
+        route_ok = True
+        if recv_kind == "direct" and area == "ServerHost" and route_client:
+            route_ok = False
+        if recv_kind == "direct" and area == "ClientHost" and not route_client:
+            route_ok = False
+        if recv_kind == "server_mut" and route_client:
+            route_ok = False
+        if recv_kind == "client_mut" and not route_client:
+            route_ok = False
+
+        can_wire = recv_kind is not None and params_ok and ret_ok and route_ok
+        if can_wire:
+            call_recv = recv_expr if recv_kind == "direct" else "__b"
+            call = f"{call_recv}.{method}({', '.join(call_args)})"
+            stmts = ret_stmts(ret, call)
+            if recv_kind == "direct":
+                body_lines = ["            " + s for s in pre_lines + stmts]
+            else:
+                accessor = {
+                    "backend": "mod_api::backend_of(&*host)",
+                    "server_mut": "mod_api::backend_mut_of(host)",
+                    "client_mut": "mod_api::client_backend_mut_of(host)",
+                }[recv_kind]
+                body_lines = ["            " + s for s in pre_lines]
+                body_lines.append(f"            if let Some(__b) = {accessor} {{")
+                body_lines += ["                " + s for s in stmts]
+                if ret.strip() == "()":
+                    body_lines.append("            }")
+                else:
+                    body_lines.append("            } else {")
+                    body_lines.append("                let _ = reply.send(Default::default());")
+                    body_lines.append("            }")
+            arm = "        " + pat + " => {\n" + "\n".join(body_lines) + "\n        }"
+        else:
+            reply_stmt = (
+                "let _ = reply.send(Default::default());"
+                if ret_cat != "unit"
+                else ""
+            )
+            arm = (
+                f"        {pat} => {{\n"
+                f"            // TODO: bind to real host.{method}(...) [{sig}]\n"
+                f"            {reply_stmt}\n"
+                f"        }}"
+            )
         if route_client:
             client_arms.append(arm)
         else:

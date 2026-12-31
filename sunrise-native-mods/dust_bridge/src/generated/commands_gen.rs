@@ -10324,52 +10324,77 @@ pub fn dispatch_server(cmd: HostCommand, host: &mut dyn mod_api::ServerHost) {
             let _ = reply.send(crate::handles::format_debug_opt(host.advancement(&mod_api::Identifier::parse(&id).expect("invalid Identifier"))));
         }
         HostCommand::BlockEntitiesHostBlockEntity { level, pos, reply } => {
-            // TODO: bind to real host.block_entity(...) [fn block_entity(&self, level: LevelRef, pos: [i32; 3]) -> Option<BlockEntityRef>;]
-            let _ = reply.send(Default::default());
+            let _ = reply.send(crate::handles::format_handle_opt(host.block_entity(crate::handles::parse_ref::<mod_api::LevelRef>(&level).expect("unknown handle"), crate::handles::parse_arr::<i32, 3>(&pos).expect("invalid array"))));
         }
         HostCommand::BlockEntitiesHostBlockEntityIdentity { level, pos, reply } => {
-            // TODO: bind to real host.block_entity_identity(...) [fn block_entity_identity(&self, level: LevelRef, pos: [i32; 3]) -> Option<BlockEntityRef>;]
-            let _ = reply.send(Default::default());
+            let _ = reply.send(crate::handles::format_handle_opt(host.block_entity_identity(crate::handles::parse_ref::<mod_api::LevelRef>(&level).expect("unknown handle"), crate::handles::parse_arr::<i32, 3>(&pos).expect("invalid array"))));
         }
         HostCommand::BlockEntitiesBackendBlockEntityKind { entity, reply } => {
-            // TODO: bind to real host.block_entity_kind(...) [fn block_entity_kind(&self, entity: BlockEntityRef) -> Option<BlockEntityTypeKey>;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_of(&*host) {
+                let _ = reply.send(crate::handles::format_debug_opt(__b.block_entity_kind(crate::handles::parse_ref::<mod_api::BlockEntityRef>(&entity).expect("unknown handle"))));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::BlockEntitiesBackendBlockEntityPosition { entity, reply } => {
             // TODO: bind to real host.block_entity_position(...) [fn block_entity_position(&self, entity: BlockEntityRef) -> Option<[i32; 3]>; /// Side: both. /// The block entity's level. fn block_entity_level(&self, entity: BlockEntityRef) -> Option<LevelRef>;]
             let _ = reply.send(Default::default());
         }
         HostCommand::BlockEntitiesBackendLevelBlockEntities { level, min, max, reply } => {
-            // TODO: bind to real host.level_block_entities(...) [fn level_block_entities( &self, level: LevelRef, min: [i32; 3], max: [i32; 3], ) -> Option<Vec<BlockEntityAt>>;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_of(&*host) {
+                let _ = reply.send(crate::handles::format_debug_opt(__b.level_block_entities(crate::handles::parse_ref::<mod_api::LevelRef>(&level).expect("unknown handle"), crate::handles::parse_arr::<i32, 3>(&min).expect("invalid array"), crate::handles::parse_arr::<i32, 3>(&max).expect("invalid array"))));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::BlockEntitiesBackendBlockEntityData { entity, reply } => {
-            // TODO: bind to real host.block_entity_data(...) [fn block_entity_data(&self, entity: BlockEntityRef) -> Option<Compound>;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_of(&*host) {
+                let _ = reply.send(crate::handles::format_debug_opt(__b.block_entity_data(crate::handles::parse_ref::<mod_api::BlockEntityRef>(&entity).expect("unknown handle"))));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::BlockEntitiesBackendBlockEntityLock { entity, reply } => {
-            // TODO: bind to real host.block_entity_lock(...) [fn block_entity_lock(&self, entity: BlockEntityRef) -> Option<&Compound>;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_of(&*host) {
+                let _ = reply.send(crate::handles::format_debug_opt(__b.block_entity_lock(crate::handles::parse_ref::<mod_api::BlockEntityRef>(&entity).expect("unknown handle"))));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::BlockEntitiesBackendBlockEntityName { entity, reply } => {
-            // TODO: bind to real host.block_entity_name(...) [fn block_entity_name(&self, entity: BlockEntityRef) -> Option<String>;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_of(&*host) {
+                let _ = reply.send(crate::handles::format_opt(__b.block_entity_name(crate::handles::parse_ref::<mod_api::BlockEntityRef>(&entity).expect("unknown handle"))));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::BlockEntitiesBackendBlockEntityViewers { entity, reply } => {
-            // TODO: bind to real host.block_entity_viewers(...) [fn block_entity_viewers(&self, entity: BlockEntityRef) -> Option<Vec<PlayerRef>>;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_of(&*host) {
+                let _ = reply.send(crate::handles::format_debug_opt(__b.block_entity_viewers(crate::handles::parse_ref::<mod_api::BlockEntityRef>(&entity).expect("unknown handle"))));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::BlockEntitiesBackendBlockEntityDataSlots { entity, reply } => {
-            // TODO: bind to real host.block_entity_data_slots(...) [fn block_entity_data_slots(&self, entity: BlockEntityRef) -> Option<Vec<i32>>;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_of(&*host) {
+                let _ = reply.send(crate::handles::format_debug_opt(__b.block_entity_data_slots(crate::handles::parse_ref::<mod_api::BlockEntityRef>(&entity).expect("unknown handle"))));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::BlockEntitiesBackendBlockEntityItemSlot { entity, slot, reply } => {
-            // TODO: bind to real host.block_entity_item_slot(...) [fn block_entity_item_slot( &self, entity: BlockEntityRef, slot: u32, ) -> Result<Option<ItemStack>, BlockEntityItemError>;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_of(&*host) {
+                let _ = reply.send(crate::handles::format_handle_result_opt(__b.block_entity_item_slot(crate::handles::parse_ref::<mod_api::BlockEntityRef>(&entity).expect("unknown handle"), slot)));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::BlockEntitiesBackendMutBlockEntitySync { entity, reply } => {
-            // TODO: bind to real host.block_entity_sync(...) [fn block_entity_sync(&mut self, entity: BlockEntityRef) -> Result<(), LevelWriteError>;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_mut_of(host) {
+                let _ = reply.send(match __b.block_entity_sync(crate::handles::parse_ref::<mod_api::BlockEntityRef>(&entity).expect("unknown handle")) { Ok(()) => "ok".to_string(), Err(e) => format!("err:{e:?}") });
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::BlockEntitiesBackendMutBlockEntitySetLock { entity, lock, reply } => {
             // TODO: bind to real host.block_entity_set_lock(...) [fn block_entity_set_lock( &mut self, entity: BlockEntityRef, lock: Option<Compound>, ) -> Result<bool, BlockEntityError>;]
@@ -10384,12 +10409,18 @@ pub fn dispatch_server(cmd: HostCommand, host: &mut dyn mod_api::ServerHost) {
             let _ = reply.send(Default::default());
         }
         HostCommand::BlockEntitiesBackendMutBlockEntitySetLootTable { entity, table, seed, reply } => {
-            // TODO: bind to real host.block_entity_set_loot_table(...) [fn block_entity_set_loot_table( &mut self, entity: BlockEntityRef, table: &str, seed: i64, ) -> Result<bool, BlockEntityError>;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_mut_of(host) {
+                let _ = reply.send(crate::handles::format_result(__b.block_entity_set_loot_table(crate::handles::parse_ref::<mod_api::BlockEntityRef>(&entity).expect("unknown handle"), &table, seed)));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::BlockEntitiesBackendMutBlockEntityUnpackLootTable { entity, reply } => {
-            // TODO: bind to real host.block_entity_unpack_loot_table(...) [fn block_entity_unpack_loot_table( &mut self, entity: BlockEntityRef, ) -> Result<bool, BlockEntityError>;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_mut_of(host) {
+                let _ = reply.send(crate::handles::format_result(__b.block_entity_unpack_loot_table(crate::handles::parse_ref::<mod_api::BlockEntityRef>(&entity).expect("unknown handle"))));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::BlockEntitiesBackendMutBlockEntityMergeDataQuiet { entity, data, reply } => {
             // TODO: bind to real host.block_entity_merge_data_quiet(...) [fn block_entity_merge_data_quiet( &mut self, entity: BlockEntityRef, data: Compound, ) -> Result<bool, BlockEntityError>;]
@@ -10400,24 +10431,33 @@ pub fn dispatch_server(cmd: HostCommand, host: &mut dyn mod_api::ServerHost) {
             let _ = reply.send(Default::default());
         }
         HostCommand::BlockEntitiesBackendMutBlockEntitySetChanged { entity, reply } => {
-            // TODO: bind to real host.block_entity_set_changed(...) [fn block_entity_set_changed( &mut self, entity: BlockEntityRef, ) -> Result<bool, BlockEntityError>;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_mut_of(host) {
+                let _ = reply.send(crate::handles::format_result(__b.block_entity_set_changed(crate::handles::parse_ref::<mod_api::BlockEntityRef>(&entity).expect("unknown handle"))));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::BlockEntitiesBackendMutBlockEntityWatchContents { entity, source, enabled, reply } => {
             // TODO: bind to real host.block_entity_watch_contents(...) [fn block_entity_watch_contents( &mut self, entity: BlockEntityRef, source: BlockPos, enabled: bool, ) -> Result<(), ContentsWatchError>;]
             let _ = reply.send(Default::default());
         }
         HostCommand::BlockEntitiesBackendMutBlockEntitySetName { entity, name, reply } => {
-            // TODO: bind to real host.block_entity_set_name(...) [fn block_entity_set_name( &mut self, entity: BlockEntityRef, name: Option<&str>, ) -> Result<bool, BlockEntityError>;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_mut_of(host) {
+                let _ = reply.send(crate::handles::format_result(__b.block_entity_set_name(crate::handles::parse_ref::<mod_api::BlockEntityRef>(&entity).expect("unknown handle"), (if name.is_empty() { None } else { Some(name.as_str()) }))));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::BlockEntitiesBackendMutBlockEntitySetShapes { entity, shapes, reply } => {
             // TODO: bind to real host.block_entity_set_shapes(...) [fn block_entity_set_shapes( &mut self, entity: BlockEntityRef, shapes: Option<BlockEntityShapes>, ) -> Result<bool, BlockEntityShapesError>;]
             let _ = reply.send(Default::default());
         }
         HostCommand::BlockEntitiesBackendMutBlockEntitySetDataSlot { entity, slot, value, reply } => {
-            // TODO: bind to real host.block_entity_set_data_slot(...) [fn block_entity_set_data_slot( &mut self, entity: BlockEntityRef, slot: u32, value: i32, ) -> Result<bool, BlockEntityError>;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_mut_of(host) {
+                let _ = reply.send(crate::handles::format_result(__b.block_entity_set_data_slot(crate::handles::parse_ref::<mod_api::BlockEntityRef>(&entity).expect("unknown handle"), slot, value)));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::BlockEntitiesBackendMutBlockEntitySetDataSlots { entity, values, reply } => {
             // TODO: bind to real host.block_entity_set_data_slots(...) [fn block_entity_set_data_slots( &mut self, entity: BlockEntityRef, values: Vec<i32>, ) -> Result<bool, BlockEntityDataError>;]
@@ -10428,28 +10468,28 @@ pub fn dispatch_server(cmd: HostCommand, host: &mut dyn mod_api::ServerHost) {
             let _ = reply.send(Default::default());
         }
         HostCommand::BlockEntitiesBackendMutBlockEntityRemove { entity, reply } => {
-            // TODO: bind to real host.block_entity_remove(...) [fn block_entity_remove(&mut self, entity: BlockEntityRef) -> Result<(), BlockEntityError>;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_mut_of(host) {
+                let _ = reply.send(match __b.block_entity_remove(crate::handles::parse_ref::<mod_api::BlockEntityRef>(&entity).expect("unknown handle")) { Ok(()) => "ok".to_string(), Err(e) => format!("err:{e:?}") });
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::BlockStatesHostFluidKey { id, reply } => {
-            // TODO: bind to real host.fluid_key(...) [fn fluid_key(&self, id: &str) -> Option<FluidKey>;]
-            let _ = reply.send(Default::default());
+            let _ = reply.send(crate::handles::format_debug_opt(host.fluid_key(&id)));
         }
         HostCommand::BlockStatesHostBlockStateId { name, reply } => {
-            // TODO: bind to real host.block_state_id(...) [fn block_state_id(&self, name: &str) -> Option<BlockState>;]
-            let _ = reply.send(Default::default());
+            let _ = reply.send(crate::handles::format_handle_opt(host.block_state_id(&name)));
         }
         HostCommand::BlockStatesHostBlockStateString { state, reply } => {
-            // TODO: bind to real host.block_state_string(...) [fn block_state_string(&self, state: BlockState) -> Option<String>;]
-            let _ = reply.send(Default::default());
+            let _ = reply.send(crate::handles::format_opt(host.block_state_string(crate::handles::parse_ref::<mod_api::BlockState>(&state).expect("unknown handle"))));
         }
         HostCommand::BlockStatesHostBlockStateDefault { block, reply } => {
             // TODO: bind to real host.block_state_default(...) [fn block_state_default(&self, block: BlockKey) -> Option<BlockState>;]
             let _ = reply.send(Default::default());
         }
         HostCommand::BlockStatesHostItemCraftingRemainder { stack, reply } => {
-            // TODO: bind to real host.item_crafting_remainder(...) [fn item_crafting_remainder(&self, stack: &ItemStack) -> Option<ItemStack>;]
-            let _ = reply.send(Default::default());
+            let __p_stack = crate::handles::parse_ref::<mod_api::ItemStack>(&stack).expect("unknown handle");
+            let _ = reply.send(crate::handles::format_handle_opt(host.item_crafting_remainder(&__p_stack)));
         }
         HostCommand::BlockStatesHostBlockItem { block, reply } => {
             // TODO: bind to real host.block_item(...) [fn block_item(&self, block: BlockKey) -> Option<ItemKey>;]
@@ -10460,48 +10500,72 @@ pub fn dispatch_server(cmd: HostCommand, host: &mut dyn mod_api::ServerHost) {
             let _ = reply.send(Default::default());
         }
         HostCommand::BlockStatesBackendBlockWeatheringAge { state, reply } => {
-            // TODO: bind to real host.block_weathering_age(...) [fn block_weathering_age(&self, state: BlockState) -> Option<WeatheringAge>;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_of(&*host) {
+                let _ = reply.send(crate::handles::format_debug_opt(__b.block_weathering_age(crate::handles::parse_ref::<mod_api::BlockState>(&state).expect("unknown handle"))));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::BlockStatesBackendBlockNextWeatheringStage { state, reply } => {
-            // TODO: bind to real host.block_next_weathering_stage(...) [fn block_next_weathering_stage(&self, state: BlockState) -> Option<BlockState>;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_of(&*host) {
+                let _ = reply.send(crate::handles::format_handle_opt(__b.block_next_weathering_stage(crate::handles::parse_ref::<mod_api::BlockState>(&state).expect("unknown handle"))));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::BlockStatesBackendBlockPreviousWeatheringStage { state, reply } => {
-            // TODO: bind to real host.block_previous_weathering_stage(...) [fn block_previous_weathering_stage(&self, state: BlockState) -> Option<BlockState>;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_of(&*host) {
+                let _ = reply.send(crate::handles::format_handle_opt(__b.block_previous_weathering_stage(crate::handles::parse_ref::<mod_api::BlockState>(&state).expect("unknown handle"))));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::BlockStatesBackendBlockStateWaxed { state, reply } => {
-            // TODO: bind to real host.block_state_waxed(...) [fn block_state_waxed(&self, state: BlockState) -> Option<BlockState>;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_of(&*host) {
+                let _ = reply.send(crate::handles::format_handle_opt(__b.block_state_waxed(crate::handles::parse_ref::<mod_api::BlockState>(&state).expect("unknown handle"))));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::BlockStatesBackendBlockStateUnwaxed { state, reply } => {
-            // TODO: bind to real host.block_state_unwaxed(...) [fn block_state_unwaxed(&self, state: BlockState) -> Option<BlockState>;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_of(&*host) {
+                let _ = reply.send(crate::handles::format_handle_opt(__b.block_state_unwaxed(crate::handles::parse_ref::<mod_api::BlockState>(&state).expect("unknown handle"))));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::BlockStatesBackendBlockMetadataName { block, reply } => {
             // TODO: bind to real host.block_metadata_name(...) [fn block_metadata_name(&self, block: BlockKey) -> Result<&str, BlockStateError>;]
             let _ = reply.send(Default::default());
         }
         HostCommand::BlockStatesBackendBlockMetadataProperty { state, name, reply } => {
-            // TODO: bind to real host.block_metadata_property(...) [fn block_metadata_property( &self, state: BlockState, name: &str, ) -> Result<Option<&str>, BlockStateError>;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_of(&*host) {
+                let _ = reply.send(crate::handles::format_debug_result(__b.block_metadata_property(crate::handles::parse_ref::<mod_api::BlockState>(&state).expect("unknown handle"), &name)));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::BlockStatesBackendBlockMetadataVisitProperties { state, visit, reply } => {
             // TODO: bind to real host.block_metadata_visit_properties(...) [fn block_metadata_visit_properties( &self, state: BlockState, visit: &mut dyn FnMut(&str, &str), ) -> Result<(), BlockStateError>;]
             let _ = reply.send(Default::default());
         }
         HostCommand::BlockStatesBackendBlockMetadataWith { state, name, value, reply } => {
-            // TODO: bind to real host.block_metadata_with(...) [fn block_metadata_with( &self, state: BlockState, name: &str, value: &str, ) -> Result<BlockState, BlockStateError>;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_of(&*host) {
+                let _ = reply.send(crate::handles::format_handle_result(__b.block_metadata_with(crate::handles::parse_ref::<mod_api::BlockState>(&state).expect("unknown handle"), &name, &value)));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::BlockStatesBackendBlockMetadataOf { block, properties, reply } => {
             // TODO: bind to real host.block_metadata_of(...) [fn block_metadata_of( &self, block: BlockKey, properties: &[StateConstraint], ) -> Result<BlockState, BlockStateError>;]
             let _ = reply.send(Default::default());
         }
         HostCommand::BlockStatesBackendBlockMetadataKey { id, reply } => {
-            // TODO: bind to real host.block_metadata_key(...) [fn block_metadata_key(&self, id: &str) -> Option<BlockKey>;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_of(&*host) {
+                let _ = reply.send(crate::handles::format_debug_opt(__b.block_metadata_key(&id)));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::BlockStatesBackendBlockMetadataStateDefinition { block, reply } => {
             // TODO: bind to real host.block_metadata_state_definition(...) [fn block_metadata_state_definition( &self, block: BlockKey, ) -> Result<StateProperties<'_>, BlockStateError>;]
@@ -10512,124 +10576,209 @@ pub fn dispatch_server(cmd: HostCommand, host: &mut dyn mod_api::ServerHost) {
             let _ = reply.send(Default::default());
         }
         HostCommand::BlockStatesBackendBlockStateReplaceable { state, reply } => {
-            // TODO: bind to real host.block_state_replaceable(...) [fn block_state_replaceable(&self, state: BlockState) -> Option<bool>;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_of(&*host) {
+                let _ = reply.send(crate::handles::format_opt(__b.block_state_replaceable(crate::handles::parse_ref::<mod_api::BlockState>(&state).expect("unknown handle"))));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::BlockStatesBackendBlockStateDestroySpeed { state, reply } => {
-            // TODO: bind to real host.block_state_destroy_speed(...) [fn block_state_destroy_speed(&self, state: BlockState) -> Option<f32>;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_of(&*host) {
+                let _ = reply.send(crate::handles::format_opt(__b.block_state_destroy_speed(crate::handles::parse_ref::<mod_api::BlockState>(&state).expect("unknown handle"))));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::BlockStatesBackendBlockStateCorrectToolForDrops { stack, state, reply } => {
-            // TODO: bind to real host.block_state_correct_tool_for_drops(...) [fn block_state_correct_tool_for_drops( &self, stack: &ItemStack, state: BlockState, ) -> Option<bool>;]
-            let _ = reply.send(Default::default());
+            let __p_stack = crate::handles::parse_ref::<mod_api::ItemStack>(&stack).expect("unknown handle");
+            if let Some(__b) = mod_api::backend_of(&*host) {
+                let _ = reply.send(crate::handles::format_opt(__b.block_state_correct_tool_for_drops(&__p_stack, crate::handles::parse_ref::<mod_api::BlockState>(&state).expect("unknown handle"))));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::BlockStatesBackendBlockStateRequiresCorrectTool { state, reply } => {
-            // TODO: bind to real host.block_state_requires_correct_tool(...) [fn block_state_requires_correct_tool(&self, state: BlockState) -> Option<bool>;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_of(&*host) {
+                let _ = reply.send(crate::handles::format_opt(__b.block_state_requires_correct_tool(crate::handles::parse_ref::<mod_api::BlockState>(&state).expect("unknown handle"))));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::BlockStatesBackendBlockStateExplosionResistance { state, reply } => {
-            // TODO: bind to real host.block_state_explosion_resistance(...) [fn block_state_explosion_resistance(&self, state: BlockState) -> Option<f32>;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_of(&*host) {
+                let _ = reply.send(crate::handles::format_opt(__b.block_state_explosion_resistance(crate::handles::parse_ref::<mod_api::BlockState>(&state).expect("unknown handle"))));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::BlockStatesBackendBlockStateSound { state, reply } => {
-            // TODO: bind to real host.block_state_sound(...) [fn block_state_sound(&self, state: BlockState) -> Option<BlockSoundType>;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_of(&*host) {
+                let _ = reply.send(crate::handles::format_debug_opt(__b.block_state_sound(crate::handles::parse_ref::<mod_api::BlockState>(&state).expect("unknown handle"))));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::BlockStatesBackendBlockStateHasBlockEntity { state, reply } => {
-            // TODO: bind to real host.block_state_has_block_entity(...) [fn block_state_has_block_entity(&self, state: BlockState) -> Option<bool>;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_of(&*host) {
+                let _ = reply.send(crate::handles::format_opt(__b.block_state_has_block_entity(crate::handles::parse_ref::<mod_api::BlockState>(&state).expect("unknown handle"))));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::BlockStatesBackendBlockStateMapColor { state, reply } => {
-            // TODO: bind to real host.block_state_map_color(...) [fn block_state_map_color(&self, state: BlockState) -> Option<u8>;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_of(&*host) {
+                let _ = reply.send(crate::handles::format_opt(__b.block_state_map_color(crate::handles::parse_ref::<mod_api::BlockState>(&state).expect("unknown handle"))));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::BlockStatesBackendBlockStateMapColorRgba { packed, arg1, arg2, reply } => {
             // TODO: bind to real host.block_state_map_color_rgba(...) [fn block_state_map_color_rgba(&self, packed: u8) -> Option<[u8; 4]>; /// Side: both. /// `BlockState.getLightEmission()`: the light level the state gives off, 0 to 15 (a torch 14, /// glowstone 15, stone 0). The state's own value: a block that declares `dynamic_light` /// answers per cell through its parts, which this does not ask. None for an unknown state. fn block_state_light_emission(&self, state: BlockState) -> Option<u8>;]
             let _ = reply.send(Default::default());
         }
         HostCommand::BlockStatesBackendBlockStateFriction { state, reply } => {
-            // TODO: bind to real host.block_state_friction(...) [fn block_state_friction(&self, state: BlockState) -> Option<f32>;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_of(&*host) {
+                let _ = reply.send(crate::handles::format_opt(__b.block_state_friction(crate::handles::parse_ref::<mod_api::BlockState>(&state).expect("unknown handle"))));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::BlockStatesBackendBlockStateSpeedFactor { state, reply } => {
-            // TODO: bind to real host.block_state_speed_factor(...) [fn block_state_speed_factor(&self, state: BlockState) -> Option<f32>;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_of(&*host) {
+                let _ = reply.send(crate::handles::format_opt(__b.block_state_speed_factor(crate::handles::parse_ref::<mod_api::BlockState>(&state).expect("unknown handle"))));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::BlockStatesBackendBlockStateJumpFactor { state, reply } => {
-            // TODO: bind to real host.block_state_jump_factor(...) [fn block_state_jump_factor(&self, state: BlockState) -> Option<f32>;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_of(&*host) {
+                let _ = reply.send(crate::handles::format_opt(__b.block_state_jump_factor(crate::handles::parse_ref::<mod_api::BlockState>(&state).expect("unknown handle"))));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::BlockStatesBackendBlockStateCollision { state, reply } => {
-            // TODO: bind to real host.block_state_collision(...) [fn block_state_collision(&self, state: BlockState) -> Option<StateCollision>;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_of(&*host) {
+                let _ = reply.send(crate::handles::format_debug_opt(__b.block_state_collision(crate::handles::parse_ref::<mod_api::BlockState>(&state).expect("unknown handle"))));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::BlockStatesBackendBlockStateLanding { state, reply } => {
-            // TODO: bind to real host.block_state_landing(...) [fn block_state_landing(&self, state: BlockState) -> Option<BlockLanding>;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_of(&*host) {
+                let _ = reply.send(crate::handles::format_debug_opt(__b.block_state_landing(crate::handles::parse_ref::<mod_api::BlockState>(&state).expect("unknown handle"))));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::BlockStatesBackendBlockStatePathType { state, reply } => {
-            // TODO: bind to real host.block_state_path_type(...) [fn block_state_path_type(&self, state: BlockState) -> Option<PathType>;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_of(&*host) {
+                let _ = reply.send(crate::handles::format_debug_opt(__b.block_state_path_type(crate::handles::parse_ref::<mod_api::BlockState>(&state).expect("unknown handle"))));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::BlockStatesBackendBlockStateIsSolidRender { state, reply } => {
-            // TODO: bind to real host.block_state_is_solid_render(...) [fn block_state_is_solid_render(&self, state: BlockState) -> Option<bool>;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_of(&*host) {
+                let _ = reply.send(crate::handles::format_opt(__b.block_state_is_solid_render(crate::handles::parse_ref::<mod_api::BlockState>(&state).expect("unknown handle"))));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::BlockStatesBackendBlockStateIsSolid { state, reply } => {
-            // TODO: bind to real host.block_state_is_solid(...) [fn block_state_is_solid(&self, state: BlockState) -> Option<bool>;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_of(&*host) {
+                let _ = reply.send(crate::handles::format_opt(__b.block_state_is_solid(crate::handles::parse_ref::<mod_api::BlockState>(&state).expect("unknown handle"))));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::BlockStatesBackendBlockStateCollisionIsFullBlock { state, reply } => {
-            // TODO: bind to real host.block_state_collision_is_full_block(...) [fn block_state_collision_is_full_block(&self, state: BlockState) -> Option<bool>;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_of(&*host) {
+                let _ = reply.send(crate::handles::format_opt(__b.block_state_collision_is_full_block(crate::handles::parse_ref::<mod_api::BlockState>(&state).expect("unknown handle"))));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::BlockStatesBackendBlockStatePoiType { state, reply } => {
-            // TODO: bind to real host.block_state_poi_type(...) [fn block_state_poi_type(&self, state: BlockState) -> Option<Identifier>;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_of(&*host) {
+                let _ = reply.send(crate::handles::format_opt(__b.block_state_poi_type(crate::handles::parse_ref::<mod_api::BlockState>(&state).expect("unknown handle"))));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::BlockStatesBackendBlockStatePropagatesSkylightDown { state, reply } => {
-            // TODO: bind to real host.block_state_propagates_skylight_down(...) [fn block_state_propagates_skylight_down(&self, state: BlockState) -> Option<bool>;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_of(&*host) {
+                let _ = reply.send(crate::handles::format_opt(__b.block_state_propagates_skylight_down(crate::handles::parse_ref::<mod_api::BlockState>(&state).expect("unknown handle"))));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::BlockStatesBackendBlockStateIsAir { state, reply } => {
-            // TODO: bind to real host.block_state_is_air(...) [fn block_state_is_air(&self, state: BlockState) -> Option<bool>;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_of(&*host) {
+                let _ = reply.send(crate::handles::format_opt(__b.block_state_is_air(crate::handles::parse_ref::<mod_api::BlockState>(&state).expect("unknown handle"))));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::BlockStatesBackendBlockStateIsFire { state, reply } => {
-            // TODO: bind to real host.block_state_is_fire(...) [fn block_state_is_fire(&self, state: BlockState) -> Option<bool>;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_of(&*host) {
+                let _ = reply.send(crate::handles::format_opt(__b.block_state_is_fire(crate::handles::parse_ref::<mod_api::BlockState>(&state).expect("unknown handle"))));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::BlockStatesBackendBlockStateIsRedstoneConductor { state, reply } => {
-            // TODO: bind to real host.block_state_is_redstone_conductor(...) [fn block_state_is_redstone_conductor(&self, state: BlockState) -> Option<bool>;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_of(&*host) {
+                let _ = reply.send(crate::handles::format_opt(__b.block_state_is_redstone_conductor(crate::handles::parse_ref::<mod_api::BlockState>(&state).expect("unknown handle"))));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::BlockStatesBackendBlockStateLightDampening { state, reply } => {
-            // TODO: bind to real host.block_state_light_dampening(...) [fn block_state_light_dampening(&self, state: BlockState) -> Option<u8>;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_of(&*host) {
+                let _ = reply.send(crate::handles::format_opt(__b.block_state_light_dampening(crate::handles::parse_ref::<mod_api::BlockState>(&state).expect("unknown handle"))));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::BlockStatesBackendBlockStateIsSuffocating { state, reply } => {
-            // TODO: bind to real host.block_state_is_suffocating(...) [fn block_state_is_suffocating(&self, state: BlockState) -> Option<bool>;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_of(&*host) {
+                let _ = reply.send(crate::handles::format_opt(__b.block_state_is_suffocating(crate::handles::parse_ref::<mod_api::BlockState>(&state).expect("unknown handle"))));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::BlockStatesBackendBlockStateIsValidSpawn { state, entity_type, reply } => {
-            // TODO: bind to real host.block_state_is_valid_spawn(...) [fn block_state_is_valid_spawn(&self, state: BlockState, entity_type: &str) -> Option<bool>;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_of(&*host) {
+                let _ = reply.send(crate::handles::format_opt(__b.block_state_is_valid_spawn(crate::handles::parse_ref::<mod_api::BlockState>(&state).expect("unknown handle"), &entity_type)));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::BlockStatesBackendBlockStateClass { state, arg_class, reply } => {
             // TODO: bind to real host.block_state_class(...) [fn block_state_class( &self, state: BlockState, class: BlockClass, ) -> Result<Option<bool>, LevelReadError>;]
             let _ = reply.send(Default::default());
         }
         HostCommand::BlockStatesBackendBlockStateIsLiquidBlockContainer { state, reply } => {
-            // TODO: bind to real host.block_state_is_liquid_block_container(...) [fn block_state_is_liquid_block_container(&self, state: BlockState) -> Option<bool>;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_of(&*host) {
+                let _ = reply.send(crate::handles::format_opt(__b.block_state_is_liquid_block_container(crate::handles::parse_ref::<mod_api::BlockState>(&state).expect("unknown handle"))));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::BlockStatesBackendBlockStateIsSimpleWaterlogged { state, reply } => {
-            // TODO: bind to real host.block_state_is_simple_waterlogged(...) [fn block_state_is_simple_waterlogged(&self, state: BlockState) -> Option<bool>;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_of(&*host) {
+                let _ = reply.send(crate::handles::format_opt(__b.block_state_is_simple_waterlogged(crate::handles::parse_ref::<mod_api::BlockState>(&state).expect("unknown handle"))));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::BlockStatesBackendBlockStatePistonPushReaction { state, reply } => {
-            // TODO: bind to real host.block_state_piston_push_reaction(...) [fn block_state_piston_push_reaction( &self, state: BlockState, ) -> Result<Option<PushReaction>, LevelReadError>;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_of(&*host) {
+                let _ = reply.send(crate::handles::format_debug_result(__b.block_state_piston_push_reaction(crate::handles::parse_ref::<mod_api::BlockState>(&state).expect("unknown handle"))));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::BlockStatesBackendBlockStatesOf { block, reply } => {
             // TODO: bind to real host.block_states_of(...) [fn block_states_of(&self, block: BlockKey) -> Option<BlockStateRange>;]
@@ -10684,58 +10833,91 @@ pub fn dispatch_server(cmd: HostCommand, host: &mut dyn mod_api::ServerHost) {
             let _ = reply.send(Default::default());
         }
         HostCommand::BossBarsServerHostBossBar { id, reply } => {
-            let _ = reply.send(crate::handles::format_debug_opt(host.boss_bar(&id)));
+            let _ = reply.send(crate::handles::format_handle_opt(host.boss_bar(&id)));
         }
         HostCommand::BossBarsServerHostBossBars { reply } => {
-            let _ = reply.send(crate::handles::format_debug_vec(host.boss_bars()));
+            let _ = reply.send(crate::handles::format_handle_vec(host.boss_bars()));
         }
         HostCommand::BossBarsServerHostCreateBossBar { id, name, reply } => {
             // TODO: bind to real host.create_boss_bar(...) [fn create_boss_bar( &mut self, id: &str, name: Text, ) -> Result<Option<BossBarRef>, TextFormError>;]
             let _ = reply.send(Default::default());
         }
         HostCommand::BossBarsBackendBossBarId { bar, reply } => {
-            // TODO: bind to real host.boss_bar_id(...) [fn boss_bar_id(&self, bar: BossBarRef) -> Option<String>;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_of(&*host) {
+                let _ = reply.send(crate::handles::format_opt(__b.boss_bar_id(crate::handles::parse_ref::<mod_api::BossBarRef>(&bar).expect("unknown handle"))));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::BossBarsBackendBossBarName { bar, reply } => {
-            // TODO: bind to real host.boss_bar_name(...) [fn boss_bar_name(&self, bar: BossBarRef) -> Result<Option<Text>, TextFormError>;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_of(&*host) {
+                let _ = reply.send(crate::handles::format_debug_result(__b.boss_bar_name(crate::handles::parse_ref::<mod_api::BossBarRef>(&bar).expect("unknown handle"))));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::BossBarsBackendBossBarColor { bar, reply } => {
-            // TODO: bind to real host.boss_bar_color(...) [fn boss_bar_color(&self, bar: BossBarRef) -> Option<BossBarColor>;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_of(&*host) {
+                let _ = reply.send(crate::handles::format_debug_opt(__b.boss_bar_color(crate::handles::parse_ref::<mod_api::BossBarRef>(&bar).expect("unknown handle"))));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::BossBarsBackendBossBarOverlay { bar, reply } => {
-            // TODO: bind to real host.boss_bar_overlay(...) [fn boss_bar_overlay(&self, bar: BossBarRef) -> Option<BossBarOverlay>;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_of(&*host) {
+                let _ = reply.send(crate::handles::format_debug_opt(__b.boss_bar_overlay(crate::handles::parse_ref::<mod_api::BossBarRef>(&bar).expect("unknown handle"))));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::BossBarsBackendBossBarDarkenScreen { bar, reply } => {
-            // TODO: bind to real host.boss_bar_darken_screen(...) [fn boss_bar_darken_screen(&self, bar: BossBarRef) -> Option<bool>;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_of(&*host) {
+                let _ = reply.send(crate::handles::format_opt(__b.boss_bar_darken_screen(crate::handles::parse_ref::<mod_api::BossBarRef>(&bar).expect("unknown handle"))));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::BossBarsBackendBossBarPlayBossMusic { bar, reply } => {
-            // TODO: bind to real host.boss_bar_play_boss_music(...) [fn boss_bar_play_boss_music(&self, bar: BossBarRef) -> Option<bool>;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_of(&*host) {
+                let _ = reply.send(crate::handles::format_opt(__b.boss_bar_play_boss_music(crate::handles::parse_ref::<mod_api::BossBarRef>(&bar).expect("unknown handle"))));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::BossBarsBackendBossBarCreateWorldFog { bar, reply } => {
-            // TODO: bind to real host.boss_bar_create_world_fog(...) [fn boss_bar_create_world_fog(&self, bar: BossBarRef) -> Option<bool>;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_of(&*host) {
+                let _ = reply.send(crate::handles::format_opt(__b.boss_bar_create_world_fog(crate::handles::parse_ref::<mod_api::BossBarRef>(&bar).expect("unknown handle"))));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::BossBarsBackendBossBarValue { bar, reply } => {
-            // TODO: bind to real host.boss_bar_value(...) [fn boss_bar_value(&self, bar: BossBarRef) -> Option<i32>;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_of(&*host) {
+                let _ = reply.send(crate::handles::format_opt(__b.boss_bar_value(crate::handles::parse_ref::<mod_api::BossBarRef>(&bar).expect("unknown handle"))));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::BossBarsBackendBossBarMax { bar, reply } => {
-            // TODO: bind to real host.boss_bar_max(...) [fn boss_bar_max(&self, bar: BossBarRef) -> Option<i32>;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_of(&*host) {
+                let _ = reply.send(crate::handles::format_opt(__b.boss_bar_max(crate::handles::parse_ref::<mod_api::BossBarRef>(&bar).expect("unknown handle"))));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::BossBarsBackendBossBarVisible { bar, reply } => {
-            // TODO: bind to real host.boss_bar_visible(...) [fn boss_bar_visible(&self, bar: BossBarRef) -> Option<bool>;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_of(&*host) {
+                let _ = reply.send(crate::handles::format_opt(__b.boss_bar_visible(crate::handles::parse_ref::<mod_api::BossBarRef>(&bar).expect("unknown handle"))));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::BossBarsBackendBossBarPlayers { bar, reply } => {
-            // TODO: bind to real host.boss_bar_players(...) [fn boss_bar_players(&self, bar: BossBarRef) -> Option<Vec<PlayerRef>>;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_of(&*host) {
+                let _ = reply.send(crate::handles::format_debug_opt(__b.boss_bar_players(crate::handles::parse_ref::<mod_api::BossBarRef>(&bar).expect("unknown handle"))));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::BossBarsBackendMutBossBarSetName { bar, name, reply } => {
             // TODO: bind to real host.boss_bar_set_name(...) [fn boss_bar_set_name(&mut self, bar: BossBarRef, name: Text) -> Result<bool, TextFormError>;]
@@ -10750,104 +10932,173 @@ pub fn dispatch_server(cmd: HostCommand, host: &mut dyn mod_api::ServerHost) {
             let _ = reply.send(Default::default());
         }
         HostCommand::BossBarsBackendMutBossBarSetDarkenScreen { bar, darken, reply } => {
-            // TODO: bind to real host.boss_bar_set_darken_screen(...) [fn boss_bar_set_darken_screen(&mut self, bar: BossBarRef, darken: bool) -> bool;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_mut_of(host) {
+                let _ = reply.send(__b.boss_bar_set_darken_screen(crate::handles::parse_ref::<mod_api::BossBarRef>(&bar).expect("unknown handle"), darken));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::BossBarsBackendMutBossBarSetPlayBossMusic { bar, music, reply } => {
-            // TODO: bind to real host.boss_bar_set_play_boss_music(...) [fn boss_bar_set_play_boss_music(&mut self, bar: BossBarRef, music: bool) -> bool;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_mut_of(host) {
+                let _ = reply.send(__b.boss_bar_set_play_boss_music(crate::handles::parse_ref::<mod_api::BossBarRef>(&bar).expect("unknown handle"), music));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::BossBarsBackendMutBossBarSetCreateWorldFog { bar, fog, reply } => {
-            // TODO: bind to real host.boss_bar_set_create_world_fog(...) [fn boss_bar_set_create_world_fog(&mut self, bar: BossBarRef, fog: bool) -> bool;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_mut_of(host) {
+                let _ = reply.send(__b.boss_bar_set_create_world_fog(crate::handles::parse_ref::<mod_api::BossBarRef>(&bar).expect("unknown handle"), fog));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::BossBarsBackendMutBossBarSetValue { bar, value, reply } => {
-            // TODO: bind to real host.boss_bar_set_value(...) [fn boss_bar_set_value(&mut self, bar: BossBarRef, value: i32) -> bool;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_mut_of(host) {
+                let _ = reply.send(__b.boss_bar_set_value(crate::handles::parse_ref::<mod_api::BossBarRef>(&bar).expect("unknown handle"), value));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::BossBarsBackendMutBossBarSetMax { bar, max, reply } => {
-            // TODO: bind to real host.boss_bar_set_max(...) [fn boss_bar_set_max(&mut self, bar: BossBarRef, max: i32) -> bool;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_mut_of(host) {
+                let _ = reply.send(__b.boss_bar_set_max(crate::handles::parse_ref::<mod_api::BossBarRef>(&bar).expect("unknown handle"), max));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::BossBarsBackendMutBossBarSetVisible { bar, visible, reply } => {
-            // TODO: bind to real host.boss_bar_set_visible(...) [fn boss_bar_set_visible(&mut self, bar: BossBarRef, visible: bool) -> bool;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_mut_of(host) {
+                let _ = reply.send(__b.boss_bar_set_visible(crate::handles::parse_ref::<mod_api::BossBarRef>(&bar).expect("unknown handle"), visible));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::BossBarsBackendMutBossBarAddPlayer { bar, player, reply } => {
-            // TODO: bind to real host.boss_bar_add_player(...) [fn boss_bar_add_player(&mut self, bar: BossBarRef, player: PlayerRef) -> bool;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_mut_of(host) {
+                let _ = reply.send(__b.boss_bar_add_player(crate::handles::parse_ref::<mod_api::BossBarRef>(&bar).expect("unknown handle"), crate::handles::parse_ref::<mod_api::PlayerRef>(&player).expect("unknown handle")));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::BossBarsBackendMutBossBarRemovePlayer { bar, player, reply } => {
-            // TODO: bind to real host.boss_bar_remove_player(...) [fn boss_bar_remove_player(&mut self, bar: BossBarRef, player: PlayerRef) -> bool;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_mut_of(host) {
+                let _ = reply.send(__b.boss_bar_remove_player(crate::handles::parse_ref::<mod_api::BossBarRef>(&bar).expect("unknown handle"), crate::handles::parse_ref::<mod_api::PlayerRef>(&player).expect("unknown handle")));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::BossBarsBackendMutBossBarRemove { bar, reply } => {
-            // TODO: bind to real host.boss_bar_remove(...) [fn boss_bar_remove(&mut self, bar: BossBarRef) -> bool;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_mut_of(host) {
+                let _ = reply.send(__b.boss_bar_remove(crate::handles::parse_ref::<mod_api::BossBarRef>(&bar).expect("unknown handle")));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::ClientRenderClientBackendInstanceGroupWrite { group, first, instances, reply } => {
             // TODO: bind to real host.instance_group_write(...) [fn instance_group_write( &self, group: InstanceGroupRef, first: u32, instances: &[ModelInstance], ) -> Result<(), GroupError>;]
             let _ = reply.send(Default::default());
         }
         HostCommand::ClientRenderClientBackendInstanceGroupSetLen { group, len, reply } => {
-            // TODO: bind to real host.instance_group_set_len(...) [fn instance_group_set_len(&self, group: InstanceGroupRef, len: u32) -> Result<(), GroupError>;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_of(&*host) {
+                let _ = reply.send(match __b.instance_group_set_len(crate::handles::parse_ref::<mod_api::InstanceGroupRef>(&group).expect("unknown handle"), len) { Ok(()) => "ok".to_string(), Err(e) => format!("err:{e:?}") });
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::ClientRenderClientBackendInstanceGroupSetTransform { group, transform, reply } => {
-            // TODO: bind to real host.instance_group_set_transform(...) [fn instance_group_set_transform( &self, group: InstanceGroupRef, transform: [f32; 12], ) -> Result<(), GroupError>;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_of(&*host) {
+                let _ = reply.send(match __b.instance_group_set_transform(crate::handles::parse_ref::<mod_api::InstanceGroupRef>(&group).expect("unknown handle"), crate::handles::parse_arr::<f32, 12>(&transform).expect("invalid array")) { Ok(()) => "ok".to_string(), Err(e) => format!("err:{e:?}") });
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::ClientRenderClientBackendInstanceGroupDestroy { group, reply } => {
-            // TODO: bind to real host.instance_group_destroy(...) [fn instance_group_destroy(&self, group: InstanceGroupRef) -> Result<(), GroupError>;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_of(&*host) {
+                let _ = reply.send(match __b.instance_group_destroy(crate::handles::parse_ref::<mod_api::InstanceGroupRef>(&group).expect("unknown handle")) { Ok(()) => "ok".to_string(), Err(e) => format!("err:{e:?}") });
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::ClientRenderClientBackendPreparedItemDestroy { item, reply } => {
-            // TODO: bind to real host.prepared_item_destroy(...) [fn prepared_item_destroy(&self, item: PreparedItemRef) -> Result<(), ModelError>;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_of(&*host) {
+                let _ = reply.send(match __b.prepared_item_destroy(crate::handles::parse_ref::<mod_api::PreparedItemRef>(&item).expect("unknown handle")) { Ok(()) => "ok".to_string(), Err(e) => format!("err:{e:?}") });
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::ClientRenderClientBackendTextMeshDestroy { mesh, reply } => {
-            // TODO: bind to real host.text_mesh_destroy(...) [fn text_mesh_destroy(&self, mesh: TextMeshRef) -> Result<(), TextMeshError>;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_of(&*host) {
+                let _ = reply.send(match __b.text_mesh_destroy(crate::handles::parse_ref::<mod_api::TextMeshRef>(&mesh).expect("unknown handle")) { Ok(()) => "ok".to_string(), Err(e) => format!("err:{e:?}") });
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::ClientRenderClientBackendMeshWriteVertices { mesh, binding, byte_offset, data, reply } => {
-            // TODO: bind to real host.mesh_write_vertices(...) [fn mesh_write_vertices( &self, mesh: MeshRef, binding: u8, byte_offset: u64, data: &[u8], ) -> Result<(), MeshError>;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_of(&*host) {
+                let _ = reply.send(match __b.mesh_write_vertices(crate::handles::parse_ref::<mod_api::MeshRef>(&mesh).expect("unknown handle"), binding, byte_offset, data.as_bytes()) { Ok(()) => "ok".to_string(), Err(e) => format!("err:{e:?}") });
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::ClientRenderClientBackendMeshWriteIndices { mesh, byte_offset, data, reply } => {
-            // TODO: bind to real host.mesh_write_indices(...) [fn mesh_write_indices( &self, mesh: MeshRef, byte_offset: u64, data: &[u8], ) -> Result<(), MeshError>;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_of(&*host) {
+                let _ = reply.send(match __b.mesh_write_indices(crate::handles::parse_ref::<mod_api::MeshRef>(&mesh).expect("unknown handle"), byte_offset, data.as_bytes()) { Ok(()) => "ok".to_string(), Err(e) => format!("err:{e:?}") });
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::ClientRenderClientBackendMeshReplace { mesh, desc, reply } => {
             // TODO: bind to real host.mesh_replace(...) [fn mesh_replace(&self, mesh: MeshRef, desc: &MeshDescriptor<'_>) -> Result<(), MeshError>;]
             let _ = reply.send(Default::default());
         }
         HostCommand::ClientRenderClientBackendMeshRelease { mesh, reply } => {
-            // TODO: bind to real host.mesh_release(...) [fn mesh_release(&self, mesh: MeshRef) -> Result<(), MeshError>;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_of(&*host) {
+                let _ = reply.send(match __b.mesh_release(crate::handles::parse_ref::<mod_api::MeshRef>(&mesh).expect("unknown handle")) { Ok(()) => "ok".to_string(), Err(e) => format!("err:{e:?}") });
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::ClientRenderClientBackendUniformBufferWrite { buffer, byte_offset, bytes, reply } => {
-            // TODO: bind to real host.uniform_buffer_write(...) [fn uniform_buffer_write( &self, buffer: UniformBufferRef, byte_offset: u32, bytes: &[u8], ) -> Result<(), BufferError>;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_of(&*host) {
+                let _ = reply.send(match __b.uniform_buffer_write(crate::handles::parse_ref::<mod_api::UniformBufferRef>(&buffer).expect("unknown handle"), byte_offset, bytes.as_bytes()) { Ok(()) => "ok".to_string(), Err(e) => format!("err:{e:?}") });
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::ClientRenderClientBackendUniformBufferRelease { buffer, reply } => {
-            // TODO: bind to real host.uniform_buffer_release(...) [fn uniform_buffer_release(&self, buffer: UniformBufferRef) -> Result<(), BufferError>;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_of(&*host) {
+                let _ = reply.send(match __b.uniform_buffer_release(crate::handles::parse_ref::<mod_api::UniformBufferRef>(&buffer).expect("unknown handle")) { Ok(()) => "ok".to_string(), Err(e) => format!("err:{e:?}") });
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::ClientRenderClientBackendStorageBufferWriteRange { buffer, offset, data, reply } => {
-            // TODO: bind to real host.storage_buffer_write_range(...) [fn storage_buffer_write_range( &self, buffer: StorageBufferRef, offset: u64, data: &[u8], ) -> Result<(), BufferError>;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_of(&*host) {
+                let _ = reply.send(match __b.storage_buffer_write_range(crate::handles::parse_ref::<mod_api::StorageBufferRef>(&buffer).expect("unknown handle"), offset, data.as_bytes()) { Ok(()) => "ok".to_string(), Err(e) => format!("err:{e:?}") });
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::ClientRenderClientBackendStorageBufferSize { buffer, reply } => {
-            // TODO: bind to real host.storage_buffer_size(...) [fn storage_buffer_size(&self, buffer: StorageBufferRef) -> Result<u64, BufferError>;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_of(&*host) {
+                let _ = reply.send(crate::handles::format_result(__b.storage_buffer_size(crate::handles::parse_ref::<mod_api::StorageBufferRef>(&buffer).expect("unknown handle"))));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::ClientRenderClientBackendStorageBufferRelease { buffer, reply } => {
-            // TODO: bind to real host.storage_buffer_release(...) [fn storage_buffer_release(&self, buffer: StorageBufferRef) -> Result<(), BufferError>;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_of(&*host) {
+                let _ = reply.send(match __b.storage_buffer_release(crate::handles::parse_ref::<mod_api::StorageBufferRef>(&buffer).expect("unknown handle")) { Ok(()) => "ok".to_string(), Err(e) => format!("err:{e:?}") });
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::ClientRenderClientBackendStorageBufferRequestReadback { buffer, offset, len, reply } => {
-            // TODO: bind to real host.storage_buffer_request_readback(...) [fn storage_buffer_request_readback( &self, buffer: StorageBufferRef, offset: u64, len: u64, ) -> Result<ReadbackTicket, BufferError>;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_of(&*host) {
+                let _ = reply.send(crate::handles::format_debug_result(__b.storage_buffer_request_readback(crate::handles::parse_ref::<mod_api::StorageBufferRef>(&buffer).expect("unknown handle"), offset, len)));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::ClientRenderClientBackendReadbackPoll { ticket, reply } => {
             // TODO: bind to real host.readback_poll(...) [fn readback_poll(&self, ticket: ReadbackTicket) -> Result<Option<Vec<u8>>, BufferError>;]
@@ -10858,48 +11109,42 @@ pub fn dispatch_server(cmd: HostCommand, host: &mut dyn mod_api::ServerHost) {
             let _ = reply.send(Default::default());
         }
         HostCommand::ClientRenderClientBackendRenderTargetResize { target, size, reply } => {
-            // TODO: bind to real host.render_target_resize(...) [fn render_target_resize( &self, target: RenderTargetRef, size: [u32; 2], ) -> Result<(), RenderTargetError>;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_of(&*host) {
+                let _ = reply.send(match __b.render_target_resize(crate::handles::parse_ref::<mod_api::RenderTargetRef>(&target).expect("unknown handle"), crate::handles::parse_arr::<u32, 2>(&size).expect("invalid array")) { Ok(()) => "ok".to_string(), Err(e) => format!("err:{e:?}") });
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::ClientRenderClientBackendRenderTargetSize { target, reply } => {
             // TODO: bind to real host.render_target_size(...) [fn render_target_size(&self, target: RenderTargetRef) -> Result<[u32; 2], RenderTargetError>; /// Free a mod-owned offscreen render target and retire the handle; called through /// [`RenderTargetRef::release`]. #[manual_handle] fn render_target_release(&self, target: RenderTargetRef) -> Result<(), RenderTargetError>;]
             let _ = reply.send(Default::default());
         }
         HostCommand::ConfigHostDist { reply } => {
-            // TODO: bind to real host.dist(...) [fn dist(&self) -> Dist;]
-            let _ = reply.send(Default::default());
+            let _ = reply.send(format!("{:?}", host.dist()));
         }
         HostCommand::ConfigHostGameVersion { reply } => {
-            // TODO: bind to real host.game_version(...) [fn game_version(&self) -> &'static str;]
-            let _ = reply.send(Default::default());
+            let _ = reply.send(host.game_version().to_string());
         }
         HostCommand::ConfigHostServerDataVersion { reply } => {
-            // TODO: bind to real host.server_data_version(...) [fn server_data_version(&self) -> i32;]
-            let _ = reply.send(Default::default());
+            let _ = reply.send(host.server_data_version());
         }
         HostCommand::ConfigHostSunriseVersion { reply } => {
-            // TODO: bind to real host.sunrise_version(...) [fn sunrise_version(&self) -> &'static str;]
-            let _ = reply.send(Default::default());
+            let _ = reply.send(host.sunrise_version().to_string());
         }
         HostCommand::ConfigHostOn { mod_id, reply } => {
-            // TODO: bind to real host.on(...) [fn on(&self, mod_id: &str) -> bool;]
-            let _ = reply.send(Default::default());
+            let _ = reply.send(host.on(&mod_id));
         }
         HostCommand::ConfigHostConfigDir { reply } => {
-            // TODO: bind to real host.config_dir(...) [fn config_dir(&self) -> &std::path::Path;]
-            let _ = reply.send(Default::default());
+            let _ = reply.send(format!("{:?}", host.config_dir()));
         }
         HostCommand::ConfigHostDimension { reply } => {
-            // TODO: bind to real host.dimension(...) [fn dimension(&self) -> &'static str;]
-            let _ = reply.send(Default::default());
+            let _ = reply.send(host.dimension().to_string());
         }
         HostCommand::ConfigHostServerHasTime { reply } => {
-            // TODO: bind to real host.server_has_time(...) [fn server_has_time(&self) -> bool;]
-            let _ = reply.send(Default::default());
+            let _ = reply.send(host.server_has_time());
         }
         HostCommand::ConfigHostInstanceDir { reply } => {
-            // TODO: bind to real host.instance_dir(...) [fn instance_dir(&self) -> PathBuf;]
-            let _ = reply.send(Default::default());
+            let _ = reply.send(format!("{:?}", host.instance_dir()));
         }
         HostCommand::ConfigHostSetting { key, reply } => {
             // TODO: bind to real host.setting(...) [fn setting(&self, key: SettingKey) -> Result<SettingValue, SettingAccessError>;]
@@ -10922,8 +11167,7 @@ pub fn dispatch_server(cmd: HostCommand, host: &mut dyn mod_api::ServerHost) {
             let _ = reply.send(Default::default());
         }
         HostCommand::ConfigHostMods { reply } => {
-            // TODO: bind to real host.mods(...) [fn mods(&self) -> LoadedMods;]
-            let _ = reply.send(Default::default());
+            let _ = reply.send(format!("{:?}", host.mods()));
         }
         HostCommand::ConfigServerHostSetSetting { key, value, reply } => {
             // TODO: bind to real host.set_setting(...) [fn set_setting( &mut self, key: SettingKey, value: SettingValue, ) -> Result<bool, SettingAccessError>;]
@@ -10983,116 +11227,190 @@ pub fn dispatch_server(cmd: HostCommand, host: &mut dyn mod_api::ServerHost) {
             let _ = reply.send(Default::default());
         }
         HostCommand::DataMapsBackendDataMapValue { registry, entry, map, reply } => {
-            // TODO: bind to real host.data_map_value(...) [fn data_map_value( &self, registry: &str, entry: &str, map: &str, ) -> Result<Option<&Tag>, DataMapError>;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_of(&*host) {
+                let _ = reply.send(crate::handles::format_debug_result(__b.data_map_value(&registry, &entry, &map)));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::DataMapsBackendDataMapEntries { registry, map, reply } => {
-            // TODO: bind to real host.data_map_entries(...) [fn data_map_entries(&self, registry: &str, map: &str) -> Result<&[(String, Tag)], DataMapError>; }]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_of(&*host) {
+                let _ = reply.send(format!("{:?}", __b.data_map_entries(&registry, &map)));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::DatafixHostUpgradeNbt { kind, data_version, nbt, reply } => {
             // TODO: bind to real host.upgrade_nbt(...) [fn upgrade_nbt( &self, _kind: NbtDataType, _data_version: i32, _nbt: Compound, ) -> Result<Compound, NbtUpgradeError>;]
             let _ = reply.send(Default::default());
         }
         HostCommand::DisplaysServerHostDisplay { entity, reply } => {
-            // TODO: bind to real host.display(...) [fn display(&self, entity: EntityRef) -> Option<DisplayRef>;]
-            let _ = reply.send(Default::default());
+            let _ = reply.send(crate::handles::format_handle_opt(host.display(crate::handles::parse_ref::<mod_api::EntityRef>(&entity).expect("unknown handle"))));
         }
         HostCommand::DisplaysBackendDisplayKind { display, reply } => {
-            // TODO: bind to real host.display_kind(...) [fn display_kind(&self, display: DisplayRef) -> Option<DisplayKind>;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_of(&*host) {
+                let _ = reply.send(crate::handles::format_debug_opt(__b.display_kind(crate::handles::parse_ref::<mod_api::DisplayRef>(&display).expect("unknown handle"))));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::DisplaysBackendDisplayTransformation { display, reply } => {
-            // TODO: bind to real host.display_transformation(...) [fn display_transformation(&self, display: DisplayRef) -> Option<Transformation>;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_of(&*host) {
+                let _ = reply.send(crate::handles::format_debug_opt(__b.display_transformation(crate::handles::parse_ref::<mod_api::DisplayRef>(&display).expect("unknown handle"))));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::DisplaysBackendDisplayBillboard { display, reply } => {
-            // TODO: bind to real host.display_billboard(...) [fn display_billboard(&self, display: DisplayRef) -> Option<Billboard>;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_of(&*host) {
+                let _ = reply.send(crate::handles::format_debug_opt(__b.display_billboard(crate::handles::parse_ref::<mod_api::DisplayRef>(&display).expect("unknown handle"))));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::DisplaysBackendDisplayBrightness { display, reply } => {
-            // TODO: bind to real host.display_brightness(...) [fn display_brightness(&self, display: DisplayRef) -> Option<(u8, u8)>;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_of(&*host) {
+                let _ = reply.send(crate::handles::format_debug_opt(__b.display_brightness(crate::handles::parse_ref::<mod_api::DisplayRef>(&display).expect("unknown handle"))));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::DisplaysBackendDisplayViewRange { display, reply } => {
-            // TODO: bind to real host.display_view_range(...) [fn display_view_range(&self, display: DisplayRef) -> Option<f32>;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_of(&*host) {
+                let _ = reply.send(crate::handles::format_opt(__b.display_view_range(crate::handles::parse_ref::<mod_api::DisplayRef>(&display).expect("unknown handle"))));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::DisplaysBackendDisplayShadowRadius { display, reply } => {
-            // TODO: bind to real host.display_shadow_radius(...) [fn display_shadow_radius(&self, display: DisplayRef) -> Option<f32>;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_of(&*host) {
+                let _ = reply.send(crate::handles::format_opt(__b.display_shadow_radius(crate::handles::parse_ref::<mod_api::DisplayRef>(&display).expect("unknown handle"))));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::DisplaysBackendDisplayShadowStrength { display, reply } => {
-            // TODO: bind to real host.display_shadow_strength(...) [fn display_shadow_strength(&self, display: DisplayRef) -> Option<f32>;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_of(&*host) {
+                let _ = reply.send(crate::handles::format_opt(__b.display_shadow_strength(crate::handles::parse_ref::<mod_api::DisplayRef>(&display).expect("unknown handle"))));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::DisplaysBackendDisplayWidth { display, reply } => {
-            // TODO: bind to real host.display_width(...) [fn display_width(&self, display: DisplayRef) -> Option<f32>;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_of(&*host) {
+                let _ = reply.send(crate::handles::format_opt(__b.display_width(crate::handles::parse_ref::<mod_api::DisplayRef>(&display).expect("unknown handle"))));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::DisplaysBackendDisplayHeight { display, reply } => {
-            // TODO: bind to real host.display_height(...) [fn display_height(&self, display: DisplayRef) -> Option<f32>;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_of(&*host) {
+                let _ = reply.send(crate::handles::format_opt(__b.display_height(crate::handles::parse_ref::<mod_api::DisplayRef>(&display).expect("unknown handle"))));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::DisplaysBackendDisplayGlowColorOverride { display, reply } => {
-            // TODO: bind to real host.display_glow_color_override(...) [fn display_glow_color_override(&self, display: DisplayRef) -> Option<i32>;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_of(&*host) {
+                let _ = reply.send(crate::handles::format_opt(__b.display_glow_color_override(crate::handles::parse_ref::<mod_api::DisplayRef>(&display).expect("unknown handle"))));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::DisplaysBackendDisplayInterpolationDuration { display, reply } => {
-            // TODO: bind to real host.display_interpolation_duration(...) [fn display_interpolation_duration(&self, display: DisplayRef) -> Option<i32>;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_of(&*host) {
+                let _ = reply.send(crate::handles::format_opt(__b.display_interpolation_duration(crate::handles::parse_ref::<mod_api::DisplayRef>(&display).expect("unknown handle"))));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::DisplaysBackendDisplayStartInterpolation { display, reply } => {
-            // TODO: bind to real host.display_start_interpolation(...) [fn display_start_interpolation(&self, display: DisplayRef) -> Option<i32>;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_of(&*host) {
+                let _ = reply.send(crate::handles::format_opt(__b.display_start_interpolation(crate::handles::parse_ref::<mod_api::DisplayRef>(&display).expect("unknown handle"))));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::DisplaysBackendDisplayTeleportDuration { display, reply } => {
-            // TODO: bind to real host.display_teleport_duration(...) [fn display_teleport_duration(&self, display: DisplayRef) -> Option<i32>;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_of(&*host) {
+                let _ = reply.send(crate::handles::format_opt(__b.display_teleport_duration(crate::handles::parse_ref::<mod_api::DisplayRef>(&display).expect("unknown handle"))));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::DisplaysBackendDisplayText { display, reply } => {
-            // TODO: bind to real host.display_text(...) [fn display_text(&self, display: DisplayRef) -> Result<Option<Text>, TextFormError>;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_of(&*host) {
+                let _ = reply.send(crate::handles::format_debug_result(__b.display_text(crate::handles::parse_ref::<mod_api::DisplayRef>(&display).expect("unknown handle"))));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::DisplaysBackendDisplayLineWidth { display, reply } => {
-            // TODO: bind to real host.display_line_width(...) [fn display_line_width(&self, display: DisplayRef) -> Option<i32>;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_of(&*host) {
+                let _ = reply.send(crate::handles::format_opt(__b.display_line_width(crate::handles::parse_ref::<mod_api::DisplayRef>(&display).expect("unknown handle"))));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::DisplaysBackendDisplayBackground { display, reply } => {
-            // TODO: bind to real host.display_background(...) [fn display_background(&self, display: DisplayRef) -> Option<i32>;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_of(&*host) {
+                let _ = reply.send(crate::handles::format_opt(__b.display_background(crate::handles::parse_ref::<mod_api::DisplayRef>(&display).expect("unknown handle"))));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::DisplaysBackendDisplayTextOpacity { display, reply } => {
-            // TODO: bind to real host.display_text_opacity(...) [fn display_text_opacity(&self, display: DisplayRef) -> Option<i8>;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_of(&*host) {
+                let _ = reply.send(crate::handles::format_opt(__b.display_text_opacity(crate::handles::parse_ref::<mod_api::DisplayRef>(&display).expect("unknown handle"))));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::DisplaysBackendDisplayTextShadow { display, reply } => {
-            // TODO: bind to real host.display_text_shadow(...) [fn display_text_shadow(&self, display: DisplayRef) -> Option<bool>;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_of(&*host) {
+                let _ = reply.send(crate::handles::format_opt(__b.display_text_shadow(crate::handles::parse_ref::<mod_api::DisplayRef>(&display).expect("unknown handle"))));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::DisplaysBackendDisplaySeeThrough { display, reply } => {
-            // TODO: bind to real host.display_see_through(...) [fn display_see_through(&self, display: DisplayRef) -> Option<bool>;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_of(&*host) {
+                let _ = reply.send(crate::handles::format_opt(__b.display_see_through(crate::handles::parse_ref::<mod_api::DisplayRef>(&display).expect("unknown handle"))));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::DisplaysBackendDisplayDefaultBackground { display, reply } => {
-            // TODO: bind to real host.display_default_background(...) [fn display_default_background(&self, display: DisplayRef) -> Option<bool>;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_of(&*host) {
+                let _ = reply.send(crate::handles::format_opt(__b.display_default_background(crate::handles::parse_ref::<mod_api::DisplayRef>(&display).expect("unknown handle"))));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::DisplaysBackendDisplayAlignment { display, reply } => {
-            // TODO: bind to real host.display_alignment(...) [fn display_alignment(&self, display: DisplayRef) -> Option<TextAlignment>;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_of(&*host) {
+                let _ = reply.send(crate::handles::format_debug_opt(__b.display_alignment(crate::handles::parse_ref::<mod_api::DisplayRef>(&display).expect("unknown handle"))));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::DisplaysBackendDisplayBlockState { display, reply } => {
-            // TODO: bind to real host.display_block_state(...) [fn display_block_state(&self, display: DisplayRef) -> Option<BlockState>;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_of(&*host) {
+                let _ = reply.send(crate::handles::format_handle_opt(__b.display_block_state(crate::handles::parse_ref::<mod_api::DisplayRef>(&display).expect("unknown handle"))));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::DisplaysBackendDisplayItemStack { display, read, reply } => {
             // TODO: bind to real host.display_item_stack(...) [fn display_item_stack( &self, display: DisplayRef, read: &mut dyn for<'a> FnMut(ItemStackView<'a>), ) -> Option<()>;]
             let _ = reply.send(Default::default());
         }
         HostCommand::DisplaysBackendDisplayItemContext { display, reply } => {
-            // TODO: bind to real host.display_item_context(...) [fn display_item_context(&self, display: DisplayRef) -> Option<ItemDisplayContext>;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_of(&*host) {
+                let _ = reply.send(crate::handles::format_debug_opt(__b.display_item_context(crate::handles::parse_ref::<mod_api::DisplayRef>(&display).expect("unknown handle"))));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::DisplaysBackendMutDisplaySetTransformation { display, transformation, reply } => {
             // TODO: bind to real host.display_set_transformation(...) [fn display_set_transformation( &mut self, display: DisplayRef, transformation: Transformation, ) -> bool;]
@@ -11107,76 +11425,124 @@ pub fn dispatch_server(cmd: HostCommand, host: &mut dyn mod_api::ServerHost) {
             let _ = reply.send(Default::default());
         }
         HostCommand::DisplaysBackendMutDisplaySetShadowRadius { display, radius, reply } => {
-            // TODO: bind to real host.display_set_shadow_radius(...) [fn display_set_shadow_radius(&mut self, display: DisplayRef, radius: f32) -> bool;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_mut_of(host) {
+                let _ = reply.send(__b.display_set_shadow_radius(crate::handles::parse_ref::<mod_api::DisplayRef>(&display).expect("unknown handle"), radius));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::DisplaysBackendMutDisplaySetShadowStrength { display, strength, reply } => {
-            // TODO: bind to real host.display_set_shadow_strength(...) [fn display_set_shadow_strength(&mut self, display: DisplayRef, strength: f32) -> bool;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_mut_of(host) {
+                let _ = reply.send(__b.display_set_shadow_strength(crate::handles::parse_ref::<mod_api::DisplayRef>(&display).expect("unknown handle"), strength));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::DisplaysBackendMutDisplaySetWidth { display, width, reply } => {
-            // TODO: bind to real host.display_set_width(...) [fn display_set_width(&mut self, display: DisplayRef, width: f32) -> bool;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_mut_of(host) {
+                let _ = reply.send(__b.display_set_width(crate::handles::parse_ref::<mod_api::DisplayRef>(&display).expect("unknown handle"), width));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::DisplaysBackendMutDisplaySetHeight { display, height, reply } => {
-            // TODO: bind to real host.display_set_height(...) [fn display_set_height(&mut self, display: DisplayRef, height: f32) -> bool;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_mut_of(host) {
+                let _ = reply.send(__b.display_set_height(crate::handles::parse_ref::<mod_api::DisplayRef>(&display).expect("unknown handle"), height));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::DisplaysBackendMutDisplaySetGlowColorOverride { display, color, reply } => {
-            // TODO: bind to real host.display_set_glow_color_override(...) [fn display_set_glow_color_override(&mut self, display: DisplayRef, color: i32) -> bool;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_mut_of(host) {
+                let _ = reply.send(__b.display_set_glow_color_override(crate::handles::parse_ref::<mod_api::DisplayRef>(&display).expect("unknown handle"), color));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::DisplaysBackendMutDisplaySetInterpolationDuration { display, ticks, reply } => {
-            // TODO: bind to real host.display_set_interpolation_duration(...) [fn display_set_interpolation_duration(&mut self, display: DisplayRef, ticks: i32) -> bool;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_mut_of(host) {
+                let _ = reply.send(__b.display_set_interpolation_duration(crate::handles::parse_ref::<mod_api::DisplayRef>(&display).expect("unknown handle"), ticks));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::DisplaysBackendMutDisplaySetStartInterpolation { display, ticks, reply } => {
-            // TODO: bind to real host.display_set_start_interpolation(...) [fn display_set_start_interpolation(&mut self, display: DisplayRef, ticks: i32) -> bool;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_mut_of(host) {
+                let _ = reply.send(__b.display_set_start_interpolation(crate::handles::parse_ref::<mod_api::DisplayRef>(&display).expect("unknown handle"), ticks));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::DisplaysBackendMutDisplaySetTeleportDuration { display, ticks, reply } => {
-            // TODO: bind to real host.display_set_teleport_duration(...) [fn display_set_teleport_duration(&mut self, display: DisplayRef, ticks: i32) -> bool;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_mut_of(host) {
+                let _ = reply.send(__b.display_set_teleport_duration(crate::handles::parse_ref::<mod_api::DisplayRef>(&display).expect("unknown handle"), ticks));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::DisplaysBackendMutDisplaySetText { display, text, reply } => {
             // TODO: bind to real host.display_set_text(...) [fn display_set_text(&mut self, display: DisplayRef, text: Text) -> Result<bool, TextFormError>;]
             let _ = reply.send(Default::default());
         }
         HostCommand::DisplaysBackendMutDisplaySetLineWidth { display, width, reply } => {
-            // TODO: bind to real host.display_set_line_width(...) [fn display_set_line_width(&mut self, display: DisplayRef, width: i32) -> bool;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_mut_of(host) {
+                let _ = reply.send(__b.display_set_line_width(crate::handles::parse_ref::<mod_api::DisplayRef>(&display).expect("unknown handle"), width));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::DisplaysBackendMutDisplaySetBackground { display, argb, reply } => {
-            // TODO: bind to real host.display_set_background(...) [fn display_set_background(&mut self, display: DisplayRef, argb: i32) -> bool;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_mut_of(host) {
+                let _ = reply.send(__b.display_set_background(crate::handles::parse_ref::<mod_api::DisplayRef>(&display).expect("unknown handle"), argb));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::DisplaysBackendMutDisplaySetTextOpacity { display, opacity, reply } => {
-            // TODO: bind to real host.display_set_text_opacity(...) [fn display_set_text_opacity(&mut self, display: DisplayRef, opacity: i8) -> bool;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_mut_of(host) {
+                let _ = reply.send(__b.display_set_text_opacity(crate::handles::parse_ref::<mod_api::DisplayRef>(&display).expect("unknown handle"), opacity));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::DisplaysBackendMutDisplaySetTextShadow { display, on, reply } => {
-            // TODO: bind to real host.display_set_text_shadow(...) [fn display_set_text_shadow(&mut self, display: DisplayRef, on: bool) -> bool;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_mut_of(host) {
+                let _ = reply.send(__b.display_set_text_shadow(crate::handles::parse_ref::<mod_api::DisplayRef>(&display).expect("unknown handle"), on));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::DisplaysBackendMutDisplaySetSeeThrough { display, on, reply } => {
-            // TODO: bind to real host.display_set_see_through(...) [fn display_set_see_through(&mut self, display: DisplayRef, on: bool) -> bool;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_mut_of(host) {
+                let _ = reply.send(__b.display_set_see_through(crate::handles::parse_ref::<mod_api::DisplayRef>(&display).expect("unknown handle"), on));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::DisplaysBackendMutDisplaySetDefaultBackground { display, on, reply } => {
-            // TODO: bind to real host.display_set_default_background(...) [fn display_set_default_background(&mut self, display: DisplayRef, on: bool) -> bool;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_mut_of(host) {
+                let _ = reply.send(__b.display_set_default_background(crate::handles::parse_ref::<mod_api::DisplayRef>(&display).expect("unknown handle"), on));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::DisplaysBackendMutDisplaySetAlignment { display, alignment, reply } => {
             // TODO: bind to real host.display_set_alignment(...) [fn display_set_alignment(&mut self, display: DisplayRef, alignment: TextAlignment) -> bool;]
             let _ = reply.send(Default::default());
         }
         HostCommand::DisplaysBackendMutDisplaySetBlockState { display, state, reply } => {
-            // TODO: bind to real host.display_set_block_state(...) [fn display_set_block_state(&mut self, display: DisplayRef, state: BlockState) -> bool;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_mut_of(host) {
+                let _ = reply.send(__b.display_set_block_state(crate::handles::parse_ref::<mod_api::DisplayRef>(&display).expect("unknown handle"), crate::handles::parse_ref::<mod_api::BlockState>(&state).expect("unknown handle")));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::DisplaysBackendMutDisplaySetItem { display, stack, reply } => {
-            // TODO: bind to real host.display_set_item(...) [fn display_set_item( &mut self, display: DisplayRef, stack: Option<ItemStack>, ) -> Result<bool, StackWriteError>;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_mut_of(host) {
+                let _ = reply.send(crate::handles::format_result(__b.display_set_item(crate::handles::parse_ref::<mod_api::DisplayRef>(&display).expect("unknown handle"), crate::handles::parse_opt_ref::<mod_api::ItemStack>(&stack))));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::DisplaysBackendMutDisplaySetItemContext { display, context, reply } => {
             // TODO: bind to real host.display_set_item_context(...) [fn display_set_item_context( &mut self, display: DisplayRef, context: ItemDisplayContext, ) -> bool;]
@@ -11587,40 +11953,44 @@ pub fn dispatch_server(cmd: HostCommand, host: &mut dyn mod_api::ServerHost) {
             let _ = reply.send(Default::default());
         }
         HostCommand::EntitiesHostEntity { id, reply } => {
-            // TODO: bind to real host.entity(...) [fn entity(&self, id: u32) -> Option<EntityRef>;]
-            let _ = reply.send(Default::default());
+            let _ = reply.send(crate::handles::format_handle_opt(host.entity(id)));
         }
         HostCommand::EntitiesHostLevel { dimension, reply } => {
-            // TODO: bind to real host.level(...) [fn level(&self, dimension: &str) -> Option<LevelRef>;]
-            let _ = reply.send(Default::default());
+            let _ = reply.send(crate::handles::format_handle_opt(host.level(&dimension)));
         }
         HostCommand::EntitiesServerHostExperienceOrb { entity, arg1, arg2, and______Err_LevelReadError, reply } => {
             // TODO: bind to real host.experience_orb(...) [fn experience_orb(&self, entity: EntityRef) -> Result<Option<ExperienceOrbRef>, LevelReadError>; } /// The handles' reads of the `entities` area, implemented by the game and reached through [`Backend`]. // hidden: a handle's backend, reached through `Backend`; mods call the handle, never this trait #[doc(hidden)] #[sunrise_mod_api_macros::host_area] pub trait EntitiesBackend { /// Side: server. /// The orb's signed points value (`ExperienceOrb.getValue()`, `DATA_VALUE` int). /// Works across active and parked server levels. Returns /// `Err(LevelReadError::Stale)` for a stale, removed, or held-out orb, and /// `Err(LevelReadError::Unavailable)` on a client or outside the world phase. fn experience_orb_value(&self, orb: ExperienceOrbRef) -> Result<i32, LevelReadError>;]
             let _ = reply.send(Default::default());
         }
         HostCommand::EntitiesServerHostExperienceOrbCount { orb, reply } => {
-            // TODO: bind to real host.experience_orb_count(...) [fn experience_orb_count(&self, orb: ExperienceOrbRef) -> Result<u32, LevelReadError>;]
-            let _ = reply.send(Default::default());
+            let _ = reply.send(crate::handles::format_result(host.experience_orb_count(crate::handles::parse_ref::<mod_api::ExperienceOrbRef>(&orb).expect("unknown handle"))));
         }
         HostCommand::EntitiesServerHostExperienceOrbAge { orb, reply } => {
-            // TODO: bind to real host.experience_orb_age(...) [fn experience_orb_age(&self, orb: ExperienceOrbRef) -> Result<i32, LevelReadError>;]
-            let _ = reply.send(Default::default());
+            let _ = reply.send(crate::handles::format_result(host.experience_orb_age(crate::handles::parse_ref::<mod_api::ExperienceOrbRef>(&orb).expect("unknown handle"))));
         }
         HostCommand::EntitiesServerHostEntityResidency { entity, reply } => {
-            // TODO: bind to real host.entity_residency(...) [fn entity_residency(&self, entity: EntityRef) -> EntityResidency;]
-            let _ = reply.send(Default::default());
+            let _ = reply.send(format!("{:?}", host.entity_residency(crate::handles::parse_ref::<mod_api::EntityRef>(&entity).expect("unknown handle"))));
         }
         HostCommand::EntitiesBackendMutExperienceOrbSetValue { orb, value, reply } => {
-            // TODO: bind to real host.experience_orb_set_value(...) [fn experience_orb_set_value( &mut self, orb: ExperienceOrbRef, value: i32, ) -> Result<(), ExperienceOrbWriteError>;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_mut_of(host) {
+                let _ = reply.send(match __b.experience_orb_set_value(crate::handles::parse_ref::<mod_api::ExperienceOrbRef>(&orb).expect("unknown handle"), value) { Ok(()) => "ok".to_string(), Err(e) => format!("err:{e:?}") });
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::EntitiesBackendMutExperienceOrbSetCount { orb, count, reply } => {
-            // TODO: bind to real host.experience_orb_set_count(...) [fn experience_orb_set_count( &mut self, orb: ExperienceOrbRef, count: u32, ) -> Result<(), ExperienceOrbWriteError>;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_mut_of(host) {
+                let _ = reply.send(match __b.experience_orb_set_count(crate::handles::parse_ref::<mod_api::ExperienceOrbRef>(&orb).expect("unknown handle"), count) { Ok(()) => "ok".to_string(), Err(e) => format!("err:{e:?}") });
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::EntitiesBackendMutExperienceOrbSetAge { orb, age, reply } => {
-            // TODO: bind to real host.experience_orb_set_age(...) [fn experience_orb_set_age( &mut self, orb: ExperienceOrbRef, age: i32, ) -> Result<(), ExperienceOrbWriteError>;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_mut_of(host) {
+                let _ = reply.send(match __b.experience_orb_set_age(crate::handles::parse_ref::<mod_api::ExperienceOrbRef>(&orb).expect("unknown handle"), age) { Ok(()) => "ok".to_string(), Err(e) => format!("err:{e:?}") });
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::EntityActionsBackendMutEntityRunCommand { entity, line, level, suppress_output, reply } => {
             // TODO: bind to real host.entity_run_command(...) [fn entity_run_command( &mut self, entity: EntityRef, line: &str, level: PermissionLevel, suppress_output: bool, ) -> bool;]
@@ -11631,20 +12001,32 @@ pub fn dispatch_server(cmd: HostCommand, host: &mut dyn mod_api::ServerHost) {
             let _ = reply.send(Default::default());
         }
         HostCommand::EntityActionsBackendMutEntitySpawnAtLocation { entity, stack, y_offset, reply } => {
-            // TODO: bind to real host.entity_spawn_at_location(...) [fn entity_spawn_at_location( &mut self, entity: EntityRef, stack: ItemStack, y_offset: f32, ) -> Result<Option<EntityRef>, StackWriteError>;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_mut_of(host) {
+                let _ = reply.send(crate::handles::format_handle_result_opt(__b.entity_spawn_at_location(crate::handles::parse_ref::<mod_api::EntityRef>(&entity).expect("unknown handle"), crate::handles::parse_ref::<mod_api::ItemStack>(&stack).expect("unknown handle"), y_offset)));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::EntityActionsBackendMutEntityPlaySound { entity, sound, volume, pitch, reply } => {
-            // TODO: bind to real host.entity_play_sound(...) [fn entity_play_sound( &mut self, entity: EntityRef, sound: &str, volume: f32, pitch: f32, ) -> bool;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_mut_of(host) {
+                let _ = reply.send(__b.entity_play_sound(crate::handles::parse_ref::<mod_api::EntityRef>(&entity).expect("unknown handle"), &sound, volume, pitch));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::EntityActionsBackendMutEntityGameEvent { entity, event, reply } => {
-            // TODO: bind to real host.entity_game_event(...) [fn entity_game_event(&mut self, entity: EntityRef, event: &str) -> bool;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_mut_of(host) {
+                let _ = reply.send(__b.entity_game_event(crate::handles::parse_ref::<mod_api::EntityRef>(&entity).expect("unknown handle"), &event));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::EntityActionsBackendMutEntityBroadcastEvent { entity, id, reply } => {
-            // TODO: bind to real host.entity_broadcast_event(...) [fn entity_broadcast_event(&mut self, entity: EntityRef, id: u8) -> bool;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_mut_of(host) {
+                let _ = reply.send(__b.entity_broadcast_event(crate::handles::parse_ref::<mod_api::EntityRef>(&entity).expect("unknown handle"), id));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::EntityActionsBackendMutEntityPlayBoundSound { entity, sound, source, volume, pitch, reply } => {
             // TODO: bind to real host.entity_play_bound_sound(...) [fn entity_play_bound_sound( &mut self, entity: EntityRef, sound: &str, source: SoundSource, volume: f32, pitch: f32, ) -> bool;]
@@ -11659,312 +12041,519 @@ pub fn dispatch_server(cmd: HostCommand, host: &mut dyn mod_api::ServerHost) {
             let _ = reply.send(Default::default());
         }
         HostCommand::EntityAirFluidsBackendEntityEyeFluid { entity, reply } => {
-            // TODO: bind to real host.entity_eye_fluid(...) [fn entity_eye_fluid(&self, entity: EntityRef) -> Option<Option<&'static str>>;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_of(&*host) {
+                let _ = reply.send(crate::handles::format_debug_opt(__b.entity_eye_fluid(crate::handles::parse_ref::<mod_api::EntityRef>(&entity).expect("unknown handle"))));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::EntityAirFluidsBackendEntityIsInWater { entity, reply } => {
-            // TODO: bind to real host.entity_is_in_water(...) [fn entity_is_in_water(&self, entity: EntityRef) -> Option<bool>;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_of(&*host) {
+                let _ = reply.send(crate::handles::format_opt(__b.entity_is_in_water(crate::handles::parse_ref::<mod_api::EntityRef>(&entity).expect("unknown handle"))));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::EntityAirFluidsBackendEntityIsInLava { entity, reply } => {
-            // TODO: bind to real host.entity_is_in_lava(...) [fn entity_is_in_lava(&self, entity: EntityRef) -> Option<bool>;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_of(&*host) {
+                let _ = reply.send(crate::handles::format_opt(__b.entity_is_in_lava(crate::handles::parse_ref::<mod_api::EntityRef>(&entity).expect("unknown handle"))));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::EntityAirFluidsBackendEntityIsUnderWater { entity, reply } => {
-            // TODO: bind to real host.entity_is_under_water(...) [fn entity_is_under_water(&self, entity: EntityRef) -> Option<bool>;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_of(&*host) {
+                let _ = reply.send(crate::handles::format_opt(__b.entity_is_under_water(crate::handles::parse_ref::<mod_api::EntityRef>(&entity).expect("unknown handle"))));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::EntityAirFluidsBackendEntityAirSupply { entity, reply } => {
-            // TODO: bind to real host.entity_air_supply(...) [fn entity_air_supply(&self, entity: EntityRef) -> Option<i32>;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_of(&*host) {
+                let _ = reply.send(crate::handles::format_opt(__b.entity_air_supply(crate::handles::parse_ref::<mod_api::EntityRef>(&entity).expect("unknown handle"))));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::EntityAirFluidsBackendEntityMaxAirSupply { entity, reply } => {
-            // TODO: bind to real host.entity_max_air_supply(...) [fn entity_max_air_supply(&self, entity: EntityRef) -> Option<i32>;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_of(&*host) {
+                let _ = reply.send(crate::handles::format_opt(__b.entity_max_air_supply(crate::handles::parse_ref::<mod_api::EntityRef>(&entity).expect("unknown handle"))));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::EntityAirFluidsBackendMutEntitySetAirSupply { entity, air, reply } => {
-            // TODO: bind to real host.entity_set_air_supply(...) [fn entity_set_air_supply(&mut self, entity: EntityRef, air: i32) -> bool;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_mut_of(host) {
+                let _ = reply.send(__b.entity_set_air_supply(crate::handles::parse_ref::<mod_api::EntityRef>(&entity).expect("unknown handle"), air));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::EntityDamageBackendEntityPermanentlyInvulnerable { entity, reply } => {
-            // TODO: bind to real host.entity_permanently_invulnerable(...) [fn entity_permanently_invulnerable(&self, entity: EntityRef) -> Option<bool>;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_of(&*host) {
+                let _ = reply.send(crate::handles::format_opt(__b.entity_permanently_invulnerable(crate::handles::parse_ref::<mod_api::EntityRef>(&entity).expect("unknown handle"))));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::EntityDamageBackendEntityInvulnerableTime { entity, reply } => {
-            // TODO: bind to real host.entity_invulnerable_time(...) [fn entity_invulnerable_time(&self, entity: EntityRef) -> Option<i32>;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_of(&*host) {
+                let _ = reply.send(crate::handles::format_opt(__b.entity_invulnerable_time(crate::handles::parse_ref::<mod_api::EntityRef>(&entity).expect("unknown handle"))));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::EntityDamageBackendEntityDamageCooldownTime { entity, reply } => {
-            // TODO: bind to real host.entity_damage_cooldown_time(...) [fn entity_damage_cooldown_time(&self, entity: EntityRef) -> Option<i32>;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_of(&*host) {
+                let _ = reply.send(crate::handles::format_opt(__b.entity_damage_cooldown_time(crate::handles::parse_ref::<mod_api::EntityRef>(&entity).expect("unknown handle"))));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::EntityDamageBackendEntityInvulnerableToDamage { entity, damage_type, reply } => {
-            // TODO: bind to real host.entity_invulnerable_to_damage(...) [fn entity_invulnerable_to_damage(&self, entity: EntityRef, damage_type: &str) -> Option<bool>;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_of(&*host) {
+                let _ = reply.send(crate::handles::format_opt(__b.entity_invulnerable_to_damage(crate::handles::parse_ref::<mod_api::EntityRef>(&entity).expect("unknown handle"), &damage_type)));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::EntityDamageBackendEntityEntitiesTeamDamageAllowed { entity, source, reply } => {
-            // TODO: bind to real host.entity_entities_team_damage_allowed(...) [fn entity_entities_team_damage_allowed( &self, entity: EntityRef, source: EntityRef, ) -> Option<bool>;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_of(&*host) {
+                let _ = reply.send(crate::handles::format_opt(__b.entity_entities_team_damage_allowed(crate::handles::parse_ref::<mod_api::EntityRef>(&entity).expect("unknown handle"), crate::handles::parse_ref::<mod_api::EntityRef>(&source).expect("unknown handle"))));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::EntityDamageBackendEntityInvulnerableToPiercingWeapon { entity, reply } => {
-            // TODO: bind to real host.entity_invulnerable_to_piercing_weapon(...) [fn entity_invulnerable_to_piercing_weapon(&self, entity: EntityRef) -> Option<bool>;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_of(&*host) {
+                let _ = reply.send(crate::handles::format_opt(__b.entity_invulnerable_to_piercing_weapon(crate::handles::parse_ref::<mod_api::EntityRef>(&entity).expect("unknown handle"))));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::EntityDamageBackendMutEntityRollDeathLoot { entity, table, source, last_damage_player, reply } => {
             // TODO: bind to real host.entity_roll_death_loot(...) [fn entity_roll_death_loot( &mut self, entity: EntityRef, table: Option<&Identifier>, source: LootDamageSource<'_>, last_damage_player: Option<PlayerRef>, ) -> Result<Vec<ItemStack>, DeathLootError>;]
             let _ = reply.send(Default::default());
         }
         HostCommand::EntityDamageBackendMutEntitySetInvulnerable { entity, invulnerable, reply } => {
-            // TODO: bind to real host.entity_set_invulnerable(...) [fn entity_set_invulnerable(&mut self, entity: EntityRef, invulnerable: bool) -> bool;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_mut_of(host) {
+                let _ = reply.send(__b.entity_set_invulnerable(crate::handles::parse_ref::<mod_api::EntityRef>(&entity).expect("unknown handle"), invulnerable));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::EntityDamageBackendMutEntitySetDamageCooldownTime { entity, ticks, reply } => {
-            // TODO: bind to real host.entity_set_damage_cooldown_time(...) [fn entity_set_damage_cooldown_time(&mut self, entity: EntityRef, ticks: i32) -> bool;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_mut_of(host) {
+                let _ = reply.send(__b.entity_set_damage_cooldown_time(crate::handles::parse_ref::<mod_api::EntityRef>(&entity).expect("unknown handle"), ticks));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::EntityDamageBackendMutEntitySetInvulnerableTime { entity, ticks, reply } => {
-            // TODO: bind to real host.entity_set_invulnerable_time(...) [fn entity_set_invulnerable_time(&mut self, entity: EntityRef, ticks: i32) -> bool;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_mut_of(host) {
+                let _ = reply.send(__b.entity_set_invulnerable_time(crate::handles::parse_ref::<mod_api::EntityRef>(&entity).expect("unknown handle"), ticks));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::EntityDamageBackendMutEntityHurt { entity, damage_type, amount, direct, causing, reply } => {
-            // TODO: bind to real host.entity_hurt(...) [fn entity_hurt( &mut self, entity: EntityRef, damage_type: &str, amount: f32, direct: Option<EntityRef>, causing: Option<EntityRef>, ) -> Option<bool>;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_mut_of(host) {
+                let _ = reply.send(crate::handles::format_opt(__b.entity_hurt(crate::handles::parse_ref::<mod_api::EntityRef>(&entity).expect("unknown handle"), &damage_type, amount, crate::handles::parse_opt_ref::<mod_api::EntityRef>(&direct), crate::handles::parse_opt_ref::<mod_api::EntityRef>(&causing))));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::EntityDataBackendEntityTags { entity, reply } => {
-            // TODO: bind to real host.entity_tags(...) [fn entity_tags(&self, entity: EntityRef) -> Option<EntityTags<'_>>;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_of(&*host) {
+                let _ = reply.send(crate::handles::format_debug_opt(__b.entity_tags(crate::handles::parse_ref::<mod_api::EntityRef>(&entity).expect("unknown handle"))));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::EntityDataBackendMutEntityNbt { entity, reply } => {
-            // TODO: bind to real host.entity_nbt(...) [fn entity_nbt(&mut self, entity: EntityRef) -> Option<Compound>;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_mut_of(host) {
+                let _ = reply.send(crate::handles::format_debug_opt(__b.entity_nbt(crate::handles::parse_ref::<mod_api::EntityRef>(&entity).expect("unknown handle"))));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::EntityDataBackendMutEntityMergeNbt { entity, nbt, reply } => {
             // TODO: bind to real host.entity_merge_nbt(...) [fn entity_merge_nbt(&mut self, entity: EntityRef, nbt: Compound) -> bool;]
             let _ = reply.send(Default::default());
         }
         HostCommand::EntityDataBackendMutEntityAddTag { entity, tag, reply } => {
-            // TODO: bind to real host.entity_add_tag(...) [fn entity_add_tag(&mut self, entity: EntityRef, tag: &str) -> bool;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_mut_of(host) {
+                let _ = reply.send(__b.entity_add_tag(crate::handles::parse_ref::<mod_api::EntityRef>(&entity).expect("unknown handle"), &tag));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::EntityDataBackendMutEntityRemoveTag { entity, tag, reply } => {
-            // TODO: bind to real host.entity_remove_tag(...) [fn entity_remove_tag(&mut self, entity: EntityRef, tag: &str) -> bool;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_mut_of(host) {
+                let _ = reply.send(__b.entity_remove_tag(crate::handles::parse_ref::<mod_api::EntityRef>(&entity).expect("unknown handle"), &tag));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::EntityFireFrostBackendEntityIsOnFire { entity, reply } => {
-            // TODO: bind to real host.entity_is_on_fire(...) [fn entity_is_on_fire(&self, entity: EntityRef) -> Option<bool>;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_of(&*host) {
+                let _ = reply.send(crate::handles::format_opt(__b.entity_is_on_fire(crate::handles::parse_ref::<mod_api::EntityRef>(&entity).expect("unknown handle"))));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::EntityFireFrostBackendEntityFireImmune { entity, reply } => {
-            // TODO: bind to real host.entity_fire_immune(...) [fn entity_fire_immune(&self, entity: EntityRef) -> Option<bool>;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_of(&*host) {
+                let _ = reply.send(crate::handles::format_opt(__b.entity_fire_immune(crate::handles::parse_ref::<mod_api::EntityRef>(&entity).expect("unknown handle"))));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::EntityFireFrostBackendEntityFireTicks { entity, reply } => {
-            // TODO: bind to real host.entity_fire_ticks(...) [fn entity_fire_ticks(&self, entity: EntityRef) -> Option<i32>;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_of(&*host) {
+                let _ = reply.send(crate::handles::format_opt(__b.entity_fire_ticks(crate::handles::parse_ref::<mod_api::EntityRef>(&entity).expect("unknown handle"))));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::EntityFireFrostBackendEntityTicksFrozen { entity, reply } => {
-            // TODO: bind to real host.entity_ticks_frozen(...) [fn entity_ticks_frozen(&self, entity: EntityRef) -> Option<i32>;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_of(&*host) {
+                let _ = reply.send(crate::handles::format_opt(__b.entity_ticks_frozen(crate::handles::parse_ref::<mod_api::EntityRef>(&entity).expect("unknown handle"))));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::EntityFireFrostBackendMutEntitySetFireImmunity { entity, immune, reply } => {
-            // TODO: bind to real host.entity_set_fire_immunity(...) [fn entity_set_fire_immunity(&mut self, entity: EntityRef, immune: bool) -> bool;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_mut_of(host) {
+                let _ = reply.send(__b.entity_set_fire_immunity(crate::handles::parse_ref::<mod_api::EntityRef>(&entity).expect("unknown handle"), immune));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::EntityFireFrostBackendMutEntitySetRemainingFireTicks { entity, ticks, reply } => {
-            // TODO: bind to real host.entity_set_remaining_fire_ticks(...) [fn entity_set_remaining_fire_ticks(&mut self, entity: EntityRef, ticks: i32) -> bool;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_mut_of(host) {
+                let _ = reply.send(__b.entity_set_remaining_fire_ticks(crate::handles::parse_ref::<mod_api::EntityRef>(&entity).expect("unknown handle"), ticks));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::EntityFireFrostBackendMutEntityClearFire { entity, reply } => {
-            // TODO: bind to real host.entity_clear_fire(...) [fn entity_clear_fire(&mut self, entity: EntityRef) -> bool;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_mut_of(host) {
+                let _ = reply.send(__b.entity_clear_fire(crate::handles::parse_ref::<mod_api::EntityRef>(&entity).expect("unknown handle")));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::EntityFireFrostBackendMutEntityExtinguishFire { entity, reply } => {
-            // TODO: bind to real host.entity_extinguish_fire(...) [fn entity_extinguish_fire(&mut self, entity: EntityRef) -> bool;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_mut_of(host) {
+                let _ = reply.send(__b.entity_extinguish_fire(crate::handles::parse_ref::<mod_api::EntityRef>(&entity).expect("unknown handle")));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::EntityFireFrostBackendMutEntitySetTicksFrozen { entity, ticks, reply } => {
-            // TODO: bind to real host.entity_set_ticks_frozen(...) [fn entity_set_ticks_frozen(&mut self, entity: EntityRef, ticks: i32) -> bool;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_mut_of(host) {
+                let _ = reply.send(__b.entity_set_ticks_frozen(crate::handles::parse_ref::<mod_api::EntityRef>(&entity).expect("unknown handle"), ticks));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::EntityFlagsBackendEntityIsSilent { entity, reply } => {
-            // TODO: bind to real host.entity_is_silent(...) [fn entity_is_silent(&self, entity: EntityRef) -> Option<bool>;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_of(&*host) {
+                let _ = reply.send(crate::handles::format_opt(__b.entity_is_silent(crate::handles::parse_ref::<mod_api::EntityRef>(&entity).expect("unknown handle"))));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::EntityFlagsBackendEntityGlowing { entity, reply } => {
-            // TODO: bind to real host.entity_glowing(...) [fn entity_glowing(&self, entity: EntityRef) -> Option<bool>;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_of(&*host) {
+                let _ = reply.send(crate::handles::format_opt(__b.entity_glowing(crate::handles::parse_ref::<mod_api::EntityRef>(&entity).expect("unknown handle"))));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::EntityFlagsBackendEntityNoGravity { entity, reply } => {
-            // TODO: bind to real host.entity_no_gravity(...) [fn entity_no_gravity(&self, entity: EntityRef) -> Option<bool>;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_of(&*host) {
+                let _ = reply.send(crate::handles::format_opt(__b.entity_no_gravity(crate::handles::parse_ref::<mod_api::EntityRef>(&entity).expect("unknown handle"))));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::EntityFlagsBackendEntityIsInvisible { entity, reply } => {
-            // TODO: bind to real host.entity_is_invisible(...) [fn entity_is_invisible(&self, entity: EntityRef) -> Option<bool>;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_of(&*host) {
+                let _ = reply.send(crate::handles::format_opt(__b.entity_is_invisible(crate::handles::parse_ref::<mod_api::EntityRef>(&entity).expect("unknown handle"))));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::EntityFlagsBackendMutEntitySetSilent { entity, silent, reply } => {
-            // TODO: bind to real host.entity_set_silent(...) [fn entity_set_silent(&mut self, entity: EntityRef, silent: bool) -> bool;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_mut_of(host) {
+                let _ = reply.send(__b.entity_set_silent(crate::handles::parse_ref::<mod_api::EntityRef>(&entity).expect("unknown handle"), silent));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::EntityFlagsBackendMutEntitySetGlowing { entity, glowing, reply } => {
-            // TODO: bind to real host.entity_set_glowing(...) [fn entity_set_glowing(&mut self, entity: EntityRef, glowing: bool) -> bool;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_mut_of(host) {
+                let _ = reply.send(__b.entity_set_glowing(crate::handles::parse_ref::<mod_api::EntityRef>(&entity).expect("unknown handle"), glowing));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::EntityFlagsBackendMutEntitySetNoGravity { entity, no_gravity, reply } => {
-            // TODO: bind to real host.entity_set_no_gravity(...) [fn entity_set_no_gravity(&mut self, entity: EntityRef, no_gravity: bool) -> bool;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_mut_of(host) {
+                let _ = reply.send(__b.entity_set_no_gravity(crate::handles::parse_ref::<mod_api::EntityRef>(&entity).expect("unknown handle"), no_gravity));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::EntityFlagsBackendMutEntitySetInvisible { entity, invisible, reply } => {
-            // TODO: bind to real host.entity_set_invisible(...) [fn entity_set_invisible(&mut self, entity: EntityRef, invisible: bool) -> bool;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_mut_of(host) {
+                let _ = reply.send(__b.entity_set_invisible(crate::handles::parse_ref::<mod_api::EntityRef>(&entity).expect("unknown handle"), invisible));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::EntityIdentityBackendEntityName { entity, reply } => {
-            // TODO: bind to real host.entity_name(...) [fn entity_name(&self, entity: EntityRef) -> Option<String>;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_of(&*host) {
+                let _ = reply.send(crate::handles::format_opt(__b.entity_name(crate::handles::parse_ref::<mod_api::EntityRef>(&entity).expect("unknown handle"))));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::EntityIdentityBackendEntityCustomName { entity, reply } => {
-            // TODO: bind to real host.entity_custom_name(...) [fn entity_custom_name(&self, entity: EntityRef) -> Result<Option<Text>, TextFormError>;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_of(&*host) {
+                let _ = reply.send(crate::handles::format_debug_result(__b.entity_custom_name(crate::handles::parse_ref::<mod_api::EntityRef>(&entity).expect("unknown handle"))));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::EntityIdentityBackendEntityCustomNameVisible { entity, reply } => {
-            // TODO: bind to real host.entity_custom_name_visible(...) [fn entity_custom_name_visible(&self, entity: EntityRef) -> Option<bool>;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_of(&*host) {
+                let _ = reply.send(crate::handles::format_opt(__b.entity_custom_name_visible(crate::handles::parse_ref::<mod_api::EntityRef>(&entity).expect("unknown handle"))));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::EntityIdentityBackendEntityClassification { entity, reply } => {
-            // TODO: bind to real host.entity_classification(...) [fn entity_classification(&self, entity: EntityRef) -> Option<MobCategory>;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_of(&*host) {
+                let _ = reply.send(crate::handles::format_debug_opt(__b.entity_classification(crate::handles::parse_ref::<mod_api::EntityRef>(&entity).expect("unknown handle"))));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::EntityIdentityBackendEntityVisitTrackers { entity, visit, reply } => {
             // TODO: bind to real host.entity_visit_trackers(...) [fn entity_visit_trackers( &self, entity: EntityRef, visit: &mut dyn FnMut(PlayerRef) -> core::ops::ControlFlow<()>, ) -> Result<core::ops::ControlFlow<()>, EntityReadError>;]
             let _ = reply.send(Default::default());
         }
         HostCommand::EntityIdentityBackendEntityKind { entity, reply } => {
-            // TODO: bind to real host.entity_kind(...) [fn entity_kind(&self, entity: EntityRef) -> Option<EntityTypeKey>;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_of(&*host) {
+                let _ = reply.send(crate::handles::format_debug_opt(__b.entity_kind(crate::handles::parse_ref::<mod_api::EntityRef>(&entity).expect("unknown handle"))));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::EntityIdentityBackendEntityLevel { entity, reply } => {
-            // TODO: bind to real host.entity_level(...) [fn entity_level(&self, entity: EntityRef) -> Option<LevelRef>;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_of(&*host) {
+                let _ = reply.send(crate::handles::format_handle_opt(__b.entity_level(crate::handles::parse_ref::<mod_api::EntityRef>(&entity).expect("unknown handle"))));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::EntityIdentityBackendEntityOwner { entity, reply } => {
-            // TODO: bind to real host.entity_owner(...) [fn entity_owner(&self, entity: EntityRef) -> Option<EntityRef>;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_of(&*host) {
+                let _ = reply.send(crate::handles::format_handle_opt(__b.entity_owner(crate::handles::parse_ref::<mod_api::EntityRef>(&entity).expect("unknown handle"))));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::EntityIdentityBackendEntityIsMultipart { entity, reply } => {
-            // TODO: bind to real host.entity_is_multipart(...) [fn entity_is_multipart(&self, entity: EntityRef) -> Option<bool>;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_of(&*host) {
+                let _ = reply.send(crate::handles::format_opt(__b.entity_is_multipart(crate::handles::parse_ref::<mod_api::EntityRef>(&entity).expect("unknown handle"))));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::EntityIdentityBackendEntityPickResult { entity, reply } => {
-            // TODO: bind to real host.entity_pick_result(...) [fn entity_pick_result(&self, entity: EntityRef) -> Option<ItemStack>;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_of(&*host) {
+                let _ = reply.send(crate::handles::format_handle_opt(__b.entity_pick_result(crate::handles::parse_ref::<mod_api::EntityRef>(&entity).expect("unknown handle"))));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::EntityIdentityBackendEntityVisitParts { entity, visit, reply } => {
             // TODO: bind to real host.entity_visit_parts(...) [fn entity_visit_parts( &self, entity: EntityRef, visit: &mut dyn FnMut(EntityRef) -> core::ops::ControlFlow<()>, ) -> Result<core::ops::ControlFlow<()>, EntityReadError>;]
             let _ = reply.send(Default::default());
         }
         HostCommand::EntityIdentityBackendEntitySoundSource { entity, reply } => {
-            // TODO: bind to real host.entity_sound_source(...) [fn entity_sound_source(&self, entity: EntityRef) -> Option<SoundSource>;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_of(&*host) {
+                let _ = reply.send(crate::handles::format_debug_opt(__b.entity_sound_source(crate::handles::parse_ref::<mod_api::EntityRef>(&entity).expect("unknown handle"))));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::EntityIdentityBackendMutEntitySetCustomName { entity, name, reply } => {
             // TODO: bind to real host.entity_set_custom_name(...) [fn entity_set_custom_name( &mut self, entity: EntityRef, name: Option<Text>, ) -> Result<bool, TextFormError>;]
             let _ = reply.send(Default::default());
         }
         HostCommand::EntityIdentityBackendMutEntitySetCustomNameVisible { entity, visible, reply } => {
-            // TODO: bind to real host.entity_set_custom_name_visible(...) [fn entity_set_custom_name_visible(&mut self, entity: EntityRef, visible: bool) -> bool;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_mut_of(host) {
+                let _ = reply.send(__b.entity_set_custom_name_visible(crate::handles::parse_ref::<mod_api::EntityRef>(&entity).expect("unknown handle"), visible));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::EntityIdentityBackendMutEntityUuid { entity, reply } => {
-            // TODO: bind to real host.entity_uuid(...) [fn entity_uuid(&mut self, entity: EntityRef) -> Option<u128>;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_mut_of(host) {
+                let _ = reply.send(crate::handles::format_debug_opt(__b.entity_uuid(crate::handles::parse_ref::<mod_api::EntityRef>(&entity).expect("unknown handle"))));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::EntityLeashBackendEntityLeashHolder { entity, reply } => {
-            // TODO: bind to real host.entity_leash_holder(...) [fn entity_leash_holder(&self, entity: EntityRef) -> Option<LeashHolder>;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_of(&*host) {
+                let _ = reply.send(crate::handles::format_debug_opt(__b.entity_leash_holder(crate::handles::parse_ref::<mod_api::EntityRef>(&entity).expect("unknown handle"))));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::EntityLeashBackendMutEntityLeashTo { entity, holder, reply } => {
-            // TODO: bind to real host.entity_leash_to(...) [fn entity_leash_to(&mut self, entity: EntityRef, holder: EntityRef) -> bool;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_mut_of(host) {
+                let _ = reply.send(__b.entity_leash_to(crate::handles::parse_ref::<mod_api::EntityRef>(&entity).expect("unknown handle"), crate::handles::parse_ref::<mod_api::EntityRef>(&holder).expect("unknown handle")));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::EntityLeashBackendMutEntityLeashToKnot { entity, pos, reply } => {
-            // TODO: bind to real host.entity_leash_to_knot(...) [fn entity_leash_to_knot(&mut self, entity: EntityRef, pos: [i32; 3]) -> bool;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_mut_of(host) {
+                let _ = reply.send(__b.entity_leash_to_knot(crate::handles::parse_ref::<mod_api::EntityRef>(&entity).expect("unknown handle"), crate::handles::parse_arr::<i32, 3>(&pos).expect("invalid array")));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::EntityLeashBackendMutEntityDetachLeash { entity, drop_lead, reply } => {
-            // TODO: bind to real host.entity_detach_leash(...) [fn entity_detach_leash(&mut self, entity: EntityRef, drop_lead: bool) -> bool;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_mut_of(host) {
+                let _ = reply.send(__b.entity_detach_leash(crate::handles::parse_ref::<mod_api::EntityRef>(&entity).expect("unknown handle"), drop_lead));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::EntityLifetimeBackendEntityAddedToLevel { entity, reply } => {
-            // TODO: bind to real host.entity_added_to_level(...) [fn entity_added_to_level(&self, entity: EntityRef) -> bool;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_of(&*host) {
+                let _ = reply.send(__b.entity_added_to_level(crate::handles::parse_ref::<mod_api::EntityRef>(&entity).expect("unknown handle")));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::EntityLifetimeBackendEntityPortalCooldown { entity, reply } => {
-            // TODO: bind to real host.entity_portal_cooldown(...) [fn entity_portal_cooldown(&self, entity: EntityRef) -> Option<i32>;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_of(&*host) {
+                let _ = reply.send(crate::handles::format_opt(__b.entity_portal_cooldown(crate::handles::parse_ref::<mod_api::EntityRef>(&entity).expect("unknown handle"))));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::EntityLifetimeBackendEntityTickCount { entity, reply } => {
-            // TODO: bind to real host.entity_tick_count(...) [fn entity_tick_count(&self, entity: EntityRef) -> Option<i32>;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_of(&*host) {
+                let _ = reply.send(crate::handles::format_opt(__b.entity_tick_count(crate::handles::parse_ref::<mod_api::EntityRef>(&entity).expect("unknown handle"))));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::EntityLifetimeBackendEntityIsAlive { entity, reply } => {
-            // TODO: bind to real host.entity_is_alive(...) [fn entity_is_alive(&self, entity: EntityRef) -> Option<bool>;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_of(&*host) {
+                let _ = reply.send(crate::handles::format_opt(__b.entity_is_alive(crate::handles::parse_ref::<mod_api::EntityRef>(&entity).expect("unknown handle"))));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::EntityLifetimeBackendMutEntityDiscard { entity, reply } => {
-            // TODO: bind to real host.entity_discard(...) [fn entity_discard(&mut self, entity: EntityRef) -> bool;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_mut_of(host) {
+                let _ = reply.send(__b.entity_discard(crate::handles::parse_ref::<mod_api::EntityRef>(&entity).expect("unknown handle")));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::EntityLifetimeBackendMutEntityRemove { entity, reason, reply } => {
             // TODO: bind to real host.entity_remove(...) [fn entity_remove(&mut self, entity: EntityRef, reason: RemovalReason) -> bool;]
             let _ = reply.send(Default::default());
         }
         HostCommand::EntityLifetimeBackendMutEntityKill { entity, reply } => {
-            // TODO: bind to real host.entity_kill(...) [fn entity_kill(&mut self, entity: EntityRef) -> Result<bool, LevelWriteError>;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_mut_of(host) {
+                let _ = reply.send(crate::handles::format_result(__b.entity_kill(crate::handles::parse_ref::<mod_api::EntityRef>(&entity).expect("unknown handle"))));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::EntityLifetimeBackendMutEntitySetPersistent { entity, persistent, reply } => {
-            // TODO: bind to real host.entity_set_persistent(...) [fn entity_set_persistent( &mut self, entity: EntityRef, persistent: bool, ) -> Result<bool, LevelWriteError>;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_mut_of(host) {
+                let _ = reply.send(crate::handles::format_result(__b.entity_set_persistent(crate::handles::parse_ref::<mod_api::EntityRef>(&entity).expect("unknown handle"), persistent)));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::EntityLifetimeBackendMutEntitySetPortalCooldown { entity, ticks, reply } => {
-            // TODO: bind to real host.entity_set_portal_cooldown(...) [fn entity_set_portal_cooldown(&mut self, entity: EntityRef, ticks: i32) -> bool;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_mut_of(host) {
+                let _ = reply.send(__b.entity_set_portal_cooldown(crate::handles::parse_ref::<mod_api::EntityRef>(&entity).expect("unknown handle"), ticks));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::EntityPhysicsBackendEntityDeltaMovement { entity, arg1, reply } => {
             // TODO: bind to real host.entity_delta_movement(...) [fn entity_delta_movement(&self, entity: EntityRef) -> Option<[f64; 3]>; /// Side: server. /// The server's accumulated `Entity.fallDistance`, in blocks. For a player this is /// the distance tracked from accepted moves. Zero for a kind that does not keep a fall /// distance; None when the handle is stale or its body is unavailable. fn entity_fall_distance(&self, entity: EntityRef) -> Option<f64>;]
             let _ = reply.send(Default::default());
         }
         HostCommand::EntityPhysicsBackendEntityPistonPushReaction { entity, reply } => {
-            // TODO: bind to real host.entity_piston_push_reaction(...) [fn entity_piston_push_reaction( &self, entity: EntityRef, ) -> Result<Option<PushReaction>, LevelReadError>;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_of(&*host) {
+                let _ = reply.send(crate::handles::format_debug_result(__b.entity_piston_push_reaction(crate::handles::parse_ref::<mod_api::EntityRef>(&entity).expect("unknown handle"))));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::EntityPhysicsBackendEntityIsHanging { entity, reply } => {
-            // TODO: bind to real host.entity_is_hanging(...) [fn entity_is_hanging(&self, entity: EntityRef) -> Result<Option<bool>, LevelReadError>;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_of(&*host) {
+                let _ = reply.send(crate::handles::format_debug_result(__b.entity_is_hanging(crate::handles::parse_ref::<mod_api::EntityRef>(&entity).expect("unknown handle"))));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::EntityPhysicsBackendEntityBoundingBox { entity, arg1, arg2, reply } => {
             // TODO: bind to real host.entity_bounding_box(...) [fn entity_bounding_box(&self, entity: EntityRef) -> Option<[[f64; 3]; 2]>; /// Side: server. /// The entity's width and height (`Entity.getBbWidth`, `getBbHeight`): /// its box's, so a baby's or a scaled entity's own. fn entity_dimensions(&self, entity: EntityRef) -> Option<[f64; 2]>; /// Side: server. /// `Entity.noPhysics`: a player's is whether it spectates (`Player.tick` /// sets it from `isSpectator`); a mob's or a general entity row's is false until written (a /// vex sets it only for /// the length of its own tick); an arrow's or a trident's is its /// `AbstractArrow.noPhysics`, set once a loyal trident turns back. The /// ender dragon, an area-effect cloud, an ominous item spawner and a /// shulker bullet set it in their constructors and never clear it. fn entity_no_physics(&self, entity: EntityRef) -> Option<bool>;]
             let _ = reply.send(Default::default());
         }
         HostCommand::EntityPhysicsBackendEntityCollider { entity, reply } => {
-            // TODO: bind to real host.entity_collider(...) [fn entity_collider(&self, entity: EntityRef) -> Option<Collider>;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_of(&*host) {
+                let _ = reply.send(crate::handles::format_debug_opt(__b.entity_collider(crate::handles::parse_ref::<mod_api::EntityRef>(&entity).expect("unknown handle"))));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::EntityPhysicsBackendMutEntityResetFallDistance { entity, reply } => {
-            // TODO: bind to real host.entity_reset_fall_distance(...) [fn entity_reset_fall_distance(&mut self, entity: EntityRef) -> Result<(), MoveWriteError>;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_mut_of(host) {
+                let _ = reply.send(match __b.entity_reset_fall_distance(crate::handles::parse_ref::<mod_api::EntityRef>(&entity).expect("unknown handle")) { Ok(()) => "ok".to_string(), Err(e) => format!("err:{e:?}") });
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::EntityPhysicsBackendMutEntitySetDeltaMovement { entity, velocity, reply } => {
-            // TODO: bind to real host.entity_set_delta_movement(...) [fn entity_set_delta_movement( &mut self, entity: EntityRef, velocity: [f64; 3], ) -> Result<(), MoveWriteError>;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_mut_of(host) {
+                let _ = reply.send(match __b.entity_set_delta_movement(crate::handles::parse_ref::<mod_api::EntityRef>(&entity).expect("unknown handle"), crate::handles::parse_arr::<f64, 3>(&velocity).expect("invalid array")) { Ok(()) => "ok".to_string(), Err(e) => format!("err:{e:?}") });
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::EntityPhysicsBackendMutEntityPush { entity, delta, reply } => {
-            // TODO: bind to real host.entity_push(...) [fn entity_push(&mut self, entity: EntityRef, delta: [f64; 3]) -> Result<(), MoveWriteError>;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_mut_of(host) {
+                let _ = reply.send(match __b.entity_push(crate::handles::parse_ref::<mod_api::EntityRef>(&entity).expect("unknown handle"), crate::handles::parse_arr::<f64, 3>(&delta).expect("invalid array")) { Ok(()) => "ok".to_string(), Err(e) => format!("err:{e:?}") });
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::EntityPhysicsBackendMutEntitySyncVelocity { entity, reply } => {
-            // TODO: bind to real host.entity_sync_velocity(...) [fn entity_sync_velocity(&mut self, entity: EntityRef) -> Result<(), MoveWriteError>;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_mut_of(host) {
+                let _ = reply.send(match __b.entity_sync_velocity(crate::handles::parse_ref::<mod_api::EntityRef>(&entity).expect("unknown handle")) { Ok(()) => "ok".to_string(), Err(e) => format!("err:{e:?}") });
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::EntityPhysicsBackendMutEntitySetCollisionExclusions { entity, boxes, reply } => {
             // TODO: bind to real host.entity_set_collision_exclusions(...) [fn entity_set_collision_exclusions( &mut self, entity: EntityRef, boxes: &[[f64; 6]], ) -> Result<(), CollisionExclusionsError>;]
@@ -11979,44 +12568,65 @@ pub fn dispatch_server(cmd: HostCommand, host: &mut dyn mod_api::ServerHost) {
             let _ = reply.send(Default::default());
         }
         HostCommand::EntityPhysicsBackendMutEntitySetNoPhysics { entity, no_physics, reply } => {
-            // TODO: bind to real host.entity_set_no_physics(...) [fn entity_set_no_physics(&mut self, entity: EntityRef, no_physics: bool) -> bool;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_mut_of(host) {
+                let _ = reply.send(__b.entity_set_no_physics(crate::handles::parse_ref::<mod_api::EntityRef>(&entity).expect("unknown handle"), no_physics));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::EntityPositionBackendEntityPosition { entity, derived_____from__entity_position, arg2, arg3, arg4, in_the_order_of___EntityRef, as_for___EntityRef, as___EntityRef, arg8, reply } => {
             // TODO: bind to real host.entity_position(...) [fn entity_position(&self, entity: EntityRef) -> Option<[f64; 3]>; /// Side: both. /// The block the entity's position is in (`Entity.blockPosition`), derived /// from `entity_position`: on a client, answers for the local player and /// tracked entities (including displays). API 373. fn entity_block_position(&self, entity: EntityRef) -> Option<[i32; 3]>; /// Side: both. /// The entity's yaw and pitch in degrees (`Entity.getYRot`, `getXRot`); 0 /// for the kinds that don't turn. API 373. fn entity_rotation(&self, entity: EntityRef) -> Option<[f32; 2]>; /// Side: both. /// Where the entity was when its current tick began (`Entity.xo`, `yo`, `zo`): what /// `Entity.setOldPosAndRot` stored in `Entity.commonTick`, which the level's entity pass /// (`ServerLevel.tickNonPassenger`, `ClientLevel.tickNonPassenger`, and `tickPassenger` for /// a rider) runs before the entity's own tick, and a teleport or a load also sets. Between /// two ticks it is the position the last tick started from, so a move this tick made goes /// from here to [`EntityRef::position`]; [`EntityRef::position_at`] eases between them as /// `Entity.getPosition(float)` does. NeoForge mods read the same vanilla fields. /// /// A server's player is snapped wherever the server moves it (`absSnapTo` for an accepted /// move and after `ServerGamePacketListenerImpl.tickPlayer`), so it reads its position. /// On a client, the local player's own (where the camera eases from), and the client's /// copy of every entity it ticks; an entity the client tracks without a body of its own /// answers from the copy [`EntityRef::position`] reads. None for a stale handle or an /// entity whose body the client doesn't keep. fn entity_previous_position(&self, entity: EntityRef) -> Option<[f64; 3]>; /// Side: both. /// The yaw and pitch in degrees when the entity's current tick began (`Entity.yRotO`, /// `xRotO`), in the order of [`EntityRef::rotation`]: what `Entity.setOldPosAndRot` stored, /// as for [`EntityRef::previous_position`]. `Entity.turn` moves them with the view, and a /// projectile's `ProjectileUtil.rotateTowardsMovement` and `ProjectileDeflection.REVERSE` /// shift them, as vanilla does. A renderer eases from here to the rotation /// (`Entity.getViewYRot(float)`, `getViewXRot(float)`). NeoForge mods read the same vanilla /// fields. On a client, the local player's and those of every entity the client keeps a /// body for, as [`EntityRef::rotation`] answers. None for a stale handle or an entity /// whose body the client doesn't keep. fn entity_previous_rotation(&self, entity: EntityRef) -> Option<[f32; 2]>; /// Side: both. /// Whether the entity stands on a block (`Entity.onGround`). API 379. /// On a client, the local player's own predicted flag (the one it sends); for another /// kept entity, including a tracked player, its client copy's flag. Neither is server /// authority. None for a stale handle or an entity whose body the client doesn't keep. fn entity_on_ground(&self, entity: EntityRef) -> Option<bool>;]
             let _ = reply.send(Default::default());
         }
         HostCommand::EntityPositionBackendEntityHorizontalCollision { entity, reply } => {
-            // TODO: bind to real host.entity_horizontal_collision(...) [fn entity_horizontal_collision(&self, entity: EntityRef) -> Option<bool>;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_of(&*host) {
+                let _ = reply.send(crate::handles::format_opt(__b.entity_horizontal_collision(crate::handles::parse_ref::<mod_api::EntityRef>(&entity).expect("unknown handle"))));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::EntityPositionBackendEntityVerticalCollision { entity, reply } => {
-            // TODO: bind to real host.entity_vertical_collision(...) [fn entity_vertical_collision(&self, entity: EntityRef) -> Option<bool>;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_of(&*host) {
+                let _ = reply.send(crate::handles::format_opt(__b.entity_vertical_collision(crate::handles::parse_ref::<mod_api::EntityRef>(&entity).expect("unknown handle"))));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::EntityPositionBackendEntityOnBlock { entity, reply } => {
             // TODO: bind to real host.entity_on_block(...) [fn entity_on_block(&self, entity: EntityRef) -> Option<[i32; 3]>; /// Side: server. /// The square of the distance from the entity's feet to `pos` /// (`Entity.distanceToSqr`). API 379. fn entity_distance_to_sqr(&self, entity: EntityRef, pos: [f64; 3]) -> Option<f64>;]
             let _ = reply.send(Default::default());
         }
         HostCommand::EntityPositionBackendEntityHeadYaw { entity, reply } => {
-            // TODO: bind to real host.entity_head_yaw(...) [fn entity_head_yaw(&self, entity: EntityRef) -> Option<f32>;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_of(&*host) {
+                let _ = reply.send(crate::handles::format_opt(__b.entity_head_yaw(crate::handles::parse_ref::<mod_api::EntityRef>(&entity).expect("unknown handle"))));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::EntityPositionBackendEntityBodyYaw { entity, reply } => {
-            // TODO: bind to real host.entity_body_yaw(...) [fn entity_body_yaw(&self, entity: EntityRef) -> Option<f32>;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_of(&*host) {
+                let _ = reply.send(crate::handles::format_opt(__b.entity_body_yaw(crate::handles::parse_ref::<mod_api::EntityRef>(&entity).expect("unknown handle"))));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::EntityPositionBackendEntityDirection { entity, reply } => {
-            // TODO: bind to real host.entity_direction(...) [fn entity_direction(&self, entity: EntityRef) -> Option<&'static str>;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_of(&*host) {
+                let _ = reply.send(crate::handles::format_opt(__b.entity_direction(crate::handles::parse_ref::<mod_api::EntityRef>(&entity).expect("unknown handle"))));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::EntityPositionBackendMutEntitySetBodyYaw { entity, yaw, arg2, reply } => {
             // TODO: bind to real host.entity_set_body_yaw(...) [fn entity_set_body_yaw(&mut self, entity: EntityRef, yaw: f32) -> Result<bool, LevelWriteError>; /// Side: server. /// Server arm of [`EntityRef::set_pos`]: places the entity at `pos` in place (`Entity.setPos`), without collision, teleport /// packets, dismounting, rotation changes or velocity changes. #[manual_handle] fn entity_set_pos(&mut self, entity: EntityRef, pos: [f64; 3]) -> Result<(), MoveWriteError>;]
             let _ = reply.send(Default::default());
         }
         HostCommand::EntityPositionBackendMutEntitySetOnGround { entity, on_ground, reply } => {
-            // TODO: bind to real host.entity_set_on_ground(...) [fn entity_set_on_ground( &mut self, entity: EntityRef, on_ground: bool, ) -> Result<(), MoveWriteError>;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_mut_of(host) {
+                let _ = reply.send(match __b.entity_set_on_ground(crate::handles::parse_ref::<mod_api::EntityRef>(&entity).expect("unknown handle"), on_ground) { Ok(()) => "ok".to_string(), Err(e) => format!("err:{e:?}") });
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::EntityPositionBackendMutEntityTeleportTo { entity, pos, rotation, reply } => {
             // TODO: bind to real host.entity_teleport_to(...) [fn entity_teleport_to( &mut self, entity: EntityRef, pos: [f64; 3], rotation: Option<[f32; 2]>, ) -> bool;]
@@ -12031,124 +12641,199 @@ pub fn dispatch_server(cmd: HostCommand, host: &mut dyn mod_api::ServerHost) {
             let _ = reply.send(Default::default());
         }
         HostCommand::EntityPositionBackendMutEntitySetRotation { entity, yaw, pitch, reply } => {
-            // TODO: bind to real host.entity_set_rotation(...) [fn entity_set_rotation(&mut self, entity: EntityRef, yaw: f32, pitch: f32) -> bool;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_mut_of(host) {
+                let _ = reply.send(__b.entity_set_rotation(crate::handles::parse_ref::<mod_api::EntityRef>(&entity).expect("unknown handle"), yaw, pitch));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::EntityPositionBackendMutEntitySetHeadYaw { entity, yaw, reply } => {
-            // TODO: bind to real host.entity_set_head_yaw(...) [fn entity_set_head_yaw(&mut self, entity: EntityRef, yaw: f32) -> bool;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_mut_of(host) {
+                let _ = reply.send(__b.entity_set_head_yaw(crate::handles::parse_ref::<mod_api::EntityRef>(&entity).expect("unknown handle"), yaw));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::EntityPositionBackendMutEntitySetHangingDirection { entity, direction, reply } => {
             // TODO: bind to real host.entity_set_hanging_direction(...) [fn entity_set_hanging_direction(&mut self, entity: EntityRef, direction: Direction) -> bool;]
             let _ = reply.send(Default::default());
         }
         HostCommand::EntityPositionBackendMutEntitySetItemFrameRotation { entity, rotation, reply } => {
-            // TODO: bind to real host.entity_set_item_frame_rotation(...) [fn entity_set_item_frame_rotation(&mut self, entity: EntityRef, rotation: u8) -> bool;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_mut_of(host) {
+                let _ = reply.send(__b.entity_set_item_frame_rotation(crate::handles::parse_ref::<mod_api::EntityRef>(&entity).expect("unknown handle"), rotation));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::EntityRidingBackendEntityVehicle { entity, reply } => {
-            // TODO: bind to real host.entity_vehicle(...) [fn entity_vehicle(&self, entity: EntityRef) -> Option<EntityRef>;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_of(&*host) {
+                let _ = reply.send(crate::handles::format_handle_opt(__b.entity_vehicle(crate::handles::parse_ref::<mod_api::EntityRef>(&entity).expect("unknown handle"))));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::EntityRidingBackendEntityIsPassenger { entity, reply } => {
-            // TODO: bind to real host.entity_is_passenger(...) [fn entity_is_passenger(&self, entity: EntityRef) -> Option<bool>;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_of(&*host) {
+                let _ = reply.send(crate::handles::format_opt(__b.entity_is_passenger(crate::handles::parse_ref::<mod_api::EntityRef>(&entity).expect("unknown handle"))));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::EntityRidingBackendEntityRootVehicle { entity, reply } => {
-            // TODO: bind to real host.entity_root_vehicle(...) [fn entity_root_vehicle(&self, entity: EntityRef) -> Option<EntityRef>;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_of(&*host) {
+                let _ = reply.send(crate::handles::format_handle_opt(__b.entity_root_vehicle(crate::handles::parse_ref::<mod_api::EntityRef>(&entity).expect("unknown handle"))));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::EntityRidingBackendEntityVisitPassengers { entity, visit, reply } => {
             // TODO: bind to real host.entity_visit_passengers(...) [fn entity_visit_passengers( &self, entity: EntityRef, visit: &mut dyn FnMut(EntityRef) -> core::ops::ControlFlow<()>, ) -> Result<core::ops::ControlFlow<()>, EntityReadError>;]
             let _ = reply.send(Default::default());
         }
         HostCommand::EntityRidingBackendEntityIsVehicle { entity, reply } => {
-            // TODO: bind to real host.entity_is_vehicle(...) [fn entity_is_vehicle(&self, entity: EntityRef) -> Option<bool>;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_of(&*host) {
+                let _ = reply.send(crate::handles::format_opt(__b.entity_is_vehicle(crate::handles::parse_ref::<mod_api::EntityRef>(&entity).expect("unknown handle"))));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::EntityRidingBackendEntityShowsVehicleHealth { entity, reply } => {
-            // TODO: bind to real host.entity_shows_vehicle_health(...) [fn entity_shows_vehicle_health(&self, entity: EntityRef) -> Option<bool>;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_of(&*host) {
+                let _ = reply.send(crate::handles::format_opt(__b.entity_shows_vehicle_health(crate::handles::parse_ref::<mod_api::EntityRef>(&entity).expect("unknown handle"))));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::EntityRidingBackendEntityVisitIndirectPassengers { entity, visit, reply } => {
             // TODO: bind to real host.entity_visit_indirect_passengers(...) [fn entity_visit_indirect_passengers( &self, entity: EntityRef, visit: &mut dyn FnMut(EntityRef) -> core::ops::ControlFlow<()>, ) -> Result<core::ops::ControlFlow<()>, EntityReadError>;]
             let _ = reply.send(Default::default());
         }
         HostCommand::EntityRidingBackendEntityControllingPassenger { entity, reply } => {
-            // TODO: bind to real host.entity_controlling_passenger(...) [fn entity_controlling_passenger(&self, entity: EntityRef) -> Option<LivingRef>;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_of(&*host) {
+                let _ = reply.send(crate::handles::format_handle_opt(__b.entity_controlling_passenger(crate::handles::parse_ref::<mod_api::EntityRef>(&entity).expect("unknown handle"))));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::EntityRidingBackendEntityIsPassengerOfSameVehicle { entity, other, reply } => {
-            // TODO: bind to real host.entity_is_passenger_of_same_vehicle(...) [fn entity_is_passenger_of_same_vehicle( &self, entity: EntityRef, other: EntityRef, ) -> Option<bool>;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_of(&*host) {
+                let _ = reply.send(crate::handles::format_opt(__b.entity_is_passenger_of_same_vehicle(crate::handles::parse_ref::<mod_api::EntityRef>(&entity).expect("unknown handle"), crate::handles::parse_ref::<mod_api::EntityRef>(&other).expect("unknown handle"))));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::EntityRidingBackendEntityDismountLocation { vehicle, passenger, arg2, arg3, arg4, forced_or_not, arg6, reply } => {
             // TODO: bind to real host.entity_dismount_location(...) [fn entity_dismount_location( &self, vehicle: EntityRef, passenger: LivingRef, ) -> Option<[f64; 3]>; } /// The handles' writes of the `entity_riding` area, implemented by the game and reached through [`BackendMut`]. // hidden: a handle's backend, reached through `Backend`; mods call the handle, never this trait #[doc(hidden)] #[sunrise_mod_api_macros::host_area] pub trait EntityRidingBackendMut { /// Side: server. /// Attempts to board a vehicle through the shared server mount path, and names the cause of /// a refusal (`StartRidingRefusal`). /// /// Players, mobs and declared general entities can ride a mob, boat, minecart, declared /// general vehicle or generic seat (such as an armor stand or display). A general type with /// `NoSave` can ride but cannot carry a passenger, even when forced. A successful mob mount /// drops its lead as an item without a sound and emits `entity_unleash`; a refused mount /// leaves the lead alone. Mob capacity follows its species. Boats and minecarts keep their /// vehicle limits even when forced; other seats admit one passenger unless forced. /// Player boarding cooldown and the strider's /// eye-in-lava admission check are not represented by the game. /// A player vehicle is refused as `StartRidingRefusal::PlayerVehicle`, forced or not: /// vanilla's `Entity.startRiding` refuses a vehicle whose entity type is not saved with the /// level before it reads `force`, and the player type is one, as a player's save keeps no /// passengers. `entity_mount` fires only after every other check passed, and its cancel is /// `StartRidingRefusal::Canceled`. Only `entity_ride_player` seats a mob on a player. fn entity_start_riding( &mut self, entity: EntityRef, vehicle: EntityRef, force: bool, ) -> Result<(), StartRidingRefusal>;]
             let _ = reply.send(Default::default());
         }
         HostCommand::EntityRidingBackendEntityRidePlayer { entity, player, force, reply } => {
-            // TODO: bind to real host.entity_ride_player(...) [fn entity_ride_player( &mut self, entity: EntityRef, player: EntityRef, force: bool, ) -> Result<(), RidePlayerRefusal>;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_mut_of(host) {
+                let _ = reply.send(match __b.entity_ride_player(crate::handles::parse_ref::<mod_api::EntityRef>(&entity).expect("unknown handle"), crate::handles::parse_ref::<mod_api::EntityRef>(&player).expect("unknown handle"), force) { Ok(()) => "ok".to_string(), Err(e) => format!("err:{e:?}") });
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::EntityRidingBackendEntityStopRiding { entity, reply } => {
-            // TODO: bind to real host.entity_stop_riding(...) [fn entity_stop_riding(&mut self, entity: EntityRef) -> bool;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_mut_of(host) {
+                let _ = reply.send(__b.entity_stop_riding(crate::handles::parse_ref::<mod_api::EntityRef>(&entity).expect("unknown handle")));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::EntityRidingBackendEntityEjectPassengers { entity, reply } => {
-            // TODO: bind to real host.entity_eject_passengers(...) [fn entity_eject_passengers(&mut self, entity: EntityRef) -> bool;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_mut_of(host) {
+                let _ = reply.send(__b.entity_eject_passengers(crate::handles::parse_ref::<mod_api::EntityRef>(&entity).expect("unknown handle")));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::EntitySightBackendEntityEyeHeight { entity, reply } => {
-            // TODO: bind to real host.entity_eye_height(...) [fn entity_eye_height(&self, entity: EntityRef) -> Option<f64>;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_of(&*host) {
+                let _ = reply.send(crate::handles::format_opt(__b.entity_eye_height(crate::handles::parse_ref::<mod_api::EntityRef>(&entity).expect("unknown handle"))));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::EntitySightBackendEntityEyePosition { entity, arg1, arg2, use___LevelRef, or_when__LevelRef, reply } => {
             // TODO: bind to real host.entity_eye_position(...) [fn entity_eye_position(&self, entity: EntityRef) -> Option<[f64; 3]>; /// Side: server. /// The unit vector the entity looks along (`Entity.getViewVector`, from /// its pitch and yaw). API 379. fn entity_view_vector(&self, entity: EntityRef) -> Option<[f64; 3]>; /// Side: both. /// The unit vector that points up out of the entity's head /// (`Entity.getUpVector`): its view vector turned a quarter of a turn /// toward the zenith, so a level look gives straight up and a look down /// leans it forward. From the entity's pitch and yaw. fn entity_up_vector(&self, entity: EntityRef) -> Option<[f64; 3]>; /// Side: server. /// A ray from the entity's eyes along its view vector, `distance` blocks /// long, against block outlines with an empty collision context and either /// `ClipFluid::Any` (`include_fluids = true`) or `ClipFluid::None` (`false`), /// matching `Entity.pick(distance, 1.0F, includeFluids)`. `distance` is signed /// and must be finite. A miss is the hit with `miss` set. This clips blocks /// and fluids only; for entities, use [`LevelRef::ray_trace_nearest_entity`] /// or [`LevelRef::ray_trace_entities`]. Returns `None` for a stale handle, /// a non-finite `distance`, or when `LevelRef::clip` returns an error or /// `ClipOutcome::Unloaded`. fn entity_pick( &self, entity: EntityRef, distance: f64, include_fluids: bool, ) -> Option<ClipHit>;]
             let _ = reply.send(Default::default());
         }
         HostCommand::EntityStanceBackendEntitySpectator { entity, reply } => {
-            // TODO: bind to real host.entity_spectator(...) [fn entity_spectator(&self, entity: EntityRef) -> Option<bool>;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_of(&*host) {
+                let _ = reply.send(crate::handles::format_opt(__b.entity_spectator(crate::handles::parse_ref::<mod_api::EntityRef>(&entity).expect("unknown handle"))));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::EntityStanceBackendEntityIsShiftKeyDown { entity, reply } => {
-            // TODO: bind to real host.entity_is_shift_key_down(...) [fn entity_is_shift_key_down(&self, entity: EntityRef) -> Option<bool>;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_of(&*host) {
+                let _ = reply.send(crate::handles::format_opt(__b.entity_is_shift_key_down(crate::handles::parse_ref::<mod_api::EntityRef>(&entity).expect("unknown handle"))));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::EntityStanceBackendEntityIsCrouching { entity, reply } => {
-            // TODO: bind to real host.entity_is_crouching(...) [fn entity_is_crouching(&self, entity: EntityRef) -> Option<bool>;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_of(&*host) {
+                let _ = reply.send(crate::handles::format_opt(__b.entity_is_crouching(crate::handles::parse_ref::<mod_api::EntityRef>(&entity).expect("unknown handle"))));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::EntityStanceBackendEntityIsSprinting { entity, reply } => {
-            // TODO: bind to real host.entity_is_sprinting(...) [fn entity_is_sprinting(&self, entity: EntityRef) -> Option<bool>;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_of(&*host) {
+                let _ = reply.send(crate::handles::format_opt(__b.entity_is_sprinting(crate::handles::parse_ref::<mod_api::EntityRef>(&entity).expect("unknown handle"))));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::EntityStanceBackendEntityIsSwimming { entity, reply } => {
-            // TODO: bind to real host.entity_is_swimming(...) [fn entity_is_swimming(&self, entity: EntityRef) -> Option<bool>;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_of(&*host) {
+                let _ = reply.send(crate::handles::format_opt(__b.entity_is_swimming(crate::handles::parse_ref::<mod_api::EntityRef>(&entity).expect("unknown handle"))));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::EntityStanceBackendEntityArmorStandPose { entity, reply } => {
-            // TODO: bind to real host.entity_armor_stand_pose(...) [fn entity_armor_stand_pose(&self, entity: EntityRef) -> Option<ArmorStandPose>;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_of(&*host) {
+                let _ = reply.send(crate::handles::format_debug_opt(__b.entity_armor_stand_pose(crate::handles::parse_ref::<mod_api::EntityRef>(&entity).expect("unknown handle"))));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::EntityStanceBackendEntityArmorStandFlags { entity, reply } => {
-            // TODO: bind to real host.entity_armor_stand_flags(...) [fn entity_armor_stand_flags(&self, entity: EntityRef) -> Option<ArmorStandFlags>;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_of(&*host) {
+                let _ = reply.send(crate::handles::format_debug_opt(__b.entity_armor_stand_flags(crate::handles::parse_ref::<mod_api::EntityRef>(&entity).expect("unknown handle"))));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::EntityStanceBackendEntityPose { entity, reply } => {
-            // TODO: bind to real host.entity_pose(...) [fn entity_pose(&self, entity: EntityRef) -> Option<&'static str>;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_of(&*host) {
+                let _ = reply.send(crate::handles::format_opt(__b.entity_pose(crate::handles::parse_ref::<mod_api::EntityRef>(&entity).expect("unknown handle"))));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::EntityStanceBackendEntityMainArm { entity, reply } => {
-            // TODO: bind to real host.entity_main_arm(...) [fn entity_main_arm(&self, entity: EntityRef) -> Option<MainHand>;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_of(&*host) {
+                let _ = reply.send(crate::handles::format_debug_opt(__b.entity_main_arm(crate::handles::parse_ref::<mod_api::EntityRef>(&entity).expect("unknown handle"))));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::EntityStanceBackendEntityIsSitting { entity, reply } => {
-            // TODO: bind to real host.entity_is_sitting(...) [fn entity_is_sitting(&self, entity: EntityRef) -> Option<bool>;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_of(&*host) {
+                let _ = reply.send(crate::handles::format_opt(__b.entity_is_sitting(crate::handles::parse_ref::<mod_api::EntityRef>(&entity).expect("unknown handle"))));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::EntityStanceBackendMutEntitySetSprinting { entity, sprinting, reply } => {
-            // TODO: bind to real host.entity_set_sprinting(...) [fn entity_set_sprinting(&mut self, entity: EntityRef, sprinting: bool) -> bool;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_mut_of(host) {
+                let _ = reply.send(__b.entity_set_sprinting(crate::handles::parse_ref::<mod_api::EntityRef>(&entity).expect("unknown handle"), sprinting));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::FluidsHostCauldronContentForBlock { block, reply } => {
             // TODO: bind to real host.cauldron_content_for_block(...) [fn cauldron_content_for_block(&self, block: BlockKey) -> Option<CauldronContent>;]
@@ -12159,8 +12844,7 @@ pub fn dispatch_server(cmd: HostCommand, host: &mut dyn mod_api::ServerHost) {
             let _ = reply.send(Default::default());
         }
         HostCommand::FluidsHostCauldronLevel { state, reply } => {
-            // TODO: bind to real host.cauldron_level(...) [fn cauldron_level(&self, state: BlockState) -> Option<u32>;]
-            let _ = reply.send(Default::default());
+            let _ = reply.send(crate::handles::format_opt(host.cauldron_level(crate::handles::parse_ref::<mod_api::BlockState>(&state).expect("unknown handle"))));
         }
         HostCommand::FluidsServerHostFluidInteractionResult { source, neighbour, below, reply } => {
             // TODO: bind to real host.fluid_interaction_result(...) [fn fluid_interaction_result( &self, source: FluidState, neighbour: BlockState, below: BlockState, ) -> Option<BlockState>;]
@@ -12215,68 +12899,98 @@ pub fn dispatch_server(cmd: HostCommand, host: &mut dyn mod_api::ServerHost) {
             let _ = reply.send(Default::default());
         }
         HostCommand::ItemEntitiesHostItemEntity { entity, reply } => {
-            // TODO: bind to real host.item_entity(...) [fn item_entity(&self, entity: EntityRef) -> Option<ItemEntityRef>;]
-            let _ = reply.send(Default::default());
+            let _ = reply.send(crate::handles::format_handle_opt(host.item_entity(crate::handles::parse_ref::<mod_api::EntityRef>(&entity).expect("unknown handle"))));
         }
         HostCommand::ItemEntitiesBackendItemEntityStack { item, read, reply } => {
             // TODO: bind to real host.item_entity_stack(...) [fn item_entity_stack( &self, item: ItemEntityRef, read: &mut dyn for<'a> FnMut(ItemStackView<'a>), ) -> Option<()>;]
             let _ = reply.send(Default::default());
         }
         HostCommand::ItemEntitiesBackendItemEntityPickupDelay { item, reply } => {
-            // TODO: bind to real host.item_entity_pickup_delay(...) [fn item_entity_pickup_delay(&self, item: ItemEntityRef) -> Option<i32>;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_of(&*host) {
+                let _ = reply.send(crate::handles::format_opt(__b.item_entity_pickup_delay(crate::handles::parse_ref::<mod_api::ItemEntityRef>(&item).expect("unknown handle"))));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::ItemEntitiesBackendItemEntityAge { item, reply } => {
-            // TODO: bind to real host.item_entity_age(...) [fn item_entity_age(&self, item: ItemEntityRef) -> Option<i32>;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_of(&*host) {
+                let _ = reply.send(crate::handles::format_opt(__b.item_entity_age(crate::handles::parse_ref::<mod_api::ItemEntityRef>(&item).expect("unknown handle"))));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::ItemEntitiesBackendItemEntityTarget { item, reply } => {
-            // TODO: bind to real host.item_entity_target(...) [fn item_entity_target(&self, item: ItemEntityRef) -> Option<u128>;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_of(&*host) {
+                let _ = reply.send(crate::handles::format_debug_opt(__b.item_entity_target(crate::handles::parse_ref::<mod_api::ItemEntityRef>(&item).expect("unknown handle"))));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::ItemEntitiesBackendItemEntityOwner { item, reply } => {
-            // TODO: bind to real host.item_entity_owner(...) [fn item_entity_owner(&self, item: ItemEntityRef) -> Option<EntityRef>;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_of(&*host) {
+                let _ = reply.send(crate::handles::format_handle_opt(__b.item_entity_owner(crate::handles::parse_ref::<mod_api::ItemEntityRef>(&item).expect("unknown handle"))));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::ItemEntitiesBackendMutItemEntitySetStack { item, stack, reply } => {
-            // TODO: bind to real host.item_entity_set_stack(...) [fn item_entity_set_stack( &mut self, item: ItemEntityRef, stack: Option<ItemStack>, ) -> Result<bool, StackWriteError>;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_mut_of(host) {
+                let _ = reply.send(crate::handles::format_result(__b.item_entity_set_stack(crate::handles::parse_ref::<mod_api::ItemEntityRef>(&item).expect("unknown handle"), crate::handles::parse_opt_ref::<mod_api::ItemStack>(&stack))));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::ItemEntitiesBackendMutItemEntitySetPickupDelay { item, ticks, reply } => {
-            // TODO: bind to real host.item_entity_set_pickup_delay(...) [fn item_entity_set_pickup_delay(&mut self, item: ItemEntityRef, ticks: i32) -> bool;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_mut_of(host) {
+                let _ = reply.send(__b.item_entity_set_pickup_delay(crate::handles::parse_ref::<mod_api::ItemEntityRef>(&item).expect("unknown handle"), ticks));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::ItemEntitiesBackendMutItemEntitySetDefaultPickupDelay { item, reply } => {
-            // TODO: bind to real host.item_entity_set_default_pickup_delay(...) [fn item_entity_set_default_pickup_delay(&mut self, item: ItemEntityRef) -> bool;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_mut_of(host) {
+                let _ = reply.send(__b.item_entity_set_default_pickup_delay(crate::handles::parse_ref::<mod_api::ItemEntityRef>(&item).expect("unknown handle")));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::ItemEntitiesBackendMutItemEntitySetNoPickupDelay { item, reply } => {
-            // TODO: bind to real host.item_entity_set_no_pickup_delay(...) [fn item_entity_set_no_pickup_delay(&mut self, item: ItemEntityRef) -> bool;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_mut_of(host) {
+                let _ = reply.send(__b.item_entity_set_no_pickup_delay(crate::handles::parse_ref::<mod_api::ItemEntityRef>(&item).expect("unknown handle")));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::ItemEntitiesBackendMutItemEntitySetNeverPickup { item, reply } => {
-            // TODO: bind to real host.item_entity_set_never_pickup(...) [fn item_entity_set_never_pickup(&mut self, item: ItemEntityRef) -> bool;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_mut_of(host) {
+                let _ = reply.send(__b.item_entity_set_never_pickup(crate::handles::parse_ref::<mod_api::ItemEntityRef>(&item).expect("unknown handle")));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::ItemEntitiesBackendMutItemEntitySetTarget { item, target, reply } => {
             // TODO: bind to real host.item_entity_set_target(...) [fn item_entity_set_target(&mut self, item: ItemEntityRef, target: Option<u128>) -> bool;]
             let _ = reply.send(Default::default());
         }
         HostCommand::ItemEntitiesBackendMutPlayerTouchItem { player, item, reply } => {
-            // TODO: bind to real host.player_touch_item(...) [fn player_touch_item( &mut self, player: PlayerRef, item: ItemEntityRef, ) -> Result<u32, PickupError>;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_mut_of(host) {
+                let _ = reply.send(crate::handles::format_result(__b.player_touch_item(crate::handles::parse_ref::<mod_api::PlayerRef>(&player).expect("unknown handle"), crate::handles::parse_ref::<mod_api::ItemEntityRef>(&item).expect("unknown handle"))));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::ItemEntitiesBackendMutPlayerTouchOrb { player, orb, reply } => {
-            // TODO: bind to real host.player_touch_orb(...) [fn player_touch_orb( &mut self, player: PlayerRef, orb: ExperienceOrbRef, ) -> Result<bool, PickupError>;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_mut_of(host) {
+                let _ = reply.send(crate::handles::format_result(__b.player_touch_orb(crate::handles::parse_ref::<mod_api::PlayerRef>(&player).expect("unknown handle"), crate::handles::parse_ref::<mod_api::ExperienceOrbRef>(&orb).expect("unknown handle"))));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::ItemsHostEnchantments { reply } => {
-            // TODO: bind to real host.enchantments(...) [fn enchantments(&self) -> Vec<EnchantmentInfo>;]
-            let _ = reply.send(Default::default());
+            let _ = reply.send(crate::handles::format_debug_vec(host.enchantments()));
         }
         HostCommand::ItemsHostEnchantmentMinCost { id, level, reply } => {
-            // TODO: bind to real host.enchantment_min_cost(...) [fn enchantment_min_cost(&self, id: &str, level: u32) -> Option<i32>;]
-            let _ = reply.send(Default::default());
+            let _ = reply.send(crate::handles::format_opt(host.enchantment_min_cost(&id, level)));
         }
         HostCommand::ItemsHostEnchantmentSupports { id, item, reply } => {
             // TODO: bind to real host.enchantment_supports(...) [fn enchantment_supports(&self, id: &str, item: ItemKey) -> bool;]
@@ -12291,16 +13005,15 @@ pub fn dispatch_server(cmd: HostCommand, host: &mut dyn mod_api::ServerHost) {
             let _ = reply.send(Default::default());
         }
         HostCommand::ItemsHostItemKey { id, reply } => {
-            // TODO: bind to real host.item_key(...) [fn item_key(&self, id: &Identifier) -> Option<ItemKey>;]
-            let _ = reply.send(Default::default());
+            let _ = reply.send(crate::handles::format_debug_opt(host.item_key(&mod_api::Identifier::parse(&id).expect("invalid Identifier"))));
         }
         HostCommand::ItemsHostItemDefaultComponent { item, component, reply } => {
             // TODO: bind to real host.item_default_component(...) [fn item_default_component(&self, item: ItemKey, component: &str) -> Option<Tag>;]
             let _ = reply.send(Default::default());
         }
         HostCommand::ItemsHostHoverName { stack, reply } => {
-            // TODO: bind to real host.hover_name(...) [fn hover_name(&self, stack: &ItemStack) -> Result<Text, TextFormError>;]
-            let _ = reply.send(Default::default());
+            let __p_stack = crate::handles::parse_ref::<mod_api::ItemStack>(&stack).expect("unknown handle");
+            let _ = reply.send(crate::handles::format_debug_result(host.hover_name(&__p_stack)));
         }
         HostCommand::ItemsHostItemBurnTime { item, reply } => {
             // TODO: bind to real host.item_burn_time(...) [fn item_burn_time(&self, item: ItemKey) -> Option<i32>;]
@@ -12311,96 +13024,132 @@ pub fn dispatch_server(cmd: HostCommand, host: &mut dyn mod_api::ServerHost) {
             let _ = reply.send(Default::default());
         }
         HostCommand::ItemsHostEnchantmentsCompatible { a, b, reply } => {
-            // TODO: bind to real host.enchantments_compatible(...) [fn enchantments_compatible(&self, a: &str, b: &str) -> bool;]
-            let _ = reply.send(Default::default());
+            let _ = reply.send(host.enchantments_compatible(&a, &b));
         }
         HostCommand::ItemsHostItemAbilities { reply } => {
-            // TODO: bind to real host.item_abilities(...) [fn item_abilities(&self) -> Vec<String>;]
-            let _ = reply.send(Default::default());
+            let _ = reply.send(crate::handles::format_debug_vec(host.item_abilities()));
         }
         HostCommand::ItemsHostEntityTypeInTag { entity_type, tag, reply } => {
-            // TODO: bind to real host.entity_type_in_tag(...) [fn entity_type_in_tag(&self, entity_type: &str, tag: &str) -> bool;]
-            let _ = reply.send(Default::default());
+            let _ = reply.send(host.entity_type_in_tag(&entity_type, &tag));
         }
         HostCommand::ItemsHostEntityTypeDefaultAttribute { entity_type, attribute, reply } => {
-            // TODO: bind to real host.entity_type_default_attribute(...) [fn entity_type_default_attribute(&self, entity_type: &str, attribute: &str) -> Option<f64>;]
-            let _ = reply.send(Default::default());
+            let _ = reply.send(crate::handles::format_opt(host.entity_type_default_attribute(&entity_type, &attribute)));
         }
         HostCommand::ItemsHostEntityTypeDimensions { entity_type, reply } => {
-            // TODO: bind to real host.entity_type_dimensions(...) [fn entity_type_dimensions(&self, entity_type: &str) -> Option<EntityTypeDimensions>;]
-            let _ = reply.send(Default::default());
+            let _ = reply.send(crate::handles::format_debug_opt(host.entity_type_dimensions(&entity_type)));
         }
         HostCommand::ItemsHostItemFromSnbt { snbt, reply } => {
-            // TODO: bind to real host.item_from_snbt(...) [fn item_from_snbt(&self, snbt: &str) -> Option<ItemStack>;]
-            let _ = reply.send(Default::default());
+            let _ = reply.send(crate::handles::format_handle_opt(host.item_from_snbt(&snbt)));
         }
         HostCommand::ItemsHostItemToJson { stack, reply } => {
-            // TODO: bind to real host.item_to_json(...) [fn item_to_json(&self, stack: Option<&ItemStack>) -> Result<String, ItemJsonError>;]
-            let _ = reply.send(Default::default());
+            let __p_stack = crate::handles::parse_opt_ref::<mod_api::ItemStack>(&stack);
+            let _ = reply.send(crate::handles::format_result(host.item_to_json(__p_stack.as_ref())));
         }
         HostCommand::ItemsHostItemFromJson { json, reply } => {
-            // TODO: bind to real host.item_from_json(...) [fn item_from_json(&self, json: &str) -> Result<Option<ItemStack>, ItemJsonError>;]
-            let _ = reply.send(Default::default());
+            let _ = reply.send(crate::handles::format_handle_result_opt(host.item_from_json(&json)));
         }
         HostCommand::ItemsHostCreativeTabs { permissions, reply } => {
             // TODO: bind to real host.creative_tabs(...) [fn creative_tabs( &mut self, permissions: CreativeTabPermissions, ) -> Result<std::sync::Arc<CreativeModeTabs>, CreativeTabReadError>;]
             let _ = reply.send(Default::default());
         }
         HostCommand::ItemsHostBuiltCreativeTabs { reply } => {
-            // TODO: bind to real host.built_creative_tabs(...) [fn built_creative_tabs( &self, ) -> Result<Option<std::sync::Arc<CreativeModeTabs>>, CreativeTabReadError>;]
-            let _ = reply.send(Default::default());
+            let _ = reply.send(crate::handles::format_debug_result(host.built_creative_tabs()));
         }
         HostCommand::ItemsBackendCreativeStackKey { stack, reply } => {
-            // TODO: bind to real host.creative_stack_key(...) [fn creative_stack_key(&self, stack: &ItemStack) -> Option<ItemStack>;]
-            let _ = reply.send(Default::default());
+            let __p_stack = crate::handles::parse_ref::<mod_api::ItemStack>(&stack).expect("unknown handle");
+            if let Some(__b) = mod_api::backend_of(&*host) {
+                let _ = reply.send(crate::handles::format_handle_opt(__b.creative_stack_key(&__p_stack)));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::ItemsBackendItemResourceDamageable { stack, reply } => {
-            // TODO: bind to real host.item_resource_damageable(...) [fn item_resource_damageable(&self, stack: &ItemStack) -> bool;]
-            let _ = reply.send(Default::default());
+            let __p_stack = crate::handles::parse_ref::<mod_api::ItemStack>(&stack).expect("unknown handle");
+            if let Some(__b) = mod_api::backend_of(&*host) {
+                let _ = reply.send(__b.item_resource_damageable(&__p_stack));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::ItemsBackendItemResourceFoil { stack, reply } => {
-            // TODO: bind to real host.item_resource_foil(...) [fn item_resource_foil(&self, stack: &ItemStack) -> bool;]
-            let _ = reply.send(Default::default());
+            let __p_stack = crate::handles::parse_ref::<mod_api::ItemStack>(&stack).expect("unknown handle");
+            if let Some(__b) = mod_api::backend_of(&*host) {
+                let _ = reply.send(__b.item_resource_foil(&__p_stack));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::ItemsBackendItemResourceRepairable { stack, material, reply } => {
             // TODO: bind to real host.item_resource_repairable(...) [fn item_resource_repairable(&self, stack: &ItemStack, material: ItemKey) -> bool;]
             let _ = reply.send(Default::default());
         }
         HostCommand::ItemsBackendItemResourceUseDuration { stack, reply } => {
-            // TODO: bind to real host.item_resource_use_duration(...) [fn item_resource_use_duration(&self, stack: &ItemStack) -> Option<i32>;]
-            let _ = reply.send(Default::default());
+            let __p_stack = crate::handles::parse_ref::<mod_api::ItemStack>(&stack).expect("unknown handle");
+            if let Some(__b) = mod_api::backend_of(&*host) {
+                let _ = reply.send(crate::handles::format_opt(__b.item_resource_use_duration(&__p_stack)));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::ItemsBackendItemStackUseAnimation { stack, reply } => {
-            // TODO: bind to real host.item_stack_use_animation(...) [fn item_stack_use_animation(&self, stack: &ItemStack) -> Option<UseAnimation>;]
-            let _ = reply.send(Default::default());
+            let __p_stack = crate::handles::parse_ref::<mod_api::ItemStack>(&stack).expect("unknown handle");
+            if let Some(__b) = mod_api::backend_of(&*host) {
+                let _ = reply.send(crate::handles::format_debug_opt(__b.item_stack_use_animation(&__p_stack)));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::ItemsBackendItemResourceCreatorModId { stack, reply } => {
-            // TODO: bind to real host.item_resource_creator_mod_id(...) [fn item_resource_creator_mod_id(&self, stack: &ItemStack) -> Option<String>;]
-            let _ = reply.send(Default::default());
+            let __p_stack = crate::handles::parse_ref::<mod_api::ItemStack>(&stack).expect("unknown handle");
+            if let Some(__b) = mod_api::backend_of(&*host) {
+                let _ = reply.send(crate::handles::format_opt(__b.item_resource_creator_mod_id(&__p_stack)));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::ItemsBackendItemResourceBar { stack, reply } => {
-            // TODO: bind to real host.item_resource_bar(...) [fn item_resource_bar(&self, stack: &ItemStack) -> Option<ItemBar>;]
-            let _ = reply.send(Default::default());
+            let __p_stack = crate::handles::parse_ref::<mod_api::ItemStack>(&stack).expect("unknown handle");
+            if let Some(__b) = mod_api::backend_of(&*host) {
+                let _ = reply.send(crate::handles::format_debug_opt(__b.item_resource_bar(&__p_stack)));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::ItemsBackendItemResourceEntityAttackRange { stack, attacker, reply } => {
-            // TODO: bind to real host.item_resource_entity_attack_range(...) [fn item_resource_entity_attack_range( &self, stack: &ItemStack, attacker: LivingRef, ) -> Option<ItemAttackRange>;]
-            let _ = reply.send(Default::default());
+            let __p_stack = crate::handles::parse_ref::<mod_api::ItemStack>(&stack).expect("unknown handle");
+            if let Some(__b) = mod_api::backend_of(&*host) {
+                let _ = reply.send(crate::handles::format_debug_opt(__b.item_resource_entity_attack_range(&__p_stack, crate::handles::parse_ref::<mod_api::LivingRef>(&attacker).expect("unknown handle"))));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::ItemsBackendItemResourceDamageSource { stack, attacker, reply } => {
-            // TODO: bind to real host.item_resource_damage_source(...) [fn item_resource_damage_source( &self, stack: &ItemStack, attacker: LivingRef, ) -> Option<ItemDamageSource>;]
-            let _ = reply.send(Default::default());
+            let __p_stack = crate::handles::parse_ref::<mod_api::ItemStack>(&stack).expect("unknown handle");
+            if let Some(__b) = mod_api::backend_of(&*host) {
+                let _ = reply.send(crate::handles::format_debug_opt(__b.item_resource_damage_source(&__p_stack, crate::handles::parse_ref::<mod_api::LivingRef>(&attacker).expect("unknown handle"))));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::ItemsBackendItemResourceCanBeHurtBy { stack, source, reply } => {
             // TODO: bind to real host.item_resource_can_be_hurt_by(...) [fn item_resource_can_be_hurt_by( &self, stack: &ItemStack, source: &ItemDamageSource, ) -> Option<bool>;]
             let _ = reply.send(Default::default());
         }
         HostCommand::ItemsBackendItemResourceAttackDamageBonus { stack, attacker, target, base_damage, reply } => {
-            // TODO: bind to real host.item_resource_attack_damage_bonus(...) [fn item_resource_attack_damage_bonus( &self, stack: &ItemStack, attacker: LivingRef, target: EntityRef, base_damage: f32, ) -> Option<f32>;]
-            let _ = reply.send(Default::default());
+            let __p_stack = crate::handles::parse_ref::<mod_api::ItemStack>(&stack).expect("unknown handle");
+            if let Some(__b) = mod_api::backend_of(&*host) {
+                let _ = reply.send(crate::handles::format_opt(__b.item_resource_attack_damage_bonus(&__p_stack, crate::handles::parse_ref::<mod_api::LivingRef>(&attacker).expect("unknown handle"), crate::handles::parse_ref::<mod_api::EntityRef>(&target).expect("unknown handle"), base_damage)));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::ItemsBackendItemResourceModifyKnockback { stack, victim, damage_type, direct, causing, base, reply } => {
-            // TODO: bind to real host.item_resource_modify_knockback(...) [fn item_resource_modify_knockback( &self, stack: &ItemStack, victim: EntityRef, damage_type: &str, direct: Option<EntityRef>, causing: Option<EntityRef>, base: f32, ) -> Option<f32>;]
-            let _ = reply.send(Default::default());
+            let __p_stack = crate::handles::parse_ref::<mod_api::ItemStack>(&stack).expect("unknown handle");
+            if let Some(__b) = mod_api::backend_of(&*host) {
+                let _ = reply.send(crate::handles::format_opt(__b.item_resource_modify_knockback(&__p_stack, crate::handles::parse_ref::<mod_api::EntityRef>(&victim).expect("unknown handle"), &damage_type, crate::handles::parse_opt_ref::<mod_api::EntityRef>(&direct), crate::handles::parse_opt_ref::<mod_api::EntityRef>(&causing), base)));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::ItemsBackendContainerSize { at, reply } => {
             // TODO: bind to real host.container_size(...) [fn container_size(&self, at: BlockSide) -> Option<usize>;]
@@ -12431,32 +13180,63 @@ pub fn dispatch_server(cmd: HostCommand, host: &mut dyn mod_api::ServerHost) {
             let _ = reply.send(Default::default());
         }
         HostCommand::ItemsBackendItemHasEnchantmentEffect { stack, effect, reply } => {
-            // TODO: bind to real host.item_has_enchantment_effect(...) [fn item_has_enchantment_effect(&self, stack: &ItemStack, effect: &str) -> bool;]
-            let _ = reply.send(Default::default());
+            let __p_stack = crate::handles::parse_ref::<mod_api::ItemStack>(&stack).expect("unknown handle");
+            if let Some(__b) = mod_api::backend_of(&*host) {
+                let _ = reply.send(__b.item_has_enchantment_effect(&__p_stack, &effect));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::ItemsBackendItemEquippableSlot { stack, reply } => {
-            // TODO: bind to real host.item_equippable_slot(...) [fn item_equippable_slot(&self, stack: &ItemStack) -> Option<String>;]
-            let _ = reply.send(Default::default());
+            let __p_stack = crate::handles::parse_ref::<mod_api::ItemStack>(&stack).expect("unknown handle");
+            if let Some(__b) = mod_api::backend_of(&*host) {
+                let _ = reply.send(crate::handles::format_opt(__b.item_equippable_slot(&__p_stack)));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::ItemsBackendItemContainerSlots { stack, reply } => {
-            // TODO: bind to real host.item_container_slots(...) [fn item_container_slots(&self, stack: &ItemStack) -> Option<Vec<Option<ItemStack>>>;]
-            let _ = reply.send(Default::default());
+            let __p_stack = crate::handles::parse_ref::<mod_api::ItemStack>(&stack).expect("unknown handle");
+            if let Some(__b) = mod_api::backend_of(&*host) {
+                let _ = reply.send(crate::handles::format_debug_opt(__b.item_container_slots(&__p_stack)));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::ItemsBackendItemContainerInsert { stack, item, reply } => {
-            // TODO: bind to real host.item_container_insert(...) [fn item_container_insert( &self, stack: &ItemStack, item: &ItemStack, ) -> Option<(u32, ItemStack)>;]
-            let _ = reply.send(Default::default());
+            let __p_stack = crate::handles::parse_ref::<mod_api::ItemStack>(&stack).expect("unknown handle");
+            let __p_item = crate::handles::parse_ref::<mod_api::ItemStack>(&item).expect("unknown handle");
+            if let Some(__b) = mod_api::backend_of(&*host) {
+                let _ = reply.send(crate::handles::format_debug_opt(__b.item_container_insert(&__p_stack, &__p_item)));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::ItemsBackendItemContainerExtract { stack, slot, max, reply } => {
-            // TODO: bind to real host.item_container_extract(...) [fn item_container_extract( &self, stack: &ItemStack, slot: usize, max: u32, ) -> Option<(Option<ItemStack>, ItemStack)>;]
-            let _ = reply.send(Default::default());
+            let __p_stack = crate::handles::parse_ref::<mod_api::ItemStack>(&stack).expect("unknown handle");
+            if let Some(__b) = mod_api::backend_of(&*host) {
+                let _ = reply.send(crate::handles::format_debug_opt(__b.item_container_extract(&__p_stack, slot, max)));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::ItemsBackendItemContainerInsertSlot { stack, slot, item, reply } => {
-            // TODO: bind to real host.item_container_insert_slot(...) [fn item_container_insert_slot( &self, stack: &ItemStack, slot: usize, item: &ItemStack, ) -> Option<(u32, ItemStack)>;]
-            let _ = reply.send(Default::default());
+            let __p_stack = crate::handles::parse_ref::<mod_api::ItemStack>(&stack).expect("unknown handle");
+            let __p_item = crate::handles::parse_ref::<mod_api::ItemStack>(&item).expect("unknown handle");
+            if let Some(__b) = mod_api::backend_of(&*host) {
+                let _ = reply.send(crate::handles::format_debug_opt(__b.item_container_insert_slot(&__p_stack, slot, &__p_item)));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::ItemsBackendItemContainerCapacity { stack, slot, item, reply } => {
-            // TODO: bind to real host.item_container_capacity(...) [fn item_container_capacity(&self, stack: &ItemStack, slot: usize, item: &ItemStack) -> u32;]
-            let _ = reply.send(Default::default());
+            let __p_stack = crate::handles::parse_ref::<mod_api::ItemStack>(&stack).expect("unknown handle");
+            let __p_item = crate::handles::parse_ref::<mod_api::ItemStack>(&item).expect("unknown handle");
+            if let Some(__b) = mod_api::backend_of(&*host) {
+                let _ = reply.send(__b.item_container_capacity(&__p_stack, slot, &__p_item));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::ItemsBackendBundleSlots { stack, config, reply } => {
             // TODO: bind to real host.bundle_slots(...) [fn bundle_slots( &self, stack: &ItemStack, config: &BundleConfig, ) -> Result<Option<Vec<Option<ItemStack>>>, BundleReadError>;]
@@ -12479,28 +13259,45 @@ pub fn dispatch_server(cmd: HostCommand, host: &mut dyn mod_api::ServerHost) {
             let _ = reply.send(Default::default());
         }
         HostCommand::ItemsBackendEntityContainerSize { entity, reply } => {
-            // TODO: bind to real host.entity_container_size(...) [fn entity_container_size(&self, entity: u32) -> Option<usize>;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_of(&*host) {
+                let _ = reply.send(crate::handles::format_opt(__b.entity_container_size(entity)));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::ItemsBackendEntityAutomationSize { entity, reply } => {
-            // TODO: bind to real host.entity_automation_size(...) [fn entity_automation_size(&self, entity: u32) -> Option<usize>;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_of(&*host) {
+                let _ = reply.send(crate::handles::format_opt(__b.entity_automation_size(entity)));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::ItemsBackendEntityEquipmentSize { entity, reply } => {
-            // TODO: bind to real host.entity_equipment_size(...) [fn entity_equipment_size(&self, entity: u32) -> Option<usize>;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_of(&*host) {
+                let _ = reply.send(crate::handles::format_opt(__b.entity_equipment_size(entity)));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::ItemsBackendMutContainerSetStackLimit { at, limit, tx, reply } => {
             // TODO: bind to real host.container_set_stack_limit(...) [fn container_set_stack_limit( &mut self, at: BlockSide, limit: u32, tx: &TransactionContext, ) -> bool;]
             let _ = reply.send(Default::default());
         }
         HostCommand::ItemsBackendMutItemStackHurtAndBreak { stack, level, amount, player, reply } => {
-            // TODO: bind to real host.item_stack_hurt_and_break(...) [fn item_stack_hurt_and_break( &mut self, stack: &ItemStack, level: LevelRef, amount: i32, player: Option<PlayerRef>, ) -> Result<Option<ItemStack>, StackWriteError>;]
-            let _ = reply.send(Default::default());
+            let __p_stack = crate::handles::parse_ref::<mod_api::ItemStack>(&stack).expect("unknown handle");
+            if let Some(__b) = mod_api::backend_mut_of(host) {
+                let _ = reply.send(crate::handles::format_handle_result_opt(__b.item_stack_hurt_and_break(&__p_stack, crate::handles::parse_ref::<mod_api::LevelRef>(&level).expect("unknown handle"), amount, crate::handles::parse_opt_ref::<mod_api::PlayerRef>(&player))));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::ItemsBackendMutItemResourceEnchantRandomly { stack, level, power, pool, reply } => {
-            // TODO: bind to real host.item_resource_enchant_randomly(...) [fn item_resource_enchant_randomly( &mut self, stack: &ItemStack, level: LevelRef, power: i32, pool: &Identifier, ) -> Result<Option<ItemStack>, StackWriteError>;]
-            let _ = reply.send(Default::default());
+            let __p_stack = crate::handles::parse_ref::<mod_api::ItemStack>(&stack).expect("unknown handle");
+            if let Some(__b) = mod_api::backend_mut_of(host) {
+                let _ = reply.send(crate::handles::format_handle_result_opt(__b.item_resource_enchant_randomly(&__p_stack, crate::handles::parse_ref::<mod_api::LevelRef>(&level).expect("unknown handle"), power, &mod_api::Identifier::parse(&pool).expect("invalid Identifier"))));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::ItemsBackendMutItemResourceDurabilityToRepairFromXp { stack, points, arg2, reply } => {
             // TODO: bind to real host.item_resource_durability_to_repair_from_xp(...) [fn item_resource_durability_to_repair_from_xp(&mut self, stack: &ItemStack, points: i32) -> u32; /// Side: server. /// Puts up to `amount` of `resource` into slot `slot` of those `at`'s side reaches, as a hopper /// would (`canPlaceItem`, the slot's limit, the same item and components), in transaction /// `tx`; what didn't fit. fn container_insert( &mut self, at: BlockSide, slot: usize, resource: &ItemResource, amount: u32, tx: &TransactionContext, ) -> Result<Option<ItemStack>, StackWriteError>;]
@@ -12539,32 +13336,30 @@ pub fn dispatch_server(cmd: HostCommand, host: &mut dyn mod_api::ServerHost) {
             let _ = reply.send(Default::default());
         }
         HostCommand::ItemsBackendMutDropAt { pos, stack, reply } => {
-            // TODO: bind to real host.drop_at(...) [fn drop_at(&mut self, pos: [i32; 3], stack: ItemStack) -> Result<(), StackWriteError>;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_mut_of(host) {
+                let _ = reply.send(match __b.drop_at(crate::handles::parse_arr::<i32, 3>(&pos).expect("invalid array"), crate::handles::parse_ref::<mod_api::ItemStack>(&stack).expect("unknown handle")) { Ok(()) => "ok".to_string(), Err(e) => format!("err:{e:?}") });
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::ItemsBackendMutDispenseAddRemainder { dimension, pos, facing, remainder, reply } => {
             // TODO: bind to real host.dispense_add_remainder(...) [fn dispense_add_remainder( &mut self, dimension: &str, pos: [i32; 3], facing: Direction, remainder: ItemStack, ) -> Result<(), LevelWriteError>;]
             let _ = reply.send(Default::default());
         }
         HostCommand::KeysHostBiome { id, reply } => {
-            // TODO: bind to real host.biome(...) [fn biome(&self, id: &str) -> Result<BiomeView<'_>, BiomeKeyError>;]
-            let _ = reply.send(Default::default());
+            let _ = reply.send(crate::handles::format_debug_result(host.biome(&id)));
         }
         HostCommand::KeysHostGameEventKey { id, reply } => {
-            // TODO: bind to real host.game_event_key(...) [fn game_event_key(&self, id: &str) -> Option<GameEventKey>;]
-            let _ = reply.send(Default::default());
+            let _ = reply.send(crate::handles::format_debug_opt(host.game_event_key(&id)));
         }
         HostCommand::KeysHostBlockKey { id, reply } => {
-            // TODO: bind to real host.block_key(...) [fn block_key(&self, id: &str) -> Option<BlockKey>;]
-            let _ = reply.send(Default::default());
+            let _ = reply.send(crate::handles::format_debug_opt(host.block_key(&id)));
         }
         HostCommand::KeysHostEffectKey { id, reply } => {
-            // TODO: bind to real host.effect_key(...) [fn effect_key(&self, id: &str) -> Option<EffectKey>;]
-            let _ = reply.send(Default::default());
+            let _ = reply.send(crate::handles::format_debug_opt(host.effect_key(&id)));
         }
         HostCommand::KeysHostRegistryEntry { registry, id, reply } => {
-            // TODO: bind to real host.registry_entry(...) [fn registry_entry(&self, registry: &str, id: &str) -> Option<RegistryEntry>;]
-            let _ = reply.send(Default::default());
+            let _ = reply.send(crate::handles::format_debug_opt(host.registry_entry(&registry, &id)));
         }
         HostCommand::KeysHostVisitRegistryEntries { registry, visit, reply } => {
             // TODO: bind to real host.visit_registry_entries(...) [fn visit_registry_entries( &self, registry: &str, visit: &mut dyn FnMut(&str) -> core::ops::ControlFlow<()>, ) -> Result<core::ops::ControlFlow<()>, RegistryReadError>;]
@@ -12575,28 +13370,22 @@ pub fn dispatch_server(cmd: HostCommand, host: &mut dyn mod_api::ServerHost) {
             let _ = reply.send(Default::default());
         }
         HostCommand::KeysHostBlockKeys { reply } => {
-            // TODO: bind to real host.block_keys(...) [fn block_keys(&self) -> Vec<BlockKey>;]
-            let _ = reply.send(Default::default());
+            let _ = reply.send(crate::handles::format_debug_vec(host.block_keys()));
         }
         HostCommand::KeysHostItemKeys { reply } => {
-            // TODO: bind to real host.item_keys(...) [fn item_keys(&self) -> Vec<ItemKey>;]
-            let _ = reply.send(Default::default());
+            let _ = reply.send(crate::handles::format_debug_vec(host.item_keys()));
         }
         HostCommand::KeysHostEntityTypeKeys { reply } => {
-            // TODO: bind to real host.entity_type_keys(...) [fn entity_type_keys(&self) -> Vec<EntityTypeKey>;]
-            let _ = reply.send(Default::default());
+            let _ = reply.send(crate::handles::format_debug_vec(host.entity_type_keys()));
         }
         HostCommand::KeysHostMenuKeys { reply } => {
-            // TODO: bind to real host.menu_keys(...) [fn menu_keys(&self) -> Vec<MenuKey>;]
-            let _ = reply.send(Default::default());
+            let _ = reply.send(crate::handles::format_debug_vec(host.menu_keys()));
         }
         HostCommand::KeysHostEnchantmentKeys { reply } => {
-            // TODO: bind to real host.enchantment_keys(...) [fn enchantment_keys(&self) -> Vec<EnchantmentKey>;]
-            let _ = reply.send(Default::default());
+            let _ = reply.send(crate::handles::format_debug_vec(host.enchantment_keys()));
         }
         HostCommand::KeysHostRegistryProtocolId { registry, name, reply } => {
-            // TODO: bind to real host.registry_protocol_id(...) [fn registry_protocol_id(&self, registry: &Identifier, name: &Identifier) -> Option<i32>;]
-            let _ = reply.send(Default::default());
+            let _ = reply.send(crate::handles::format_opt(host.registry_protocol_id(&mod_api::Identifier::parse(&registry).expect("invalid Identifier"), &mod_api::Identifier::parse(&name).expect("invalid Identifier"))));
         }
         HostCommand::KeysBackendBiomeView { key, reply } => {
             // TODO: bind to real host.biome_view(...) [fn biome_view(&self, key: &BiomeKey) -> Result<BiomeView<'_>, BiomeKeyError>;]
@@ -12663,20 +13452,29 @@ pub fn dispatch_server(cmd: HostCommand, host: &mut dyn mod_api::ServerHost) {
             let _ = reply.send(Default::default());
         }
         HostCommand::LevelBlockUpdatesBackendLevelCapabilityGeneration { level, pos, reply } => {
-            // TODO: bind to real host.level_capability_generation(...) [fn level_capability_generation(&self, level: LevelRef, pos: [i32; 3]) -> Option<u64>;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_of(&*host) {
+                let _ = reply.send(crate::handles::format_opt(__b.level_capability_generation(crate::handles::parse_ref::<mod_api::LevelRef>(&level).expect("unknown handle"), crate::handles::parse_arr::<i32, 3>(&pos).expect("invalid array"))));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::LevelBlockUpdatesBackendMutLevelInvalidateCapabilities { level, pos, reply } => {
-            // TODO: bind to real host.level_invalidate_capabilities(...) [fn level_invalidate_capabilities(&mut self, level: LevelRef, pos: [i32; 3]) -> bool;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_mut_of(host) {
+                let _ = reply.send(__b.level_invalidate_capabilities(crate::handles::parse_ref::<mod_api::LevelRef>(&level).expect("unknown handle"), crate::handles::parse_arr::<i32, 3>(&pos).expect("invalid array")));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::LevelBlockUpdatesBackendMutLevelRegisterCapabilityListener { at, Option___std, arg2, reply } => {
             // TODO: bind to real host.level_register_capability_listener(...) [fn level_register_capability_listener( &mut self, at: BlockSide, ) -> Option<( std::sync::Arc<std::sync::atomic::AtomicBool>, std::sync::Arc<std::sync::atomic::AtomicBool>, )>; /// Side: server. /// Send `ServerLevel.destroyBlockProgress` in this level: stages 0..9 show a crack, /// any other stage removes it. A machine uses a stable negative breaker id. /// Inside a transaction, notices wait for the root commit in call order; abort publishes /// no notice. Outside a transaction this executes immediately. True means accepted or /// queued, not already delivered. fn level_set_break_progress( &mut self, level: LevelRef, breaker: i32, pos: [i32; 3], progress: i32, ) -> bool;]
             let _ = reply.send(Default::default());
         }
         HostCommand::LevelBlockUpdatesBackendMutLevelSendBlockUpdated { level, pos, reply } => {
-            // TODO: bind to real host.level_send_block_updated(...) [fn level_send_block_updated(&mut self, level: LevelRef, pos: [i32; 3]) -> bool;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_mut_of(host) {
+                let _ = reply.send(__b.level_send_block_updated(crate::handles::parse_ref::<mod_api::LevelRef>(&level).expect("unknown handle"), crate::handles::parse_arr::<i32, 3>(&pos).expect("invalid array")));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::LevelBlockUpdatesBackendMutLevelBlockEvent { level, pos, block, a, b, reply } => {
             // TODO: bind to real host.level_block_event(...) [fn level_block_event( &mut self, level: LevelRef, pos: [i32; 3], block: BlockKey, a: i32, b: i32, ) -> bool;]
@@ -12687,16 +13485,22 @@ pub fn dispatch_server(cmd: HostCommand, host: &mut dyn mod_api::ServerHost) {
             let _ = reply.send(Default::default());
         }
         HostCommand::LevelBlockUpdatesBackendMutLevelNeighborChanged { level, pos, source, reply } => {
-            // TODO: bind to real host.level_neighbor_changed(...) [fn level_neighbor_changed( &mut self, level: LevelRef, pos: [i32; 3], source: BlockState, ) -> Result<bool, LevelWriteError>;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_mut_of(host) {
+                let _ = reply.send(crate::handles::format_result(__b.level_neighbor_changed(crate::handles::parse_ref::<mod_api::LevelRef>(&level).expect("unknown handle"), crate::handles::parse_arr::<i32, 3>(&pos).expect("invalid array"), crate::handles::parse_ref::<mod_api::BlockState>(&source).expect("unknown handle"))));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::LevelBlocksBackendLevelWithCapabilitySite { at, visit, reply } => {
             // TODO: bind to real host.level_with_capability_site(...) [fn level_with_capability_site( &self, at: BlockSide, visit: &mut dyn FnMut(&dyn LevelHost, BlockCapabilitySite), ) -> Result<(), LevelReadError>;]
             let _ = reply.send(Default::default());
         }
         HostCommand::LevelBlocksBackendLevelCanSurvive { level, pos, state, reply } => {
-            // TODO: bind to real host.level_can_survive(...) [fn level_can_survive( &self, level: LevelRef, pos: [i32; 3], state: BlockState, ) -> Result<bool, LevelReadError>;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_of(&*host) {
+                let _ = reply.send(crate::handles::format_result(__b.level_can_survive(crate::handles::parse_ref::<mod_api::LevelRef>(&level).expect("unknown handle"), crate::handles::parse_arr::<i32, 3>(&pos).expect("invalid array"), crate::handles::parse_ref::<mod_api::BlockState>(&state).expect("unknown handle"))));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::LevelBlocksBackendLevelStateForPlacement { level, block, context, reply } => {
             // TODO: bind to real host.level_state_for_placement(...) [fn level_state_for_placement( &self, level: LevelRef, block: BlockKey, context: &PlacementContext, ) -> Result<Option<BlockState>, PlacementStateError>;]
@@ -12707,40 +13511,65 @@ pub fn dispatch_server(cmd: HostCommand, host: &mut dyn mod_api::ServerHost) {
             let _ = reply.send(Default::default());
         }
         HostCommand::LevelBlocksBackendLevelFriction { level, pos, state, entity, reply } => {
-            // TODO: bind to real host.level_friction(...) [fn level_friction( &self, level: LevelRef, pos: [i32; 3], state: BlockState, entity: Option<EntityRef>, ) -> Result<Option<f32>, LevelReadError>;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_of(&*host) {
+                let _ = reply.send(crate::handles::format_debug_result(__b.level_friction(crate::handles::parse_ref::<mod_api::LevelRef>(&level).expect("unknown handle"), crate::handles::parse_arr::<i32, 3>(&pos).expect("invalid array"), crate::handles::parse_ref::<mod_api::BlockState>(&state).expect("unknown handle"), crate::handles::parse_opt_ref::<mod_api::EntityRef>(&entity))));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::LevelBlocksBackendLevelGetEnchantPowerBonus { level, pos, state, table_pos, reply } => {
-            // TODO: bind to real host.level_get_enchant_power_bonus(...) [fn level_get_enchant_power_bonus( &self, level: LevelRef, pos: [i32; 3], state: BlockState, table_pos: [i32; 3], ) -> Result<f32, LevelReadError>;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_of(&*host) {
+                let _ = reply.send(crate::handles::format_result(__b.level_get_enchant_power_bonus(crate::handles::parse_ref::<mod_api::LevelRef>(&level).expect("unknown handle"), crate::handles::parse_arr::<i32, 3>(&pos).expect("invalid array"), crate::handles::parse_ref::<mod_api::BlockState>(&state).expect("unknown handle"), crate::handles::parse_arr::<i32, 3>(&table_pos).expect("invalid array"))));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::LevelBlocksBackendLevelBlockBreakSpeed { level, pos, tool, reply } => {
-            // TODO: bind to real host.level_block_break_speed(...) [fn level_block_break_speed( &self, level: LevelRef, pos: [i32; 3], tool: Option<&ItemStack>, ) -> Option<f32>;]
-            let _ = reply.send(Default::default());
+            let __p_tool = crate::handles::parse_opt_ref::<mod_api::ItemStack>(&tool);
+            if let Some(__b) = mod_api::backend_of(&*host) {
+                let _ = reply.send(crate::handles::format_opt(__b.level_block_break_speed(crate::handles::parse_ref::<mod_api::LevelRef>(&level).expect("unknown handle"), crate::handles::parse_arr::<i32, 3>(&pos).expect("invalid array"), __p_tool.as_ref())));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::LevelBlocksBackendLevelBlockState { level, pos, reply } => {
-            // TODO: bind to real host.level_block_state(...) [fn level_block_state(&self, level: LevelRef, pos: [i32; 3]) -> Option<BlockState>;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_of(&*host) {
+                let _ = reply.send(crate::handles::format_handle_opt(__b.level_block_state(crate::handles::parse_ref::<mod_api::LevelRef>(&level).expect("unknown handle"), crate::handles::parse_arr::<i32, 3>(&pos).expect("invalid array"))));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::LevelBlocksBackendLevelBlockTransform { level, player, hand, stack, pos, hit, reply } => {
             // TODO: bind to real host.level_block_transform(...) [fn level_block_transform( &self, level: LevelRef, player: PlayerRef, hand: Hand, stack: &ItemStack, pos: [i32; 3], hit: BlockHit, ) -> Option<BlockTransformPreview>;]
             let _ = reply.send(Default::default());
         }
         HostCommand::LevelBlocksBackendLevelBlock { level, pos, reply } => {
-            // TODO: bind to real host.level_block(...) [fn level_block(&self, level: LevelRef, pos: [i32; 3]) -> Option<BlockKey>;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_of(&*host) {
+                let _ = reply.send(crate::handles::format_debug_opt(__b.level_block(crate::handles::parse_ref::<mod_api::LevelRef>(&level).expect("unknown handle"), crate::handles::parse_arr::<i32, 3>(&pos).expect("invalid array"))));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::LevelBlocksBackendLevelBlockProperty { level, pos, key, reply } => {
-            // TODO: bind to real host.level_block_property(...) [fn level_block_property(&self, level: LevelRef, pos: [i32; 3], key: &str) -> Option<&str>;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_of(&*host) {
+                let _ = reply.send(crate::handles::format_opt(__b.level_block_property(crate::handles::parse_ref::<mod_api::LevelRef>(&level).expect("unknown handle"), crate::handles::parse_arr::<i32, 3>(&pos).expect("invalid array"), &key)));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::LevelBlocksBackendLevelConnectionGroup { level, pos, reply } => {
-            // TODO: bind to real host.level_connection_group(...) [fn level_connection_group( &self, level: LevelRef, pos: [i32; 3], ) -> Result<Option<u64>, LevelReadError>;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_of(&*host) {
+                let _ = reply.send(crate::handles::format_debug_result(__b.level_connection_group(crate::handles::parse_ref::<mod_api::LevelRef>(&level).expect("unknown handle"), crate::handles::parse_arr::<i32, 3>(&pos).expect("invalid array"))));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::LevelBlocksBackendLevelAppearance { level, pos, reply } => {
-            // TODO: bind to real host.level_appearance(...) [fn level_appearance( &self, level: LevelRef, pos: [i32; 3], ) -> Result<Option<Appearance>, LevelReadError>;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_of(&*host) {
+                let _ = reply.send(crate::handles::format_debug_result(__b.level_appearance(crate::handles::parse_ref::<mod_api::LevelRef>(&level).expect("unknown handle"), crate::handles::parse_arr::<i32, 3>(&pos).expect("invalid array"))));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::LevelBlocksBackendMutLevelSetBlockProperty { level, pos, key, value, flags, reply } => {
             // TODO: bind to real host.level_set_block_property(...) [fn level_set_block_property( &mut self, level: LevelRef, pos: [i32; 3], key: &str, value: &str, flags: BlockUpdateFlags, ) -> Result<bool, LevelWriteError>;]
@@ -12759,60 +13588,103 @@ pub fn dispatch_server(cmd: HostCommand, host: &mut dyn mod_api::ServerHost) {
             let _ = reply.send(Default::default());
         }
         HostCommand::LevelBlocksBackendMutLevelUpdateFromNeighbourShapes { level, pos, state, reply } => {
-            // TODO: bind to real host.level_update_from_neighbour_shapes(...) [fn level_update_from_neighbour_shapes( &mut self, level: LevelRef, pos: [i32; 3], state: BlockState, ) -> Result<BlockState, LevelWriteError>;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_mut_of(host) {
+                let _ = reply.send(crate::handles::format_handle_result(__b.level_update_from_neighbour_shapes(crate::handles::parse_ref::<mod_api::LevelRef>(&level).expect("unknown handle"), crate::handles::parse_arr::<i32, 3>(&pos).expect("invalid array"), crate::handles::parse_ref::<mod_api::BlockState>(&state).expect("unknown handle"))));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::LevelBlocksBackendMutLevelPlaceBlock { level, pos, state, update_neighbour_shapes, reply } => {
-            // TODO: bind to real host.level_place_block(...) [fn level_place_block( &mut self, level: LevelRef, pos: [i32; 3], state: BlockState, update_neighbour_shapes: bool, ) -> Result<bool, LevelWriteError>;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_mut_of(host) {
+                let _ = reply.send(crate::handles::format_result(__b.level_place_block(crate::handles::parse_ref::<mod_api::LevelRef>(&level).expect("unknown handle"), crate::handles::parse_arr::<i32, 3>(&pos).expect("invalid array"), crate::handles::parse_ref::<mod_api::BlockState>(&state).expect("unknown handle"), update_neighbour_shapes)));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::LevelBlocksBackendMutLevelSetPlacedBy { level, pos, stack, reply } => {
-            // TODO: bind to real host.level_set_placed_by(...) [fn level_set_placed_by( &mut self, level: LevelRef, pos: [i32; 3], stack: Option<&ItemStack>, ) -> Result<bool, LevelWriteError>;]
-            let _ = reply.send(Default::default());
+            let __p_stack = crate::handles::parse_opt_ref::<mod_api::ItemStack>(&stack);
+            if let Some(__b) = mod_api::backend_mut_of(host) {
+                let _ = reply.send(crate::handles::format_result(__b.level_set_placed_by(crate::handles::parse_ref::<mod_api::LevelRef>(&level).expect("unknown handle"), crate::handles::parse_arr::<i32, 3>(&pos).expect("invalid array"), __p_stack.as_ref())));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::LevelBlocksBackendMutLevelRemoveBlock { level, pos, moved, reply } => {
-            // TODO: bind to real host.level_remove_block(...) [fn level_remove_block(&mut self, level: LevelRef, pos: [i32; 3], moved: bool) -> bool;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_mut_of(host) {
+                let _ = reply.send(__b.level_remove_block(crate::handles::parse_ref::<mod_api::LevelRef>(&level).expect("unknown handle"), crate::handles::parse_arr::<i32, 3>(&pos).expect("invalid array"), moved));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::LevelBlocksBackendMutLevelDestroyBlock { level, pos, drop, tool, breaker, collect, reply } => {
-            // TODO: bind to real host.level_destroy_block(...) [fn level_destroy_block( &mut self, level: LevelRef, pos: [i32; 3], drop: bool, tool: Option<&ItemStack>, breaker: Option<EntityRef>, collect: bool, ) -> Result<Option<Vec<ItemStack>>, StackWriteError>;]
-            let _ = reply.send(Default::default());
+            let __p_tool = crate::handles::parse_opt_ref::<mod_api::ItemStack>(&tool);
+            if let Some(__b) = mod_api::backend_mut_of(host) {
+                let _ = reply.send(crate::handles::format_debug_result(__b.level_destroy_block(crate::handles::parse_ref::<mod_api::LevelRef>(&level).expect("unknown handle"), crate::handles::parse_arr::<i32, 3>(&pos).expect("invalid array"), drop, __p_tool.as_ref(), crate::handles::parse_opt_ref::<mod_api::EntityRef>(&breaker), collect)));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::LevelBlocksBackendMutLevelDropResources { level, pos, tool, breaker, collect, reply } => {
-            // TODO: bind to real host.level_drop_resources(...) [fn level_drop_resources( &mut self, level: LevelRef, pos: [i32; 3], tool: Option<&ItemStack>, breaker: Option<EntityRef>, collect: bool, ) -> Result<Option<Vec<ItemStack>>, StackWriteError>;]
-            let _ = reply.send(Default::default());
+            let __p_tool = crate::handles::parse_opt_ref::<mod_api::ItemStack>(&tool);
+            if let Some(__b) = mod_api::backend_mut_of(host) {
+                let _ = reply.send(crate::handles::format_debug_result(__b.level_drop_resources(crate::handles::parse_ref::<mod_api::LevelRef>(&level).expect("unknown handle"), crate::handles::parse_arr::<i32, 3>(&pos).expect("invalid array"), __p_tool.as_ref(), crate::handles::parse_opt_ref::<mod_api::EntityRef>(&breaker), collect)));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::LevelBlocksBackendMutLevelBlockDrops { level, pos, tool, entity, reply } => {
-            // TODO: bind to real host.level_block_drops(...) [fn level_block_drops( &mut self, level: LevelRef, pos: [i32; 3], tool: Option<&ItemStack>, entity: Option<EntityRef>, ) -> Result<Option<Vec<ItemStack>>, StackWriteError>;]
-            let _ = reply.send(Default::default());
+            let __p_tool = crate::handles::parse_opt_ref::<mod_api::ItemStack>(&tool);
+            if let Some(__b) = mod_api::backend_mut_of(host) {
+                let _ = reply.send(crate::handles::format_debug_result(__b.level_block_drops(crate::handles::parse_ref::<mod_api::LevelRef>(&level).expect("unknown handle"), crate::handles::parse_arr::<i32, 3>(&pos).expect("invalid array"), __p_tool.as_ref(), crate::handles::parse_opt_ref::<mod_api::EntityRef>(&entity))));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::LevelBlocksBackendMutLevelBoneMeal { level, pos, reply } => {
-            // TODO: bind to real host.level_bone_meal(...) [fn level_bone_meal(&mut self, level: LevelRef, pos: [i32; 3]) -> bool;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_mut_of(host) {
+                let _ = reply.send(__b.level_bone_meal(crate::handles::parse_ref::<mod_api::LevelRef>(&level).expect("unknown handle"), crate::handles::parse_arr::<i32, 3>(&pos).expect("invalid array")));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::LevelBlocksBackendMutLevelSetConnectionGroup { level, pos, group, reply } => {
-            // TODO: bind to real host.level_set_connection_group(...) [fn level_set_connection_group( &mut self, level: LevelRef, pos: [i32; 3], group: Option<u64>, ) -> Result<bool, LevelWriteError>;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_mut_of(host) {
+                let _ = reply.send(crate::handles::format_result(__b.level_set_connection_group(crate::handles::parse_ref::<mod_api::LevelRef>(&level).expect("unknown handle"), crate::handles::parse_arr::<i32, 3>(&pos).expect("invalid array"), (if group.is_empty() { None } else { Some(group.parse().expect("invalid u64")) }))));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::LevelBlocksBackendMutLevelSetAppearance { level, pos, appearance, reply } => {
             // TODO: bind to real host.level_set_appearance(...) [fn level_set_appearance( &mut self, level: LevelRef, pos: [i32; 3], appearance: Option<Appearance>, ) -> Result<bool, LevelWriteError>;]
             let _ = reply.send(Default::default());
         }
         HostCommand::LevelChunksBackendLevelChunkRef { level, pos, reply } => {
-            // TODO: bind to real host.level_chunk_ref(...) [fn level_chunk_ref(&self, level: LevelRef, pos: [i32; 2]) -> Option<ChunkRef>;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_of(&*host) {
+                let _ = reply.send(crate::handles::format_handle_opt(__b.level_chunk_ref(crate::handles::parse_ref::<mod_api::LevelRef>(&level).expect("unknown handle"), crate::handles::parse_arr::<i32, 2>(&pos).expect("invalid array"))));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::LevelChunksBackendChunkLoaded { chunk, reply } => {
-            // TODO: bind to real host.chunk_loaded(...) [fn chunk_loaded(&self, chunk: ChunkRef) -> bool;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_of(&*host) {
+                let _ = reply.send(__b.chunk_loaded(crate::handles::parse_ref::<mod_api::ChunkRef>(&chunk).expect("unknown handle")));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::LevelChunksBackendChunkStatus { chunk, reply } => {
-            // TODO: bind to real host.chunk_status(...) [fn chunk_status(&self, chunk: ChunkRef) -> Option<ChunkStatus>;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_of(&*host) {
+                let _ = reply.send(crate::handles::format_debug_opt(__b.chunk_status(crate::handles::parse_ref::<mod_api::ChunkRef>(&chunk).expect("unknown handle"))));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::LevelChunksBackendChunkIsSlimeChunk { chunk, reply } => {
-            // TODO: bind to real host.chunk_is_slime_chunk(...) [fn chunk_is_slime_chunk(&self, chunk: ChunkRef) -> Option<bool>;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_of(&*host) {
+                let _ = reply.send(crate::handles::format_opt(__b.chunk_is_slime_chunk(crate::handles::parse_ref::<mod_api::ChunkRef>(&chunk).expect("unknown handle"))));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::LevelChunksBackendChunkSectionsWithBlock { chunk, block, reply } => {
             // TODO: bind to real host.chunk_sections_with_block(...) [fn chunk_sections_with_block(&self, chunk: ChunkRef, block: BlockKey) -> Option<Vec<i32>>;]
@@ -12823,8 +13695,11 @@ pub fn dispatch_server(cmd: HostCommand, host: &mut dyn mod_api::ServerHost) {
             let _ = reply.send(Default::default());
         }
         HostCommand::LevelChunksBackendLevelIsLoaded { level, pos, reply } => {
-            // TODO: bind to real host.level_is_loaded(...) [fn level_is_loaded(&self, level: LevelRef, pos: [i32; 3]) -> bool;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_of(&*host) {
+                let _ = reply.send(__b.level_is_loaded(crate::handles::parse_ref::<mod_api::LevelRef>(&level).expect("unknown handle"), crate::handles::parse_arr::<i32, 3>(&pos).expect("invalid array")));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::LevelChunksBackendLevelVisitLoadedChunks { level, visit, reply } => {
             // TODO: bind to real host.level_visit_loaded_chunks(...) [fn level_visit_loaded_chunks( &self, level: LevelRef, visit: &mut dyn FnMut(ChunkRef) -> core::ops::ControlFlow<()>, ) -> Result<core::ops::ControlFlow<()>, LevelReadError>;]
@@ -12839,28 +13714,46 @@ pub fn dispatch_server(cmd: HostCommand, host: &mut dyn mod_api::ServerHost) {
             let _ = reply.send(Default::default());
         }
         HostCommand::LevelChunksBackendChunkSnapshot { chunk, reply } => {
-            // TODO: bind to real host.chunk_snapshot(...) [fn chunk_snapshot(&self, chunk: ChunkRef) -> Option<ChunkSnapshot>;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_of(&*host) {
+                let _ = reply.send(crate::handles::format_debug_opt(__b.chunk_snapshot(crate::handles::parse_ref::<mod_api::ChunkRef>(&chunk).expect("unknown handle"))));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::LevelChunksBackendLevelSavedChunkReader { level, reply } => {
-            // TODO: bind to real host.level_saved_chunk_reader(...) [fn level_saved_chunk_reader(&self, level: LevelRef) -> Option<SavedChunkReader>;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_of(&*host) {
+                let _ = reply.send(crate::handles::format_debug_opt(__b.level_saved_chunk_reader(crate::handles::parse_ref::<mod_api::LevelRef>(&level).expect("unknown handle"))));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::LevelChunksBackendLevelDetachedGenerator { level, reply } => {
-            // TODO: bind to real host.level_detached_generator(...) [fn level_detached_generator(&self, level: LevelRef) -> Option<DetachedChunkGenerator>;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_of(&*host) {
+                let _ = reply.send(crate::handles::format_debug_opt(__b.level_detached_generator(crate::handles::parse_ref::<mod_api::LevelRef>(&level).expect("unknown handle"))));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::LevelChunksBackendMutChunkResend { chunk, reply } => {
-            // TODO: bind to real host.chunk_resend(...) [fn chunk_resend(&mut self, chunk: ChunkRef) -> Result<(), ChunkRefusal>;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_mut_of(host) {
+                let _ = reply.send(match __b.chunk_resend(crate::handles::parse_ref::<mod_api::ChunkRef>(&chunk).expect("unknown handle")) { Ok(()) => "ok".to_string(), Err(e) => format!("err:{e:?}") });
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::LevelChunksBackendMutLevelLoadChunk { level, pos, reply } => {
-            // TODO: bind to real host.level_load_chunk(...) [fn level_load_chunk(&mut self, level: LevelRef, pos: [i32; 2]) -> Result<(), ChunkLoadError>;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_mut_of(host) {
+                let _ = reply.send(match __b.level_load_chunk(crate::handles::parse_ref::<mod_api::LevelRef>(&level).expect("unknown handle"), crate::handles::parse_arr::<i32, 2>(&pos).expect("invalid array")) { Ok(()) => "ok".to_string(), Err(e) => format!("err:{e:?}") });
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::LevelChunksBackendMutLevelRequestChunk { level, pos, reply } => {
-            // TODO: bind to real host.level_request_chunk(...) [fn level_request_chunk( &mut self, level: LevelRef, pos: [i32; 2], ) -> Result<ChunkRequestRef, ChunkLoadError>;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_mut_of(host) {
+                let _ = reply.send(crate::handles::format_handle_result(__b.level_request_chunk(crate::handles::parse_ref::<mod_api::LevelRef>(&level).expect("unknown handle"), crate::handles::parse_arr::<i32, 2>(&pos).expect("invalid array"))));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::LevelChunksBackendMutLevelDrainChunkRequests { level, reply } => {
             // TODO: bind to real host.level_drain_chunk_requests(...) [fn level_drain_chunk_requests(&mut self, level: LevelRef) -> Option<Vec<CompletedChunkRequest>>; /// Side: server. /// Cancels a pending (or undrained) request owned by the calling mod and releases its /// level-33 ticket immediately. Returns `true` if the request was still active. #[manual_handle] fn chunk_request_cancel(&mut self, request: ChunkRequestRef) -> bool;]
@@ -12871,16 +13764,22 @@ pub fn dispatch_server(cmd: HostCommand, host: &mut dyn mod_api::ServerHost) {
             let _ = reply.send(Default::default());
         }
         HostCommand::LevelCollisionBackendLevelBlockFloorHeight { level, pos, reply } => {
-            // TODO: bind to real host.level_block_floor_height(...) [fn level_block_floor_height(&self, level: LevelRef, pos: [i32; 3]) -> Option<f64>;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_of(&*host) {
+                let _ = reply.send(crate::handles::format_opt(__b.level_block_floor_height(crate::handles::parse_ref::<mod_api::LevelRef>(&level).expect("unknown handle"), crate::handles::parse_arr::<i32, 3>(&pos).expect("invalid array"))));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::LevelCollisionBackendLevelVisitBlockShape { level, state, pos, kind, visit, reply } => {
             // TODO: bind to real host.level_visit_block_shape(...) [fn level_visit_block_shape( &self, level: LevelRef, state: BlockState, pos: [i32; 3], kind: BlockShapeKind, visit: &mut dyn FnMut([f64; 6]) -> core::ops::ControlFlow<()>, ) -> Option<core::ops::ControlFlow<()>>;]
             let _ = reply.send(Default::default());
         }
         HostCommand::LevelCollisionBackendLevelStateIsSuffocating { level, state, pos, reply } => {
-            // TODO: bind to real host.level_state_is_suffocating(...) [fn level_state_is_suffocating( &self, level: LevelRef, state: BlockState, pos: [i32; 3], ) -> Option<bool>;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_of(&*host) {
+                let _ = reply.send(crate::handles::format_opt(__b.level_state_is_suffocating(crate::handles::parse_ref::<mod_api::LevelRef>(&level).expect("unknown handle"), crate::handles::parse_ref::<mod_api::BlockState>(&state).expect("unknown handle"), crate::handles::parse_arr::<i32, 3>(&pos).expect("invalid array"))));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::LevelCollisionBackendLevelClip { level, from, to, blocks, fluids, context, reply } => {
             // TODO: bind to real host.level_clip(...) [fn level_clip( &self, level: LevelRef, from: [f64; 3], to: [f64; 3], blocks: ClipBlock, fluids: ClipFluid, context: CollisionContext, ) -> Result<ClipOutcome, ClipError>;]
@@ -12895,16 +13794,25 @@ pub fn dispatch_server(cmd: HostCommand, host: &mut dyn mod_api::ServerHost) {
             let _ = reply.send(Default::default());
         }
         HostCommand::LevelCollisionBackendLevelLineOfSight { level, from, to, reply } => {
-            // TODO: bind to real host.level_line_of_sight(...) [fn level_line_of_sight(&self, level: LevelRef, from: [f64; 3], to: [f64; 3]) -> Option<bool>;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_of(&*host) {
+                let _ = reply.send(crate::handles::format_opt(__b.level_line_of_sight(crate::handles::parse_ref::<mod_api::LevelRef>(&level).expect("unknown handle"), crate::handles::parse_arr::<f64, 3>(&from).expect("invalid array"), crate::handles::parse_arr::<f64, 3>(&to).expect("invalid array"))));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::LevelCollisionBackendLevelHasCollisions { level, aabb, reply } => {
-            // TODO: bind to real host.level_has_collisions(...) [fn level_has_collisions(&self, level: LevelRef, aabb: [f64; 6]) -> Option<bool>;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_of(&*host) {
+                let _ = reply.send(crate::handles::format_opt(__b.level_has_collisions(crate::handles::parse_ref::<mod_api::LevelRef>(&level).expect("unknown handle"), crate::handles::parse_arr::<f64, 6>(&aabb).expect("invalid array"))));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::LevelCollisionBackendLevelIsUnobstructed { level, pos, state, reply } => {
-            // TODO: bind to real host.level_is_unobstructed(...) [fn level_is_unobstructed( &self, level: LevelRef, pos: [i32; 3], state: BlockState, ) -> Result<bool, LevelReadError>;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_of(&*host) {
+                let _ = reply.send(crate::handles::format_result(__b.level_is_unobstructed(crate::handles::parse_ref::<mod_api::LevelRef>(&level).expect("unknown handle"), crate::handles::parse_arr::<i32, 3>(&pos).expect("invalid array"), crate::handles::parse_ref::<mod_api::BlockState>(&state).expect("unknown handle"))));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::LevelDatapacksBackendLevelVisitDatapackEntries { level, registry, visit, reply } => {
             // TODO: bind to real host.level_visit_datapack_entries(...) [fn level_visit_datapack_entries( &self, level: LevelRef, registry: &str, visit: &mut dyn FnMut(&str) -> core::ops::ControlFlow<()>, ) -> Result<core::ops::ControlFlow<()>, DatapackReadError>;]
@@ -12935,48 +13843,79 @@ pub fn dispatch_server(cmd: HostCommand, host: &mut dyn mod_api::ServerHost) {
             let _ = reply.send(Default::default());
         }
         HostCommand::LevelDatapacksBackendMutLevelRollLoot { level, table, origin, tool, entity, reply } => {
-            // TODO: bind to real host.level_roll_loot(...) [fn level_roll_loot( &mut self, level: LevelRef, table: &str, origin: [f64; 3], tool: Option<&ItemStack>, entity: Option<EntityRef>, ) -> Result<Option<Vec<ItemStack>>, StackWriteError>;]
-            let _ = reply.send(Default::default());
+            let __p_tool = crate::handles::parse_opt_ref::<mod_api::ItemStack>(&tool);
+            if let Some(__b) = mod_api::backend_mut_of(host) {
+                let _ = reply.send(crate::handles::format_debug_result(__b.level_roll_loot(crate::handles::parse_ref::<mod_api::LevelRef>(&level).expect("unknown handle"), &table, crate::handles::parse_arr::<f64, 3>(&origin).expect("invalid array"), __p_tool.as_ref(), crate::handles::parse_opt_ref::<mod_api::EntityRef>(&entity))));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::LevelDimensionBackendLevelLogicalHeight { level, reply } => {
-            // TODO: bind to real host.level_logical_height(...) [fn level_logical_height(&self, level: LevelRef) -> Option<i32>;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_of(&*host) {
+                let _ = reply.send(crate::handles::format_opt(__b.level_logical_height(crate::handles::parse_ref::<mod_api::LevelRef>(&level).expect("unknown handle"))));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::LevelDimensionBackendDimensionKeyId { key, reply } => {
             // TODO: bind to real host.dimension_key_id(...) [fn dimension_key_id(&self, key: DimensionKey) -> Option<&str>;]
             let _ = reply.send(Default::default());
         }
         HostCommand::LevelDimensionBackendLevelHeight { level, reply } => {
-            // TODO: bind to real host.level_height(...) [fn level_height(&self, level: LevelRef) -> Option<(i32, i32)>;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_of(&*host) {
+                let _ = reply.send(crate::handles::format_debug_opt(__b.level_height(crate::handles::parse_ref::<mod_api::LevelRef>(&level).expect("unknown handle"))));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::LevelDimensionBackendLevelInWorldBounds { level, pos, reply } => {
-            // TODO: bind to real host.level_in_world_bounds(...) [fn level_in_world_bounds(&self, level: LevelRef, pos: [i32; 3]) -> Option<bool>;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_of(&*host) {
+                let _ = reply.send(crate::handles::format_opt(__b.level_in_world_bounds(crate::handles::parse_ref::<mod_api::LevelRef>(&level).expect("unknown handle"), crate::handles::parse_arr::<i32, 3>(&pos).expect("invalid array"))));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::LevelDimensionBackendLevelInSpawnableBounds { level, pos, reply } => {
-            // TODO: bind to real host.level_in_spawnable_bounds(...) [fn level_in_spawnable_bounds(&self, level: LevelRef, pos: [i32; 3]) -> Option<bool>;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_of(&*host) {
+                let _ = reply.send(crate::handles::format_opt(__b.level_in_spawnable_bounds(crate::handles::parse_ref::<mod_api::LevelRef>(&level).expect("unknown handle"), crate::handles::parse_arr::<i32, 3>(&pos).expect("invalid array"))));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::LevelDimensionBackendLevelDimensionShape { level, reply } => {
-            // TODO: bind to real host.level_dimension_shape(...) [fn level_dimension_shape(&self, level: LevelRef) -> Option<LevelDimensionShape>;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_of(&*host) {
+                let _ = reply.send(crate::handles::format_debug_opt(__b.level_dimension_shape(crate::handles::parse_ref::<mod_api::LevelRef>(&level).expect("unknown handle"))));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::LevelDimensionBackendLevelDimensionType { level, reply } => {
-            // TODO: bind to real host.level_dimension_type(...) [fn level_dimension_type(&self, level: LevelRef) -> Option<LevelDimensionType<'_>>;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_of(&*host) {
+                let _ = reply.send(crate::handles::format_debug_opt(__b.level_dimension_type(crate::handles::parse_ref::<mod_api::LevelRef>(&level).expect("unknown handle"))));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::LevelDimensionBackendLevelSeaLevel { level, reply } => {
-            // TODO: bind to real host.level_sea_level(...) [fn level_sea_level(&self, level: LevelRef) -> Option<i32>;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_of(&*host) {
+                let _ = reply.send(crate::handles::format_opt(__b.level_sea_level(crate::handles::parse_ref::<mod_api::LevelRef>(&level).expect("unknown handle"))));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::LevelDimensionBackendLevelIsVillage { level, pos, reply } => {
-            // TODO: bind to real host.level_is_village(...) [fn level_is_village(&self, level: LevelRef, pos: [i32; 3]) -> Result<bool, LevelReadError>;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_of(&*host) {
+                let _ = reply.send(crate::handles::format_result(__b.level_is_village(crate::handles::parse_ref::<mod_api::LevelRef>(&level).expect("unknown handle"), crate::handles::parse_arr::<i32, 3>(&pos).expect("invalid array"))));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::LevelDimensionBackendLevelPortalDestination { level, portal_pos, size, reply } => {
-            // TODO: bind to real host.level_portal_destination(...) [fn level_portal_destination( &self, level: LevelRef, portal_pos: [i32; 3], size: [f64; 2], ) -> Result<PortalExit, PortalError>;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_of(&*host) {
+                let _ = reply.send(crate::handles::format_debug_result(__b.level_portal_destination(crate::handles::parse_ref::<mod_api::LevelRef>(&level).expect("unknown handle"), crate::handles::parse_arr::<i32, 3>(&portal_pos).expect("invalid array"), crate::handles::parse_arr::<f64, 2>(&size).expect("invalid array"))));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::LevelDimensionBackendMutLevelRegisterPassage { level, passage, reply } => {
             // TODO: bind to real host.level_register_passage(...) [fn level_register_passage( &mut self, level: LevelRef, passage: Passage, ) -> Result<PassageId, PassageRegistrationError>;]
@@ -12987,28 +13926,43 @@ pub fn dispatch_server(cmd: HostCommand, host: &mut dyn mod_api::ServerHost) {
             let _ = reply.send(Default::default());
         }
         HostCommand::LevelDimensionBackendMutLevelFindOrCreatePortalExit { level, portal_pos, size, reply } => {
-            // TODO: bind to real host.level_find_or_create_portal_exit(...) [fn level_find_or_create_portal_exit( &mut self, level: LevelRef, portal_pos: [i32; 3], size: [f64; 2], ) -> Result<PortalExit, PortalError>;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_mut_of(host) {
+                let _ = reply.send(crate::handles::format_debug_result(__b.level_find_or_create_portal_exit(crate::handles::parse_ref::<mod_api::LevelRef>(&level).expect("unknown handle"), crate::handles::parse_arr::<i32, 3>(&portal_pos).expect("invalid array"), crate::handles::parse_arr::<f64, 2>(&size).expect("invalid array"))));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::LevelDragonFightBackendLevelDragonFight { level, reply } => {
-            // TODO: bind to real host.level_dragon_fight(...) [fn level_dragon_fight(&self, level: LevelRef) -> Option<DragonFightState>;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_of(&*host) {
+                let _ = reply.send(crate::handles::format_debug_opt(__b.level_dragon_fight(crate::handles::parse_ref::<mod_api::LevelRef>(&level).expect("unknown handle"))));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::LevelDragonFightBackendMutLevelDragonFightTryRespawn { level, reply } => {
-            // TODO: bind to real host.level_dragon_fight_try_respawn(...) [fn level_dragon_fight_try_respawn(&mut self, level: LevelRef) -> bool;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_mut_of(host) {
+                let _ = reply.send(__b.level_dragon_fight_try_respawn(crate::handles::parse_ref::<mod_api::LevelRef>(&level).expect("unknown handle")));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::LevelDragonFightBackendMutLevelDragonFightResetSpikeCrystals { level, reply } => {
-            // TODO: bind to real host.level_dragon_fight_reset_spike_crystals(...) [fn level_dragon_fight_reset_spike_crystals(&mut self, level: LevelRef) -> bool;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_mut_of(host) {
+                let _ = reply.send(__b.level_dragon_fight_reset_spike_crystals(crate::handles::parse_ref::<mod_api::LevelRef>(&level).expect("unknown handle")));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::LevelEffectsBackendMutLevelPlaySound { level, sound, at, source, volume, pitch, except, reply } => {
             // TODO: bind to real host.level_play_sound(...) [fn level_play_sound( &mut self, level: LevelRef, sound: &str, at: [f64; 3], source: SoundSource, volume: f32, pitch: f32, except: Option<PlayerRef>, ) -> bool;]
             let _ = reply.send(Default::default());
         }
         HostCommand::LevelEffectsBackendMutLevelNextSoundSeed { level, reply } => {
-            // TODO: bind to real host.level_next_sound_seed(...) [fn level_next_sound_seed(&mut self, level: LevelRef) -> Option<i64>;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_mut_of(host) {
+                let _ = reply.send(crate::handles::format_opt(__b.level_next_sound_seed(crate::handles::parse_ref::<mod_api::LevelRef>(&level).expect("unknown handle"))));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::LevelEffectsBackendMutLevelPlaySeededSound { level, sound, at, source, volume, pitch, except, seed, reply } => {
             // TODO: bind to real host.level_play_seeded_sound(...) [fn level_play_seeded_sound( &mut self, level: LevelRef, sound: &str, at: [f64; 3], source: SoundSource, volume: f32, pitch: f32, except: Option<PlayerRef>, seed: i64, ) -> bool;]
@@ -13023,16 +13977,25 @@ pub fn dispatch_server(cmd: HostCommand, host: &mut dyn mod_api::ServerHost) {
             let _ = reply.send(Default::default());
         }
         HostCommand::LevelEffectsBackendMutLevelLevelEvent { level, id, pos, data, reply } => {
-            // TODO: bind to real host.level_level_event(...) [fn level_level_event(&mut self, level: LevelRef, id: i32, pos: [i32; 3], data: i32) -> bool;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_mut_of(host) {
+                let _ = reply.send(__b.level_level_event(crate::handles::parse_ref::<mod_api::LevelRef>(&level).expect("unknown handle"), id, crate::handles::parse_arr::<i32, 3>(&pos).expect("invalid array"), data));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::LevelEffectsBackendMutLevelBlockBreakEffect { level, pos, state, reply } => {
-            // TODO: bind to real host.level_block_break_effect(...) [fn level_block_break_effect( &mut self, level: LevelRef, pos: [i32; 3], state: BlockState, ) -> bool;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_mut_of(host) {
+                let _ = reply.send(__b.level_block_break_effect(crate::handles::parse_ref::<mod_api::LevelRef>(&level).expect("unknown handle"), crate::handles::parse_arr::<i32, 3>(&pos).expect("invalid array"), crate::handles::parse_ref::<mod_api::BlockState>(&state).expect("unknown handle")));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::LevelEffectsBackendMutLevelGlobalLevelEvent { level, id, pos, data, reply } => {
-            // TODO: bind to real host.level_global_level_event(...) [fn level_global_level_event( &mut self, level: LevelRef, id: i32, pos: [i32; 3], data: i32, ) -> bool;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_mut_of(host) {
+                let _ = reply.send(__b.level_global_level_event(crate::handles::parse_ref::<mod_api::LevelRef>(&level).expect("unknown handle"), id, crate::handles::parse_arr::<i32, 3>(&pos).expect("invalid array"), data));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::LevelEffectsBackendMutLevelGameEvent { level, event, at, context, reply } => {
             // TODO: bind to real host.level_game_event(...) [fn level_game_event( &mut self, level: LevelRef, event: &str, at: [f64; 3], context: GameEventContext, ) -> bool;]
@@ -13075,96 +14038,147 @@ pub fn dispatch_server(cmd: HostCommand, host: &mut dyn mod_api::ServerHost) {
             let _ = reply.send(Default::default());
         }
         HostCommand::LevelEntitiesBackendLevelRayTraceEntities { level, from, to, margin, exclude, reply } => {
-            // TODO: bind to real host.level_ray_trace_entities(...) [fn level_ray_trace_entities( &self, level: LevelRef, from: [f64; 3], to: [f64; 3], margin: f64, exclude: Option<EntityRef>, ) -> Option<Vec<EntityRayHit>>;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_of(&*host) {
+                let _ = reply.send(crate::handles::format_debug_opt(__b.level_ray_trace_entities(crate::handles::parse_ref::<mod_api::LevelRef>(&level).expect("unknown handle"), crate::handles::parse_arr::<f64, 3>(&from).expect("invalid array"), crate::handles::parse_arr::<f64, 3>(&to).expect("invalid array"), margin, crate::handles::parse_opt_ref::<mod_api::EntityRef>(&exclude))));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::LevelEntitiesBackendLevelRayTraceNearestEntity { level, from, to, margin, exclude, accept, reply } => {
             // TODO: bind to real host.level_ray_trace_nearest_entity(...) [fn level_ray_trace_nearest_entity( &self, level: LevelRef, from: [f64; 3], to: [f64; 3], margin: f64, exclude: Option<EntityRef>, accept: &mut dyn FnMut(EntityRef) -> bool, ) -> Result<Option<EntityRayHit>, LevelReadError>;]
             let _ = reply.send(Default::default());
         }
         HostCommand::LevelEntitiesBackendMutLevelPopResource { level, pos, stack, reply } => {
-            // TODO: bind to real host.level_pop_resource(...) [fn level_pop_resource( &mut self, level: LevelRef, pos: [i32; 3], stack: ItemStack, ) -> Result<Option<EntityRef>, StackWriteError>;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_mut_of(host) {
+                let _ = reply.send(crate::handles::format_handle_result_opt(__b.level_pop_resource(crate::handles::parse_ref::<mod_api::LevelRef>(&level).expect("unknown handle"), crate::handles::parse_arr::<i32, 3>(&pos).expect("invalid array"), crate::handles::parse_ref::<mod_api::ItemStack>(&stack).expect("unknown handle"))));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::LevelEntitiesBackendMutLevelSpawnItem { level, x, y, z, stack, pickup_delay, reply } => {
-            // TODO: bind to real host.level_spawn_item(...) [fn level_spawn_item( &mut self, level: LevelRef, x: f64, y: f64, z: f64, stack: ItemStack, pickup_delay: i32, ) -> Result<Option<EntityRef>, StackWriteError>;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_mut_of(host) {
+                let _ = reply.send(crate::handles::format_handle_result_opt(__b.level_spawn_item(crate::handles::parse_ref::<mod_api::LevelRef>(&level).expect("unknown handle"), x, y, z, crate::handles::parse_ref::<mod_api::ItemStack>(&stack).expect("unknown handle"), pickup_delay)));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::LevelEntitiesBackendMutLevelSpawnItemWithMotion { level, x, y, z, stack, motion, pickup_delay, reply } => {
-            // TODO: bind to real host.level_spawn_item_with_motion(...) [fn level_spawn_item_with_motion( &mut self, level: LevelRef, x: f64, y: f64, z: f64, stack: ItemStack, motion: [f64; 3], pickup_delay: i32, ) -> Result<Option<EntityRef>, StackWriteError>;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_mut_of(host) {
+                let _ = reply.send(crate::handles::format_handle_result_opt(__b.level_spawn_item_with_motion(crate::handles::parse_ref::<mod_api::LevelRef>(&level).expect("unknown handle"), x, y, z, crate::handles::parse_ref::<mod_api::ItemStack>(&stack).expect("unknown handle"), crate::handles::parse_arr::<f64, 3>(&motion).expect("invalid array"), pickup_delay)));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::LevelEntitiesBackendMutLevelAwardExperience { level, x, y, z, amount, reply } => {
-            // TODO: bind to real host.level_award_experience(...) [fn level_award_experience( &mut self, level: LevelRef, x: f64, y: f64, z: f64, amount: u32, ) -> bool;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_mut_of(host) {
+                let _ = reply.send(__b.level_award_experience(crate::handles::parse_ref::<mod_api::LevelRef>(&level).expect("unknown handle"), x, y, z, amount));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::LevelEntitiesBackendMutLevelVisitEntitiesInParked { level, min, max, visit, reply } => {
             // TODO: bind to real host.level_visit_entities_in_parked(...) [fn level_visit_entities_in_parked( &mut self, level: LevelRef, min: [f64; 3], max: [f64; 3], visit: &mut dyn FnMut(EntityRef, [f64; 3]) -> core::ops::ControlFlow<()>, ) -> Result<core::ops::ControlFlow<()>, LevelReadError>;]
             let _ = reply.send(Default::default());
         }
         HostCommand::LevelFluidsBackendLevelFluidFlow { level, pos, reply } => {
-            // TODO: bind to real host.level_fluid_flow(...) [fn level_fluid_flow(&self, level: LevelRef, pos: [i32; 3]) -> Option<Vec3>;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_of(&*host) {
+                let _ = reply.send(crate::handles::format_debug_opt(__b.level_fluid_flow(crate::handles::parse_ref::<mod_api::LevelRef>(&level).expect("unknown handle"), crate::handles::parse_arr::<i32, 3>(&pos).expect("invalid array"))));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::LevelFluidsBackendLevelFluidState { level, pos, reply } => {
-            // TODO: bind to real host.level_fluid_state(...) [fn level_fluid_state(&self, level: LevelRef, pos: [i32; 3]) -> Option<FluidState>;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_of(&*host) {
+                let _ = reply.send(crate::handles::format_debug_opt(__b.level_fluid_state(crate::handles::parse_ref::<mod_api::LevelRef>(&level).expect("unknown handle"), crate::handles::parse_arr::<i32, 3>(&pos).expect("invalid array"))));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::LevelFluidsBackendLevelFluidShape { level, pos, arg2, reply } => {
             // TODO: bind to real host.level_fluid_shape(...) [fn level_fluid_shape(&self, level: LevelRef, pos: [i32; 3]) -> Option<Vec<[f64; 6]>>; /// Side: server. /// `Fluid.getTickDelay(level)`: the game ticks between a flow step of `fluid` at `pos` and the /// next. Water is 5, lava 30 (10 in the Nether, where it flows fast) and the empty fluid 0; a /// flowing form answers as its source. A mod's world fluid answers what it declared, as its /// `fluid_rules` parts change it at `pos`, floored at 1. None for a stale handle, a client, /// a level parked while the server ticks another, a position that isn't loaded or is outside /// the world, and a fluid with no world form. fn level_fluid_tick_delay( &self, level: LevelRef, fluid: FluidKey, pos: [i32; 3], ) -> Option<i32>;]
             let _ = reply.send(Default::default());
         }
         HostCommand::LevelFluidsBackendLevelFluidHeight { level, pos, reply } => {
-            // TODO: bind to real host.level_fluid_height(...) [fn level_fluid_height(&self, level: LevelRef, pos: [i32; 3]) -> Option<f32>;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_of(&*host) {
+                let _ = reply.send(crate::handles::format_opt(__b.level_fluid_height(crate::handles::parse_ref::<mod_api::LevelRef>(&level).expect("unknown handle"), crate::handles::parse_arr::<i32, 3>(&pos).expect("invalid array"))));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::LevelFluidsBackendLevelFluidHeightForCamera { level, pos, reply } => {
-            // TODO: bind to real host.level_fluid_height_for_camera(...) [fn level_fluid_height_for_camera(&self, level: LevelRef, pos: [i32; 3]) -> Option<f32>;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_of(&*host) {
+                let _ = reply.send(crate::handles::format_opt(__b.level_fluid_height_for_camera(crate::handles::parse_ref::<mod_api::LevelRef>(&level).expect("unknown handle"), crate::handles::parse_arr::<i32, 3>(&pos).expect("invalid array"))));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::LevelFluidsBackendLevelFluidCanBeReplacedWith { level, pos, fluid, direction, reply } => {
             // TODO: bind to real host.level_fluid_can_be_replaced_with(...) [fn level_fluid_can_be_replaced_with( &self, level: LevelRef, pos: [i32; 3], fluid: FluidKey, direction: Direction, ) -> Option<bool>;]
             let _ = reply.send(Default::default());
         }
         HostCommand::LevelFluidsBackendMutLevelFluidTick { level, pos, reply } => {
-            // TODO: bind to real host.level_fluid_tick(...) [fn level_fluid_tick(&mut self, level: LevelRef, pos: [i32; 3]) -> bool;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_mut_of(host) {
+                let _ = reply.send(__b.level_fluid_tick(crate::handles::parse_ref::<mod_api::LevelRef>(&level).expect("unknown handle"), crate::handles::parse_arr::<i32, 3>(&pos).expect("invalid array")));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::LevelLightBackendLevelGetSkyDarken { level, reply } => {
-            // TODO: bind to real host.level_get_sky_darken(...) [fn level_get_sky_darken(&self, level: LevelRef) -> Option<i32>;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_of(&*host) {
+                let _ = reply.send(crate::handles::format_opt(__b.level_get_sky_darken(crate::handles::parse_ref::<mod_api::LevelRef>(&level).expect("unknown handle"))));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::LevelLightBackendLevelBrightness { level, layer, pos, reply } => {
             // TODO: bind to real host.level_brightness(...) [fn level_brightness(&self, level: LevelRef, layer: LightLayer, pos: [i32; 3]) -> Option<i32>;]
             let _ = reply.send(Default::default());
         }
         HostCommand::LevelLightBackendLevelGetLightEmission { level, pos, state, reply } => {
-            // TODO: bind to real host.level_get_light_emission(...) [fn level_get_light_emission( &self, level: LevelRef, pos: [i32; 3], state: BlockState, ) -> Result<u8, LevelReadError>;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_of(&*host) {
+                let _ = reply.send(crate::handles::format_result(__b.level_get_light_emission(crate::handles::parse_ref::<mod_api::LevelRef>(&level).expect("unknown handle"), crate::handles::parse_arr::<i32, 3>(&pos).expect("invalid array"), crate::handles::parse_ref::<mod_api::BlockState>(&state).expect("unknown handle"))));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::LevelLightBackendLevelCanSeeSky { level, pos, reply } => {
-            // TODO: bind to real host.level_can_see_sky(...) [fn level_can_see_sky(&self, level: LevelRef, pos: [i32; 3]) -> Option<bool>;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_of(&*host) {
+                let _ = reply.send(crate::handles::format_opt(__b.level_can_see_sky(crate::handles::parse_ref::<mod_api::LevelRef>(&level).expect("unknown handle"), crate::handles::parse_arr::<i32, 3>(&pos).expect("invalid array"))));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::LevelLightBackendMutLevelCheckLight { level, pos, reply } => {
-            // TODO: bind to real host.level_check_light(...) [fn level_check_light(&mut self, level: LevelRef, pos: [i32; 3]) -> bool;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_mut_of(host) {
+                let _ = reply.send(__b.level_check_light(crate::handles::parse_ref::<mod_api::LevelRef>(&level).expect("unknown handle"), crate::handles::parse_arr::<i32, 3>(&pos).expect("invalid array")));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::LevelLightBackendMutLevelRelightChunks { level, chunks, reply } => {
             // TODO: bind to real host.level_relight_chunks(...) [fn level_relight_chunks( &mut self, level: LevelRef, chunks: &[[i32; 2]], ) -> Result<u32, ChunkRefusal>;]
             let _ = reply.send(Default::default());
         }
         HostCommand::LevelRulesBackendLevelDifficulty { level, reply } => {
-            // TODO: bind to real host.level_difficulty(...) [fn level_difficulty(&self, level: LevelRef) -> Option<&'static str>;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_of(&*host) {
+                let _ = reply.send(crate::handles::format_opt(__b.level_difficulty(crate::handles::parse_ref::<mod_api::LevelRef>(&level).expect("unknown handle"))));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::LevelRulesBackendLevelIsHardcore { level, reply } => {
-            // TODO: bind to real host.level_is_hardcore(...) [fn level_is_hardcore(&self, level: LevelRef) -> Option<bool>;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_of(&*host) {
+                let _ = reply.send(crate::handles::format_opt(__b.level_is_hardcore(crate::handles::parse_ref::<mod_api::LevelRef>(&level).expect("unknown handle"))));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::LevelRulesBackendLevelLocalDifficulty { level, pos, reply } => {
-            // TODO: bind to real host.level_local_difficulty(...) [fn level_local_difficulty(&self, level: LevelRef, pos: [i32; 3]) -> Option<Difficulty>;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_of(&*host) {
+                let _ = reply.send(crate::handles::format_debug_opt(__b.level_local_difficulty(crate::handles::parse_ref::<mod_api::LevelRef>(&level).expect("unknown handle"), crate::handles::parse_arr::<i32, 3>(&pos).expect("invalid array"))));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::LevelRulesBackendLevelGameRuleBool { level, key, reply } => {
             // TODO: bind to real host.level_game_rule_bool(...) [fn level_game_rule_bool(&self, level: LevelRef, key: BoolGameRuleKey) -> Option<bool>;]
@@ -13175,56 +14189,83 @@ pub fn dispatch_server(cmd: HostCommand, host: &mut dyn mod_api::ServerHost) {
             let _ = reply.send(Default::default());
         }
         HostCommand::LevelRulesBackendLevelGameRule { level, rule, reply } => {
-            // TODO: bind to real host.level_game_rule(...) [fn level_game_rule( &self, level: LevelRef, rule: &str, ) -> Result<Option<GameRuleValue>, LevelReadError>;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_of(&*host) {
+                let _ = reply.send(crate::handles::format_debug_result(__b.level_game_rule(crate::handles::parse_ref::<mod_api::LevelRef>(&level).expect("unknown handle"), &rule)));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::LevelRulesBackendLevelVisitGameRules { level, visit, reply } => {
             // TODO: bind to real host.level_visit_game_rules(...) [fn level_visit_game_rules( &self, level: LevelRef, visit: &mut dyn FnMut(&str, GameRuleValue) -> core::ops::ControlFlow<()>, ) -> Result<core::ops::ControlFlow<()>, LevelReadError>;]
             let _ = reply.send(Default::default());
         }
         HostCommand::LevelRulesBackendLevelEnabledFeatures { level, reply } => {
-            // TODO: bind to real host.level_enabled_features(...) [fn level_enabled_features(&self, level: LevelRef) -> Option<FeatureFlags>;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_of(&*host) {
+                let _ = reply.send(crate::handles::format_debug_opt(__b.level_enabled_features(crate::handles::parse_ref::<mod_api::LevelRef>(&level).expect("unknown handle"))));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::LevelRulesBackendMutLevelSetGameRule { level, rule, value, reply } => {
             // TODO: bind to real host.level_set_game_rule(...) [fn level_set_game_rule(&mut self, level: LevelRef, rule: &str, value: GameRuleValue) -> bool;]
             let _ = reply.send(Default::default());
         }
         HostCommand::LevelSavedDataBackendLevelRaid { level, id, reply } => {
-            // TODO: bind to real host.level_raid(...) [fn level_raid(&self, level: LevelRef, id: i32) -> Option<RaidRef>;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_of(&*host) {
+                let _ = reply.send(crate::handles::format_handle_opt(__b.level_raid(crate::handles::parse_ref::<mod_api::LevelRef>(&level).expect("unknown handle"), id)));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::LevelSavedDataBackendLevelRaidAt { level, pos, reply } => {
-            // TODO: bind to real host.level_raid_at(...) [fn level_raid_at(&self, level: LevelRef, pos: [i32; 3]) -> Option<RaidRef>;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_of(&*host) {
+                let _ = reply.send(crate::handles::format_handle_opt(__b.level_raid_at(crate::handles::parse_ref::<mod_api::LevelRef>(&level).expect("unknown handle"), crate::handles::parse_arr::<i32, 3>(&pos).expect("invalid array"))));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::LevelSavedDataBackendLevelVisitRaids { level, visit, reply } => {
             // TODO: bind to real host.level_visit_raids(...) [fn level_visit_raids( &self, level: LevelRef, visit: &mut dyn FnMut(RaidRef) -> core::ops::ControlFlow<()>, ) -> Result<core::ops::ControlFlow<()>, LevelReadError>;]
             let _ = reply.send(Default::default());
         }
         HostCommand::LevelSavedDataBackendLevelRespawnData { level, reply } => {
-            // TODO: bind to real host.level_respawn_data(...) [fn level_respawn_data(&self, level: LevelRef) -> Option<RespawnData>;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_of(&*host) {
+                let _ = reply.send(crate::handles::format_debug_opt(__b.level_respawn_data(crate::handles::parse_ref::<mod_api::LevelRef>(&level).expect("unknown handle"))));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::LevelSavedDataBackendLevelVisitMapData { level, id, visit, reply } => {
             // TODO: bind to real host.level_visit_map_data(...) [fn level_visit_map_data( &self, level: LevelRef, id: i32, visit: &mut dyn FnMut(MapState<'_>), ) -> Result<Option<()>, LevelReadError>;]
             let _ = reply.send(Default::default());
         }
         HostCommand::LevelSavedDataBackendMutLevelSetRespawnData { level, pos, yaw, pitch, reply } => {
-            // TODO: bind to real host.level_set_respawn_data(...) [fn level_set_respawn_data( &mut self, level: LevelRef, pos: [i32; 3], yaw: f32, pitch: f32, ) -> bool;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_mut_of(host) {
+                let _ = reply.send(__b.level_set_respawn_data(crate::handles::parse_ref::<mod_api::LevelRef>(&level).expect("unknown handle"), crate::handles::parse_arr::<i32, 3>(&pos).expect("invalid array"), yaw, pitch));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::LevelSavedDataBackendMutLevelSetMapData { level, id, colors, reply } => {
-            // TODO: bind to real host.level_set_map_data(...) [fn level_set_map_data(&mut self, level: LevelRef, id: i32, colors: &[u8]) -> bool;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_mut_of(host) {
+                let _ = reply.send(__b.level_set_map_data(crate::handles::parse_ref::<mod_api::LevelRef>(&level).expect("unknown handle"), id, colors.as_bytes()));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::LevelSavedDataBackendMutLevelRequestSave { level, reply } => {
-            // TODO: bind to real host.level_request_save(...) [fn level_request_save(&mut self, level: LevelRef) -> bool;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_mut_of(host) {
+                let _ = reply.send(__b.level_request_save(crate::handles::parse_ref::<mod_api::LevelRef>(&level).expect("unknown handle")));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::LevelSignalsBackendLevelIsRedstoneConductor { level, pos, reply } => {
-            // TODO: bind to real host.level_is_redstone_conductor(...) [fn level_is_redstone_conductor(&self, level: LevelRef, pos: [i32; 3]) -> Option<bool>;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_of(&*host) {
+                let _ = reply.send(crate::handles::format_opt(__b.level_is_redstone_conductor(crate::handles::parse_ref::<mod_api::LevelRef>(&level).expect("unknown handle"), crate::handles::parse_arr::<i32, 3>(&pos).expect("invalid array"))));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::LevelSignalsBackendLevelSignal { level, pos, direction, reply } => {
             // TODO: bind to real host.level_signal(...) [fn level_signal(&self, level: LevelRef, pos: [i32; 3], direction: Direction) -> Option<i32>;]
@@ -13235,28 +14276,46 @@ pub fn dispatch_server(cmd: HostCommand, host: &mut dyn mod_api::ServerHost) {
             let _ = reply.send(Default::default());
         }
         HostCommand::LevelSignalsBackendLevelDirectSignalTo { level, pos, reply } => {
-            // TODO: bind to real host.level_direct_signal_to(...) [fn level_direct_signal_to(&self, level: LevelRef, pos: [i32; 3]) -> Option<i32>;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_of(&*host) {
+                let _ = reply.send(crate::handles::format_opt(__b.level_direct_signal_to(crate::handles::parse_ref::<mod_api::LevelRef>(&level).expect("unknown handle"), crate::handles::parse_arr::<i32, 3>(&pos).expect("invalid array"))));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::LevelSignalsBackendLevelBestNeighborSignal { level, pos, reply } => {
-            // TODO: bind to real host.level_best_neighbor_signal(...) [fn level_best_neighbor_signal(&self, level: LevelRef, pos: [i32; 3]) -> Option<i32>;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_of(&*host) {
+                let _ = reply.send(crate::handles::format_opt(__b.level_best_neighbor_signal(crate::handles::parse_ref::<mod_api::LevelRef>(&level).expect("unknown handle"), crate::handles::parse_arr::<i32, 3>(&pos).expect("invalid array"))));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::LevelSignalsBackendLevelHasNeighborSignal { level, pos, reply } => {
-            // TODO: bind to real host.level_has_neighbor_signal(...) [fn level_has_neighbor_signal(&self, level: LevelRef, pos: [i32; 3]) -> bool;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_of(&*host) {
+                let _ = reply.send(__b.level_has_neighbor_signal(crate::handles::parse_ref::<mod_api::LevelRef>(&level).expect("unknown handle"), crate::handles::parse_arr::<i32, 3>(&pos).expect("invalid array")));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::LevelSpawningBackendLevelSpawnLimits { level, reply } => {
-            // TODO: bind to real host.level_spawn_limits(...) [fn level_spawn_limits(&self, level: LevelRef) -> Option<SpawnLimits>;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_of(&*host) {
+                let _ = reply.send(crate::handles::format_debug_opt(__b.level_spawn_limits(crate::handles::parse_ref::<mod_api::LevelRef>(&level).expect("unknown handle"))));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::LevelSpawningBackendLevelSpawnFlags { level, reply } => {
-            // TODO: bind to real host.level_spawn_flags(...) [fn level_spawn_flags(&self, level: LevelRef) -> Option<SpawnFlags>;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_of(&*host) {
+                let _ = reply.send(crate::handles::format_debug_opt(__b.level_spawn_flags(crate::handles::parse_ref::<mod_api::LevelRef>(&level).expect("unknown handle"))));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::LevelSpawningBackendLevelCanSpawnEntitiesInChunk { level, pos, reply } => {
-            // TODO: bind to real host.level_can_spawn_entities_in_chunk(...) [fn level_can_spawn_entities_in_chunk(&self, level: LevelRef, pos: [i32; 2]) -> Option<bool>;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_of(&*host) {
+                let _ = reply.send(crate::handles::format_opt(__b.level_can_spawn_entities_in_chunk(crate::handles::parse_ref::<mod_api::LevelRef>(&level).expect("unknown handle"), crate::handles::parse_arr::<i32, 2>(&pos).expect("invalid array"))));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::LevelSpawningBackendLevelCheckSpawnRules { level, kind, pos, reason, light, reply } => {
             // TODO: bind to real host.level_check_spawn_rules(...) [fn level_check_spawn_rules( &self, level: LevelRef, kind: &str, pos: [i32; 3], reason: SpawnReason, light: LightOverride, ) -> Result<bool, LevelReadError>;]
@@ -13287,12 +14346,18 @@ pub fn dispatch_server(cmd: HostCommand, host: &mut dyn mod_api::ServerHost) {
             let _ = reply.send(Default::default());
         }
         HostCommand::LevelTicketsBackendLevelHasWaterTicket { level, pos, reply } => {
-            // TODO: bind to real host.level_has_water_ticket(...) [fn level_has_water_ticket(&self, level: LevelRef, pos: [i32; 3]) -> bool;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_of(&*host) {
+                let _ = reply.send(__b.level_has_water_ticket(crate::handles::parse_ref::<mod_api::LevelRef>(&level).expect("unknown handle"), crate::handles::parse_arr::<i32, 3>(&pos).expect("invalid array")));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::LevelTicketsBackendChunkForced { chunk, reply } => {
-            // TODO: bind to real host.chunk_forced(...) [fn chunk_forced(&self, chunk: ChunkRef) -> Option<bool>;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_of(&*host) {
+                let _ = reply.send(crate::handles::format_opt(__b.chunk_forced(crate::handles::parse_ref::<mod_api::ChunkRef>(&chunk).expect("unknown handle"))));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::LevelTicketsBackendLevelVisitForcedChunks { level, visit, reply } => {
             // TODO: bind to real host.level_visit_forced_chunks(...) [fn level_visit_forced_chunks( &self, level: LevelRef, visit: &mut dyn FnMut([i32; 2]) -> core::ops::ControlFlow<()>, ) -> Result<core::ops::ControlFlow<()>, LevelReadError>;]
@@ -13303,40 +14368,61 @@ pub fn dispatch_server(cmd: HostCommand, host: &mut dyn mod_api::ServerHost) {
             let _ = reply.send(Default::default());
         }
         HostCommand::LevelTicketsBackendMutLevelAddWaterTicket { level, min, max, reply } => {
-            // TODO: bind to real host.level_add_water_ticket(...) [fn level_add_water_ticket( &mut self, level: LevelRef, min: [i32; 3], max: [i32; 3], ) -> Option<WaterTicket>;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_mut_of(host) {
+                let _ = reply.send(crate::handles::format_debug_opt(__b.level_add_water_ticket(crate::handles::parse_ref::<mod_api::LevelRef>(&level).expect("unknown handle"), crate::handles::parse_arr::<i32, 3>(&min).expect("invalid array"), crate::handles::parse_arr::<i32, 3>(&max).expect("invalid array"))));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::LevelTicketsBackendMutWaterTicketRemove { water_ticket, reply } => {
             // TODO: bind to real host.water_ticket_remove(...) [fn water_ticket_remove(&mut self, water_ticket: WaterTicket) -> bool;]
             let _ = reply.send(Default::default());
         }
         HostCommand::LevelTicketsBackendMutChunkSetForced { chunk, forced, reply } => {
-            // TODO: bind to real host.chunk_set_forced(...) [fn chunk_set_forced(&mut self, chunk: ChunkRef, forced: bool) -> bool;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_mut_of(host) {
+                let _ = reply.send(__b.chunk_set_forced(crate::handles::parse_ref::<mod_api::ChunkRef>(&chunk).expect("unknown handle"), forced));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::LevelTicketsBackendMutChunkSetModForced { chunk, controller, owner, forced, natural_spawning, reply } => {
             // TODO: bind to real host.chunk_set_mod_forced(...) [fn chunk_set_mod_forced( &mut self, chunk: ChunkRef, controller: TicketController, owner: TicketOwner, forced: bool, natural_spawning: bool, ) -> bool;]
             let _ = reply.send(Default::default());
         }
         HostCommand::LevelTickingBackendLevelInPlace { level, reply } => {
-            // TODO: bind to real host.level_in_place(...) [fn level_in_place(&self, level: LevelRef) -> bool;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_of(&*host) {
+                let _ = reply.send(__b.level_in_place(crate::handles::parse_ref::<mod_api::LevelRef>(&level).expect("unknown handle")));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::LevelTickingBackendLevelEntityTicking { level, pos, reply } => {
-            // TODO: bind to real host.level_entity_ticking(...) [fn level_entity_ticking(&self, level: LevelRef, pos: [i32; 3]) -> Option<bool>;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_of(&*host) {
+                let _ = reply.send(crate::handles::format_opt(__b.level_entity_ticking(crate::handles::parse_ref::<mod_api::LevelRef>(&level).expect("unknown handle"), crate::handles::parse_arr::<i32, 3>(&pos).expect("invalid array"))));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::LevelTickingBackendLevelShouldTickBlocksAt { level, pos, reply } => {
-            // TODO: bind to real host.level_should_tick_blocks_at(...) [fn level_should_tick_blocks_at(&self, level: LevelRef, pos: [i32; 3]) -> Option<bool>;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_of(&*host) {
+                let _ = reply.send(crate::handles::format_opt(__b.level_should_tick_blocks_at(crate::handles::parse_ref::<mod_api::LevelRef>(&level).expect("unknown handle"), crate::handles::parse_arr::<i32, 3>(&pos).expect("invalid array"))));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::LevelTickingBackendMutLevelBlockTick { level, pos, reply } => {
-            // TODO: bind to real host.level_block_tick(...) [fn level_block_tick(&mut self, level: LevelRef, pos: [i32; 3]) -> bool;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_mut_of(host) {
+                let _ = reply.send(__b.level_block_tick(crate::handles::parse_ref::<mod_api::LevelRef>(&level).expect("unknown handle"), crate::handles::parse_arr::<i32, 3>(&pos).expect("invalid array")));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::LevelTickingBackendMutLevelBlockRandomTick { level, pos, reply } => {
-            // TODO: bind to real host.level_block_random_tick(...) [fn level_block_random_tick(&mut self, level: LevelRef, pos: [i32; 3]) -> bool;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_mut_of(host) {
+                let _ = reply.send(__b.level_block_random_tick(crate::handles::parse_ref::<mod_api::LevelRef>(&level).expect("unknown handle"), crate::handles::parse_arr::<i32, 3>(&pos).expect("invalid array")));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::LevelTickingBackendMutLevelScheduleBlockTick { level, pos, block, delay, priority, reply } => {
             // TODO: bind to real host.level_schedule_block_tick(...) [fn level_schedule_block_tick( &mut self, level: LevelRef, pos: [i32; 3], block: BlockKey, delay: i32, priority: TickPriority, ) -> Result<bool, LevelWriteError>;]
@@ -13351,64 +14437,109 @@ pub fn dispatch_server(cmd: HostCommand, host: &mut dyn mod_api::ServerHost) {
             
         }
         HostCommand::LevelTimeBackendLevelGameTime { level, reply } => {
-            // TODO: bind to real host.level_game_time(...) [fn level_game_time(&self, level: LevelRef) -> Option<i64>;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_of(&*host) {
+                let _ = reply.send(crate::handles::format_opt(__b.level_game_time(crate::handles::parse_ref::<mod_api::LevelRef>(&level).expect("unknown handle"))));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::LevelTimeBackendLevelDayTime { level, reply } => {
-            // TODO: bind to real host.level_day_time(...) [fn level_day_time(&self, level: LevelRef) -> Option<i64>;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_of(&*host) {
+                let _ = reply.send(crate::handles::format_opt(__b.level_day_time(crate::handles::parse_ref::<mod_api::LevelRef>(&level).expect("unknown handle"))));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::LevelTimeBackendLevelClockTime { level, reply } => {
-            // TODO: bind to real host.level_clock_time(...) [fn level_clock_time(&self, level: LevelRef) -> Option<i64>;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_of(&*host) {
+                let _ = reply.send(crate::handles::format_opt(__b.level_clock_time(crate::handles::parse_ref::<mod_api::LevelRef>(&level).expect("unknown handle"))));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::LevelTimeBackendLevelClockMarkerTime { level, marker, reply } => {
-            // TODO: bind to real host.level_clock_marker_time(...) [fn level_clock_marker_time(&self, level: LevelRef, marker: &Identifier) -> Option<i64>;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_of(&*host) {
+                let _ = reply.send(crate::handles::format_opt(__b.level_clock_marker_time(crate::handles::parse_ref::<mod_api::LevelRef>(&level).expect("unknown handle"), &mod_api::Identifier::parse(&marker).expect("invalid Identifier"))));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::LevelTimeBackendLevelClock { level, reply } => {
-            // TODO: bind to real host.level_clock(...) [fn level_clock(&self, level: LevelRef) -> Option<WorldClockRef>;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_of(&*host) {
+                let _ = reply.send(crate::handles::format_handle_opt(__b.level_clock(crate::handles::parse_ref::<mod_api::LevelRef>(&level).expect("unknown handle"))));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::LevelTimeBackendMutLevelSetClockTime { level, time, reply } => {
-            // TODO: bind to real host.level_set_clock_time(...) [fn level_set_clock_time(&mut self, level: LevelRef, time: i64) -> bool;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_mut_of(host) {
+                let _ = reply.send(__b.level_set_clock_time(crate::handles::parse_ref::<mod_api::LevelRef>(&level).expect("unknown handle"), time));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::LevelTimeBackendMutWorldClockSetTotalTicks { clock, ticks, reply } => {
-            // TODO: bind to real host.world_clock_set_total_ticks(...) [fn world_clock_set_total_ticks(&mut self, clock: WorldClockRef, ticks: i64) -> bool;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_mut_of(host) {
+                let _ = reply.send(__b.world_clock_set_total_ticks(crate::handles::parse_ref::<mod_api::WorldClockRef>(&clock).expect("unknown handle"), ticks));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::LevelTimeBackendMutWorldClockSetRate { clock, rate, reply } => {
-            // TODO: bind to real host.world_clock_set_rate(...) [fn world_clock_set_rate(&mut self, clock: WorldClockRef, rate: f32) -> bool;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_mut_of(host) {
+                let _ = reply.send(__b.world_clock_set_rate(crate::handles::parse_ref::<mod_api::WorldClockRef>(&clock).expect("unknown handle"), rate));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::LevelTimeBackendMutWorldClockSetPaused { clock, paused, reply } => {
-            // TODO: bind to real host.world_clock_set_paused(...) [fn world_clock_set_paused(&mut self, clock: WorldClockRef, paused: bool) -> bool;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_mut_of(host) {
+                let _ = reply.send(__b.world_clock_set_paused(crate::handles::parse_ref::<mod_api::WorldClockRef>(&clock).expect("unknown handle"), paused));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::LevelWeatherBackendLevelWeather { level, reply } => {
-            // TODO: bind to real host.level_weather(...) [fn level_weather(&self, level: LevelRef) -> Option<(f32, f32)>;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_of(&*host) {
+                let _ = reply.send(crate::handles::format_debug_opt(__b.level_weather(crate::handles::parse_ref::<mod_api::LevelRef>(&level).expect("unknown handle"))));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::LevelWeatherBackendLevelIsRaining { level, reply } => {
-            // TODO: bind to real host.level_is_raining(...) [fn level_is_raining(&self, level: LevelRef) -> Option<bool>;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_of(&*host) {
+                let _ = reply.send(crate::handles::format_opt(__b.level_is_raining(crate::handles::parse_ref::<mod_api::LevelRef>(&level).expect("unknown handle"))));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::LevelWeatherBackendLevelIsRainingAt { level, pos, reply } => {
-            // TODO: bind to real host.level_is_raining_at(...) [fn level_is_raining_at(&self, level: LevelRef, pos: [i32; 3]) -> Option<bool>;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_of(&*host) {
+                let _ = reply.send(crate::handles::format_opt(__b.level_is_raining_at(crate::handles::parse_ref::<mod_api::LevelRef>(&level).expect("unknown handle"), crate::handles::parse_arr::<i32, 3>(&pos).expect("invalid array"))));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::LevelWeatherBackendLevelIsThundering { level, reply } => {
-            // TODO: bind to real host.level_is_thundering(...) [fn level_is_thundering(&self, level: LevelRef) -> Option<bool>;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_of(&*host) {
+                let _ = reply.send(crate::handles::format_opt(__b.level_is_thundering(crate::handles::parse_ref::<mod_api::LevelRef>(&level).expect("unknown handle"))));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::LevelWeatherBackendMutLevelSetWeather { level, clear_ticks, weather_ticks, raining, thundering, reply } => {
-            // TODO: bind to real host.level_set_weather(...) [fn level_set_weather( &mut self, level: LevelRef, clear_ticks: i32, weather_ticks: i32, raining: bool, thundering: bool, ) -> bool;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_mut_of(host) {
+                let _ = reply.send(__b.level_set_weather(crate::handles::parse_ref::<mod_api::LevelRef>(&level).expect("unknown handle"), clear_ticks, weather_ticks, raining, thundering));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::LevelWeatherBackendMutLevelSetWeatherLevels { level, rain, thunder, reply } => {
-            // TODO: bind to real host.level_set_weather_levels(...) [fn level_set_weather_levels(&mut self, level: LevelRef, rain: f32, thunder: f32) -> bool;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_mut_of(host) {
+                let _ = reply.send(__b.level_set_weather_levels(crate::handles::parse_ref::<mod_api::LevelRef>(&level).expect("unknown handle"), rain, thunder));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::LevelWeatherBackendMutLevelLightningTarget { level, pos, as_summoning_a__minecraft, arg3, reply } => {
             // TODO: bind to real host.level_lightning_target(...) [fn level_lightning_target(&mut self, level: LevelRef, pos: [i32; 3]) -> Option<[i32; 3]>; /// Side: server. /// Strikes lightning at `at`, as summoning a `minecraft:lightning_bolt` /// does: it sets fire, hurts and converts what it hits (a pig to a /// zombified piglin...) and every player hears the thunder. With /// `visual_only` it only flashes and sounds (`setVisualOnly`). The /// `lightning_strike` hook hears it first with the cause `mod` and may /// cancel it. False for a chunk that isn't loaded or a canceled strike. fn level_strike_lightning(&mut self, level: LevelRef, at: [f64; 3], visual_only: bool) -> bool;]
@@ -13419,16 +14550,25 @@ pub fn dispatch_server(cmd: HostCommand, host: &mut dyn mod_api::ServerHost) {
             let _ = reply.send(Default::default());
         }
         HostCommand::LevelWorldBorderBackendLevelSetWorldBorderSize { level, size, ticks, reply } => {
-            // TODO: bind to real host.level_set_world_border_size(...) [fn level_set_world_border_size(&mut self, level: LevelRef, size: f64, ticks: i64) -> bool;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_mut_of(host) {
+                let _ = reply.send(__b.level_set_world_border_size(crate::handles::parse_ref::<mod_api::LevelRef>(&level).expect("unknown handle"), size, ticks));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::LevelWorldBorderBackendLevelSetWorldBorderDamage { level, per_block, safe_zone, reply } => {
-            // TODO: bind to real host.level_set_world_border_damage(...) [fn level_set_world_border_damage( &mut self, level: LevelRef, per_block: f64, safe_zone: f64, ) -> bool;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_mut_of(host) {
+                let _ = reply.send(__b.level_set_world_border_damage(crate::handles::parse_ref::<mod_api::LevelRef>(&level).expect("unknown handle"), per_block, safe_zone));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::LevelWorldBorderBackendLevelSetWorldBorderWarning { level, distance, ticks, reply } => {
-            // TODO: bind to real host.level_set_world_border_warning(...) [fn level_set_world_border_warning( &mut self, level: LevelRef, distance: i32, ticks: i32, ) -> bool;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_mut_of(host) {
+                let _ = reply.send(__b.level_set_world_border_warning(crate::handles::parse_ref::<mod_api::LevelRef>(&level).expect("unknown handle"), distance, ticks));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::LevelWorldgenBackendLevelFindClosestBiome { level, biome, parameters, reply } => {
             // TODO: bind to real host.level_find_closest_biome(...) [fn level_find_closest_biome( &self, level: LevelRef, biome: &str, parameters: BiomeSearch, ) -> Option<BiomeSearchResult>;]
@@ -13439,64 +14579,97 @@ pub fn dispatch_server(cmd: HostCommand, host: &mut dyn mod_api::ServerHost) {
             let _ = reply.send(Default::default());
         }
         HostCommand::LevelWorldgenBackendLevelStructuresWithPieceAt { level, pos, structure, reply } => {
-            // TODO: bind to real host.level_structures_with_piece_at(...) [fn level_structures_with_piece_at( &self, level: LevelRef, pos: [i32; 3], structure: &str, ) -> Option<Vec<String>>;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_of(&*host) {
+                let _ = reply.send(crate::handles::format_debug_opt(__b.level_structures_with_piece_at(crate::handles::parse_ref::<mod_api::LevelRef>(&level).expect("unknown handle"), crate::handles::parse_arr::<i32, 3>(&pos).expect("invalid array"), &structure)));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::LevelWorldgenBackendLevelStructuresAt { level, pos, structure, reply } => {
-            // TODO: bind to real host.level_structures_at(...) [fn level_structures_at( &self, level: LevelRef, pos: [i32; 3], structure: &str, ) -> Option<Vec<String>>;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_of(&*host) {
+                let _ = reply.send(crate::handles::format_debug_opt(__b.level_structures_at(crate::handles::parse_ref::<mod_api::LevelRef>(&level).expect("unknown handle"), crate::handles::parse_arr::<i32, 3>(&pos).expect("invalid array"), &structure)));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::LevelWorldgenBackendLevelBiomeAt { level, pos, reply } => {
-            // TODO: bind to real host.level_biome_at(...) [fn level_biome_at(&self, level: LevelRef, pos: [i32; 3]) -> Option<String>;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_of(&*host) {
+                let _ = reply.send(crate::handles::format_opt(__b.level_biome_at(crate::handles::parse_ref::<mod_api::LevelRef>(&level).expect("unknown handle"), crate::handles::parse_arr::<i32, 3>(&pos).expect("invalid array"))));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::LevelWorldgenBackendLevelBiomeSpawners { level, biome, reply } => {
-            // TODO: bind to real host.level_biome_spawners(...) [fn level_biome_spawners(&self, level: LevelRef, biome: &str) -> Option<Vec<BiomeSpawners>>;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_of(&*host) {
+                let _ = reply.send(crate::handles::format_debug_opt(__b.level_biome_spawners(crate::handles::parse_ref::<mod_api::LevelRef>(&level).expect("unknown handle"), &biome)));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::LevelWorldgenBackendLevelBiomeEffects { level, biome, reply } => {
-            // TODO: bind to real host.level_biome_effects(...) [fn level_biome_effects(&self, level: LevelRef, biome: &str) -> Option<BiomeEffects>;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_of(&*host) {
+                let _ = reply.send(crate::handles::format_debug_opt(__b.level_biome_effects(crate::handles::parse_ref::<mod_api::LevelRef>(&level).expect("unknown handle"), &biome)));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::LevelWorldgenBackendLevelBiomeInTag { level, biome, tag, reply } => {
-            // TODO: bind to real host.level_biome_in_tag(...) [fn level_biome_in_tag(&self, level: LevelRef, biome: &str, tag: &str) -> Option<bool>;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_of(&*host) {
+                let _ = reply.send(crate::handles::format_opt(__b.level_biome_in_tag(crate::handles::parse_ref::<mod_api::LevelRef>(&level).expect("unknown handle"), &biome, &tag)));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::LevelWorldgenBackendLevelBiomeProperties { level, biome, reply } => {
-            // TODO: bind to real host.level_biome_properties(...) [fn level_biome_properties(&self, level: LevelRef, biome: &str) -> Option<BiomeProperties>;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_of(&*host) {
+                let _ = reply.send(crate::handles::format_debug_opt(__b.level_biome_properties(crate::handles::parse_ref::<mod_api::LevelRef>(&level).expect("unknown handle"), &biome)));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::LevelWorldgenBackendLevelSeed { level, reply } => {
-            // TODO: bind to real host.level_seed(...) [fn level_seed(&self, level: LevelRef) -> Option<i64>;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_of(&*host) {
+                let _ = reply.send(crate::handles::format_opt(__b.level_seed(crate::handles::parse_ref::<mod_api::LevelRef>(&level).expect("unknown handle"))));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::LevelWorldgenBackendLevelGeneratorType { level, reply } => {
-            // TODO: bind to real host.level_generator_type(...) [fn level_generator_type(&self, level: LevelRef) -> Option<Identifier>;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_of(&*host) {
+                let _ = reply.send(crate::handles::format_opt(__b.level_generator_type(crate::handles::parse_ref::<mod_api::LevelRef>(&level).expect("unknown handle"))));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::LevelWorldgenBackendMutLevelPlaceFeature { level, feature, pos, reply } => {
-            // TODO: bind to real host.level_place_feature(...) [fn level_place_feature( &mut self, level: LevelRef, feature: &str, pos: [i32; 3], ) -> Result<bool, PlaceFeatureRefusal>;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_mut_of(host) {
+                let _ = reply.send(crate::handles::format_result(__b.level_place_feature(crate::handles::parse_ref::<mod_api::LevelRef>(&level).expect("unknown handle"), &feature, crate::handles::parse_arr::<i32, 3>(&pos).expect("invalid array"))));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::LevelWorldgenBackendMutLevelPlacePlacedFeature { level, placed_feature, pos, reply } => {
-            // TODO: bind to real host.level_place_placed_feature(...) [fn level_place_placed_feature( &mut self, level: LevelRef, placed_feature: &str, pos: [i32; 3], ) -> Result<bool, PlaceFeatureRefusal>;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_mut_of(host) {
+                let _ = reply.send(crate::handles::format_result(__b.level_place_placed_feature(crate::handles::parse_ref::<mod_api::LevelRef>(&level).expect("unknown handle"), &placed_feature, crate::handles::parse_arr::<i32, 3>(&pos).expect("invalid array"))));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::LevelWorldgenBackendMutLevelSetBiome { level, pos, biome, reply } => {
-            // TODO: bind to real host.level_set_biome(...) [fn level_set_biome(&mut self, level: LevelRef, pos: [i32; 3], biome: &str) -> bool;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_mut_of(host) {
+                let _ = reply.send(__b.level_set_biome(crate::handles::parse_ref::<mod_api::LevelRef>(&level).expect("unknown handle"), crate::handles::parse_arr::<i32, 3>(&pos).expect("invalid array"), &biome));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::LevelsHostIsLoaded { id, reply } => {
-            // TODO: bind to real host.is_loaded(...) [fn is_loaded(&self, id: &str) -> bool;]
-            let _ = reply.send(Default::default());
+            let _ = reply.send(host.is_loaded(&id));
         }
         HostCommand::LevelsHostChunk { level, pos, reply } => {
-            // TODO: bind to real host.chunk(...) [fn chunk(&self, level: LevelRef, pos: [i32; 2]) -> Option<ChunkRef>;]
-            let _ = reply.send(Default::default());
+            let _ = reply.send(crate::handles::format_handle_opt(host.chunk(crate::handles::parse_ref::<mod_api::LevelRef>(&level).expect("unknown handle"), crate::handles::parse_arr::<i32, 2>(&pos).expect("invalid array"))));
         }
         HostCommand::LivingHostLiving { entity, reply } => {
-            // TODO: bind to real host.living(...) [fn living(&self, entity: EntityRef) -> Option<LivingRef>;]
-            let _ = reply.send(Default::default());
+            let _ = reply.send(crate::handles::format_handle_opt(host.living(crate::handles::parse_ref::<mod_api::EntityRef>(&entity).expect("unknown handle"))));
         }
         HostCommand::LivingBackendLivingEffect { living, effect, reply } => {
             // TODO: bind to real host.living_effect(...) [fn living_effect(&self, living: LivingRef, effect: EffectKey) -> Option<ActiveEffect>;]
@@ -13511,72 +14684,120 @@ pub fn dispatch_server(cmd: HostCommand, host: &mut dyn mod_api::ServerHost) {
             let _ = reply.send(Default::default());
         }
         HostCommand::LivingBackendLivingGlidingTicks { living, reply } => {
-            // TODO: bind to real host.living_gliding_ticks(...) [fn living_gliding_ticks(&self, living: LivingRef) -> Option<i32>;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_of(&*host) {
+                let _ = reply.send(crate::handles::format_opt(__b.living_gliding_ticks(crate::handles::parse_ref::<mod_api::LivingRef>(&living).expect("unknown handle"))));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::LivingBackendLivingIsGliding { living, reply } => {
-            // TODO: bind to real host.living_is_gliding(...) [fn living_is_gliding(&self, living: LivingRef) -> Option<bool>;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_of(&*host) {
+                let _ = reply.send(crate::handles::format_opt(__b.living_is_gliding(crate::handles::parse_ref::<mod_api::LivingRef>(&living).expect("unknown handle"))));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::LivingBackendLivingIsSleeping { living, reply } => {
-            // TODO: bind to real host.living_is_sleeping(...) [fn living_is_sleeping(&self, living: LivingRef) -> Option<bool>;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_of(&*host) {
+                let _ = reply.send(crate::handles::format_opt(__b.living_is_sleeping(crate::handles::parse_ref::<mod_api::LivingRef>(&living).expect("unknown handle"))));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::LivingBackendLivingSleepingPos { living, arg1, reply } => {
             // TODO: bind to real host.living_sleeping_pos(...) [fn living_sleeping_pos(&self, living: LivingRef) -> Option<[i32; 3]>; /// Side: both. /// Whether the entity jumps (`LivingEntity.isJumping`; Paper's /// `LivingEntity#isJumping`): the player in place answers from their /// own jump state. The guests' jump is their client's, and a mob has no /// jump controller in the game's own AI, so both read false. None for /// an armor stand or the dragon. fn living_is_jumping(&self, living: LivingRef) -> Option<bool>;]
             let _ = reply.send(Default::default());
         }
         HostCommand::LivingBackendLivingNoJumpDelay { living, reply } => {
-            // TODO: bind to real host.living_no_jump_delay(...) [fn living_no_jump_delay(&self, living: LivingRef) -> Option<i32>;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_of(&*host) {
+                let _ = reply.send(crate::handles::format_opt(__b.living_no_jump_delay(crate::handles::parse_ref::<mod_api::LivingRef>(&living).expect("unknown handle"))));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::LivingBackendLivingIsClimbing { living, reply } => {
-            // TODO: bind to real host.living_is_climbing(...) [fn living_is_climbing(&self, living: LivingRef) -> Option<bool>;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_of(&*host) {
+                let _ = reply.send(crate::handles::format_opt(__b.living_is_climbing(crate::handles::parse_ref::<mod_api::LivingRef>(&living).expect("unknown handle"))));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::LivingBackendLivingBaby { living, reply } => {
-            // TODO: bind to real host.living_baby(...) [fn living_baby(&self, living: LivingRef) -> Option<bool>;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_of(&*host) {
+                let _ = reply.send(crate::handles::format_opt(__b.living_baby(crate::handles::parse_ref::<mod_api::LivingRef>(&living).expect("unknown handle"))));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::LivingBackendLivingHealth { living, reply } => {
-            // TODO: bind to real host.living_health(...) [fn living_health(&self, living: LivingRef) -> Option<f32>;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_of(&*host) {
+                let _ = reply.send(crate::handles::format_opt(__b.living_health(crate::handles::parse_ref::<mod_api::LivingRef>(&living).expect("unknown handle"))));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::LivingBackendLivingAbsorption { living, reply } => {
-            // TODO: bind to real host.living_absorption(...) [fn living_absorption(&self, living: LivingRef) -> Option<f32>;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_of(&*host) {
+                let _ = reply.send(crate::handles::format_opt(__b.living_absorption(crate::handles::parse_ref::<mod_api::LivingRef>(&living).expect("unknown handle"))));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::LivingBackendLivingMaxHealth { living, reply } => {
-            // TODO: bind to real host.living_max_health(...) [fn living_max_health(&self, living: LivingRef) -> Option<f32>;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_of(&*host) {
+                let _ = reply.send(crate::handles::format_opt(__b.living_max_health(crate::handles::parse_ref::<mod_api::LivingRef>(&living).expect("unknown handle"))));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::LivingBackendLivingAlive { living, reply } => {
-            // TODO: bind to real host.living_alive(...) [fn living_alive(&self, living: LivingRef) -> Option<bool>;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_of(&*host) {
+                let _ = reply.send(crate::handles::format_opt(__b.living_alive(crate::handles::parse_ref::<mod_api::LivingRef>(&living).expect("unknown handle"))));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::LivingBackendLivingKillCredit { living, reply } => {
-            // TODO: bind to real host.living_kill_credit(...) [fn living_kill_credit(&self, living: LivingRef) -> Option<EntityRef>;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_of(&*host) {
+                let _ = reply.send(crate::handles::format_handle_opt(__b.living_kill_credit(crate::handles::parse_ref::<mod_api::LivingRef>(&living).expect("unknown handle"))));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::LivingBackendLivingLastAttacker { living, reply } => {
-            // TODO: bind to real host.living_last_attacker(...) [fn living_last_attacker(&self, living: LivingRef) -> Option<EntityRef>;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_of(&*host) {
+                let _ = reply.send(crate::handles::format_handle_opt(__b.living_last_attacker(crate::handles::parse_ref::<mod_api::LivingRef>(&living).expect("unknown handle"))));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::LivingBackendLivingLastHurtMob { living, reply } => {
-            // TODO: bind to real host.living_last_hurt_mob(...) [fn living_last_hurt_mob(&self, living: LivingRef) -> Option<(EntityRef, i32)>;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_of(&*host) {
+                let _ = reply.send(crate::handles::format_debug_opt(__b.living_last_hurt_mob(crate::handles::parse_ref::<mod_api::LivingRef>(&living).expect("unknown handle"))));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::LivingBackendLivingHasLineOfSight { living, target, reply } => {
-            // TODO: bind to real host.living_has_line_of_sight(...) [fn living_has_line_of_sight(&self, living: LivingRef, target: EntityRef) -> Option<bool>;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_of(&*host) {
+                let _ = reply.send(crate::handles::format_opt(__b.living_has_line_of_sight(crate::handles::parse_ref::<mod_api::LivingRef>(&living).expect("unknown handle"), crate::handles::parse_ref::<mod_api::EntityRef>(&target).expect("unknown handle"))));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::LivingBackendLivingAttributeValue { living, id, reply } => {
-            // TODO: bind to real host.living_attribute_value(...) [fn living_attribute_value(&self, living: LivingRef, id: &str) -> Option<f64>;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_of(&*host) {
+                let _ = reply.send(crate::handles::format_opt(__b.living_attribute_value(crate::handles::parse_ref::<mod_api::LivingRef>(&living).expect("unknown handle"), &id)));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::LivingBackendLivingAttributeBase { living, id, reply } => {
-            // TODO: bind to real host.living_attribute_base(...) [fn living_attribute_base(&self, living: LivingRef, id: &str) -> Option<f64>;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_of(&*host) {
+                let _ = reply.send(crate::handles::format_opt(__b.living_attribute_base(crate::handles::parse_ref::<mod_api::LivingRef>(&living).expect("unknown handle"), &id)));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::LivingBackendLivingVisitAttributes { living, visit, reply } => {
             // TODO: bind to real host.living_visit_attributes(...) [fn living_visit_attributes( &self, living: LivingRef, visit: &mut dyn for<'a> FnMut(&'a str) -> core::ops::ControlFlow<()>, ) -> Result<core::ops::ControlFlow<()>, EntityReadError>;]
@@ -13603,56 +14824,93 @@ pub fn dispatch_server(cmd: HostCommand, host: &mut dyn mod_api::ServerHost) {
             let _ = reply.send(Default::default());
         }
         HostCommand::LivingBackendLivingIsTamed { living, reply } => {
-            // TODO: bind to real host.living_is_tamed(...) [fn living_is_tamed(&self, living: LivingRef) -> Option<bool>;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_of(&*host) {
+                let _ = reply.send(crate::handles::format_opt(__b.living_is_tamed(crate::handles::parse_ref::<mod_api::LivingRef>(&living).expect("unknown handle"))));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::LivingBackendLivingPlayer { living, reply } => {
-            // TODO: bind to real host.living_player(...) [fn living_player(&self, living: LivingRef) -> Option<PlayerRef>;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_of(&*host) {
+                let _ = reply.send(crate::handles::format_handle_opt(__b.living_player(crate::handles::parse_ref::<mod_api::LivingRef>(&living).expect("unknown handle"))));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::LivingBackendLivingOwner { living, reply } => {
-            // TODO: bind to real host.living_owner(...) [fn living_owner(&self, living: LivingRef) -> Option<u128>;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_of(&*host) {
+                let _ = reply.send(crate::handles::format_debug_opt(__b.living_owner(crate::handles::parse_ref::<mod_api::LivingRef>(&living).expect("unknown handle"))));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::LivingBackendLivingItemUseRemaining { living, reply } => {
-            // TODO: bind to real host.living_item_use_remaining(...) [fn living_item_use_remaining(&self, living: LivingRef) -> Option<i32>;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_of(&*host) {
+                let _ = reply.send(crate::handles::format_opt(__b.living_item_use_remaining(crate::handles::parse_ref::<mod_api::LivingRef>(&living).expect("unknown handle"))));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::LivingBackendLivingUsedItemHand { living, reply } => {
-            // TODO: bind to real host.living_used_item_hand(...) [fn living_used_item_hand(&self, living: LivingRef) -> Option<Hand>;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_of(&*host) {
+                let _ = reply.send(crate::handles::format_debug_opt(__b.living_used_item_hand(crate::handles::parse_ref::<mod_api::LivingRef>(&living).expect("unknown handle"))));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::LivingBackendLivingIsBlocking { living, reply } => {
-            // TODO: bind to real host.living_is_blocking(...) [fn living_is_blocking(&self, living: LivingRef) -> Option<bool>;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_of(&*host) {
+                let _ = reply.send(crate::handles::format_opt(__b.living_is_blocking(crate::handles::parse_ref::<mod_api::LivingRef>(&living).expect("unknown handle"))));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::LivingBackendLivingDimensionsForPose { living, pose, arg2, arg3, an_armor_stand_or_the_dragon, reply } => {
             // TODO: bind to real host.living_dimensions_for_pose(...) [fn living_dimensions_for_pose(&self, living: LivingRef, pose: Pose) -> Option<[f64; 3]>; /// Side: server. /// `Entity.canUsePortal`: the engine's one gate for a player, /// `player_can_use_portal` (`Entity.canUsePortal(false)`: alive, nobody's /// passenger — and not asleep, vanilla `LivingEntity.canUsePortal`'s /// `isSleeping` half; a parity fix: the client's portal entry used to /// skip it), a guest's the same rule over their body and vehicle, a /// mob's walk gate (`mob_can_use_portal`, 's read: not a boss that /// never travels, not a creaking bound to its heart, not asleep in its /// bed, and riding nothing). None for /// a stale handle, an armor stand or the dragon: the portal walk /// carries neither as its own traveller. fn living_can_use_portal(&self, living: LivingRef) -> Option<bool>;]
             let _ = reply.send(Default::default());
         }
         HostCommand::LivingBackendLivingInMeleeRange { living, target, reply } => {
-            // TODO: bind to real host.living_in_melee_range(...) [fn living_in_melee_range(&self, living: LivingRef, target: EntityRef) -> Option<bool>;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_of(&*host) {
+                let _ = reply.send(crate::handles::format_opt(__b.living_in_melee_range(crate::handles::parse_ref::<mod_api::LivingRef>(&living).expect("unknown handle"), crate::handles::parse_ref::<mod_api::EntityRef>(&target).expect("unknown handle"))));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::LivingBackendLivingCanFreeze { living, reply } => {
-            // TODO: bind to real host.living_can_freeze(...) [fn living_can_freeze(&self, living: LivingRef) -> Option<bool>;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_of(&*host) {
+                let _ = reply.send(crate::handles::format_opt(__b.living_can_freeze(crate::handles::parse_ref::<mod_api::LivingRef>(&living).expect("unknown handle"))));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::LivingBackendLivingCanBreatheUnderwater { living, reply } => {
-            // TODO: bind to real host.living_can_breathe_underwater(...) [fn living_can_breathe_underwater(&self, living: LivingRef) -> Option<bool>;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_of(&*host) {
+                let _ = reply.send(crate::handles::format_opt(__b.living_can_breathe_underwater(crate::handles::parse_ref::<mod_api::LivingRef>(&living).expect("unknown handle"))));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::LivingBackendLivingBedOrientation { living, reply } => {
-            // TODO: bind to real host.living_bed_orientation(...) [fn living_bed_orientation(&self, living: LivingRef) -> Option<Direction>;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_of(&*host) {
+                let _ = reply.send(crate::handles::format_debug_opt(__b.living_bed_orientation(crate::handles::parse_ref::<mod_api::LivingRef>(&living).expect("unknown handle"))));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::LivingBackendMutLivingKnockback { living, strength, direction, reply } => {
-            // TODO: bind to real host.living_knockback(...) [fn living_knockback(&mut self, living: LivingRef, strength: f64, direction: [f64; 2]) -> bool;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_mut_of(host) {
+                let _ = reply.send(__b.living_knockback(crate::handles::parse_ref::<mod_api::LivingRef>(&living).expect("unknown handle"), strength, crate::handles::parse_arr::<f64, 2>(&direction).expect("invalid array")));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::LivingBackendMutLivingApplyConsumeEffect { living, stack, index, reply } => {
-            // TODO: bind to real host.living_apply_consume_effect(...) [fn living_apply_consume_effect( &mut self, living: LivingRef, stack: &ItemStack, index: usize, ) -> Result<Option<bool>, StackWriteError>;]
-            let _ = reply.send(Default::default());
+            let __p_stack = crate::handles::parse_ref::<mod_api::ItemStack>(&stack).expect("unknown handle");
+            if let Some(__b) = mod_api::backend_mut_of(host) {
+                let _ = reply.send(crate::handles::format_debug_result(__b.living_apply_consume_effect(crate::handles::parse_ref::<mod_api::LivingRef>(&living).expect("unknown handle"), &__p_stack, index)));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::LivingBackendMutLivingAddEffect { living, effect, reply } => {
             // TODO: bind to real host.living_add_effect(...) [fn living_add_effect(&mut self, living: LivingRef, effect: &ActiveEffect) -> bool;]
@@ -13663,52 +14921,88 @@ pub fn dispatch_server(cmd: HostCommand, host: &mut dyn mod_api::ServerHost) {
             let _ = reply.send(Default::default());
         }
         HostCommand::LivingBackendMutLivingRemoveAllEffects { living, reply } => {
-            // TODO: bind to real host.living_remove_all_effects(...) [fn living_remove_all_effects(&mut self, living: LivingRef) -> bool;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_mut_of(host) {
+                let _ = reply.send(__b.living_remove_all_effects(crate::handles::parse_ref::<mod_api::LivingRef>(&living).expect("unknown handle")));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::LivingBackendMutLivingStartGliding { living, reply } => {
-            // TODO: bind to real host.living_start_gliding(...) [fn living_start_gliding(&mut self, living: LivingRef) -> bool;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_mut_of(host) {
+                let _ = reply.send(__b.living_start_gliding(crate::handles::parse_ref::<mod_api::LivingRef>(&living).expect("unknown handle")));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::LivingBackendMutLivingStopGliding { living, reply } => {
-            // TODO: bind to real host.living_stop_gliding(...) [fn living_stop_gliding(&mut self, living: LivingRef) -> bool;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_mut_of(host) {
+                let _ = reply.send(__b.living_stop_gliding(crate::handles::parse_ref::<mod_api::LivingRef>(&living).expect("unknown handle")));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::LivingBackendMutLivingStartSleeping { living, pos, reply } => {
-            // TODO: bind to real host.living_start_sleeping(...) [fn living_start_sleeping(&mut self, living: LivingRef, pos: [i32; 3]) -> bool;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_mut_of(host) {
+                let _ = reply.send(__b.living_start_sleeping(crate::handles::parse_ref::<mod_api::LivingRef>(&living).expect("unknown handle"), crate::handles::parse_arr::<i32, 3>(&pos).expect("invalid array")));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::LivingBackendMutLivingStopSleeping { living, reply } => {
-            // TODO: bind to real host.living_stop_sleeping(...) [fn living_stop_sleeping(&mut self, living: LivingRef) -> bool;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_mut_of(host) {
+                let _ = reply.send(__b.living_stop_sleeping(crate::handles::parse_ref::<mod_api::LivingRef>(&living).expect("unknown handle")));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::LivingBackendMutLivingSetSleepingPos { living, pos, reply } => {
-            // TODO: bind to real host.living_set_sleeping_pos(...) [fn living_set_sleeping_pos(&mut self, living: LivingRef, pos: [i32; 3]) -> bool;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_mut_of(host) {
+                let _ = reply.send(__b.living_set_sleeping_pos(crate::handles::parse_ref::<mod_api::LivingRef>(&living).expect("unknown handle"), crate::handles::parse_arr::<i32, 3>(&pos).expect("invalid array")));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::LivingBackendMutLivingClearSleepingPos { living, reply } => {
-            // TODO: bind to real host.living_clear_sleeping_pos(...) [fn living_clear_sleeping_pos(&mut self, living: LivingRef) -> bool;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_mut_of(host) {
+                let _ = reply.send(__b.living_clear_sleeping_pos(crate::handles::parse_ref::<mod_api::LivingRef>(&living).expect("unknown handle")));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::LivingBackendMutLivingSetIsJumping { living, jumping, reply } => {
-            // TODO: bind to real host.living_set_is_jumping(...) [fn living_set_is_jumping(&mut self, living: LivingRef, jumping: bool) -> bool;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_mut_of(host) {
+                let _ = reply.send(__b.living_set_is_jumping(crate::handles::parse_ref::<mod_api::LivingRef>(&living).expect("unknown handle"), jumping));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::LivingBackendMutLivingSetHealth { living, health, reply } => {
-            // TODO: bind to real host.living_set_health(...) [fn living_set_health(&mut self, living: LivingRef, health: f32) -> bool;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_mut_of(host) {
+                let _ = reply.send(__b.living_set_health(crate::handles::parse_ref::<mod_api::LivingRef>(&living).expect("unknown handle"), health));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::LivingBackendMutLivingSetAbsorption { living, amount, reply } => {
-            // TODO: bind to real host.living_set_absorption(...) [fn living_set_absorption(&mut self, living: LivingRef, amount: f32) -> bool;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_mut_of(host) {
+                let _ = reply.send(__b.living_set_absorption(crate::handles::parse_ref::<mod_api::LivingRef>(&living).expect("unknown handle"), amount));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::LivingBackendMutLivingHeal { living, amount, reply } => {
-            // TODO: bind to real host.living_heal(...) [fn living_heal(&mut self, living: LivingRef, amount: f32) -> bool;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_mut_of(host) {
+                let _ = reply.send(__b.living_heal(crate::handles::parse_ref::<mod_api::LivingRef>(&living).expect("unknown handle"), amount));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::LivingBackendMutLivingRandomTeleport { living, at, avoid, reply } => {
-            // TODO: bind to real host.living_random_teleport(...) [fn living_random_teleport( &mut self, living: LivingRef, at: [f64; 3], avoid: Option<&str>, ) -> bool;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_mut_of(host) {
+                let _ = reply.send(__b.living_random_teleport(crate::handles::parse_ref::<mod_api::LivingRef>(&living).expect("unknown handle"), crate::handles::parse_arr::<f64, 3>(&at).expect("invalid array"), (if avoid.is_empty() { None } else { Some(avoid.as_str()) })));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::LivingBackendMutLivingAddAttributeModifier { living, attribute, modifier, lifetime, reply } => {
             // TODO: bind to real host.living_add_attribute_modifier(...) [fn living_add_attribute_modifier( &mut self, living: LivingRef, attribute: &str, modifier: AttributeModifier, lifetime: ModifierLifetime, ) -> bool;]
@@ -13719,12 +15013,18 @@ pub fn dispatch_server(cmd: HostCommand, host: &mut dyn mod_api::ServerHost) {
             let _ = reply.send(Default::default());
         }
         HostCommand::LivingBackendMutLivingRemoveAttributeModifier { living, attribute, id, reply } => {
-            // TODO: bind to real host.living_remove_attribute_modifier(...) [fn living_remove_attribute_modifier( &mut self, living: LivingRef, attribute: &str, id: &Identifier, ) -> bool;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_mut_of(host) {
+                let _ = reply.send(__b.living_remove_attribute_modifier(crate::handles::parse_ref::<mod_api::LivingRef>(&living).expect("unknown handle"), &attribute, &mod_api::Identifier::parse(&id).expect("invalid Identifier")));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::LivingBackendMutLivingSetAttributeBase { living, attribute, base, reply } => {
-            // TODO: bind to real host.living_set_attribute_base(...) [fn living_set_attribute_base(&mut self, living: LivingRef, attribute: &str, base: f64) -> bool;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_mut_of(host) {
+                let _ = reply.send(__b.living_set_attribute_base(crate::handles::parse_ref::<mod_api::LivingRef>(&living).expect("unknown handle"), &attribute, base));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::LivingBackendMutLivingSetEquipment { living, slot, stack, reply } => {
             // TODO: bind to real host.living_set_equipment(...) [fn living_set_equipment( &mut self, living: LivingRef, slot: EquipmentSlot, stack: Option<ItemStack>, ) -> Result<bool, StackWriteError>;]
@@ -13739,132 +15039,223 @@ pub fn dispatch_server(cmd: HostCommand, host: &mut dyn mod_api::ServerHost) {
             let _ = reply.send(Default::default());
         }
         HostCommand::LivingBackendMutLivingDrop { living, stack, throw_randomly, include_thrower_name, reply } => {
-            // TODO: bind to real host.living_drop(...) [fn living_drop( &mut self, living: LivingRef, stack: ItemStack, throw_randomly: bool, include_thrower_name: bool, ) -> Result<Option<EntityRef>, StackWriteError>;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_mut_of(host) {
+                let _ = reply.send(crate::handles::format_handle_result_opt(__b.living_drop(crate::handles::parse_ref::<mod_api::LivingRef>(&living).expect("unknown handle"), crate::handles::parse_ref::<mod_api::ItemStack>(&stack).expect("unknown handle"), throw_randomly, include_thrower_name)));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::LivingBackendMutLivingSwing { living, hand, send_to_self, reply } => {
             // TODO: bind to real host.living_swing(...) [fn living_swing(&mut self, living: LivingRef, hand: Hand, send_to_self: bool) -> bool;]
             let _ = reply.send(Default::default());
         }
         HostCommand::LivingBackendMutLivingArrowCount { living, reply } => {
-            // TODO: bind to real host.living_arrow_count(...) [fn living_arrow_count(&mut self, living: LivingRef) -> Option<i32>;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_mut_of(host) {
+                let _ = reply.send(crate::handles::format_opt(__b.living_arrow_count(crate::handles::parse_ref::<mod_api::LivingRef>(&living).expect("unknown handle"))));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::LivingBackendMutLivingSetArrowCount { living, count, reply } => {
-            // TODO: bind to real host.living_set_arrow_count(...) [fn living_set_arrow_count(&mut self, living: LivingRef, count: i32) -> bool;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_mut_of(host) {
+                let _ = reply.send(__b.living_set_arrow_count(crate::handles::parse_ref::<mod_api::LivingRef>(&living).expect("unknown handle"), count));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::LivingBackendMutLivingStingerCount { living, reply } => {
-            // TODO: bind to real host.living_stinger_count(...) [fn living_stinger_count(&mut self, living: LivingRef) -> Option<i32>;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_mut_of(host) {
+                let _ = reply.send(crate::handles::format_opt(__b.living_stinger_count(crate::handles::parse_ref::<mod_api::LivingRef>(&living).expect("unknown handle"))));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::LivingBackendMutLivingSetStingerCount { living, count, reply } => {
-            // TODO: bind to real host.living_set_stinger_count(...) [fn living_set_stinger_count(&mut self, living: LivingRef, count: i32) -> bool;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_mut_of(host) {
+                let _ = reply.send(__b.living_set_stinger_count(crate::handles::parse_ref::<mod_api::LivingRef>(&living).expect("unknown handle"), count));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::LivingBackendMutLivingSetArrowRemovalTicks { living, ticks, reply } => {
-            // TODO: bind to real host.living_set_arrow_removal_ticks(...) [fn living_set_arrow_removal_ticks(&mut self, living: LivingRef, ticks: i32) -> bool;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_mut_of(host) {
+                let _ = reply.send(__b.living_set_arrow_removal_ticks(crate::handles::parse_ref::<mod_api::LivingRef>(&living).expect("unknown handle"), ticks));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::LivingBackendMutLivingSetStingerRemovalTicks { living, ticks, reply } => {
-            // TODO: bind to real host.living_set_stinger_removal_ticks(...) [fn living_set_stinger_removal_ticks(&mut self, living: LivingRef, ticks: i32) -> bool;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_mut_of(host) {
+                let _ = reply.send(__b.living_set_stinger_removal_ticks(crate::handles::parse_ref::<mod_api::LivingRef>(&living).expect("unknown handle"), ticks));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::LivingBackendMutLivingSetItemUseRemaining { living, ticks, reply } => {
-            // TODO: bind to real host.living_set_item_use_remaining(...) [fn living_set_item_use_remaining(&mut self, living: LivingRef, ticks: i32) -> bool;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_mut_of(host) {
+                let _ = reply.send(__b.living_set_item_use_remaining(crate::handles::parse_ref::<mod_api::LivingRef>(&living).expect("unknown handle"), ticks));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::LivingBackendMutLivingStartUsingItem { living, hand, reply } => {
             // TODO: bind to real host.living_start_using_item(...) [fn living_start_using_item(&mut self, living: LivingRef, hand: Hand) -> bool;]
             let _ = reply.send(Default::default());
         }
         HostCommand::LivingBackendMutLivingReleaseUsingItem { living, reply } => {
-            // TODO: bind to real host.living_release_using_item(...) [fn living_release_using_item(&mut self, living: LivingRef) -> bool;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_mut_of(host) {
+                let _ = reply.send(__b.living_release_using_item(crate::handles::parse_ref::<mod_api::LivingRef>(&living).expect("unknown handle")));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::LivingBackendMutLivingSetWaypointStyle { living, style, reply } => {
-            // TODO: bind to real host.living_set_waypoint_style(...) [fn living_set_waypoint_style(&mut self, living: LivingRef, style: &Identifier) -> bool;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_mut_of(host) {
+                let _ = reply.send(__b.living_set_waypoint_style(crate::handles::parse_ref::<mod_api::LivingRef>(&living).expect("unknown handle"), &mod_api::Identifier::parse(&style).expect("invalid Identifier")));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::LivingBackendMutLivingSetWaypointColor { living, rgb, reply } => {
-            // TODO: bind to real host.living_set_waypoint_color(...) [fn living_set_waypoint_color(&mut self, living: LivingRef, rgb: Option<u32>) -> bool;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_mut_of(host) {
+                let _ = reply.send(__b.living_set_waypoint_color(crate::handles::parse_ref::<mod_api::LivingRef>(&living).expect("unknown handle"), (if rgb.is_empty() { None } else { Some(rgb.parse().expect("invalid u32")) })));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::LivingBackendMutLivingSetRiptiding { living, ticks, damage, stack, reply } => {
-            // TODO: bind to real host.living_set_riptiding(...) [fn living_set_riptiding( &mut self, living: LivingRef, ticks: i32, damage: f32, stack: Option<&ItemStack>, ) -> bool;]
-            let _ = reply.send(Default::default());
+            let __p_stack = crate::handles::parse_opt_ref::<mod_api::ItemStack>(&stack);
+            if let Some(__b) = mod_api::backend_mut_of(host) {
+                let _ = reply.send(__b.living_set_riptiding(crate::handles::parse_ref::<mod_api::LivingRef>(&living).expect("unknown handle"), ticks, damage, __p_stack.as_ref()));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::MathHostMathProfile { reply } => {
-            // TODO: bind to real host.math_profile(...) [fn math_profile(&self) -> MathProfile;]
-            let _ = reply.send(Default::default());
+            let _ = reply.send(format!("{:?}", host.math_profile()));
         }
         HostCommand::MenusBackendMenuContainerId { menu, reply } => {
-            // TODO: bind to real host.menu_container_id(...) [fn menu_container_id(&self, menu: MenuRef) -> Option<i32>;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_of(&*host) {
+                let _ = reply.send(crate::handles::format_opt(__b.menu_container_id(crate::handles::parse_ref::<mod_api::MenuRef>(&menu).expect("unknown handle"))));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::MenusBackendMenuOpening { menu, reply } => {
-            // TODO: bind to real host.menu_opening(...) [fn menu_opening(&self, menu: MenuRef) -> Option<MenuOpening>;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_of(&*host) {
+                let _ = reply.send(crate::handles::format_debug_opt(__b.menu_opening(crate::handles::parse_ref::<mod_api::MenuRef>(&menu).expect("unknown handle"))));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::MenusBackendMenuStillValid { menu, reply } => {
-            // TODO: bind to real host.menu_still_valid(...) [fn menu_still_valid(&self, menu: MenuRef) -> Option<bool>;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_of(&*host) {
+                let _ = reply.send(crate::handles::format_opt(__b.menu_still_valid(crate::handles::parse_ref::<mod_api::MenuRef>(&menu).expect("unknown handle"))));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::MenusBackendMenuKind { menu, reply } => {
-            // TODO: bind to real host.menu_kind(...) [fn menu_kind(&self, menu: MenuRef) -> Option<Option<String>>;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_of(&*host) {
+                let _ = reply.send(crate::handles::format_debug_opt(__b.menu_kind(crate::handles::parse_ref::<mod_api::MenuRef>(&menu).expect("unknown handle"))));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::MenusBackendMenuSlotCount { menu, reply } => {
-            // TODO: bind to real host.menu_slot_count(...) [fn menu_slot_count(&self, menu: MenuRef) -> Option<usize>;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_of(&*host) {
+                let _ = reply.send(crate::handles::format_opt(__b.menu_slot_count(crate::handles::parse_ref::<mod_api::MenuRef>(&menu).expect("unknown handle"))));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::MenusBackendMenuSlot { menu, slot, reply } => {
-            // TODO: bind to real host.menu_slot(...) [fn menu_slot(&self, menu: MenuRef, slot: usize) -> Option<Option<ItemStack>>;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_of(&*host) {
+                let _ = reply.send(crate::handles::format_debug_opt(__b.menu_slot(crate::handles::parse_ref::<mod_api::MenuRef>(&menu).expect("unknown handle"), slot)));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::MenusBackendMenuCarried { menu, reply } => {
-            // TODO: bind to real host.menu_carried(...) [fn menu_carried(&self, menu: MenuRef) -> Option<Option<ItemStack>>;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_of(&*host) {
+                let _ = reply.send(crate::handles::format_debug_opt(__b.menu_carried(crate::handles::parse_ref::<mod_api::MenuRef>(&menu).expect("unknown handle"))));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::MenusBackendMenuStateId { menu, reply } => {
-            // TODO: bind to real host.menu_state_id(...) [fn menu_state_id(&self, menu: MenuRef) -> Option<i32>;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_of(&*host) {
+                let _ = reply.send(crate::handles::format_opt(__b.menu_state_id(crate::handles::parse_ref::<mod_api::MenuRef>(&menu).expect("unknown handle"))));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::MenusBackendMenuSlotBacking { menu, slot, reply } => {
-            // TODO: bind to real host.menu_slot_backing(...) [fn menu_slot_backing(&self, menu: MenuRef, slot: usize) -> Option<MenuSlotBacking>;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_of(&*host) {
+                let _ = reply.send(crate::handles::format_debug_opt(__b.menu_slot_backing(crate::handles::parse_ref::<mod_api::MenuRef>(&menu).expect("unknown handle"), slot)));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::MenusBackendMenuSlotHolds { menu, slot, stack, reply } => {
-            // TODO: bind to real host.menu_slot_holds(...) [fn menu_slot_holds(&self, menu: MenuRef, slot: usize, stack: &ItemStack) -> Option<u32>;]
-            let _ = reply.send(Default::default());
+            let __p_stack = crate::handles::parse_ref::<mod_api::ItemStack>(&stack).expect("unknown handle");
+            if let Some(__b) = mod_api::backend_of(&*host) {
+                let _ = reply.send(crate::handles::format_opt(__b.menu_slot_holds(crate::handles::parse_ref::<mod_api::MenuRef>(&menu).expect("unknown handle"), slot, &__p_stack)));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::MenusBackendMenuSlotGives { menu, slot, reply } => {
-            // TODO: bind to real host.menu_slot_gives(...) [fn menu_slot_gives(&self, menu: MenuRef, slot: usize) -> Option<bool>;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_of(&*host) {
+                let _ = reply.send(crate::handles::format_opt(__b.menu_slot_gives(crate::handles::parse_ref::<mod_api::MenuRef>(&menu).expect("unknown handle"), slot)));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::MenusBackendMenuSlotHoldsWithStack { menu, slot, stack, reply } => {
-            // TODO: bind to real host.menu_slot_holds_with_stack(...) [fn menu_slot_holds_with_stack( &self, menu: MenuRef, slot: usize, stack: &ItemStack, ) -> Option<u32>;]
-            let _ = reply.send(Default::default());
+            let __p_stack = crate::handles::parse_ref::<mod_api::ItemStack>(&stack).expect("unknown handle");
+            if let Some(__b) = mod_api::backend_of(&*host) {
+                let _ = reply.send(crate::handles::format_opt(__b.menu_slot_holds_with_stack(crate::handles::parse_ref::<mod_api::MenuRef>(&menu).expect("unknown handle"), slot, &__p_stack)));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::MenusBackendMenuSlotGivesWithStack { menu, slot, stack, reply } => {
-            // TODO: bind to real host.menu_slot_gives_with_stack(...) [fn menu_slot_gives_with_stack( &self, menu: MenuRef, slot: usize, stack: &ItemStack, ) -> Option<bool>;]
-            let _ = reply.send(Default::default());
+            let __p_stack = crate::handles::parse_ref::<mod_api::ItemStack>(&stack).expect("unknown handle");
+            if let Some(__b) = mod_api::backend_of(&*host) {
+                let _ = reply.send(crate::handles::format_opt(__b.menu_slot_gives_with_stack(crate::handles::parse_ref::<mod_api::MenuRef>(&menu).expect("unknown handle"), slot, &__p_stack)));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::MenusBackendMutMenuProbeSlotHolds { menu, slot, stack, reply } => {
-            // TODO: bind to real host.menu_probe_slot_holds(...) [fn menu_probe_slot_holds( &mut self, menu: MenuRef, slot: usize, stack: &ItemStack, ) -> Result<Option<u32>, LevelReadError>;]
-            let _ = reply.send(Default::default());
+            let __p_stack = crate::handles::parse_ref::<mod_api::ItemStack>(&stack).expect("unknown handle");
+            if let Some(__b) = mod_api::backend_mut_of(host) {
+                let _ = reply.send(crate::handles::format_debug_result(__b.menu_probe_slot_holds(crate::handles::parse_ref::<mod_api::MenuRef>(&menu).expect("unknown handle"), slot, &__p_stack)));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::MenusBackendMutMenuProbeSlotGives { menu, slot, reply } => {
-            // TODO: bind to real host.menu_probe_slot_gives(...) [fn menu_probe_slot_gives( &mut self, menu: MenuRef, slot: usize, ) -> Result<Option<bool>, LevelReadError>;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_mut_of(host) {
+                let _ = reply.send(crate::handles::format_debug_result(__b.menu_probe_slot_gives(crate::handles::parse_ref::<mod_api::MenuRef>(&menu).expect("unknown handle"), slot)));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::MenusBackendMutMenuCloseContainer { menu, reply } => {
-            // TODO: bind to real host.menu_close_container(...) [fn menu_close_container(&mut self, menu: MenuRef) -> bool;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_mut_of(host) {
+                let _ = reply.send(__b.menu_close_container(crate::handles::parse_ref::<mod_api::MenuRef>(&menu).expect("unknown handle")));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::MenusBackendMutMenuSetDataSlot { menu, index, value, reply } => {
-            // TODO: bind to real host.menu_set_data_slot(...) [fn menu_set_data_slot( &mut self, menu: MenuRef, index: usize, value: i32, ) -> Result<bool, MenuDataRefusal>;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_mut_of(host) {
+                let _ = reply.send(crate::handles::format_result(__b.menu_set_data_slot(crate::handles::parse_ref::<mod_api::MenuRef>(&menu).expect("unknown handle"), index, value)));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::MenusBackendMutMenuSetItems { menu, items, reply } => {
             // TODO: bind to real host.menu_set_items(...) [fn menu_set_items( &mut self, menu: MenuRef, items: Vec<Option<ItemStack>>, ) -> Result<(), MenuItemsRefusal>;]
@@ -13875,32 +15266,49 @@ pub fn dispatch_server(cmd: HostCommand, host: &mut dyn mod_api::ServerHost) {
             let _ = reply.send(Default::default());
         }
         HostCommand::MerchantsServerHostMerchant { entity, reply } => {
-            // TODO: bind to real host.merchant(...) [fn merchant(&self, entity: EntityRef) -> Option<MerchantRef>;]
-            let _ = reply.send(Default::default());
+            let _ = reply.send(crate::handles::format_handle_opt(host.merchant(crate::handles::parse_ref::<mod_api::EntityRef>(&entity).expect("unknown handle"))));
         }
         HostCommand::MerchantsBackendMerchantOffers { merchant, reply } => {
-            // TODO: bind to real host.merchant_offers(...) [fn merchant_offers(&self, merchant: MerchantRef) -> Option<Vec<MerchantOffer>>;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_of(&*host) {
+                let _ = reply.send(crate::handles::format_debug_opt(__b.merchant_offers(crate::handles::parse_ref::<mod_api::MerchantRef>(&merchant).expect("unknown handle"))));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::MerchantsBackendMerchantTradingPlayer { merchant, reply } => {
-            // TODO: bind to real host.merchant_trading_player(...) [fn merchant_trading_player(&self, merchant: MerchantRef) -> Option<PlayerRef>;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_of(&*host) {
+                let _ = reply.send(crate::handles::format_handle_opt(__b.merchant_trading_player(crate::handles::parse_ref::<mod_api::MerchantRef>(&merchant).expect("unknown handle"))));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::MerchantsBackendMerchantProfession { merchant, reply } => {
-            // TODO: bind to real host.merchant_profession(...) [fn merchant_profession(&self, merchant: MerchantRef) -> Option<String>;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_of(&*host) {
+                let _ = reply.send(crate::handles::format_opt(__b.merchant_profession(crate::handles::parse_ref::<mod_api::MerchantRef>(&merchant).expect("unknown handle"))));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::MerchantsBackendMerchantLevel { merchant, reply } => {
-            // TODO: bind to real host.merchant_level(...) [fn merchant_level(&self, merchant: MerchantRef) -> Option<i32>;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_of(&*host) {
+                let _ = reply.send(crate::handles::format_opt(__b.merchant_level(crate::handles::parse_ref::<mod_api::MerchantRef>(&merchant).expect("unknown handle"))));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::MerchantsBackendMerchantVillagerType { merchant, reply } => {
-            // TODO: bind to real host.merchant_villager_type(...) [fn merchant_villager_type(&self, merchant: MerchantRef) -> Option<String>;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_of(&*host) {
+                let _ = reply.send(crate::handles::format_opt(__b.merchant_villager_type(crate::handles::parse_ref::<mod_api::MerchantRef>(&merchant).expect("unknown handle"))));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::MerchantsBackendMerchantXp { merchant, reply } => {
-            // TODO: bind to real host.merchant_xp(...) [fn merchant_xp(&self, merchant: MerchantRef) -> Option<i32>;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_of(&*host) {
+                let _ = reply.send(crate::handles::format_opt(__b.merchant_xp(crate::handles::parse_ref::<mod_api::MerchantRef>(&merchant).expect("unknown handle"))));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::MerchantsBackendMutMerchantSetOffer { merchant, index, offer, reply } => {
             // TODO: bind to real host.merchant_set_offer(...) [fn merchant_set_offer( &mut self, merchant: MerchantRef, index: u32, offer: MerchantOffer, ) -> Result<bool, StackWriteError>;]
@@ -13911,164 +15319,269 @@ pub fn dispatch_server(cmd: HostCommand, host: &mut dyn mod_api::ServerHost) {
             let _ = reply.send(Default::default());
         }
         HostCommand::MerchantsBackendMutMerchantRemoveOffer { merchant, index, reply } => {
-            // TODO: bind to real host.merchant_remove_offer(...) [fn merchant_remove_offer(&mut self, merchant: MerchantRef, index: u32) -> bool;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_mut_of(host) {
+                let _ = reply.send(__b.merchant_remove_offer(crate::handles::parse_ref::<mod_api::MerchantRef>(&merchant).expect("unknown handle"), index));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::MerchantsBackendMutMerchantSetProfession { merchant, profession, reply } => {
-            // TODO: bind to real host.merchant_set_profession(...) [fn merchant_set_profession(&mut self, merchant: MerchantRef, profession: &str) -> bool;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_mut_of(host) {
+                let _ = reply.send(__b.merchant_set_profession(crate::handles::parse_ref::<mod_api::MerchantRef>(&merchant).expect("unknown handle"), &profession));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::MerchantsBackendMutMerchantSetLevel { merchant, level, reply } => {
-            // TODO: bind to real host.merchant_set_level(...) [fn merchant_set_level(&mut self, merchant: MerchantRef, level: i32) -> bool;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_mut_of(host) {
+                let _ = reply.send(__b.merchant_set_level(crate::handles::parse_ref::<mod_api::MerchantRef>(&merchant).expect("unknown handle"), level));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::MerchantsBackendMutMerchantSetVillagerType { merchant, kind, reply } => {
-            // TODO: bind to real host.merchant_set_villager_type(...) [fn merchant_set_villager_type(&mut self, merchant: MerchantRef, kind: &str) -> bool;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_mut_of(host) {
+                let _ = reply.send(__b.merchant_set_villager_type(crate::handles::parse_ref::<mod_api::MerchantRef>(&merchant).expect("unknown handle"), &kind));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::MerchantsBackendMutMerchantSetXp { merchant, xp, reply } => {
-            // TODO: bind to real host.merchant_set_xp(...) [fn merchant_set_xp(&mut self, merchant: MerchantRef, xp: i32) -> bool;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_mut_of(host) {
+                let _ = reply.send(__b.merchant_set_xp(crate::handles::parse_ref::<mod_api::MerchantRef>(&merchant).expect("unknown handle"), xp));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::MinecartsServerHostMinecart { entity, reply } => {
-            // TODO: bind to real host.minecart(...) [fn minecart(&self, entity: EntityRef) -> Option<MinecartRef>;]
-            let _ = reply.send(Default::default());
+            let _ = reply.send(crate::handles::format_handle_opt(host.minecart(crate::handles::parse_ref::<mod_api::EntityRef>(&entity).expect("unknown handle"))));
         }
         HostCommand::MinecartsBackendMinecartPush { cart, reply } => {
             // TODO: bind to real host.minecart_push(...) [fn minecart_push(&self, cart: MinecartRef) -> Option<[f64; 3]>; /// Side: server. /// Which `AbstractMinecart` subclass the cart is. fn minecart_kind(&self, cart: MinecartRef) -> Option<MinecartKind>;]
             let _ = reply.send(Default::default());
         }
         HostCommand::MinecartsBackendMinecartMaxSpeed { cart, reply } => {
-            // TODO: bind to real host.minecart_max_speed(...) [fn minecart_max_speed(&self, cart: MinecartRef) -> Option<f64>;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_of(&*host) {
+                let _ = reply.send(crate::handles::format_opt(__b.minecart_max_speed(crate::handles::parse_ref::<mod_api::MinecartRef>(&cart).expect("unknown handle"))));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::MinecartsBackendMinecartIsOnRails { cart, reply } => {
-            // TODO: bind to real host.minecart_is_on_rails(...) [fn minecart_is_on_rails(&self, cart: MinecartRef) -> Option<bool>;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_of(&*host) {
+                let _ = reply.send(crate::handles::format_opt(__b.minecart_is_on_rails(crate::handles::parse_ref::<mod_api::MinecartRef>(&cart).expect("unknown handle"))));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::MinecartsBackendMinecartFlipped { cart, reply } => {
-            // TODO: bind to real host.minecart_flipped(...) [fn minecart_flipped(&self, cart: MinecartRef) -> Option<bool>;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_of(&*host) {
+                let _ = reply.send(crate::handles::format_opt(__b.minecart_flipped(crate::handles::parse_ref::<mod_api::MinecartRef>(&cart).expect("unknown handle"))));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::MinecartsBackendMinecartDamage { cart, reply } => {
-            // TODO: bind to real host.minecart_damage(...) [fn minecart_damage(&self, cart: MinecartRef) -> Option<f32>;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_of(&*host) {
+                let _ = reply.send(crate::handles::format_opt(__b.minecart_damage(crate::handles::parse_ref::<mod_api::MinecartRef>(&cart).expect("unknown handle"))));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::MinecartsBackendMinecartHurtTime { cart, reply } => {
-            // TODO: bind to real host.minecart_hurt_time(...) [fn minecart_hurt_time(&self, cart: MinecartRef) -> Option<i32>;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_of(&*host) {
+                let _ = reply.send(crate::handles::format_opt(__b.minecart_hurt_time(crate::handles::parse_ref::<mod_api::MinecartRef>(&cart).expect("unknown handle"))));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::MinecartsBackendMinecartCustomDisplayBlock { cart, reply } => {
-            // TODO: bind to real host.minecart_custom_display_block(...) [fn minecart_custom_display_block(&self, cart: MinecartRef) -> Option<Option<BlockState>>;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_of(&*host) {
+                let _ = reply.send(crate::handles::format_debug_opt(__b.minecart_custom_display_block(crate::handles::parse_ref::<mod_api::MinecartRef>(&cart).expect("unknown handle"))));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::MinecartsBackendMinecartDisplayOffset { cart, reply } => {
-            // TODO: bind to real host.minecart_display_offset(...) [fn minecart_display_offset(&self, cart: MinecartRef) -> Option<i32>;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_of(&*host) {
+                let _ = reply.send(crate::handles::format_opt(__b.minecart_display_offset(crate::handles::parse_ref::<mod_api::MinecartRef>(&cart).expect("unknown handle"))));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::MinecartsBackendMinecartFuel { cart, reply } => {
-            // TODO: bind to real host.minecart_fuel(...) [fn minecart_fuel(&self, cart: MinecartRef) -> Option<i32>;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_of(&*host) {
+                let _ = reply.send(crate::handles::format_opt(__b.minecart_fuel(crate::handles::parse_ref::<mod_api::MinecartRef>(&cart).expect("unknown handle"))));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::MinecartsBackendMinecartFuse { cart, reply } => {
-            // TODO: bind to real host.minecart_fuse(...) [fn minecart_fuse(&self, cart: MinecartRef) -> Option<i32>;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_of(&*host) {
+                let _ = reply.send(crate::handles::format_opt(__b.minecart_fuse(crate::handles::parse_ref::<mod_api::MinecartRef>(&cart).expect("unknown handle"))));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::MinecartsBackendMinecartHopperEnabled { cart, reply } => {
-            // TODO: bind to real host.minecart_hopper_enabled(...) [fn minecart_hopper_enabled(&self, cart: MinecartRef) -> Option<bool>;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_of(&*host) {
+                let _ = reply.send(crate::handles::format_opt(__b.minecart_hopper_enabled(crate::handles::parse_ref::<mod_api::MinecartRef>(&cart).expect("unknown handle"))));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::MinecartsBackendMinecartCommand { cart, reply } => {
-            // TODO: bind to real host.minecart_command(...) [fn minecart_command(&self, cart: MinecartRef) -> Option<String>;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_of(&*host) {
+                let _ = reply.send(crate::handles::format_opt(__b.minecart_command(crate::handles::parse_ref::<mod_api::MinecartRef>(&cart).expect("unknown handle"))));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::MinecartsBackendMutMinecartSetPush { cart, push, reply } => {
-            // TODO: bind to real host.minecart_set_push(...) [fn minecart_set_push(&mut self, cart: MinecartRef, push: [f64; 3]) -> bool;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_mut_of(host) {
+                let _ = reply.send(__b.minecart_set_push(crate::handles::parse_ref::<mod_api::MinecartRef>(&cart).expect("unknown handle"), crate::handles::parse_arr::<f64, 3>(&push).expect("invalid array")));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::MinecartsBackendMutMinecartSetFlipped { cart, flipped, reply } => {
-            // TODO: bind to real host.minecart_set_flipped(...) [fn minecart_set_flipped(&mut self, cart: MinecartRef, flipped: bool) -> bool;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_mut_of(host) {
+                let _ = reply.send(__b.minecart_set_flipped(crate::handles::parse_ref::<mod_api::MinecartRef>(&cart).expect("unknown handle"), flipped));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::MinecartsBackendMutMinecartSetDamage { cart, damage, reply } => {
-            // TODO: bind to real host.minecart_set_damage(...) [fn minecart_set_damage(&mut self, cart: MinecartRef, damage: f32) -> bool;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_mut_of(host) {
+                let _ = reply.send(__b.minecart_set_damage(crate::handles::parse_ref::<mod_api::MinecartRef>(&cart).expect("unknown handle"), damage));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::MinecartsBackendMutMinecartSetHurtTime { cart, ticks, reply } => {
-            // TODO: bind to real host.minecart_set_hurt_time(...) [fn minecart_set_hurt_time(&mut self, cart: MinecartRef, ticks: i32) -> bool;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_mut_of(host) {
+                let _ = reply.send(__b.minecart_set_hurt_time(crate::handles::parse_ref::<mod_api::MinecartRef>(&cart).expect("unknown handle"), ticks));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::MinecartsBackendMutMinecartSetCustomDisplayBlock { cart, state, reply } => {
-            // TODO: bind to real host.minecart_set_custom_display_block(...) [fn minecart_set_custom_display_block( &mut self, cart: MinecartRef, state: Option<BlockState>, ) -> bool;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_mut_of(host) {
+                let _ = reply.send(__b.minecart_set_custom_display_block(crate::handles::parse_ref::<mod_api::MinecartRef>(&cart).expect("unknown handle"), crate::handles::parse_opt_ref::<mod_api::BlockState>(&state)));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::MinecartsBackendMutMinecartSetDisplayOffset { cart, offset, reply } => {
-            // TODO: bind to real host.minecart_set_display_offset(...) [fn minecart_set_display_offset(&mut self, cart: MinecartRef, offset: i32) -> bool;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_mut_of(host) {
+                let _ = reply.send(__b.minecart_set_display_offset(crate::handles::parse_ref::<mod_api::MinecartRef>(&cart).expect("unknown handle"), offset));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::MinecartsBackendMutMinecartSetFuel { cart, fuel, reply } => {
-            // TODO: bind to real host.minecart_set_fuel(...) [fn minecart_set_fuel(&mut self, cart: MinecartRef, fuel: i32) -> bool;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_mut_of(host) {
+                let _ = reply.send(__b.minecart_set_fuel(crate::handles::parse_ref::<mod_api::MinecartRef>(&cart).expect("unknown handle"), fuel));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::MinecartsBackendMutMinecartPrimeFuse { cart, reply } => {
-            // TODO: bind to real host.minecart_prime_fuse(...) [fn minecart_prime_fuse(&mut self, cart: MinecartRef) -> bool;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_mut_of(host) {
+                let _ = reply.send(__b.minecart_prime_fuse(crate::handles::parse_ref::<mod_api::MinecartRef>(&cart).expect("unknown handle")));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::MinecartsBackendMutMinecartSetHopperEnabled { cart, enabled, reply } => {
-            // TODO: bind to real host.minecart_set_hopper_enabled(...) [fn minecart_set_hopper_enabled(&mut self, cart: MinecartRef, enabled: bool) -> bool;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_mut_of(host) {
+                let _ = reply.send(__b.minecart_set_hopper_enabled(crate::handles::parse_ref::<mod_api::MinecartRef>(&cart).expect("unknown handle"), enabled));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::MinecartsBackendMutMinecartSetCommand { cart, command, reply } => {
-            // TODO: bind to real host.minecart_set_command(...) [fn minecart_set_command(&mut self, cart: MinecartRef, command: &str) -> bool;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_mut_of(host) {
+                let _ = reply.send(__b.minecart_set_command(crate::handles::parse_ref::<mod_api::MinecartRef>(&cart).expect("unknown handle"), &command));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::MobsHostMob { entity, reply } => {
-            // TODO: bind to real host.mob(...) [fn mob(&self, entity: EntityRef) -> Option<MobRef>;]
-            let _ = reply.send(Default::default());
+            let _ = reply.send(crate::handles::format_handle_opt(host.mob(crate::handles::parse_ref::<mod_api::EntityRef>(&entity).expect("unknown handle"))));
         }
         HostCommand::MobsServerHostDragon { entity, reply } => {
-            // TODO: bind to real host.dragon(...) [fn dragon(&self, entity: EntityRef) -> Option<DragonRef>;]
-            let _ = reply.send(Default::default());
+            let _ = reply.send(crate::handles::format_handle_opt(host.dragon(crate::handles::parse_ref::<mod_api::EntityRef>(&entity).expect("unknown handle"))));
         }
         HostCommand::MobsBackendDragonPhase { dragon, reply } => {
-            // TODO: bind to real host.dragon_phase(...) [fn dragon_phase(&self, dragon: DragonRef) -> Option<DragonPhase>;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_of(&*host) {
+                let _ = reply.send(crate::handles::format_debug_opt(__b.dragon_phase(crate::handles::parse_ref::<mod_api::DragonRef>(&dragon).expect("unknown handle"))));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::MobsBackendDragonAliveCrystals { dragon, reply } => {
-            // TODO: bind to real host.dragon_alive_crystals(...) [fn dragon_alive_crystals(&self, dragon: DragonRef) -> Option<i32>;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_of(&*host) {
+                let _ = reply.send(crate::handles::format_opt(__b.dragon_alive_crystals(crate::handles::parse_ref::<mod_api::DragonRef>(&dragon).expect("unknown handle"))));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::MobsBackendDragonPreviouslyKilled { dragon, reply } => {
-            // TODO: bind to real host.dragon_previously_killed(...) [fn dragon_previously_killed(&self, dragon: DragonRef) -> Option<bool>;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_of(&*host) {
+                let _ = reply.send(crate::handles::format_opt(__b.dragon_previously_killed(crate::handles::parse_ref::<mod_api::DragonRef>(&dragon).expect("unknown handle"))));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::MobsBackendMobGoals { mob, reply } => {
-            // TODO: bind to real host.mob_goals(...) [fn mob_goals(&self, mob: MobRef) -> Option<Vec<MobGoalEntry>>;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_of(&*host) {
+                let _ = reply.send(crate::handles::format_debug_opt(__b.mob_goals(crate::handles::parse_ref::<mod_api::MobRef>(&mob).expect("unknown handle"))));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::MobsBackendMobTargetGoals { mob, reply } => {
-            // TODO: bind to real host.mob_target_goals(...) [fn mob_target_goals(&self, mob: MobRef) -> Option<Vec<MobGoalEntry>>;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_of(&*host) {
+                let _ = reply.send(crate::handles::format_debug_opt(__b.mob_target_goals(crate::handles::parse_ref::<mod_api::MobRef>(&mob).expect("unknown handle"))));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::MobsBackendMobIsDone { mob, reply } => {
-            // TODO: bind to real host.mob_is_done(...) [fn mob_is_done(&self, mob: MobRef) -> Option<bool>;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_of(&*host) {
+                let _ = reply.send(crate::handles::format_opt(__b.mob_is_done(crate::handles::parse_ref::<mod_api::MobRef>(&mob).expect("unknown handle"))));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::MobsBackendMobNavigationSpeed { mob, reply } => {
-            // TODO: bind to real host.mob_navigation_speed(...) [fn mob_navigation_speed(&self, mob: MobRef) -> Option<f64>;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_of(&*host) {
+                let _ = reply.send(crate::handles::format_opt(__b.mob_navigation_speed(crate::handles::parse_ref::<mod_api::MobRef>(&mob).expect("unknown handle"))));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::MobsBackendMobCanOpenDoors { mob, reply } => {
-            // TODO: bind to real host.mob_can_open_doors(...) [fn mob_can_open_doors(&self, mob: MobRef) -> Option<bool>;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_of(&*host) {
+                let _ = reply.send(crate::handles::format_opt(__b.mob_can_open_doors(crate::handles::parse_ref::<mod_api::MobRef>(&mob).expect("unknown handle"))));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::MobsBackendMobCanPassDoors { mob, reply } => {
-            // TODO: bind to real host.mob_can_pass_doors(...) [fn mob_can_pass_doors(&self, mob: MobRef) -> Option<bool>;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_of(&*host) {
+                let _ = reply.send(crate::handles::format_opt(__b.mob_can_pass_doors(crate::handles::parse_ref::<mod_api::MobRef>(&mob).expect("unknown handle"))));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::MobsBackendMobCanFloat { mob, reply } => {
-            // TODO: bind to real host.mob_can_float(...) [fn mob_can_float(&self, mob: MobRef) -> Option<bool>;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_of(&*host) {
+                let _ = reply.send(crate::handles::format_opt(__b.mob_can_float(crate::handles::parse_ref::<mod_api::MobRef>(&mob).expect("unknown handle"))));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::MobsBackendMobWantedPosition { mob, arg1, reply } => {
             // TODO: bind to real host.mob_wanted_position(...) [fn mob_wanted_position(&self, mob: MobRef) -> Option<[f64; 3]>; /// Side: server. /// `MoveControl.getSpeedModifier`: the stored move-control speed. /// None for a stale mob, a client, the dragon or a mob held out of the level. fn mob_speed_modifier(&self, mob: MobRef) -> Option<f64>;]
@@ -14079,64 +15592,106 @@ pub fn dispatch_server(cmd: HostCommand, host: &mut dyn mod_api::ServerHost) {
             let _ = reply.send(Default::default());
         }
         HostCommand::MobsBackendMobCanUsePortal { mob, reply } => {
-            // TODO: bind to real host.mob_can_use_portal(...) [fn mob_can_use_portal(&self, mob: MobRef) -> Option<bool>;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_of(&*host) {
+                let _ = reply.send(crate::handles::format_opt(__b.mob_can_use_portal(crate::handles::parse_ref::<mod_api::MobRef>(&mob).expect("unknown handle"))));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::MobsBackendMobTarget { mob, reply } => {
-            // TODO: bind to real host.mob_target(...) [fn mob_target(&self, mob: MobRef) -> Option<LivingRef>;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_of(&*host) {
+                let _ = reply.send(crate::handles::format_handle_opt(__b.mob_target(crate::handles::parse_ref::<mod_api::MobRef>(&mob).expect("unknown handle"))));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::MobsBackendMobIsAggressive { mob, reply } => {
-            // TODO: bind to real host.mob_is_aggressive(...) [fn mob_is_aggressive(&self, mob: MobRef) -> Option<bool>;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_of(&*host) {
+                let _ = reply.send(crate::handles::format_opt(__b.mob_is_aggressive(crate::handles::parse_ref::<mod_api::MobRef>(&mob).expect("unknown handle"))));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::MobsBackendMobIsInSittingPose { mob, reply } => {
-            // TODO: bind to real host.mob_is_in_sitting_pose(...) [fn mob_is_in_sitting_pose(&self, mob: MobRef) -> Option<bool>;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_of(&*host) {
+                let _ = reply.send(crate::handles::format_opt(__b.mob_is_in_sitting_pose(crate::handles::parse_ref::<mod_api::MobRef>(&mob).expect("unknown handle"))));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::MobsBackendMobPersistenceRequired { mob, reply } => {
-            // TODO: bind to real host.mob_persistence_required(...) [fn mob_persistence_required(&self, mob: MobRef) -> Option<bool>;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_of(&*host) {
+                let _ = reply.send(crate::handles::format_opt(__b.mob_persistence_required(crate::handles::parse_ref::<mod_api::MobRef>(&mob).expect("unknown handle"))));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::MobsBackendMobRequiresCustomPersistence { mob, reply } => {
-            // TODO: bind to real host.mob_requires_custom_persistence(...) [fn mob_requires_custom_persistence(&self, mob: MobRef) -> Option<bool>;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_of(&*host) {
+                let _ = reply.send(crate::handles::format_opt(__b.mob_requires_custom_persistence(crate::handles::parse_ref::<mod_api::MobRef>(&mob).expect("unknown handle"))));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::MobsBackendMobNoAi { mob, reply } => {
-            // TODO: bind to real host.mob_no_ai(...) [fn mob_no_ai(&self, mob: MobRef) -> Option<bool>;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_of(&*host) {
+                let _ = reply.send(crate::handles::format_opt(__b.mob_no_ai(crate::handles::parse_ref::<mod_api::MobRef>(&mob).expect("unknown handle"))));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::MobsBackendMobAiPaused { mob, reply } => {
-            // TODO: bind to real host.mob_ai_paused(...) [fn mob_ai_paused(&self, mob: MobRef) -> Option<bool>;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_of(&*host) {
+                let _ = reply.send(crate::handles::format_opt(__b.mob_ai_paused(crate::handles::parse_ref::<mod_api::MobRef>(&mob).expect("unknown handle"))));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::MobsBackendMobRestrictCenter { mob, arg1, reply } => {
             // TODO: bind to real host.mob_restrict_center(...) [fn mob_restrict_center(&self, mob: MobRef) -> Option<[i32; 3]>; /// Side: server. /// `Mob.getRestrictRadius`: `-1` while the mob has no restriction. /// None for a stale or unavailable mob, a client, and the dragon. fn mob_restrict_radius(&self, mob: MobRef) -> Option<i32>;]
             let _ = reply.send(Default::default());
         }
         HostCommand::MobsBackendMobHasRestriction { mob, reply } => {
-            // TODO: bind to real host.mob_has_restriction(...) [fn mob_has_restriction(&self, mob: MobRef) -> Option<bool>;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_of(&*host) {
+                let _ = reply.send(crate::handles::format_opt(__b.mob_has_restriction(crate::handles::parse_ref::<mod_api::MobRef>(&mob).expect("unknown handle"))));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::MobsBackendMobIsWithinRestriction { mob, at, reply } => {
-            // TODO: bind to real host.mob_is_within_restriction(...) [fn mob_is_within_restriction(&self, mob: MobRef, at: [i32; 3]) -> Option<bool>;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_of(&*host) {
+                let _ = reply.send(crate::handles::format_opt(__b.mob_is_within_restriction(crate::handles::parse_ref::<mod_api::MobRef>(&mob).expect("unknown handle"), crate::handles::parse_arr::<i32, 3>(&at).expect("invalid array"))));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::MobsBackendMobLeftHanded { mob, reply } => {
-            // TODO: bind to real host.mob_left_handed(...) [fn mob_left_handed(&self, mob: MobRef) -> Option<bool>;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_of(&*host) {
+                let _ = reply.send(crate::handles::format_opt(__b.mob_left_handed(crate::handles::parse_ref::<mod_api::MobRef>(&mob).expect("unknown handle"))));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::MobsBackendMobCanPickUpLoot { mob, reply } => {
-            // TODO: bind to real host.mob_can_pick_up_loot(...) [fn mob_can_pick_up_loot(&self, mob: MobRef) -> Option<bool>;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_of(&*host) {
+                let _ = reply.send(crate::handles::format_opt(__b.mob_can_pick_up_loot(crate::handles::parse_ref::<mod_api::MobRef>(&mob).expect("unknown handle"))));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::MobsBackendMobNoActionTime { mob, reply } => {
-            // TODO: bind to real host.mob_no_action_time(...) [fn mob_no_action_time(&self, mob: MobRef) -> Option<i32>;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_of(&*host) {
+                let _ = reply.send(crate::handles::format_opt(__b.mob_no_action_time(crate::handles::parse_ref::<mod_api::MobRef>(&mob).expect("unknown handle"))));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::MobsBackendMobRaid { mob, reply } => {
-            // TODO: bind to real host.mob_raid(...) [fn mob_raid(&self, mob: MobRef) -> Option<RaidRef>;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_of(&*host) {
+                let _ = reply.send(crate::handles::format_handle_opt(__b.mob_raid(crate::handles::parse_ref::<mod_api::MobRef>(&mob).expect("unknown handle"))));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::MobsBackendMutInitializePendingChild { child, action, reply } => {
             // TODO: bind to real host.initialize_pending_child(...) [fn initialize_pending_child( &mut self, child: UnspawnedMob, action: u64, ) -> Result<UnspawnedMob, UnspawnedMobError>;]
@@ -14155,120 +15710,191 @@ pub fn dispatch_server(cmd: HostCommand, host: &mut dyn mod_api::ServerHost) {
             let _ = reply.send(Default::default());
         }
         HostCommand::MobsBackendMutMobRemoveGoal { mob, id, reply } => {
-            // TODO: bind to real host.mob_remove_goal(...) [fn mob_remove_goal(&mut self, mob: MobRef, id: &str) -> Option<usize>;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_mut_of(host) {
+                let _ = reply.send(crate::handles::format_opt(__b.mob_remove_goal(crate::handles::parse_ref::<mod_api::MobRef>(&mob).expect("unknown handle"), &id)));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::MobsBackendMutMobRemoveTargetGoal { mob, id, reply } => {
-            // TODO: bind to real host.mob_remove_target_goal(...) [fn mob_remove_target_goal(&mut self, mob: MobRef, id: &str) -> Option<usize>;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_mut_of(host) {
+                let _ = reply.send(crate::handles::format_opt(__b.mob_remove_target_goal(crate::handles::parse_ref::<mod_api::MobRef>(&mob).expect("unknown handle"), &id)));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::MobsBackendMutMobMoveTo { mob, at, speed, reply } => {
-            // TODO: bind to real host.mob_move_to(...) [fn mob_move_to(&mut self, mob: MobRef, at: [f64; 3], speed: f64) -> bool;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_mut_of(host) {
+                let _ = reply.send(__b.mob_move_to(crate::handles::parse_ref::<mod_api::MobRef>(&mob).expect("unknown handle"), crate::handles::parse_arr::<f64, 3>(&at).expect("invalid array"), speed));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::MobsBackendMutMobMoveToPath { mob, nodes, speed, reply } => {
             // TODO: bind to real host.mob_move_to_path(...) [fn mob_move_to_path( &mut self, mob: MobRef, nodes: Vec<PathNode>, speed: f64, ) -> Result<(), MoveToPathError>;]
             let _ = reply.send(Default::default());
         }
         HostCommand::MobsBackendMutMobStop { mob, reply } => {
-            // TODO: bind to real host.mob_stop(...) [fn mob_stop(&mut self, mob: MobRef) -> bool;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_mut_of(host) {
+                let _ = reply.send(__b.mob_stop(crate::handles::parse_ref::<mod_api::MobRef>(&mob).expect("unknown handle")));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::MobsBackendMutMobSetNavigationSpeed { mob, speed, reply } => {
-            // TODO: bind to real host.mob_set_navigation_speed(...) [fn mob_set_navigation_speed(&mut self, mob: MobRef, speed: f64) -> bool;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_mut_of(host) {
+                let _ = reply.send(__b.mob_set_navigation_speed(crate::handles::parse_ref::<mod_api::MobRef>(&mob).expect("unknown handle"), speed));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::MobsBackendMutMobSetCanOpenDoors { mob, value, reply } => {
-            // TODO: bind to real host.mob_set_can_open_doors(...) [fn mob_set_can_open_doors(&mut self, mob: MobRef, value: bool) -> bool;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_mut_of(host) {
+                let _ = reply.send(__b.mob_set_can_open_doors(crate::handles::parse_ref::<mod_api::MobRef>(&mob).expect("unknown handle"), value));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::MobsBackendMutMobSetCanPassDoors { mob, value, reply } => {
-            // TODO: bind to real host.mob_set_can_pass_doors(...) [fn mob_set_can_pass_doors(&mut self, mob: MobRef, value: bool) -> bool;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_mut_of(host) {
+                let _ = reply.send(__b.mob_set_can_pass_doors(crate::handles::parse_ref::<mod_api::MobRef>(&mob).expect("unknown handle"), value));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::MobsBackendMutMobSetCanFloat { mob, value, reply } => {
-            // TODO: bind to real host.mob_set_can_float(...) [fn mob_set_can_float(&mut self, mob: MobRef, value: bool) -> bool;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_mut_of(host) {
+                let _ = reply.send(__b.mob_set_can_float(crate::handles::parse_ref::<mod_api::MobRef>(&mob).expect("unknown handle"), value));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::MobsBackendMutMobSetPathfindingMalus { mob, kind, malus, reply } => {
             // TODO: bind to real host.mob_set_pathfinding_malus(...) [fn mob_set_pathfinding_malus(&mut self, mob: MobRef, kind: PathType, malus: f32) -> bool;]
             let _ = reply.send(Default::default());
         }
         HostCommand::MobsBackendMutMobSetTarget { mob, target, reply } => {
-            // TODO: bind to real host.mob_set_target(...) [fn mob_set_target(&mut self, mob: MobRef, target: Option<LivingRef>) -> bool;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_mut_of(host) {
+                let _ = reply.send(__b.mob_set_target(crate::handles::parse_ref::<mod_api::MobRef>(&mob).expect("unknown handle"), crate::handles::parse_opt_ref::<mod_api::LivingRef>(&target)));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::MobsBackendMutMobSetAggressive { mob, value, reply } => {
-            // TODO: bind to real host.mob_set_aggressive(...) [fn mob_set_aggressive(&mut self, mob: MobRef, value: bool) -> bool;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_mut_of(host) {
+                let _ = reply.send(__b.mob_set_aggressive(crate::handles::parse_ref::<mod_api::MobRef>(&mob).expect("unknown handle"), value));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::MobsBackendMutMobSetPersistenceRequired { mob, reply } => {
-            // TODO: bind to real host.mob_set_persistence_required(...) [fn mob_set_persistence_required(&mut self, mob: MobRef) -> bool;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_mut_of(host) {
+                let _ = reply.send(__b.mob_set_persistence_required(crate::handles::parse_ref::<mod_api::MobRef>(&mob).expect("unknown handle")));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::MobsBackendMutMobSetInSittingPose { mob, sitting, reply } => {
-            // TODO: bind to real host.mob_set_in_sitting_pose(...) [fn mob_set_in_sitting_pose(&mut self, mob: MobRef, sitting: bool) -> bool;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_mut_of(host) {
+                let _ = reply.send(__b.mob_set_in_sitting_pose(crate::handles::parse_ref::<mod_api::MobRef>(&mob).expect("unknown handle"), sitting));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::MobsBackendMutMobSetNoAi { mob, no_ai, reply } => {
-            // TODO: bind to real host.mob_set_no_ai(...) [fn mob_set_no_ai(&mut self, mob: MobRef, no_ai: bool) -> bool;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_mut_of(host) {
+                let _ = reply.send(__b.mob_set_no_ai(crate::handles::parse_ref::<mod_api::MobRef>(&mob).expect("unknown handle"), no_ai));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::MobsBackendMutMobSetAiPaused { mob, paused, reply } => {
-            // TODO: bind to real host.mob_set_ai_paused(...) [fn mob_set_ai_paused(&mut self, mob: MobRef, paused: bool) -> Result<(), MobAiPauseRefusal>;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_mut_of(host) {
+                let _ = reply.send(match __b.mob_set_ai_paused(crate::handles::parse_ref::<mod_api::MobRef>(&mob).expect("unknown handle"), paused) { Ok(()) => "ok".to_string(), Err(e) => format!("err:{e:?}") });
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::MobsBackendMutMobSetBaby { mob, baby, reply } => {
-            // TODO: bind to real host.mob_set_baby(...) [fn mob_set_baby(&mut self, mob: MobRef, baby: bool) -> bool;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_mut_of(host) {
+                let _ = reply.send(__b.mob_set_baby(crate::handles::parse_ref::<mod_api::MobRef>(&mob).expect("unknown handle"), baby));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::MobsBackendMutMobLookAt { mob, at, reply } => {
-            // TODO: bind to real host.mob_look_at(...) [fn mob_look_at(&mut self, mob: MobRef, at: [f64; 3]) -> bool;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_mut_of(host) {
+                let _ = reply.send(__b.mob_look_at(crate::handles::parse_ref::<mod_api::MobRef>(&mob).expect("unknown handle"), crate::handles::parse_arr::<f64, 3>(&at).expect("invalid array")));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::MobsBackendMutMobSetWantedPosition { mob, at, speed, reply } => {
-            // TODO: bind to real host.mob_set_wanted_position(...) [fn mob_set_wanted_position( &mut self, mob: MobRef, at: [f64; 3], speed: f64, ) -> Result<bool, WantedPositionError>;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_mut_of(host) {
+                let _ = reply.send(crate::handles::format_result(__b.mob_set_wanted_position(crate::handles::parse_ref::<mod_api::MobRef>(&mob).expect("unknown handle"), crate::handles::parse_arr::<f64, 3>(&at).expect("invalid array"), speed)));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::MobsBackendMutMobSetSlimeDirection { mob, yaw, aggressive, speed, reply } => {
-            // TODO: bind to real host.mob_set_slime_direction(...) [fn mob_set_slime_direction( &mut self, mob: MobRef, yaw: f32, aggressive: bool, speed: f64, ) -> bool;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_mut_of(host) {
+                let _ = reply.send(__b.mob_set_slime_direction(crate::handles::parse_ref::<mod_api::MobRef>(&mob).expect("unknown handle"), yaw, aggressive, speed));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::MobsBackendMutMobJump { mob, reply } => {
-            // TODO: bind to real host.mob_jump(...) [fn mob_jump(&mut self, mob: MobRef) -> bool;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_mut_of(host) {
+                let _ = reply.send(__b.mob_jump(crate::handles::parse_ref::<mod_api::MobRef>(&mob).expect("unknown handle")));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::MobsBackendMutMobDoHurtTarget { mob, target, arg2, reply } => {
             // TODO: bind to real host.mob_do_hurt_target(...) [fn mob_do_hurt_target(&mut self, mob: MobRef, target: EntityRef) -> Result<bool, AttackRefused>; /// Side: server. /// `Mob.restrictTo(pos, radius)`: the home area the mob keeps to — its /// own stroll and wander goals pick their positions inside it, as a /// lead's and a guardian's home do. Radius `-1` clears the restriction /// while keeping `pos` as the center, `clear_restriction`'s shape. The /// area is saved with the mob (`home_pos`, `home_radius`). False for a /// stale or unavailable mob, a client, and the dragon. fn mob_restrict_to(&mut self, mob: MobRef, at: [i32; 3], radius: i32) -> bool;]
             let _ = reply.send(Default::default());
         }
         HostCommand::MobsBackendMutMobClearRestriction { mob, reply } => {
-            // TODO: bind to real host.mob_clear_restriction(...) [fn mob_clear_restriction(&mut self, mob: MobRef) -> bool;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_mut_of(host) {
+                let _ = reply.send(__b.mob_clear_restriction(crate::handles::parse_ref::<mod_api::MobRef>(&mob).expect("unknown handle")));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::MobsBackendMutMobSetLeftHanded { mob, left_handed, reply } => {
-            // TODO: bind to real host.mob_set_left_handed(...) [fn mob_set_left_handed(&mut self, mob: MobRef, left_handed: bool) -> bool;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_mut_of(host) {
+                let _ = reply.send(__b.mob_set_left_handed(crate::handles::parse_ref::<mod_api::MobRef>(&mob).expect("unknown handle"), left_handed));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::MobsBackendMutMobSetCanPickUpLoot { mob, can_pick_up, reply } => {
-            // TODO: bind to real host.mob_set_can_pick_up_loot(...) [fn mob_set_can_pick_up_loot(&mut self, mob: MobRef, can_pick_up: bool) -> bool;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_mut_of(host) {
+                let _ = reply.send(__b.mob_set_can_pick_up_loot(crate::handles::parse_ref::<mod_api::MobRef>(&mob).expect("unknown handle"), can_pick_up));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::MobsBackendMutMobSetNoActionTime { mob, ticks, reply } => {
-            // TODO: bind to real host.mob_set_no_action_time(...) [fn mob_set_no_action_time(&mut self, mob: MobRef, ticks: i32) -> bool;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_mut_of(host) {
+                let _ = reply.send(__b.mob_set_no_action_time(crate::handles::parse_ref::<mod_api::MobRef>(&mob).expect("unknown handle"), ticks));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::MobsBackendMutMobSetBrainTarget { mob, target, reply } => {
-            // TODO: bind to real host.mob_set_brain_target(...) [fn mob_set_brain_target(&mut self, mob: MobRef, target: Option<LivingRef>) -> bool;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_mut_of(host) {
+                let _ = reply.send(__b.mob_set_brain_target(crate::handles::parse_ref::<mod_api::MobRef>(&mob).expect("unknown handle"), crate::handles::parse_opt_ref::<mod_api::LivingRef>(&target)));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::ModStateHostAttachmentQuery { key, reply } => {
             // TODO: bind to real host.attachment_query(...) [fn attachment_query( &self, key: &AttachmentCaptureKey<'_>, ) -> Result<AttachmentBatch, AttachmentError>;]
             let _ = reply.send(Default::default());
         }
         HostCommand::ModStateHostAttachmentReadScope { reply } => {
-            // TODO: bind to real host.attachment_read_scope(...) [fn attachment_read_scope(&self) -> Result<AttachmentReadScope<'_>, AttachmentRowError>;]
-            let _ = reply.send(Default::default());
+            let _ = reply.send(crate::handles::format_debug_result(host.attachment_read_scope()));
         }
         HostCommand::ModStateHostAttachments { reply } => {
             // TODO: bind to real host.attachments(...) [fn attachments(&mut self) -> &mut dyn AttachmentStore;]
@@ -14314,72 +15940,123 @@ pub fn dispatch_server(cmd: HostCommand, host: &mut dyn mod_api::ServerHost) {
             let _ = reply.send(Default::default());
         }
         HostCommand::PlayerCooldownsBackendPlayerItemCooldowns { player, reply } => {
-            // TODO: bind to real host.player_item_cooldowns(...) [fn player_item_cooldowns(&self, player: PlayerRef) -> Option<Vec<ItemCooldown>>;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_of(&*host) {
+                let _ = reply.send(crate::handles::format_debug_opt(__b.player_item_cooldowns(crate::handles::parse_ref::<mod_api::PlayerRef>(&player).expect("unknown handle"))));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::PlayerCooldownsBackendPlayerHasItemCooldown { player, group, reply } => {
-            // TODO: bind to real host.player_has_item_cooldown(...) [fn player_has_item_cooldown(&self, player: PlayerRef, group: &str) -> Option<bool>;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_of(&*host) {
+                let _ = reply.send(crate::handles::format_opt(__b.player_has_item_cooldown(crate::handles::parse_ref::<mod_api::PlayerRef>(&player).expect("unknown handle"), &group)));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::PlayerCooldownsBackendPlayerItemCooldownPercent { player, group, reply } => {
-            // TODO: bind to real host.player_item_cooldown_percent(...) [fn player_item_cooldown_percent(&self, player: PlayerRef, group: &str) -> Option<f32>;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_of(&*host) {
+                let _ = reply.send(crate::handles::format_opt(__b.player_item_cooldown_percent(crate::handles::parse_ref::<mod_api::PlayerRef>(&player).expect("unknown handle"), &group)));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::PlayerCooldownsBackendMutPlayerSetItemCooldown { player, group, ticks, reply } => {
-            // TODO: bind to real host.player_set_item_cooldown(...) [fn player_set_item_cooldown(&mut self, player: PlayerRef, group: &str, ticks: i32) -> bool;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_mut_of(host) {
+                let _ = reply.send(__b.player_set_item_cooldown(crate::handles::parse_ref::<mod_api::PlayerRef>(&player).expect("unknown handle"), &group, ticks));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::PlayerCooldownsBackendMutPlayerRemoveItemCooldown { player, group, reply } => {
-            // TODO: bind to real host.player_remove_item_cooldown(...) [fn player_remove_item_cooldown(&mut self, player: PlayerRef, group: &str) -> bool;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_mut_of(host) {
+                let _ = reply.send(__b.player_remove_item_cooldown(crate::handles::parse_ref::<mod_api::PlayerRef>(&player).expect("unknown handle"), &group));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::PlayerCooldownsBackendMutPlayerSetWardenWarningCooldown { player, ticks, reply } => {
-            // TODO: bind to real host.player_set_warden_warning_cooldown(...) [fn player_set_warden_warning_cooldown(&mut self, player: PlayerRef, ticks: u32) -> bool;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_mut_of(host) {
+                let _ = reply.send(__b.player_set_warden_warning_cooldown(crate::handles::parse_ref::<mod_api::PlayerRef>(&player).expect("unknown handle"), ticks));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::PlayerExperienceBackendPlayerExpCooldown { player, reply } => {
-            // TODO: bind to real host.player_exp_cooldown(...) [fn player_exp_cooldown(&self, player: PlayerRef) -> Option<u32>;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_of(&*host) {
+                let _ = reply.send(crate::handles::format_opt(__b.player_exp_cooldown(crate::handles::parse_ref::<mod_api::PlayerRef>(&player).expect("unknown handle"))));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::PlayerExperienceBackendPlayerExperience { player, reply } => {
-            // TODO: bind to real host.player_experience(...) [fn player_experience(&self, player: PlayerRef) -> Option<PlayerExperience>;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_of(&*host) {
+                let _ = reply.send(crate::handles::format_debug_opt(__b.player_experience(crate::handles::parse_ref::<mod_api::PlayerRef>(&player).expect("unknown handle"))));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::PlayerExperienceBackendPlayerXpNeededForNextLevel { player, reply } => {
-            // TODO: bind to real host.player_xp_needed_for_next_level(...) [fn player_xp_needed_for_next_level(&self, player: PlayerRef) -> Option<i32>;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_of(&*host) {
+                let _ = reply.send(crate::handles::format_opt(__b.player_xp_needed_for_next_level(crate::handles::parse_ref::<mod_api::PlayerRef>(&player).expect("unknown handle"))));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::PlayerExperienceBackendMutPlayerSetExpCooldown { player, ticks, reply } => {
-            // TODO: bind to real host.player_set_exp_cooldown(...) [fn player_set_exp_cooldown(&mut self, player: PlayerRef, ticks: u32) -> bool;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_mut_of(host) {
+                let _ = reply.send(__b.player_set_exp_cooldown(crate::handles::parse_ref::<mod_api::PlayerRef>(&player).expect("unknown handle"), ticks));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::PlayerExperienceBackendMutPlayerSetExperiencePoints { player, points, reply } => {
-            // TODO: bind to real host.player_set_experience_points(...) [fn player_set_experience_points(&mut self, player: PlayerRef, points: i32) -> bool;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_mut_of(host) {
+                let _ = reply.send(__b.player_set_experience_points(crate::handles::parse_ref::<mod_api::PlayerRef>(&player).expect("unknown handle"), points));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::PlayerExperienceBackendMutPlayerSetExperienceLevels { player, levels, reply } => {
-            // TODO: bind to real host.player_set_experience_levels(...) [fn player_set_experience_levels(&mut self, player: PlayerRef, levels: i32) -> bool;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_mut_of(host) {
+                let _ = reply.send(__b.player_set_experience_levels(crate::handles::parse_ref::<mod_api::PlayerRef>(&player).expect("unknown handle"), levels));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::PlayerExperienceBackendMutPlayerSetTotalExperience { player, total, reply } => {
-            // TODO: bind to real host.player_set_total_experience(...) [fn player_set_total_experience(&mut self, player: PlayerRef, total: i32) -> bool;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_mut_of(host) {
+                let _ = reply.send(__b.player_set_total_experience(crate::handles::parse_ref::<mod_api::PlayerRef>(&player).expect("unknown handle"), total));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::PlayerExperienceBackendMutPlayerGiveExperiencePoints { player, points, reply } => {
-            // TODO: bind to real host.player_give_experience_points(...) [fn player_give_experience_points(&mut self, player: PlayerRef, points: i32) -> bool;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_mut_of(host) {
+                let _ = reply.send(__b.player_give_experience_points(crate::handles::parse_ref::<mod_api::PlayerRef>(&player).expect("unknown handle"), points));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::PlayerExperienceBackendMutPlayerRepairItemsWithXp { player, points, reply } => {
-            // TODO: bind to real host.player_repair_items_with_xp(...) [fn player_repair_items_with_xp(&mut self, player: PlayerRef, points: i32) -> Option<i32>;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_mut_of(host) {
+                let _ = reply.send(crate::handles::format_opt(__b.player_repair_items_with_xp(crate::handles::parse_ref::<mod_api::PlayerRef>(&player).expect("unknown handle"), points)));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::PlayerExperienceBackendMutPlayerGiveLevels { player, levels, reply } => {
-            // TODO: bind to real host.player_give_levels(...) [fn player_give_levels(&mut self, player: PlayerRef, levels: i32) -> bool;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_mut_of(host) {
+                let _ = reply.send(__b.player_give_levels(crate::handles::parse_ref::<mod_api::PlayerRef>(&player).expect("unknown handle"), levels));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::PlayerFakesBackendPlayerIsFake { player, reply } => {
-            // TODO: bind to real host.player_is_fake(...) [fn player_is_fake(&self, player: PlayerRef) -> Option<bool>;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_of(&*host) {
+                let _ = reply.send(crate::handles::format_opt(__b.player_is_fake(crate::handles::parse_ref::<mod_api::PlayerRef>(&player).expect("unknown handle"))));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::PlayerFakesBackendMutPlayerPerformAction { player, action, reply } => {
             // TODO: bind to real host.player_perform_action(...) [fn player_perform_action( &mut self, player: PlayerRef, action: PlayerAction, ) -> Result<ActionOutcome, ActionRefused>;]
@@ -14390,116 +16067,188 @@ pub fn dispatch_server(cmd: HostCommand, host: &mut dyn mod_api::ServerHost) {
             let _ = reply.send(Default::default());
         }
         HostCommand::PlayerFakesBackendMutPlayerRemoveFake { player, reply } => {
-            // TODO: bind to real host.player_remove_fake(...) [fn player_remove_fake(&mut self, player: PlayerRef) -> bool;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_mut_of(host) {
+                let _ = reply.send(__b.player_remove_fake(crate::handles::parse_ref::<mod_api::PlayerRef>(&player).expect("unknown handle")));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::PlayerFoodBackendPlayerNeedsFood { player, reply } => {
-            // TODO: bind to real host.player_needs_food(...) [fn player_needs_food(&self, player: PlayerRef) -> Option<bool>;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_of(&*host) {
+                let _ = reply.send(crate::handles::format_opt(__b.player_needs_food(crate::handles::parse_ref::<mod_api::PlayerRef>(&player).expect("unknown handle"))));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::PlayerFoodBackendPlayerHasEnoughFood { player, reply } => {
-            // TODO: bind to real host.player_has_enough_food(...) [fn player_has_enough_food(&self, player: PlayerRef) -> Option<bool>;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_of(&*host) {
+                let _ = reply.send(crate::handles::format_opt(__b.player_has_enough_food(crate::handles::parse_ref::<mod_api::PlayerRef>(&player).expect("unknown handle"))));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::PlayerFoodBackendPlayerCanEat { player, always, reply } => {
-            // TODO: bind to real host.player_can_eat(...) [fn player_can_eat(&self, player: PlayerRef, always: bool) -> Option<bool>;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_of(&*host) {
+                let _ = reply.send(crate::handles::format_opt(__b.player_can_eat(crate::handles::parse_ref::<mod_api::PlayerRef>(&player).expect("unknown handle"), always)));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::PlayerFoodBackendPlayerFood { player, reply } => {
-            // TODO: bind to real host.player_food(...) [fn player_food(&self, player: PlayerRef) -> Option<PlayerFood>;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_of(&*host) {
+                let _ = reply.send(crate::handles::format_debug_opt(__b.player_food(crate::handles::parse_ref::<mod_api::PlayerRef>(&player).expect("unknown handle"))));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::PlayerFoodBackendMutPlayerFeed { player, nutrition, saturation_modifier, reply } => {
-            // TODO: bind to real host.player_feed(...) [fn player_feed(&mut self, player: PlayerRef, nutrition: i32, saturation_modifier: f32) -> bool;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_mut_of(host) {
+                let _ = reply.send(__b.player_feed(crate::handles::parse_ref::<mod_api::PlayerRef>(&player).expect("unknown handle"), nutrition, saturation_modifier));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::PlayerFoodBackendMutPlayerAddExhaustion { player, amount, reply } => {
-            // TODO: bind to real host.player_add_exhaustion(...) [fn player_add_exhaustion(&mut self, player: PlayerRef, amount: f32) -> bool;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_mut_of(host) {
+                let _ = reply.send(__b.player_add_exhaustion(crate::handles::parse_ref::<mod_api::PlayerRef>(&player).expect("unknown handle"), amount));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::PlayerFoodBackendMutPlayerSetFoodLevel { player, level, reply } => {
-            // TODO: bind to real host.player_set_food_level(...) [fn player_set_food_level(&mut self, player: PlayerRef, level: i32) -> bool;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_mut_of(host) {
+                let _ = reply.send(__b.player_set_food_level(crate::handles::parse_ref::<mod_api::PlayerRef>(&player).expect("unknown handle"), level));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::PlayerFoodBackendMutPlayerSetSaturation { player, saturation, reply } => {
-            // TODO: bind to real host.player_set_saturation(...) [fn player_set_saturation(&mut self, player: PlayerRef, saturation: f32) -> bool;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_mut_of(host) {
+                let _ = reply.send(__b.player_set_saturation(crate::handles::parse_ref::<mod_api::PlayerRef>(&player).expect("unknown handle"), saturation));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::PlayerFoodBackendMutPlayerSetExhaustion { player, exhaustion, reply } => {
-            // TODO: bind to real host.player_set_exhaustion(...) [fn player_set_exhaustion(&mut self, player: PlayerRef, exhaustion: f32) -> bool;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_mut_of(host) {
+                let _ = reply.send(__b.player_set_exhaustion(crate::handles::parse_ref::<mod_api::PlayerRef>(&player).expect("unknown handle"), exhaustion));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::PlayerInteractionBackendPlayerAttackStrengthScale { player, partial, reply } => {
-            // TODO: bind to real host.player_attack_strength_scale(...) [fn player_attack_strength_scale(&self, player: PlayerRef, partial: f32) -> Option<f32>;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_of(&*host) {
+                let _ = reply.send(crate::handles::format_opt(__b.player_attack_strength_scale(crate::handles::parse_ref::<mod_api::PlayerRef>(&player).expect("unknown handle"), partial)));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::PlayerInteractionBackendPlayerCurrentItemAttackStrengthDelay { player, reply } => {
-            // TODO: bind to real host.player_current_item_attack_strength_delay(...) [fn player_current_item_attack_strength_delay(&self, player: PlayerRef) -> Option<f32>;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_of(&*host) {
+                let _ = reply.send(crate::handles::format_opt(__b.player_current_item_attack_strength_delay(crate::handles::parse_ref::<mod_api::PlayerRef>(&player).expect("unknown handle"))));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::PlayerInteractionBackendPlayerAttackStrengthTicker { player, reply } => {
-            // TODO: bind to real host.player_attack_strength_ticker(...) [fn player_attack_strength_ticker(&self, player: PlayerRef) -> Option<i32>;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_of(&*host) {
+                let _ = reply.send(crate::handles::format_opt(__b.player_attack_strength_ticker(crate::handles::parse_ref::<mod_api::PlayerRef>(&player).expect("unknown handle"))));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::PlayerInteractionBackendPlayerMayUseItemAt { player, pos, face, stack, reply } => {
             // TODO: bind to real host.player_may_use_item_at(...) [fn player_may_use_item_at( &self, player: PlayerRef, pos: [i32; 3], face: BlockFace, stack: &ItemStack, ) -> Option<bool>;]
             let _ = reply.send(Default::default());
         }
         HostCommand::PlayerInteractionBackendPlayerCloneItemStack { player, level, pos, include_data, reply } => {
-            // TODO: bind to real host.player_clone_item_stack(...) [fn player_clone_item_stack( &self, player: PlayerRef, level: LevelRef, pos: [i32; 3], include_data: bool, ) -> Option<ItemStack>;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_of(&*host) {
+                let _ = reply.send(crate::handles::format_handle_opt(__b.player_clone_item_stack(crate::handles::parse_ref::<mod_api::PlayerRef>(&player).expect("unknown handle"), crate::handles::parse_ref::<mod_api::LevelRef>(&level).expect("unknown handle"), crate::handles::parse_arr::<i32, 3>(&pos).expect("invalid array"), include_data)));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::PlayerInteractionBackendPlayerCanHarm { player, other, reply } => {
-            // TODO: bind to real host.player_can_harm(...) [fn player_can_harm(&self, player: PlayerRef, other: PlayerRef) -> Option<bool>;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_of(&*host) {
+                let _ = reply.send(crate::handles::format_opt(__b.player_can_harm(crate::handles::parse_ref::<mod_api::PlayerRef>(&player).expect("unknown handle"), crate::handles::parse_ref::<mod_api::PlayerRef>(&other).expect("unknown handle"))));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::PlayerInteractionBackendPlayerWithinEntityReach { player, entity, reach, reply } => {
             // TODO: bind to real host.player_within_entity_reach(...) [fn player_within_entity_reach( &self, player: PlayerRef, entity: EntityRef, reach: EntityReach, ) -> Option<bool>;]
             let _ = reply.send(Default::default());
         }
         HostCommand::PlayerInteractionBackendMutPlayerSetAttackStrengthTicker { player, ticks, reply } => {
-            // TODO: bind to real host.player_set_attack_strength_ticker(...) [fn player_set_attack_strength_ticker(&mut self, player: PlayerRef, ticks: i32) -> bool;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_mut_of(host) {
+                let _ = reply.send(__b.player_set_attack_strength_ticker(crate::handles::parse_ref::<mod_api::PlayerRef>(&player).expect("unknown handle"), ticks));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::PlayerInteractionBackendMutPlayerAttack { player, target, reply } => {
-            // TODO: bind to real host.player_attack(...) [fn player_attack( &mut self, player: PlayerRef, target: EntityRef, ) -> Result<bool, AttackRefused>;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_mut_of(host) {
+                let _ = reply.send(crate::handles::format_result(__b.player_attack(crate::handles::parse_ref::<mod_api::PlayerRef>(&player).expect("unknown handle"), crate::handles::parse_ref::<mod_api::EntityRef>(&target).expect("unknown handle"))));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::PlayerInteractionBackendMutPlayerDestroyProgress { player, level, pos, state, reply } => {
-            // TODO: bind to real host.player_destroy_progress(...) [fn player_destroy_progress( &mut self, player: PlayerRef, level: LevelRef, pos: [i32; 3], state: BlockState, ) -> Option<f32>;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_mut_of(host) {
+                let _ = reply.send(crate::handles::format_opt(__b.player_destroy_progress(crate::handles::parse_ref::<mod_api::PlayerRef>(&player).expect("unknown handle"), crate::handles::parse_ref::<mod_api::LevelRef>(&level).expect("unknown handle"), crate::handles::parse_arr::<i32, 3>(&pos).expect("invalid array"), crate::handles::parse_ref::<mod_api::BlockState>(&state).expect("unknown handle"))));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::PlayerInteractionBackendMutPlayerHasCorrectToolForDrops { player, level, pos, state, reply } => {
-            // TODO: bind to real host.player_has_correct_tool_for_drops(...) [fn player_has_correct_tool_for_drops( &mut self, player: PlayerRef, level: LevelRef, pos: [i32; 3], state: BlockState, ) -> Option<bool>;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_mut_of(host) {
+                let _ = reply.send(crate::handles::format_opt(__b.player_has_correct_tool_for_drops(crate::handles::parse_ref::<mod_api::PlayerRef>(&player).expect("unknown handle"), crate::handles::parse_ref::<mod_api::LevelRef>(&level).expect("unknown handle"), crate::handles::parse_arr::<i32, 3>(&pos).expect("invalid array"), crate::handles::parse_ref::<mod_api::BlockState>(&state).expect("unknown handle"))));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::PlayerInteractionBackendMutPlayerDestroyBlock { player, pos, into_inventory, reply } => {
-            // TODO: bind to real host.player_destroy_block(...) [fn player_destroy_block( &mut self, player: PlayerRef, pos: [i32; 3], into_inventory: bool, ) -> bool;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_mut_of(host) {
+                let _ = reply.send(__b.player_destroy_block(crate::handles::parse_ref::<mod_api::PlayerRef>(&player).expect("unknown handle"), crate::handles::parse_arr::<i32, 3>(&pos).expect("invalid array"), into_inventory));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::PlayerInteractionBackendMutPlayerBreakCanceled { player, pos, reply } => {
-            // TODO: bind to real host.player_break_canceled(...) [fn player_break_canceled(&mut self, player: PlayerRef, pos: [i32; 3]) -> Option<bool>;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_mut_of(host) {
+                let _ = reply.send(crate::handles::format_opt(__b.player_break_canceled(crate::handles::parse_ref::<mod_api::PlayerRef>(&player).expect("unknown handle"), crate::handles::parse_arr::<i32, 3>(&pos).expect("invalid array"))));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::PlayerInteractionBackendMutPlayerPlaceCanceled { player, pos, face, state, reply } => {
             // TODO: bind to real host.player_place_canceled(...) [fn player_place_canceled( &mut self, player: PlayerRef, pos: [i32; 3], face: BlockFace, state: BlockState, ) -> Option<bool>;]
             let _ = reply.send(Default::default());
         }
         HostCommand::PlayerInteractionBackendMutPlayerAckBlockChanges { player, sequence, reply } => {
-            // TODO: bind to real host.player_ack_block_changes(...) [fn player_ack_block_changes( &mut self, player: PlayerRef, sequence: i32, ) -> Result<(), PlayerWorldRefusal>;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_mut_of(host) {
+                let _ = reply.send(match __b.player_ack_block_changes(crate::handles::parse_ref::<mod_api::PlayerRef>(&player).expect("unknown handle"), sequence) { Ok(()) => "ok".to_string(), Err(e) => format!("err:{e:?}") });
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::PlayerInteractionBackendMutPlayerShowBlock { player, pos, state, reply } => {
-            // TODO: bind to real host.player_show_block(...) [fn player_show_block( &mut self, player: PlayerRef, pos: [i32; 3], state: BlockState, ) -> Result<(), PlayerWorldRefusal>;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_mut_of(host) {
+                let _ = reply.send(match __b.player_show_block(crate::handles::parse_ref::<mod_api::PlayerRef>(&player).expect("unknown handle"), crate::handles::parse_arr::<i32, 3>(&pos).expect("invalid array"), crate::handles::parse_ref::<mod_api::BlockState>(&state).expect("unknown handle")) { Ok(()) => "ok".to_string(), Err(e) => format!("err:{e:?}") });
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::PlayerInteractionBackendMutPlayerPlaceBlock { player, level, pos, state, face, update_neighbour_shapes, reply } => {
             // TODO: bind to real host.player_place_block(...) [fn player_place_block( &mut self, player: PlayerRef, level: LevelRef, pos: [i32; 3], state: BlockState, face: BlockFace, update_neighbour_shapes: bool, ) -> Result<(), PlayerWorldRefusal>;]
             let _ = reply.send(Default::default());
         }
         HostCommand::PlayerInventoryBackendPlayerSelectedSlot { player, reply } => {
-            // TODO: bind to real host.player_selected_slot(...) [fn player_selected_slot(&self, player: PlayerRef) -> Option<usize>;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_of(&*host) {
+                let _ = reply.send(crate::handles::format_opt(__b.player_selected_slot(crate::handles::parse_ref::<mod_api::PlayerRef>(&player).expect("unknown handle"))));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::PlayerInventoryBackendPlayerInventorySlots { player, read, reply } => {
             // TODO: bind to real host.player_inventory_slots(...) [fn player_inventory_slots( &self, player: PlayerRef, read: &mut dyn for<'a> FnMut(InventoryView<'a>), ) -> Option<()>;]
@@ -14510,36 +16259,60 @@ pub fn dispatch_server(cmd: HostCommand, host: &mut dyn mod_api::ServerHost) {
             let _ = reply.send(Default::default());
         }
         HostCommand::PlayerInventoryBackendMutPlayerSetSelectedSlot { player, slot, reply } => {
-            // TODO: bind to real host.player_set_selected_slot(...) [fn player_set_selected_slot(&mut self, player: PlayerRef, slot: usize) -> bool;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_mut_of(host) {
+                let _ = reply.send(__b.player_set_selected_slot(crate::handles::parse_ref::<mod_api::PlayerRef>(&player).expect("unknown handle"), slot));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::PlayerInventoryBackendMutPlayerDropStack { player, stack, thrown_by_player, reply } => {
-            // TODO: bind to real host.player_drop_stack(...) [fn player_drop_stack( &mut self, player: PlayerRef, stack: ItemStack, thrown_by_player: bool, ) -> Result<Option<ItemStack>, StackWriteError>;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_mut_of(host) {
+                let _ = reply.send(crate::handles::format_handle_result_opt(__b.player_drop_stack(crate::handles::parse_ref::<mod_api::PlayerRef>(&player).expect("unknown handle"), crate::handles::parse_ref::<mod_api::ItemStack>(&stack).expect("unknown handle"), thrown_by_player)));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::PlayerInventoryBackendMutPlayerSetInventorySlot { player, slot, stack, reply } => {
-            // TODO: bind to real host.player_set_inventory_slot(...) [fn player_set_inventory_slot( &mut self, player: PlayerRef, slot: u32, stack: Option<ItemStack>, ) -> Result<(), PlayerDataRefusal>;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_mut_of(host) {
+                let _ = reply.send(match __b.player_set_inventory_slot(crate::handles::parse_ref::<mod_api::PlayerRef>(&player).expect("unknown handle"), slot, crate::handles::parse_opt_ref::<mod_api::ItemStack>(&stack)) { Ok(()) => "ok".to_string(), Err(e) => format!("err:{e:?}") });
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::PlayerInventoryBackendMutPlayerSetEnderChestSlot { player, slot, stack, reply } => {
-            // TODO: bind to real host.player_set_ender_chest_slot(...) [fn player_set_ender_chest_slot( &mut self, player: PlayerRef, slot: u32, stack: Option<ItemStack>, ) -> Result<(), PlayerDataRefusal>;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_mut_of(host) {
+                let _ = reply.send(match __b.player_set_ender_chest_slot(crate::handles::parse_ref::<mod_api::PlayerRef>(&player).expect("unknown handle"), slot, crate::handles::parse_opt_ref::<mod_api::ItemStack>(&stack)) { Ok(()) => "ok".to_string(), Err(e) => format!("err:{e:?}") });
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::PlayerInventoryBackendMutPlayerGiveStack { player, stack, reply } => {
-            // TODO: bind to real host.player_give_stack(...) [fn player_give_stack( &mut self, player: PlayerRef, stack: ItemStack, ) -> Result<Option<ItemStack>, PlayerDataRefusal>;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_mut_of(host) {
+                let _ = reply.send(crate::handles::format_handle_result_opt(__b.player_give_stack(crate::handles::parse_ref::<mod_api::PlayerRef>(&player).expect("unknown handle"), crate::handles::parse_ref::<mod_api::ItemStack>(&stack).expect("unknown handle"))));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::PlayerMenusBackendPlayerContainerMenu { player, reply } => {
-            // TODO: bind to real host.player_container_menu(...) [fn player_container_menu(&self, player: PlayerRef) -> Option<MenuRef>;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_of(&*host) {
+                let _ = reply.send(crate::handles::format_handle_opt(__b.player_container_menu(crate::handles::parse_ref::<mod_api::PlayerRef>(&player).expect("unknown handle"))));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::PlayerMenusBackendPlayerContainerCounter { player, reply } => {
-            // TODO: bind to real host.player_container_counter(...) [fn player_container_counter(&self, player: PlayerRef) -> Option<i32>;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_of(&*host) {
+                let _ = reply.send(crate::handles::format_opt(__b.player_container_counter(crate::handles::parse_ref::<mod_api::PlayerRef>(&player).expect("unknown handle"))));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::PlayerMenusBackendMutPlayerOpenMenu { player, entity, reply } => {
-            // TODO: bind to real host.player_open_menu(...) [fn player_open_menu( &mut self, player: PlayerRef, entity: BlockEntityRef, ) -> Result<bool, BlockEntityError>;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_mut_of(host) {
+                let _ = reply.send(crate::handles::format_result(__b.player_open_menu(crate::handles::parse_ref::<mod_api::PlayerRef>(&player).expect("unknown handle"), crate::handles::parse_ref::<mod_api::BlockEntityRef>(&entity).expect("unknown handle"))));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::PlayerMenusBackendMutPlayerOpenChestMenu { player, rows, title, items, replace, reply } => {
             // TODO: bind to real host.player_open_chest_menu(...) [fn player_open_chest_menu( &mut self, player: PlayerRef, rows: u8, title: Text, items: Vec<Option<ItemStack>>, replace: MenuReplace, ) -> Result<MenuRef, OpenMenuError>;]
@@ -14550,8 +16323,11 @@ pub fn dispatch_server(cmd: HostCommand, host: &mut dyn mod_api::ServerHost) {
             let _ = reply.send(Default::default());
         }
         HostCommand::PlayerMenusBackendMutPlayerNextContainerCounter { player, reply } => {
-            // TODO: bind to real host.player_next_container_counter(...) [fn player_next_container_counter(&mut self, player: PlayerRef) -> Option<i32>;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_mut_of(host) {
+                let _ = reply.send(crate::handles::format_opt(__b.player_next_container_counter(crate::handles::parse_ref::<mod_api::PlayerRef>(&player).expect("unknown handle"))));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::PlayerMenusBackendMutPlayerOpenEnderChest { player, title, reply } => {
             // TODO: bind to real host.player_open_ender_chest(...) [fn player_open_ender_chest( &mut self, player: PlayerRef, title: Text, ) -> Result<bool, OpenMenuError>;]
@@ -14578,8 +16354,11 @@ pub fn dispatch_server(cmd: HostCommand, host: &mut dyn mod_api::ServerHost) {
             let _ = reply.send(Default::default());
         }
         HostCommand::PlayerMessagesBackendMutPlayerSendMap { player, map_id, colors, reply } => {
-            // TODO: bind to real host.player_send_map(...) [fn player_send_map(&mut self, player: PlayerRef, map_id: i32, colors: &[u8]) -> bool;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_mut_of(host) {
+                let _ = reply.send(__b.player_send_map(crate::handles::parse_ref::<mod_api::PlayerRef>(&player).expect("unknown handle"), map_id, colors.as_bytes()));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::PlayerMessagesBackendMutPlayerStopSound { player, sound, source, reply } => {
             // TODO: bind to real host.player_stop_sound(...) [fn player_stop_sound( &mut self, player: PlayerRef, sound: Option<&str>, source: Option<SoundSource>, ) -> bool;]
@@ -14590,44 +16369,74 @@ pub fn dispatch_server(cmd: HostCommand, host: &mut dyn mod_api::ServerHost) {
             let _ = reply.send(Default::default());
         }
         HostCommand::PlayerModesBackendPlayerHasInfiniteMaterials { player, reply } => {
-            // TODO: bind to real host.player_has_infinite_materials(...) [fn player_has_infinite_materials(&self, player: PlayerRef) -> Option<bool>;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_of(&*host) {
+                let _ = reply.send(crate::handles::format_opt(__b.player_has_infinite_materials(crate::handles::parse_ref::<mod_api::PlayerRef>(&player).expect("unknown handle"))));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::PlayerModesBackendPlayerCanUseGameMasterBlocks { player, reply } => {
-            // TODO: bind to real host.player_can_use_game_master_blocks(...) [fn player_can_use_game_master_blocks(&self, player: PlayerRef) -> Option<bool>;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_of(&*host) {
+                let _ = reply.send(crate::handles::format_opt(__b.player_can_use_game_master_blocks(crate::handles::parse_ref::<mod_api::PlayerRef>(&player).expect("unknown handle"))));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::PlayerModesBackendPlayerPreviousGameMode { player, reply } => {
-            // TODO: bind to real host.player_previous_game_mode(...) [fn player_previous_game_mode(&self, player: PlayerRef) -> Option<Option<GameMode>>;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_of(&*host) {
+                let _ = reply.send(crate::handles::format_debug_opt(__b.player_previous_game_mode(crate::handles::parse_ref::<mod_api::PlayerRef>(&player).expect("unknown handle"))));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::PlayerModesBackendPlayerIsSecondaryUseActive { player, reply } => {
-            // TODO: bind to real host.player_is_secondary_use_active(...) [fn player_is_secondary_use_active(&self, player: PlayerRef) -> Option<bool>;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_of(&*host) {
+                let _ = reply.send(crate::handles::format_opt(__b.player_is_secondary_use_active(crate::handles::parse_ref::<mod_api::PlayerRef>(&player).expect("unknown handle"))));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::PlayerModesBackendPlayerGameMode { player, reply } => {
-            // TODO: bind to real host.player_game_mode(...) [fn player_game_mode(&self, player: PlayerRef) -> Option<GameMode>;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_of(&*host) {
+                let _ = reply.send(crate::handles::format_debug_opt(__b.player_game_mode(crate::handles::parse_ref::<mod_api::PlayerRef>(&player).expect("unknown handle"))));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::PlayerModesBackendPlayerIsCreative { player, reply } => {
-            // TODO: bind to real host.player_is_creative(...) [fn player_is_creative(&self, player: PlayerRef) -> Option<bool>;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_of(&*host) {
+                let _ = reply.send(crate::handles::format_opt(__b.player_is_creative(crate::handles::parse_ref::<mod_api::PlayerRef>(&player).expect("unknown handle"))));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::PlayerModesBackendPlayerIsSpectator { player, reply } => {
-            // TODO: bind to real host.player_is_spectator(...) [fn player_is_spectator(&self, player: PlayerRef) -> Option<bool>;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_of(&*host) {
+                let _ = reply.send(crate::handles::format_opt(__b.player_is_spectator(crate::handles::parse_ref::<mod_api::PlayerRef>(&player).expect("unknown handle"))));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::PlayerModesBackendPlayerMayBuild { player, reply } => {
-            // TODO: bind to real host.player_may_build(...) [fn player_may_build(&self, player: PlayerRef) -> Option<bool>;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_of(&*host) {
+                let _ = reply.send(crate::handles::format_opt(__b.player_may_build(crate::handles::parse_ref::<mod_api::PlayerRef>(&player).expect("unknown handle"))));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::PlayerModesBackendPlayerAbilities { player, reply } => {
-            // TODO: bind to real host.player_abilities(...) [fn player_abilities(&self, player: PlayerRef) -> Option<PlayerAbilities>;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_of(&*host) {
+                let _ = reply.send(crate::handles::format_debug_opt(__b.player_abilities(crate::handles::parse_ref::<mod_api::PlayerRef>(&player).expect("unknown handle"))));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::PlayerModesBackendPlayerMayFly { player, reply } => {
-            // TODO: bind to real host.player_may_fly(...) [fn player_may_fly(&self, player: PlayerRef) -> Option<bool>;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_of(&*host) {
+                let _ = reply.send(crate::handles::format_opt(__b.player_may_fly(crate::handles::parse_ref::<mod_api::PlayerRef>(&player).expect("unknown handle"))));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::PlayerModesBackendMutPlayerSetAbilities { player, abilities, reply } => {
             // TODO: bind to real host.player_set_abilities(...) [fn player_set_abilities(&mut self, player: PlayerRef, abilities: PlayerAbilities) -> bool;]
@@ -14642,36 +16451,59 @@ pub fn dispatch_server(cmd: HostCommand, host: &mut dyn mod_api::ServerHost) {
             let _ = reply.send(Default::default());
         }
         HostCommand::PlayerProgressBackendPlayerStatistics { player, reply } => {
-            // TODO: bind to real host.player_statistics(...) [fn player_statistics(&self, player: PlayerRef) -> Option<String>;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_of(&*host) {
+                let _ = reply.send(crate::handles::format_opt(__b.player_statistics(crate::handles::parse_ref::<mod_api::PlayerRef>(&player).expect("unknown handle"))));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::PlayerProgressBackendPlayerAdvancementProgress { player, id, reply } => {
-            // TODO: bind to real host.player_advancement_progress(...) [fn player_advancement_progress( &self, player: PlayerRef, id: &Identifier, ) -> Option<AdvancementProgress>;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_of(&*host) {
+                let _ = reply.send(crate::handles::format_debug_opt(__b.player_advancement_progress(crate::handles::parse_ref::<mod_api::PlayerRef>(&player).expect("unknown handle"), &mod_api::Identifier::parse(&id).expect("invalid Identifier"))));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::PlayerProgressBackendMutPlayerAwardAdvancement { player, id, criterion, reply } => {
-            // TODO: bind to real host.player_award_advancement(...) [fn player_award_advancement( &mut self, player: PlayerRef, id: &Identifier, criterion: Option<&str>, ) -> Result<bool, AdvancementError>;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_mut_of(host) {
+                let _ = reply.send(crate::handles::format_result(__b.player_award_advancement(crate::handles::parse_ref::<mod_api::PlayerRef>(&player).expect("unknown handle"), &mod_api::Identifier::parse(&id).expect("invalid Identifier"), (if criterion.is_empty() { None } else { Some(criterion.as_str()) }))));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::PlayerProgressBackendMutPlayerRevokeAdvancement { player, id, criterion, reply } => {
-            // TODO: bind to real host.player_revoke_advancement(...) [fn player_revoke_advancement( &mut self, player: PlayerRef, id: &Identifier, criterion: Option<&str>, ) -> Result<bool, AdvancementError>;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_mut_of(host) {
+                let _ = reply.send(crate::handles::format_result(__b.player_revoke_advancement(crate::handles::parse_ref::<mod_api::PlayerRef>(&player).expect("unknown handle"), &mod_api::Identifier::parse(&id).expect("invalid Identifier"), (if criterion.is_empty() { None } else { Some(criterion.as_str()) }))));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::PlayerProgressBackendMutPlayerTriggerCriterion { player, trigger, test, reply } => {
             // TODO: bind to real host.player_trigger_criterion(...) [fn player_trigger_criterion( &mut self, player: PlayerRef, trigger: &Identifier, test: &mut dyn CriterionTest, ) -> Result<(), TriggerCriterionError>;]
             let _ = reply.send(Default::default());
         }
         HostCommand::PlayerProgressBackendMutPlayerTriggerBlockUse { player, pos, reply } => {
-            // TODO: bind to real host.player_trigger_block_use(...) [fn player_trigger_block_use( &mut self, player: PlayerRef, pos: [i32; 3], ) -> Result<(), TriggerCriterionError>;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_mut_of(host) {
+                let _ = reply.send(match __b.player_trigger_block_use(crate::handles::parse_ref::<mod_api::PlayerRef>(&player).expect("unknown handle"), crate::handles::parse_arr::<i32, 3>(&pos).expect("invalid array")) { Ok(()) => "ok".to_string(), Err(e) => format!("err:{e:?}") });
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::PlayerProgressBackendMutPlayerTriggerItemUsedOnBlock { player, pos, original, reply } => {
-            // TODO: bind to real host.player_trigger_item_used_on_block(...) [fn player_trigger_item_used_on_block( &mut self, player: PlayerRef, pos: [i32; 3], original: &ItemStack, ) -> Result<(), TriggerCriterionError>;]
-            let _ = reply.send(Default::default());
+            let __p_original = crate::handles::parse_ref::<mod_api::ItemStack>(&original).expect("unknown handle");
+            if let Some(__b) = mod_api::backend_mut_of(host) {
+                let _ = reply.send(match __b.player_trigger_item_used_on_block(crate::handles::parse_ref::<mod_api::PlayerRef>(&player).expect("unknown handle"), crate::handles::parse_arr::<i32, 3>(&pos).expect("invalid array"), &__p_original) { Ok(()) => "ok".to_string(), Err(e) => format!("err:{e:?}") });
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::PlayerProgressBackendMutPlayerTriggerConsumeItem { player, stack, reply } => {
-            // TODO: bind to real host.player_trigger_consume_item(...) [fn player_trigger_consume_item( &mut self, player: PlayerRef, stack: &ItemStack, ) -> Result<(), TriggerCriterionError>;]
-            let _ = reply.send(Default::default());
+            let __p_stack = crate::handles::parse_ref::<mod_api::ItemStack>(&stack).expect("unknown handle");
+            if let Some(__b) = mod_api::backend_mut_of(host) {
+                let _ = reply.send(match __b.player_trigger_consume_item(crate::handles::parse_ref::<mod_api::PlayerRef>(&player).expect("unknown handle"), &__p_stack) { Ok(()) => "ok".to_string(), Err(e) => format!("err:{e:?}") });
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::PlayerProgressBackendMutPlayerAwardStat { player, stat_type, key, amount, reply } => {
             // TODO: bind to real host.player_award_stat(...) [fn player_award_stat( &mut self, player: PlayerRef, stat_type: StatType, key: &str, amount: i32, ) -> bool;]
@@ -14682,16 +16514,22 @@ pub fn dispatch_server(cmd: HostCommand, host: &mut dyn mod_api::ServerHost) {
             let _ = reply.send(Default::default());
         }
         HostCommand::PlayerProgressBackendMutPlayerSetStatistics { player, snapshot, reply } => {
-            // TODO: bind to real host.player_set_statistics(...) [fn player_set_statistics(&mut self, player: PlayerRef, snapshot: &str) -> bool;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_mut_of(host) {
+                let _ = reply.send(__b.player_set_statistics(crate::handles::parse_ref::<mod_api::PlayerRef>(&player).expect("unknown handle"), &snapshot));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::PlayerRecipesBackendPlayerRecipeBookSettings { player, book, reply } => {
             // TODO: bind to real host.player_recipe_book_settings(...) [fn player_recipe_book_settings( &self, player: PlayerRef, book: &RecipeBookTypeKey, ) -> Option<RecipeBookSettings>;]
             let _ = reply.send(Default::default());
         }
         HostCommand::PlayerRecipesBackendPlayerHasDiscoveredRecipe { player, recipe, reply } => {
-            // TODO: bind to real host.player_has_discovered_recipe(...) [fn player_has_discovered_recipe(&self, player: PlayerRef, recipe: &str) -> Option<bool>;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_of(&*host) {
+                let _ = reply.send(crate::handles::format_opt(__b.player_has_discovered_recipe(crate::handles::parse_ref::<mod_api::PlayerRef>(&player).expect("unknown handle"), &recipe)));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::PlayerRecipesBackendPlayerVisitDiscoveredRecipes { player, visit, reply } => {
             // TODO: bind to real host.player_visit_discovered_recipes(...) [fn player_visit_discovered_recipes( &self, player: PlayerRef, visit: &mut dyn FnMut(&str) -> core::ops::ControlFlow<()>, ) -> Result<core::ops::ControlFlow<()>, EntityReadError>;]
@@ -14710,64 +16548,106 @@ pub fn dispatch_server(cmd: HostCommand, host: &mut dyn mod_api::ServerHost) {
             let _ = reply.send(Default::default());
         }
         HostCommand::PlayerSessionBackendPlayerAddress { player, reply } => {
-            // TODO: bind to real host.player_address(...) [fn player_address(&self, player: PlayerRef) -> Option<&str>;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_of(&*host) {
+                let _ = reply.send(crate::handles::format_opt(__b.player_address(crate::handles::parse_ref::<mod_api::PlayerRef>(&player).expect("unknown handle"))));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::PlayerSessionBackendPlayerVirtualHost { player, reply } => {
-            // TODO: bind to real host.player_virtual_host(...) [fn player_virtual_host(&self, player: PlayerRef) -> Option<&VirtualHost>;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_of(&*host) {
+                let _ = reply.send(crate::handles::format_debug_opt(__b.player_virtual_host(crate::handles::parse_ref::<mod_api::PlayerRef>(&player).expect("unknown handle"))));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::PlayerSessionBackendPlayerName { player, reply } => {
-            // TODO: bind to real host.player_name(...) [fn player_name(&self, player: PlayerRef) -> Option<&str>;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_of(&*host) {
+                let _ = reply.send(crate::handles::format_opt(__b.player_name(crate::handles::parse_ref::<mod_api::PlayerRef>(&player).expect("unknown handle"))));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::PlayerSessionBackendPlayerProfile { player, reply } => {
-            // TODO: bind to real host.player_profile(...) [fn player_profile(&self, player: PlayerRef) -> Option<GameProfile<'_>>;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_of(&*host) {
+                let _ = reply.send(crate::handles::format_debug_opt(__b.player_profile(crate::handles::parse_ref::<mod_api::PlayerRef>(&player).expect("unknown handle"))));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::PlayerSessionBackendPlayerPermissionLevel { player, reply } => {
-            // TODO: bind to real host.player_permission_level(...) [fn player_permission_level(&self, player: PlayerRef) -> Option<u8>;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_of(&*host) {
+                let _ = reply.send(crate::handles::format_opt(__b.player_permission_level(crate::handles::parse_ref::<mod_api::PlayerRef>(&player).expect("unknown handle"))));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::PlayerSessionBackendPlayerIsSingleplayerOwner { player, reply } => {
-            // TODO: bind to real host.player_is_singleplayer_owner(...) [fn player_is_singleplayer_owner(&self, player: PlayerRef) -> bool;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_of(&*host) {
+                let _ = reply.send(__b.player_is_singleplayer_owner(crate::handles::parse_ref::<mod_api::PlayerRef>(&player).expect("unknown handle")));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::PlayerSessionBackendPlayerTextFiltering { player, reply } => {
-            // TODO: bind to real host.player_text_filtering(...) [fn player_text_filtering(&self, player: PlayerRef) -> Option<bool>;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_of(&*host) {
+                let _ = reply.send(crate::handles::format_opt(__b.player_text_filtering(crate::handles::parse_ref::<mod_api::PlayerRef>(&player).expect("unknown handle"))));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::PlayerSessionBackendPlayerLanguage { player, reply } => {
-            // TODO: bind to real host.player_language(...) [fn player_language(&self, player: PlayerRef) -> Option<&str>;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_of(&*host) {
+                let _ = reply.send(crate::handles::format_opt(__b.player_language(crate::handles::parse_ref::<mod_api::PlayerRef>(&player).expect("unknown handle"))));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::PlayerSessionBackendPlayerPersistentData { player, reply } => {
-            // TODO: bind to real host.player_persistent_data(...) [fn player_persistent_data(&self, player: PlayerRef) -> Option<&Compound>;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_of(&*host) {
+                let _ = reply.send(crate::handles::format_debug_opt(__b.player_persistent_data(crate::handles::parse_ref::<mod_api::PlayerRef>(&player).expect("unknown handle"))));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::PlayerSessionBackendPlayerClientBrand { player, reply } => {
-            // TODO: bind to real host.player_client_brand(...) [fn player_client_brand(&self, player: PlayerRef) -> Option<&str>;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_of(&*host) {
+                let _ = reply.send(crate::handles::format_opt(__b.player_client_brand(crate::handles::parse_ref::<mod_api::PlayerRef>(&player).expect("unknown handle"))));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::PlayerSessionBackendPlayerConnectionType { player, reply } => {
-            // TODO: bind to real host.player_connection_type(...) [fn player_connection_type(&self, player: PlayerRef) -> Option<ConnectionType>;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_of(&*host) {
+                let _ = reply.send(crate::handles::format_debug_opt(__b.player_connection_type(crate::handles::parse_ref::<mod_api::PlayerRef>(&player).expect("unknown handle"))));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::PlayerSessionBackendPlayerAnnouncedChannels { player, reply } => {
-            // TODO: bind to real host.player_announced_channels(...) [fn player_announced_channels(&self, player: PlayerRef) -> Option<Arc<[String]>>;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_of(&*host) {
+                let _ = reply.send(crate::handles::format_debug_opt(__b.player_announced_channels(crate::handles::parse_ref::<mod_api::PlayerRef>(&player).expect("unknown handle"))));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::PlayerSessionBackendPlayerSees { viewer, target, arg2, arg3, arg4, reply } => {
             // TODO: bind to real host.player_sees(...) [fn player_sees(&self, viewer: PlayerRef, target: PlayerRef) -> Result<bool, PlayerWorldRefusal>; /// Side: server. /// The ping the Tab list shows, in milliseconds (`ServerCommonPacketListenerImpl.latency`: /// keep-alive round trips averaged three parts old to one part new). 0 until the first /// keep-alive answer, for a fake player and for an acting player with no known connection. /// Refuses with `PlayerWorldRefusal`: `Client`, and `Stale` for a handle that no longer /// identifies a player. fn player_latency(&self, player: PlayerRef) -> Result<i32, PlayerWorldRefusal>;]
             let _ = reply.send(Default::default());
         }
         HostCommand::PlayerSessionBackendPlayerHidden { player, reply } => {
-            // TODO: bind to real host.player_hidden(...) [fn player_hidden(&self, player: PlayerRef) -> Result<Option<u8>, PlayerWorldRefusal>;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_of(&*host) {
+                let _ = reply.send(crate::handles::format_debug_result(__b.player_hidden(crate::handles::parse_ref::<mod_api::PlayerRef>(&player).expect("unknown handle"))));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::PlayerSessionBackendPlayerNickname { player, reply } => {
-            // TODO: bind to real host.player_nickname(...) [fn player_nickname(&self, player: PlayerRef) -> Result<Option<&str>, PlayerWorldRefusal>;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_of(&*host) {
+                let _ = reply.send(crate::handles::format_debug_result(__b.player_nickname(crate::handles::parse_ref::<mod_api::PlayerRef>(&player).expect("unknown handle"))));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::PlayerSessionBackendPlayerPostEffects { player, arg1, arg2, arg3, reply } => {
             // TODO: bind to real host.player_post_effects(...) [fn player_post_effects(&self, player: PlayerRef) -> Result<Vec<Identifier>, PlayerWorldRefusal>; } /// The handles' writes of the `player_session` area, implemented by the game and reached through [`BackendMut`]. // hidden: a handle's backend, reached through `Backend`; mods call the handle, never this trait #[doc(hidden)] #[sunrise_mod_api_macros::host_area] pub trait PlayerSessionBackendMut { /// Side: server. /// Queues a play ping with the signed 32-bit `id` for this player's current connection. /// Success means the packet was admitted to the outbound queue (or the current transaction's /// batch), not that it was delivered or answered. An unmodded client echoes the ID in a play /// pong, observable in `player_pong`. This is separate from keep-alive and does not measure /// or change the player's latency. /// Refuses with [`PlayerPingRefusal`] if the handle is stale, the player has no open play /// connection, or the send cannot be queued. fn player_send_ping(&mut self, player: PlayerRef, id: i32) -> Result<(), PlayerPingRefusal>;]
@@ -14778,72 +16658,120 @@ pub fn dispatch_server(cmd: HostCommand, host: &mut dyn mod_api::ServerHost) {
             let _ = reply.send(Default::default());
         }
         HostCommand::PlayerSessionBackendPlayerHide { player, level, reply } => {
-            // TODO: bind to real host.player_hide(...) [fn player_hide(&mut self, player: PlayerRef, level: Option<u8>) -> bool;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_mut_of(host) {
+                let _ = reply.send(__b.player_hide(crate::handles::parse_ref::<mod_api::PlayerRef>(&player).expect("unknown handle"), (if level.is_empty() { None } else { Some(level.parse().expect("invalid u8")) })));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::PlayerSessionBackendPlayerSetPersistentDataKey { player, key, value, reply } => {
             // TODO: bind to real host.player_set_persistent_data_key(...) [fn player_set_persistent_data_key( &mut self, player: PlayerRef, key: &JavaString, value: Option<&Tag>, ) -> Result<(), PlayerPersistentDataError>;]
             let _ = reply.send(Default::default());
         }
         HostCommand::PlayerSessionBackendPlayerAddPostEffect { player, effect, reply } => {
-            // TODO: bind to real host.player_add_post_effect(...) [fn player_add_post_effect( &mut self, player: PlayerRef, effect: &Identifier, ) -> Result<bool, PlayerWorldRefusal>;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_mut_of(host) {
+                let _ = reply.send(crate::handles::format_result(__b.player_add_post_effect(crate::handles::parse_ref::<mod_api::PlayerRef>(&player).expect("unknown handle"), &mod_api::Identifier::parse(&effect).expect("invalid Identifier"))));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::PlayerSessionBackendPlayerRemovePostEffect { player, effect, reply } => {
-            // TODO: bind to real host.player_remove_post_effect(...) [fn player_remove_post_effect( &mut self, player: PlayerRef, effect: &Identifier, ) -> Result<bool, PlayerWorldRefusal>;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_mut_of(host) {
+                let _ = reply.send(crate::handles::format_result(__b.player_remove_post_effect(crate::handles::parse_ref::<mod_api::PlayerRef>(&player).expect("unknown handle"), &mod_api::Identifier::parse(&effect).expect("invalid Identifier"))));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::PlayerSessionBackendPlayerClearPostEffects { player, reply } => {
-            // TODO: bind to real host.player_clear_post_effects(...) [fn player_clear_post_effects(&mut self, player: PlayerRef) -> Result<bool, PlayerWorldRefusal>;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_mut_of(host) {
+                let _ = reply.send(crate::handles::format_result(__b.player_clear_post_effects(crate::handles::parse_ref::<mod_api::PlayerRef>(&player).expect("unknown handle"))));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::PlayerSleepBackendPlayerSleepIgnored { player, reply } => {
-            // TODO: bind to real host.player_sleep_ignored(...) [fn player_sleep_ignored(&self, player: PlayerRef) -> Option<bool>;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_of(&*host) {
+                let _ = reply.send(crate::handles::format_opt(__b.player_sleep_ignored(crate::handles::parse_ref::<mod_api::PlayerRef>(&player).expect("unknown handle"))));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::PlayerSleepBackendPlayerCountsForSleep { player, reply } => {
-            // TODO: bind to real host.player_counts_for_sleep(...) [fn player_counts_for_sleep(&self, player: PlayerRef) -> Option<bool>;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_of(&*host) {
+                let _ = reply.send(crate::handles::format_opt(__b.player_counts_for_sleep(crate::handles::parse_ref::<mod_api::PlayerRef>(&player).expect("unknown handle"))));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::PlayerSleepBackendPlayerSleepTimer { player, reply } => {
-            // TODO: bind to real host.player_sleep_timer(...) [fn player_sleep_timer(&self, player: PlayerRef) -> Option<i32>;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_of(&*host) {
+                let _ = reply.send(crate::handles::format_opt(__b.player_sleep_timer(crate::handles::parse_ref::<mod_api::PlayerRef>(&player).expect("unknown handle"))));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::PlayerSleepBackendMutPlayerSetSleepIgnored { player, ignored, reply } => {
-            // TODO: bind to real host.player_set_sleep_ignored(...) [fn player_set_sleep_ignored(&mut self, player: PlayerRef, ignored: bool) -> bool;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_mut_of(host) {
+                let _ = reply.send(__b.player_set_sleep_ignored(crate::handles::parse_ref::<mod_api::PlayerRef>(&player).expect("unknown handle"), ignored));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::PlayerSleepBackendMutPlayerSetSleepTimer { player, ticks, reply } => {
-            // TODO: bind to real host.player_set_sleep_timer(...) [fn player_set_sleep_timer(&mut self, player: PlayerRef, ticks: i32) -> bool;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_mut_of(host) {
+                let _ = reply.send(__b.player_set_sleep_timer(crate::handles::parse_ref::<mod_api::PlayerRef>(&player).expect("unknown handle"), ticks));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::PlayerWorldBackendPlayerSupportingBlock { player, reply } => {
-            // TODO: bind to real host.player_supporting_block(...) [fn player_supporting_block( &self, player: PlayerRef, ) -> Result<Option<BlockPos>, LevelReadError>;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_of(&*host) {
+                let _ = reply.send(crate::handles::format_debug_result(__b.player_supporting_block(crate::handles::parse_ref::<mod_api::PlayerRef>(&player).expect("unknown handle"))));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::PlayerWorldBackendPlayerOnBlock { player, reply } => {
-            // TODO: bind to real host.player_on_block(...) [fn player_on_block(&self, player: PlayerRef) -> Result<Option<BlockPos>, LevelReadError>;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_of(&*host) {
+                let _ = reply.send(crate::handles::format_debug_result(__b.player_on_block(crate::handles::parse_ref::<mod_api::PlayerRef>(&player).expect("unknown handle"))));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::PlayerWorldBackendPlayerLevel { player, reply } => {
-            // TODO: bind to real host.player_level(...) [fn player_level(&self, player: PlayerRef) -> Option<LevelRef>;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_of(&*host) {
+                let _ = reply.send(crate::handles::format_handle_opt(__b.player_level(crate::handles::parse_ref::<mod_api::PlayerRef>(&player).expect("unknown handle"))));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::PlayerWorldBackendPlayerDimension { player, reply } => {
-            // TODO: bind to real host.player_dimension(...) [fn player_dimension(&self, player: PlayerRef) -> Option<Identifier>;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_of(&*host) {
+                let _ = reply.send(crate::handles::format_opt(__b.player_dimension(crate::handles::parse_ref::<mod_api::PlayerRef>(&player).expect("unknown handle"))));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::PlayerWorldBackendPlayerCollisionFlags { player, reply } => {
-            // TODO: bind to real host.player_collision_flags(...) [fn player_collision_flags( &self, player: PlayerRef, ) -> Result<Option<CollisionFlags>, LevelReadError>;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_of(&*host) {
+                let _ = reply.send(crate::handles::format_debug_result(__b.player_collision_flags(crate::handles::parse_ref::<mod_api::PlayerRef>(&player).expect("unknown handle"))));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::PlayerWorldBackendPlayerLastDeathLocation { player, reply } => {
-            // TODO: bind to real host.player_last_death_location(...) [fn player_last_death_location(&self, player: PlayerRef) -> Option<GlobalPos>;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_of(&*host) {
+                let _ = reply.send(crate::handles::format_debug_opt(__b.player_last_death_location(crate::handles::parse_ref::<mod_api::PlayerRef>(&player).expect("unknown handle"))));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::PlayerWorldBackendPlayerRespawnConfig { player, reply } => {
-            // TODO: bind to real host.player_respawn_config(...) [fn player_respawn_config(&self, player: PlayerRef) -> Option<Option<PlayerRespawnConfig>>;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_of(&*host) {
+                let _ = reply.send(crate::handles::format_debug_opt(__b.player_respawn_config(crate::handles::parse_ref::<mod_api::PlayerRef>(&player).expect("unknown handle"))));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::PlayerWorldBackendMutPlayerSetRespawnConfig { player, config, reply } => {
             // TODO: bind to real host.player_set_respawn_config(...) [fn player_set_respawn_config( &mut self, player: PlayerRef, config: Option<PlayerRespawnConfig>, ) -> bool;]
@@ -14862,24 +16790,28 @@ pub fn dispatch_server(cmd: HostCommand, host: &mut dyn mod_api::ServerHost) {
             let _ = reply.send(Default::default());
         }
         HostCommand::PlayerWorldBackendMutPlayerRespawn { player, reply } => {
-            // TODO: bind to real host.player_respawn(...) [fn player_respawn(&mut self, player: PlayerRef) -> Result<(), RespawnRefusal>;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_mut_of(host) {
+                let _ = reply.send(match __b.player_respawn(crate::handles::parse_ref::<mod_api::PlayerRef>(&player).expect("unknown handle")) { Ok(()) => "ok".to_string(), Err(e) => format!("err:{e:?}") });
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::PlayerWorldBackendMutPlayerRespawnTarget { player, reply } => {
-            // TODO: bind to real host.player_respawn_target(...) [fn player_respawn_target( &mut self, player: PlayerRef, ) -> Result<RespawnTarget, RespawnTargetUnavailable>;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_mut_of(host) {
+                let _ = reply.send(crate::handles::format_debug_result(__b.player_respawn_target(crate::handles::parse_ref::<mod_api::PlayerRef>(&player).expect("unknown handle"))));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::PlayersHostItemCooldownGroup { stack, reply } => {
-            // TODO: bind to real host.item_cooldown_group(...) [fn item_cooldown_group(&self, stack: &ItemStack) -> String;]
-            let _ = reply.send(Default::default());
+            let __p_stack = crate::handles::parse_ref::<mod_api::ItemStack>(&stack).expect("unknown handle");
+            let _ = reply.send(host.item_cooldown_group(&__p_stack).to_string());
         }
         HostCommand::PlayersHostPlayer { uuid, reply } => {
-            // TODO: bind to real host.player(...) [fn player(&self, uuid: u128) -> Option<PlayerRef>;]
-            let _ = reply.send(Default::default());
+            let _ = reply.send(crate::handles::format_handle_opt(host.player(uuid.parse::<u128>().expect("invalid u128"))));
         }
         HostCommand::PlayersServerHostFakePlayer { level, uuid, name, reply } => {
-            // TODO: bind to real host.fake_player(...) [fn fake_player(&mut self, level: LevelRef, uuid: u128, name: &str) -> Option<PlayerRef>;]
-            let _ = reply.send(Default::default());
+            let _ = reply.send(crate::handles::format_handle_opt(host.fake_player(crate::handles::parse_ref::<mod_api::LevelRef>(&level).expect("unknown handle"), uuid.parse::<u128>().expect("invalid u128"), &name)));
         }
         HostCommand::PlayersServerHostServerMaxPlayers { reply } => {
             let _ = reply.send(crate::handles::format_opt(host.server_max_players()));
@@ -14888,48 +16820,70 @@ pub fn dispatch_server(cmd: HostCommand, host: &mut dyn mod_api::ServerHost) {
             let _ = reply.send(match host.server_set_max_players(max_players) { Ok(()) => "ok".to_string(), Err(e) => format!("err:{e:?}") });
         }
         HostCommand::ProjectilesServerHostSpawnProjectileFromRotation { owner, entity_type, stack, offset, power, inaccuracy, reply } => {
-            // TODO: bind to real host.spawn_projectile_from_rotation(...) [fn spawn_projectile_from_rotation( &mut self, owner: LivingRef, entity_type: &Identifier, stack: &ItemStack, offset: f32, power: f32, inaccuracy: f32, ) -> Option<ProjectileRef>;]
-            let _ = reply.send(Default::default());
+            let __p_stack = crate::handles::parse_ref::<mod_api::ItemStack>(&stack).expect("unknown handle");
+            let _ = reply.send(crate::handles::format_handle_opt(host.spawn_projectile_from_rotation(crate::handles::parse_ref::<mod_api::LivingRef>(&owner).expect("unknown handle"), &mod_api::Identifier::parse(&entity_type).expect("invalid Identifier"), &__p_stack, offset, power, inaccuracy)));
         }
         HostCommand::ProjectilesServerHostProjectile { entity, reply } => {
-            // TODO: bind to real host.projectile(...) [fn projectile(&self, entity: EntityRef) -> Option<ProjectileRef>;]
-            let _ = reply.send(Default::default());
+            let _ = reply.send(crate::handles::format_handle_opt(host.projectile(crate::handles::parse_ref::<mod_api::EntityRef>(&entity).expect("unknown handle"))));
         }
         HostCommand::ProjectilesServerHostFishingHook { entity, reply } => {
-            // TODO: bind to real host.fishing_hook(...) [fn fishing_hook(&self, entity: EntityRef) -> Option<FishingHookRef>;]
-            let _ = reply.send(Default::default());
+            let _ = reply.send(crate::handles::format_handle_opt(host.fishing_hook(crate::handles::parse_ref::<mod_api::EntityRef>(&entity).expect("unknown handle"))));
         }
         HostCommand::ProjectilesBackendProjectileOwner { projectile, reply } => {
-            // TODO: bind to real host.projectile_owner(...) [fn projectile_owner(&self, projectile: ProjectileRef) -> Option<EntityRef>;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_of(&*host) {
+                let _ = reply.send(crate::handles::format_handle_opt(__b.projectile_owner(crate::handles::parse_ref::<mod_api::ProjectileRef>(&projectile).expect("unknown handle"))));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::ProjectilesBackendProjectilePickup { projectile, reply } => {
-            // TODO: bind to real host.projectile_pickup(...) [fn projectile_pickup(&self, projectile: ProjectileRef) -> Option<ArrowPickup>;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_of(&*host) {
+                let _ = reply.send(crate::handles::format_debug_opt(__b.projectile_pickup(crate::handles::parse_ref::<mod_api::ProjectileRef>(&projectile).expect("unknown handle"))));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::ProjectilesBackendProjectilePierceLevel { projectile, reply } => {
-            // TODO: bind to real host.projectile_pierce_level(...) [fn projectile_pierce_level(&self, projectile: ProjectileRef) -> Result<i8, PierceLevelError>;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_of(&*host) {
+                let _ = reply.send(crate::handles::format_result(__b.projectile_pierce_level(crate::handles::parse_ref::<mod_api::ProjectileRef>(&projectile).expect("unknown handle"))));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::ProjectilesBackendProjectileBaseDamage { projectile, reply } => {
-            // TODO: bind to real host.projectile_base_damage(...) [fn projectile_base_damage(&self, projectile: ProjectileRef) -> Option<f64>;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_of(&*host) {
+                let _ = reply.send(crate::handles::format_opt(__b.projectile_base_damage(crate::handles::parse_ref::<mod_api::ProjectileRef>(&projectile).expect("unknown handle"))));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::ProjectilesBackendProjectileCritical { projectile, reply } => {
-            // TODO: bind to real host.projectile_critical(...) [fn projectile_critical(&self, projectile: ProjectileRef) -> Option<bool>;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_of(&*host) {
+                let _ = reply.send(crate::handles::format_opt(__b.projectile_critical(crate::handles::parse_ref::<mod_api::ProjectileRef>(&projectile).expect("unknown handle"))));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::ProjectilesBackendFishingHookPlayerOwner { hook, reply } => {
-            // TODO: bind to real host.fishing_hook_player_owner(...) [fn fishing_hook_player_owner(&self, hook: FishingHookRef) -> Option<EntityRef>;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_of(&*host) {
+                let _ = reply.send(crate::handles::format_handle_opt(__b.fishing_hook_player_owner(crate::handles::parse_ref::<mod_api::FishingHookRef>(&hook).expect("unknown handle"))));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::ProjectilesBackendFishingHookHookedIn { hook, reply } => {
-            // TODO: bind to real host.fishing_hook_hooked_in(...) [fn fishing_hook_hooked_in(&self, hook: FishingHookRef) -> Option<EntityRef>;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_of(&*host) {
+                let _ = reply.send(crate::handles::format_handle_opt(__b.fishing_hook_hooked_in(crate::handles::parse_ref::<mod_api::FishingHookRef>(&hook).expect("unknown handle"))));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::ProjectilesBackendFishingHookOpenWater { hook, reply } => {
-            // TODO: bind to real host.fishing_hook_open_water(...) [fn fishing_hook_open_water(&self, hook: FishingHookRef) -> Option<bool>;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_of(&*host) {
+                let _ = reply.send(crate::handles::format_opt(__b.fishing_hook_open_water(crate::handles::parse_ref::<mod_api::FishingHookRef>(&hook).expect("unknown handle"))));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::ProjectilesBackendMutProjectileSetOwner { projectile, owner, through__Projectile, then__onDeflection, arg4, reply } => {
             // TODO: bind to real host.projectile_set_owner(...) [fn projectile_set_owner(&mut self, projectile: ProjectileRef, owner: Option<EntityRef>) -> bool; /// Side: server. /// `Projectile.deflect(deflection, by, newOwner, byAttack, power)`, with /// `power` per axis, through `Projectile::deflect` for the projectile list /// (the engine path gameplay uses). `REVERSE` draws one float from the /// projectile's own random; `AIM_DEFLECT` uses `by`'s look and /// `MOMENTUM_DEFLECT` its normalized known speed, and both change nothing /// without `by`. The new owner is set, then `onDeflection`: a hurting /// projectile's acceleration power is 0.1 by an attack, else halved. A /// wind charge refuses for its first five ticks, with no change and no /// draw. A trident a player threw and a rocket turn the same way (no /// acceleration power). False, and nothing changed, for a stale projectile, /// `by` or owner, a non-finite power or a refusal. fn projectile_deflect( &mut self, projectile: ProjectileRef, deflection: Deflection, by: Option<EntityRef>, new_owner: Option<EntityRef>, by_attack: bool, power: [f64; 3], ) -> bool;]
@@ -14940,56 +16894,92 @@ pub fn dispatch_server(cmd: HostCommand, host: &mut dyn mod_api::ServerHost) {
             let _ = reply.send(Default::default());
         }
         HostCommand::ProjectilesBackendMutProjectileSetPierceLevel { projectile, level, reply } => {
-            // TODO: bind to real host.projectile_set_pierce_level(...) [fn projectile_set_pierce_level( &mut self, projectile: ProjectileRef, level: i8, ) -> Result<(), PierceLevelError>;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_mut_of(host) {
+                let _ = reply.send(match __b.projectile_set_pierce_level(crate::handles::parse_ref::<mod_api::ProjectileRef>(&projectile).expect("unknown handle"), level) { Ok(()) => "ok".to_string(), Err(e) => format!("err:{e:?}") });
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::ProjectilesBackendMutProjectileSetBaseDamage { projectile, damage, reply } => {
-            // TODO: bind to real host.projectile_set_base_damage(...) [fn projectile_set_base_damage(&mut self, projectile: ProjectileRef, damage: f64) -> bool;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_mut_of(host) {
+                let _ = reply.send(__b.projectile_set_base_damage(crate::handles::parse_ref::<mod_api::ProjectileRef>(&projectile).expect("unknown handle"), damage));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::ProjectilesBackendMutProjectileSetCritical { projectile, critical, reply } => {
-            // TODO: bind to real host.projectile_set_critical(...) [fn projectile_set_critical(&mut self, projectile: ProjectileRef, critical: bool) -> bool;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_mut_of(host) {
+                let _ = reply.send(__b.projectile_set_critical(crate::handles::parse_ref::<mod_api::ProjectileRef>(&projectile).expect("unknown handle"), critical));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::RaidsBackendRaidCenter { raid, arg1, reply } => {
             // TODO: bind to real host.raid_center(...) [fn raid_center(&self, raid: RaidRef) -> Option<[i32; 3]>; /// Side: server. /// `Raid.getRaidOmenLevel`: 0 to 5 in play, any value a mod set. fn raid_omen_level(&self, raid: RaidRef) -> Option<i32>;]
             let _ = reply.send(Default::default());
         }
         HostCommand::RaidsBackendRaidGroupsSpawned { raid, reply } => {
-            // TODO: bind to real host.raid_groups_spawned(...) [fn raid_groups_spawned(&self, raid: RaidRef) -> Option<i32>;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_of(&*host) {
+                let _ = reply.send(crate::handles::format_opt(__b.raid_groups_spawned(crate::handles::parse_ref::<mod_api::RaidRef>(&raid).expect("unknown handle"))));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::RaidsBackendRaidNumGroups { raid, reply } => {
-            // TODO: bind to real host.raid_num_groups(...) [fn raid_num_groups(&self, raid: RaidRef) -> Option<i32>;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_of(&*host) {
+                let _ = reply.send(crate::handles::format_opt(__b.raid_num_groups(crate::handles::parse_ref::<mod_api::RaidRef>(&raid).expect("unknown handle"))));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::RaidsBackendRaidHasBonusWave { raid, reply } => {
-            // TODO: bind to real host.raid_has_bonus_wave(...) [fn raid_has_bonus_wave(&self, raid: RaidRef) -> Option<bool>;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_of(&*host) {
+                let _ = reply.send(crate::handles::format_opt(__b.raid_has_bonus_wave(crate::handles::parse_ref::<mod_api::RaidRef>(&raid).expect("unknown handle"))));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::RaidsBackendRaidIsStarted { raid, reply } => {
-            // TODO: bind to real host.raid_is_started(...) [fn raid_is_started(&self, raid: RaidRef) -> bool;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_of(&*host) {
+                let _ = reply.send(__b.raid_is_started(crate::handles::parse_ref::<mod_api::RaidRef>(&raid).expect("unknown handle")));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::RaidsBackendRaidIsActive { raid, reply } => {
-            // TODO: bind to real host.raid_is_active(...) [fn raid_is_active(&self, raid: RaidRef) -> bool;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_of(&*host) {
+                let _ = reply.send(__b.raid_is_active(crate::handles::parse_ref::<mod_api::RaidRef>(&raid).expect("unknown handle")));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::RaidsBackendRaidStatus { raid, reply } => {
-            // TODO: bind to real host.raid_status(...) [fn raid_status(&self, raid: RaidRef) -> Option<RaidStatus>;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_of(&*host) {
+                let _ = reply.send(crate::handles::format_debug_opt(__b.raid_status(crate::handles::parse_ref::<mod_api::RaidRef>(&raid).expect("unknown handle"))));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::RaidsBackendRaidTotalHealth { raid, reply } => {
-            // TODO: bind to real host.raid_total_health(...) [fn raid_total_health(&self, raid: RaidRef) -> Option<f32>;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_of(&*host) {
+                let _ = reply.send(crate::handles::format_opt(__b.raid_total_health(crate::handles::parse_ref::<mod_api::RaidRef>(&raid).expect("unknown handle"))));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::RaidsBackendRaidLivingHealth { raid, reply } => {
-            // TODO: bind to real host.raid_living_health(...) [fn raid_living_health(&self, raid: RaidRef) -> Option<f32>;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_of(&*host) {
+                let _ = reply.send(crate::handles::format_opt(__b.raid_living_health(crate::handles::parse_ref::<mod_api::RaidRef>(&raid).expect("unknown handle"))));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::RaidsBackendRaidBarProgress { raid, reply } => {
-            // TODO: bind to real host.raid_bar_progress(...) [fn raid_bar_progress(&self, raid: RaidRef) -> Option<f32>;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_of(&*host) {
+                let _ = reply.send(crate::handles::format_opt(__b.raid_bar_progress(crate::handles::parse_ref::<mod_api::RaidRef>(&raid).expect("unknown handle"))));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::RaidsBackendRaidVisitRaiders { raid, visit, reply } => {
             // TODO: bind to real host.raid_visit_raiders(...) [fn raid_visit_raiders( &self, raid: RaidRef, visit: &mut dyn FnMut(EntityRef) -> core::ops::ControlFlow<()>, ) -> Result<core::ops::ControlFlow<()>, RaidReadError>;]
@@ -15004,36 +16994,37 @@ pub fn dispatch_server(cmd: HostCommand, host: &mut dyn mod_api::ServerHost) {
             let _ = reply.send(Default::default());
         }
         HostCommand::RaidsBackendMutRaidSetOmenLevel { raid, level, reply } => {
-            // TODO: bind to real host.raid_set_omen_level(...) [fn raid_set_omen_level(&mut self, raid: RaidRef, level: i32) -> bool;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_mut_of(host) {
+                let _ = reply.send(__b.raid_set_omen_level(crate::handles::parse_ref::<mod_api::RaidRef>(&raid).expect("unknown handle"), level));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::RaidsBackendMutRaidStop { raid, reply } => {
-            // TODO: bind to real host.raid_stop(...) [fn raid_stop(&mut self, raid: RaidRef) -> bool;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_mut_of(host) {
+                let _ = reply.send(__b.raid_stop(crate::handles::parse_ref::<mod_api::RaidRef>(&raid).expect("unknown handle")));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::RecipePropertiesHostModRecipePropertyContains { set, item, reply } => {
             // TODO: bind to real host.mod_recipe_property_contains(...) [fn mod_recipe_property_contains(&self, set: &str, item: ItemKey) -> bool;]
             let _ = reply.send(Default::default());
         }
         HostCommand::RecipesHostRecipesOfType { kind, reply } => {
-            // TODO: bind to real host.recipes_of_type(...) [fn recipes_of_type(&self, kind: &str) -> Arc<[Recipe]>;]
-            let _ = reply.send(Default::default());
+            let _ = reply.send(format!("{:?}", host.recipes_of_type(&kind)));
         }
         HostCommand::RecipesHostRecipeIngredient { json, reply } => {
-            // TODO: bind to real host.recipe_ingredient(...) [fn recipe_ingredient(&self, json: &str) -> Result<Option<Ingredient>, RecipeJsonError>;]
-            let _ = reply.send(Default::default());
+            let _ = reply.send(crate::handles::format_debug_result(host.recipe_ingredient(&json)));
         }
         HostCommand::RecipesHostRecipeResult { json, reply } => {
-            // TODO: bind to real host.recipe_result(...) [fn recipe_result(&self, json: &str) -> Result<Option<ItemStack>, RecipeJsonError>;]
-            let _ = reply.send(Default::default());
+            let _ = reply.send(crate::handles::format_handle_result_opt(host.recipe_result(&json)));
         }
         HostCommand::RecipesHostKnownRecipes { reply } => {
-            // TODO: bind to real host.known_recipes(...) [fn known_recipes(&mut self) -> Arc<[i32]>;]
-            let _ = reply.send(Default::default());
+            let _ = reply.send(format!("{:?}", host.known_recipes()));
         }
         HostCommand::RecipesHostRecipeBookCategory { kind, reply } => {
-            // TODO: bind to real host.recipe_book_category(...) [fn recipe_book_category(&mut self, kind: &str) -> Option<RecipeBookCategory>;]
-            let _ = reply.send(Default::default());
+            let _ = reply.send(crate::handles::format_debug_opt(host.recipe_book_category(&kind)));
         }
         HostCommand::RecipesBackendRecipeIngredientItemKeys { ingredient, reply } => {
             // TODO: bind to real host.recipe_ingredient_item_keys(...) [fn recipe_ingredient_item_keys( &self, ingredient: &Ingredient, ) -> Result<Arc<[ItemKey]>, IngredientKeysError>;]
@@ -15056,7 +17047,7 @@ pub fn dispatch_server(cmd: HostCommand, host: &mut dyn mod_api::ServerHost) {
             let _ = reply.send(Default::default());
         }
         HostCommand::ScoreboardServerHostObjective { name, reply } => {
-            let _ = reply.send(crate::handles::format_debug_opt(host.objective(&name)));
+            let _ = reply.send(crate::handles::format_handle_opt(host.objective(&name)));
         }
         HostCommand::ScoreboardServerHostVisitObjectives { visit, reply } => {
             // TODO: bind to real host.visit_objectives(...) [fn visit_objectives( &self, visit: &mut dyn FnMut(ObjectiveRef) -> core::ops::ControlFlow<()>, ) -> Result<core::ops::ControlFlow<()>, ServerReadError>;]
@@ -15075,42 +17066,60 @@ pub fn dispatch_server(cmd: HostCommand, host: &mut dyn mod_api::ServerHost) {
             let _ = reply.send(Default::default());
         }
         HostCommand::ScoreboardServerHostTeam { name, reply } => {
-            let _ = reply.send(crate::handles::format_debug_opt(host.team(&name)));
+            let _ = reply.send(crate::handles::format_handle_opt(host.team(&name)));
         }
         HostCommand::ScoreboardServerHostVisitTeams { visit, reply } => {
             // TODO: bind to real host.visit_teams(...) [fn visit_teams( &self, visit: &mut dyn FnMut(TeamRef) -> core::ops::ControlFlow<()>, ) -> Result<core::ops::ControlFlow<()>, ServerReadError>;]
             let _ = reply.send(Default::default());
         }
         HostCommand::ScoreboardServerHostAddTeam { name, reply } => {
-            let _ = reply.send(crate::handles::format_debug_result(host.add_team(&name)));
+            let _ = reply.send(crate::handles::format_handle_result(host.add_team(&name)));
         }
         HostCommand::ScoreboardServerHostHolderTeam { holder, reply } => {
             // TODO: bind to real host.holder_team(...) [fn holder_team(&self, holder: ScoreHolder) -> Option<TeamRef>;]
             let _ = reply.send(Default::default());
         }
         HostCommand::ScoreboardBackendObjectiveName { objective, reply } => {
-            // TODO: bind to real host.objective_name(...) [fn objective_name(&self, objective: ObjectiveRef) -> Option<&str>;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_of(&*host) {
+                let _ = reply.send(crate::handles::format_opt(__b.objective_name(crate::handles::parse_ref::<mod_api::ObjectiveRef>(&objective).expect("unknown handle"))));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::ScoreboardBackendObjectiveCriteria { objective, reply } => {
-            // TODO: bind to real host.objective_criteria(...) [fn objective_criteria(&self, objective: ObjectiveRef) -> Option<&str>;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_of(&*host) {
+                let _ = reply.send(crate::handles::format_opt(__b.objective_criteria(crate::handles::parse_ref::<mod_api::ObjectiveRef>(&objective).expect("unknown handle"))));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::ScoreboardBackendObjectiveDisplayName { objective, reply } => {
-            // TODO: bind to real host.objective_display_name(...) [fn objective_display_name(&self, objective: ObjectiveRef) -> Result<Text, ObjectiveError>;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_of(&*host) {
+                let _ = reply.send(crate::handles::format_debug_result(__b.objective_display_name(crate::handles::parse_ref::<mod_api::ObjectiveRef>(&objective).expect("unknown handle"))));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::ScoreboardBackendObjectiveRenderType { objective, reply } => {
-            // TODO: bind to real host.objective_render_type(...) [fn objective_render_type(&self, objective: ObjectiveRef) -> Option<ObjectiveRenderType>;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_of(&*host) {
+                let _ = reply.send(crate::handles::format_debug_opt(__b.objective_render_type(crate::handles::parse_ref::<mod_api::ObjectiveRef>(&objective).expect("unknown handle"))));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::ScoreboardBackendObjectiveNumberFormat { objective, reply } => {
-            // TODO: bind to real host.objective_number_format(...) [fn objective_number_format( &self, objective: ObjectiveRef, ) -> Result<Option<NumberFormat>, ObjectiveError>;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_of(&*host) {
+                let _ = reply.send(crate::handles::format_debug_result(__b.objective_number_format(crate::handles::parse_ref::<mod_api::ObjectiveRef>(&objective).expect("unknown handle"))));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::ScoreboardBackendObjectiveDisplayAutoUpdate { objective, reply } => {
-            // TODO: bind to real host.objective_display_auto_update(...) [fn objective_display_auto_update(&self, objective: ObjectiveRef) -> Option<bool>;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_of(&*host) {
+                let _ = reply.send(crate::handles::format_opt(__b.objective_display_auto_update(crate::handles::parse_ref::<mod_api::ObjectiveRef>(&objective).expect("unknown handle"))));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::ScoreboardBackendObjectiveVisitSlots { objective, visit, reply } => {
             // TODO: bind to real host.objective_visit_slots(...) [fn objective_visit_slots( &self, objective: ObjectiveRef, visit: &mut dyn FnMut(DisplaySlot) -> core::ops::ControlFlow<()>, ) -> Result<core::ops::ControlFlow<()>, ObjectiveReadError>;]
@@ -15129,44 +17138,74 @@ pub fn dispatch_server(cmd: HostCommand, host: &mut dyn mod_api::ServerHost) {
             let _ = reply.send(Default::default());
         }
         HostCommand::ScoreboardBackendTeamName { team, reply } => {
-            // TODO: bind to real host.team_name(...) [fn team_name(&self, team: TeamRef) -> Option<&str>;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_of(&*host) {
+                let _ = reply.send(crate::handles::format_opt(__b.team_name(crate::handles::parse_ref::<mod_api::TeamRef>(&team).expect("unknown handle"))));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::ScoreboardBackendTeamDisplayName { team, reply } => {
-            // TODO: bind to real host.team_display_name(...) [fn team_display_name(&self, team: TeamRef) -> Result<Text, TeamError>;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_of(&*host) {
+                let _ = reply.send(crate::handles::format_debug_result(__b.team_display_name(crate::handles::parse_ref::<mod_api::TeamRef>(&team).expect("unknown handle"))));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::ScoreboardBackendTeamColor { team, reply } => {
-            // TODO: bind to real host.team_color(...) [fn team_color(&self, team: TeamRef) -> Result<Option<TeamColor>, TeamError>;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_of(&*host) {
+                let _ = reply.send(crate::handles::format_debug_result(__b.team_color(crate::handles::parse_ref::<mod_api::TeamRef>(&team).expect("unknown handle"))));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::ScoreboardBackendTeamPrefix { team, reply } => {
-            // TODO: bind to real host.team_prefix(...) [fn team_prefix(&self, team: TeamRef) -> Result<Text, TeamError>;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_of(&*host) {
+                let _ = reply.send(crate::handles::format_debug_result(__b.team_prefix(crate::handles::parse_ref::<mod_api::TeamRef>(&team).expect("unknown handle"))));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::ScoreboardBackendTeamSuffix { team, reply } => {
-            // TODO: bind to real host.team_suffix(...) [fn team_suffix(&self, team: TeamRef) -> Result<Text, TeamError>;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_of(&*host) {
+                let _ = reply.send(crate::handles::format_debug_result(__b.team_suffix(crate::handles::parse_ref::<mod_api::TeamRef>(&team).expect("unknown handle"))));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::ScoreboardBackendTeamFriendlyFire { team, reply } => {
-            // TODO: bind to real host.team_friendly_fire(...) [fn team_friendly_fire(&self, team: TeamRef) -> Option<bool>;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_of(&*host) {
+                let _ = reply.send(crate::handles::format_opt(__b.team_friendly_fire(crate::handles::parse_ref::<mod_api::TeamRef>(&team).expect("unknown handle"))));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::ScoreboardBackendTeamSeeFriendlyInvisibles { team, reply } => {
-            // TODO: bind to real host.team_see_friendly_invisibles(...) [fn team_see_friendly_invisibles(&self, team: TeamRef) -> Option<bool>;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_of(&*host) {
+                let _ = reply.send(crate::handles::format_opt(__b.team_see_friendly_invisibles(crate::handles::parse_ref::<mod_api::TeamRef>(&team).expect("unknown handle"))));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::ScoreboardBackendTeamNameTagVisibility { team, reply } => {
-            // TODO: bind to real host.team_name_tag_visibility(...) [fn team_name_tag_visibility(&self, team: TeamRef) -> Option<TeamVisibility>;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_of(&*host) {
+                let _ = reply.send(crate::handles::format_debug_opt(__b.team_name_tag_visibility(crate::handles::parse_ref::<mod_api::TeamRef>(&team).expect("unknown handle"))));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::ScoreboardBackendTeamDeathMessageVisibility { team, reply } => {
-            // TODO: bind to real host.team_death_message_visibility(...) [fn team_death_message_visibility(&self, team: TeamRef) -> Option<TeamVisibility>;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_of(&*host) {
+                let _ = reply.send(crate::handles::format_debug_opt(__b.team_death_message_visibility(crate::handles::parse_ref::<mod_api::TeamRef>(&team).expect("unknown handle"))));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::ScoreboardBackendTeamCollisionRule { team, reply } => {
-            // TODO: bind to real host.team_collision_rule(...) [fn team_collision_rule(&self, team: TeamRef) -> Option<CollisionRule>;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_of(&*host) {
+                let _ = reply.send(crate::handles::format_debug_opt(__b.team_collision_rule(crate::handles::parse_ref::<mod_api::TeamRef>(&team).expect("unknown handle"))));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::ScoreboardBackendTeamVisitMembers { team, visit, reply } => {
             // TODO: bind to real host.team_visit_members(...) [fn team_visit_members( &self, team: TeamRef, visit: &mut dyn FnMut(&str) -> core::ops::ControlFlow<()>, ) -> Result<core::ops::ControlFlow<()>, TeamMembersReadError>;]
@@ -15185,8 +17224,11 @@ pub fn dispatch_server(cmd: HostCommand, host: &mut dyn mod_api::ServerHost) {
             let _ = reply.send(Default::default());
         }
         HostCommand::ScoreboardBackendMutObjectiveSetDisplayAutoUpdate { objective, auto, reply } => {
-            // TODO: bind to real host.objective_set_display_auto_update(...) [fn objective_set_display_auto_update(&mut self, objective: ObjectiveRef, auto: bool) -> bool;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_mut_of(host) {
+                let _ = reply.send(__b.objective_set_display_auto_update(crate::handles::parse_ref::<mod_api::ObjectiveRef>(&objective).expect("unknown handle"), auto));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::ScoreboardBackendMutObjectiveSetScore { objective, holder, value, reply } => {
             // TODO: bind to real host.objective_set_score(...) [fn objective_set_score( &mut self, objective: ObjectiveRef, holder: ScoreHolder, value: i32, ) -> Result<(), ObjectiveError>;]
@@ -15205,8 +17247,11 @@ pub fn dispatch_server(cmd: HostCommand, host: &mut dyn mod_api::ServerHost) {
             let _ = reply.send(Default::default());
         }
         HostCommand::ScoreboardBackendMutObjectiveRemove { objective, reply } => {
-            // TODO: bind to real host.objective_remove(...) [fn objective_remove(&mut self, objective: ObjectiveRef) -> bool;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_mut_of(host) {
+                let _ = reply.send(__b.objective_remove(crate::handles::parse_ref::<mod_api::ObjectiveRef>(&objective).expect("unknown handle")));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::ScoreboardBackendMutTeamSetDisplayName { team, name, reply } => {
             // TODO: bind to real host.team_set_display_name(...) [fn team_set_display_name(&mut self, team: TeamRef, name: Text) -> Result<(), TeamError>;]
@@ -15225,12 +17270,18 @@ pub fn dispatch_server(cmd: HostCommand, host: &mut dyn mod_api::ServerHost) {
             let _ = reply.send(Default::default());
         }
         HostCommand::ScoreboardBackendMutTeamSetFriendlyFire { team, allowed, reply } => {
-            // TODO: bind to real host.team_set_friendly_fire(...) [fn team_set_friendly_fire(&mut self, team: TeamRef, allowed: bool) -> bool;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_mut_of(host) {
+                let _ = reply.send(__b.team_set_friendly_fire(crate::handles::parse_ref::<mod_api::TeamRef>(&team).expect("unknown handle"), allowed));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::ScoreboardBackendMutTeamSetSeeFriendlyInvisibles { team, allowed, reply } => {
-            // TODO: bind to real host.team_set_see_friendly_invisibles(...) [fn team_set_see_friendly_invisibles(&mut self, team: TeamRef, allowed: bool) -> bool;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_mut_of(host) {
+                let _ = reply.send(__b.team_set_see_friendly_invisibles(crate::handles::parse_ref::<mod_api::TeamRef>(&team).expect("unknown handle"), allowed));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::ScoreboardBackendMutTeamSetNameTagVisibility { team, visibility, reply } => {
             // TODO: bind to real host.team_set_name_tag_visibility(...) [fn team_set_name_tag_visibility(&mut self, team: TeamRef, visibility: TeamVisibility) -> bool;]
@@ -15253,8 +17304,11 @@ pub fn dispatch_server(cmd: HostCommand, host: &mut dyn mod_api::ServerHost) {
             let _ = reply.send(Default::default());
         }
         HostCommand::ScoreboardBackendMutTeamRemove { team, reply } => {
-            // TODO: bind to real host.team_remove(...) [fn team_remove(&mut self, team: TeamRef) -> bool;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_mut_of(host) {
+                let _ = reply.send(__b.team_remove(crate::handles::parse_ref::<mod_api::TeamRef>(&team).expect("unknown handle")));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::ServicesServerHostCommands { reply } => {
             // TODO: bind to real host.commands(...) [fn commands(&mut self) -> &mut dyn Commands;]
@@ -15310,24 +17364,22 @@ pub fn dispatch_server(cmd: HostCommand, host: &mut dyn mod_api::ServerHost) {
             let _ = reply.send(Default::default());
         }
         HostCommand::PlayersServerPlayers { reply } => {
-            let _ = reply.send(crate::handles::format_debug_vec(host.players().server_players()));
+            let _ = reply.send(crate::handles::format_handle_vec(host.players().server_players()));
         }
         HostCommand::PlayersPlayerByName { name, reply } => {
-            let _ = reply.send(crate::handles::format_debug_opt(host.players().player_by_name(&name)));
+            let _ = reply.send(crate::handles::format_handle_opt(host.players().player_by_name(&name)));
         }
         HostCommand::PlayersProfileByUuid { uuid, reply } => {
-            // TODO: bind to real host.profile_by_uuid(...) [fn profile_by_uuid(&self, uuid: u128) -> Option<GameProfile<'_>>;]
-            let _ = reply.send(Default::default());
+            let _ = reply.send(crate::handles::format_debug_opt(host.players().profile_by_uuid(uuid.parse::<u128>().expect("invalid u128"))));
         }
         HostCommand::PlayersProfileByName { name, reply } => {
             let _ = reply.send(crate::handles::format_debug_opt(host.players().profile_by_name(&name)));
         }
         HostCommand::PlayersProfilePermissionLevel { uuid, name, reply } => {
-            // TODO: bind to real host.profile_permission_level(...) [fn profile_permission_level(&self, uuid: u128, name: &str) -> PermissionLevel;]
-            let _ = reply.send(Default::default());
+            let _ = reply.send(format!("{:?}", host.players().profile_permission_level(uuid.parse::<u128>().expect("invalid u128"), &name)));
         }
         HostCommand::PlayersActingPlayer { reply } => {
-            let _ = reply.send(crate::handles::format_debug_opt(host.players().acting_player()));
+            let _ = reply.send(crate::handles::format_handle_opt(host.players().acting_player()));
         }
         HostCommand::PlayersSingleplayerProfile { reply } => {
             let _ = reply.send(crate::handles::format_debug_opt(host.players().singleplayer_profile()));
@@ -15336,8 +17388,7 @@ pub fn dispatch_server(cmd: HostCommand, host: &mut dyn mod_api::ServerHost) {
             let _ = reply.send(format!("{:?}", host.profiles().resolve_name(&name)));
         }
         HostCommand::ProfilesResolveId { uuid, reply } => {
-            // TODO: bind to real host.resolve_id(...) [fn resolve_id(&self, uuid: u128) -> ProfileResolution;]
-            let _ = reply.send(Default::default());
+            let _ = reply.send(format!("{:?}", host.profiles().resolve_id(uuid.parse::<u128>().expect("invalid u128"))));
         }
         HostCommand::RuntimeLevelsOpen { id, level, reply } => {
             // TODO: bind to real host.open(...) [fn open(&mut self, id: &str, level: RuntimeLevel) -> Result<LevelRef, RuntimeLevelError>;]
@@ -15361,8 +17412,7 @@ pub fn dispatch_server(cmd: HostCommand, host: &mut dyn mod_api::ServerHost) {
             let _ = reply.send(Default::default());
         }
         HostCommand::TextHostTextFromJson { json, reply } => {
-            // TODO: bind to real host.text_from_json(...) [fn text_from_json(&self, json: &str) -> Result<Option<Text>, TextFormError>;]
-            let _ = reply.send(Default::default());
+            let _ = reply.send(crate::handles::format_debug_result(host.text_from_json(&json)));
         }
         HostCommand::TextHostTextToNbt { text, reply } => {
             // TODO: bind to real host.text_to_nbt(...) [fn text_to_nbt(&self, text: &Text) -> Result<Tag, TextFormError>;]
@@ -15373,8 +17423,7 @@ pub fn dispatch_server(cmd: HostCommand, host: &mut dyn mod_api::ServerHost) {
             let _ = reply.send(Default::default());
         }
         HostCommand::TextHostTextFromLegacy { legacy, reply } => {
-            // TODO: bind to real host.text_from_legacy(...) [fn text_from_legacy(&self, legacy: &str) -> Result<Text, TextFormError>;]
-            let _ = reply.send(Default::default());
+            let _ = reply.send(crate::handles::format_debug_result(host.text_from_legacy(&legacy)));
         }
         HostCommand::WorldEditBackendMutLevelEditBlocks { level, edit, reply } => {
             // TODO: bind to real host.level_edit_blocks(...) [fn level_edit_blocks( &mut self, level: LevelRef, edit: &BlockEdit, ) -> Result<u64, BlockEditError>;]
@@ -15411,7 +17460,7 @@ pub fn dispatch_client(cmd: HostCommand, host: &mut dyn mod_api::ClientHost) {
             let _ = reply.send(host.playing());
         }
         HostCommand::ClientInputClientHostVanillaKeyMapping { name, reply } => {
-            let _ = reply.send(crate::handles::format_debug_result(host.vanilla_key_mapping(&name)));
+            let _ = reply.send(crate::handles::format_handle_result(host.vanilla_key_mapping(&name)));
         }
         HostCommand::ClientInputClientHostMillis { reply } => {
             let _ = reply.send(host.millis());
@@ -15469,52 +17518,85 @@ pub fn dispatch_client(cmd: HostCommand, host: &mut dyn mod_api::ClientHost) {
             let _ = reply.send(format!("{:?}", host.last_input_type()));
         }
         HostCommand::ClientInputClientBackendVanillaKeyMappingBinding { mapping, reply } => {
-            // TODO: bind to real host.vanilla_key_mapping_binding(...) [fn vanilla_key_mapping_binding( &self, mapping: VanillaKeyMappingRef, ) -> Result<&str, MappingError>;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_of(&*host) {
+                let _ = reply.send(crate::handles::format_result(__b.vanilla_key_mapping_binding(crate::handles::parse_ref::<mod_api::VanillaKeyMappingRef>(&mapping).expect("unknown handle"))));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::ClientInputClientBackendVanillaKeyMappingIsDown { mapping, reply } => {
-            // TODO: bind to real host.vanilla_key_mapping_is_down(...) [fn vanilla_key_mapping_is_down( &self, mapping: VanillaKeyMappingRef, ) -> Result<bool, MappingError>;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_of(&*host) {
+                let _ = reply.send(crate::handles::format_result(__b.vanilla_key_mapping_is_down(crate::handles::parse_ref::<mod_api::VanillaKeyMappingRef>(&mapping).expect("unknown handle"))));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::ClientInputClientBackendVanillaKeyMappingPhysicalDown { mapping, reply } => {
-            // TODO: bind to real host.vanilla_key_mapping_physical_down(...) [fn vanilla_key_mapping_physical_down( &self, mapping: VanillaKeyMappingRef, ) -> Result<bool, MappingError>;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_of(&*host) {
+                let _ = reply.send(crate::handles::format_result(__b.vanilla_key_mapping_physical_down(crate::handles::parse_ref::<mod_api::VanillaKeyMappingRef>(&mapping).expect("unknown handle"))));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::ClientInputClientBackendVanillaKeyMappingTranslatedKeyMessage { mapping, reply } => {
-            // TODO: bind to real host.vanilla_key_mapping_translated_key_message(...) [fn vanilla_key_mapping_translated_key_message( &self, mapping: VanillaKeyMappingRef, ) -> Result<Text, MappingError>;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_of(&*host) {
+                let _ = reply.send(crate::handles::format_debug_result(__b.vanilla_key_mapping_translated_key_message(crate::handles::parse_ref::<mod_api::VanillaKeyMappingRef>(&mapping).expect("unknown handle"))));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::ClientInputClientBackendModKeyMappingBinding { mapping, reply } => {
-            // TODO: bind to real host.mod_key_mapping_binding(...) [fn mod_key_mapping_binding( &self, mapping: ModKeyMappingRef, ) -> Result<(&str, ClientModifiers), ModKeyRefusal>;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_of(&*host) {
+                let _ = reply.send(crate::handles::format_debug_result(__b.mod_key_mapping_binding(crate::handles::parse_ref::<mod_api::ModKeyMappingRef>(&mapping).expect("unknown handle"))));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::ClientInputClientBackendModKeyMappingIsDown { mapping, reply } => {
-            // TODO: bind to real host.mod_key_mapping_is_down(...) [fn mod_key_mapping_is_down(&self, mapping: ModKeyMappingRef) -> Result<bool, ModKeyRefusal>;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_of(&*host) {
+                let _ = reply.send(crate::handles::format_result(__b.mod_key_mapping_is_down(crate::handles::parse_ref::<mod_api::ModKeyMappingRef>(&mapping).expect("unknown handle"))));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::ClientInputClientBackendModKeyMappingTranslatedKeyMessage { mapping, reply } => {
-            // TODO: bind to real host.mod_key_mapping_translated_key_message(...) [fn mod_key_mapping_translated_key_message( &self, mapping: ModKeyMappingRef, ) -> Result<Text, MappingError>;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_of(&*host) {
+                let _ = reply.send(crate::handles::format_debug_result(__b.mod_key_mapping_translated_key_message(crate::handles::parse_ref::<mod_api::ModKeyMappingRef>(&mapping).expect("unknown handle"))));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::ClientInputClientBackendMutVanillaKeyMappingSetDown { mapping, down, reply } => {
-            // TODO: bind to real host.vanilla_key_mapping_set_down(...) [fn vanilla_key_mapping_set_down( &mut self, mapping: VanillaKeyMappingRef, down: bool, ) -> Result<(), MappingError>;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::client_backend_mut_of(host) {
+                let _ = reply.send(match __b.vanilla_key_mapping_set_down(crate::handles::parse_ref::<mod_api::VanillaKeyMappingRef>(&mapping).expect("unknown handle"), down) { Ok(()) => "ok".to_string(), Err(e) => format!("err:{e:?}") });
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::ClientInputClientBackendMutVanillaKeyMappingClick { mapping, reply } => {
-            // TODO: bind to real host.vanilla_key_mapping_click(...) [fn vanilla_key_mapping_click( &mut self, mapping: VanillaKeyMappingRef, ) -> Result<(), MappingError>;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::client_backend_mut_of(host) {
+                let _ = reply.send(match __b.vanilla_key_mapping_click(crate::handles::parse_ref::<mod_api::VanillaKeyMappingRef>(&mapping).expect("unknown handle")) { Ok(()) => "ok".to_string(), Err(e) => format!("err:{e:?}") });
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::ClientInputClientBackendMutModKeyMappingConsumeClick { mapping, reply } => {
-            // TODO: bind to real host.mod_key_mapping_consume_click(...) [fn mod_key_mapping_consume_click( &mut self, mapping: ModKeyMappingRef, ) -> Result<bool, ModKeyRefusal>;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::client_backend_mut_of(host) {
+                let _ = reply.send(crate::handles::format_result(__b.mod_key_mapping_consume_click(crate::handles::parse_ref::<mod_api::ModKeyMappingRef>(&mapping).expect("unknown handle"))));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::ClientInputClientBackendMutModKeyMappingSetBinding { mapping, key, modifiers, reply } => {
             // TODO: bind to real host.mod_key_mapping_set_binding(...) [fn mod_key_mapping_set_binding( &mut self, mapping: ModKeyMappingRef, key: &str, modifiers: ClientModifiers, ) -> Result<(), ModKeyRefusal>;]
             let _ = reply.send(Default::default());
         }
         HostCommand::ClientInputClientBackendMutModKeyMappingResetBinding { mapping, reply } => {
-            // TODO: bind to real host.mod_key_mapping_reset_binding(...) [fn mod_key_mapping_reset_binding( &mut self, mapping: ModKeyMappingRef, ) -> Result<(), ModKeyRefusal>;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::client_backend_mut_of(host) {
+                let _ = reply.send(match __b.mod_key_mapping_reset_binding(crate::handles::parse_ref::<mod_api::ModKeyMappingRef>(&mapping).expect("unknown handle")) { Ok(()) => "ok".to_string(), Err(e) => format!("err:{e:?}") });
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::ClientNarratorClientHostNarrate { text, when, reply } => {
             // TODO: bind to real host.narrate(...) [fn narrate(&mut self, text: &Text, when: Narration) -> Result<(), NarrateError>;]
@@ -15527,16 +17609,14 @@ pub fn dispatch_client(cmd: HostCommand, host: &mut dyn mod_api::ClientHost) {
             let _ = reply.send(format!("{:?}", host.graphics_options()));
         }
         HostCommand::ClientOptionsClientHostSetSessionVsync { vsync } => {
-            // TODO: bind to real host.set_session_vsync(...) [fn set_session_vsync(&mut self, vsync: Option<bool>);]
-            
+            host.set_session_vsync(crate::handles::parse_opt_bool(&vsync));
         }
         HostCommand::ClientOptionsClientHostSetSessionClouds { clouds } => {
             // TODO: bind to real host.set_session_clouds(...) [fn set_session_clouds(&mut self, clouds: Option<CloudStatus>);]
             
         }
         HostCommand::ClientOptionsClientHostSetSessionViewBobbing { view_bobbing } => {
-            // TODO: bind to real host.set_session_view_bobbing(...) [fn set_session_view_bobbing(&mut self, view_bobbing: Option<bool>);]
-            
+            host.set_session_view_bobbing(crate::handles::parse_opt_bool(&view_bobbing));
         }
         HostCommand::ClientOptionsClientHostCloudStatus { reply } => {
             let _ = reply.send(format!("{:?}", host.cloud_status()));
@@ -15586,12 +17666,10 @@ pub fn dispatch_client(cmd: HostCommand, host: &mut dyn mod_api::ClientHost) {
             host.refresh_render_visibility();
         }
         HostCommand::ClientRenderClientHostSetSectionDirty { section, with_neighbors, reply } => {
-            // TODO: bind to real host.set_section_dirty(...) [fn set_section_dirty(&mut self, section: [i32; 3], with_neighbors: bool) -> bool;]
-            let _ = reply.send(Default::default());
+            let _ = reply.send(host.set_section_dirty(crate::handles::parse_arr::<i32, 3>(&section).expect("invalid array"), with_neighbors));
         }
         HostCommand::ClientRenderClientHostSetBlocksDirty { min, max } => {
-            // TODO: bind to real host.set_blocks_dirty(...) [fn set_blocks_dirty(&mut self, min: [i32; 3], max: [i32; 3]);]
-            
+            host.set_blocks_dirty(crate::handles::parse_arr::<i32, 3>(&min).expect("invalid array"), crate::handles::parse_arr::<i32, 3>(&max).expect("invalid array"));
         }
         HostCommand::ClientRenderClientHostVisitRenderedChunkColumns { visit, reply } => {
             // TODO: bind to real host.visit_rendered_chunk_columns(...) [fn visit_rendered_chunk_columns( &self, visit: &mut dyn FnMut([i32; 2]) -> core::ops::ControlFlow<()>, ) -> core::ops::ControlFlow<()>;]
@@ -15601,16 +17679,13 @@ pub fn dispatch_client(cmd: HostCommand, host: &mut dyn mod_api::ClientHost) {
             host.refresh_biome_colors();
         }
         HostCommand::ClientRenderClientHostCreateDynamicTexture { id, width, height, mip_levels, rgba, reply } => {
-            // TODO: bind to real host.create_dynamic_texture(...) [fn create_dynamic_texture( &mut self, id: &Identifier, width: u32, height: u32, mip_levels: u32, rgba: &[u8], ) -> Result<(), DynamicTextureError>;]
-            let _ = reply.send(Default::default());
+            let _ = reply.send(match host.create_dynamic_texture(&mod_api::Identifier::parse(&id).expect("invalid Identifier"), width, height, mip_levels, rgba.as_bytes()) { Ok(()) => "ok".to_string(), Err(e) => format!("err:{e:?}") });
         }
         HostCommand::ClientRenderClientHostUpdateDynamicTexture { id, width, height, rgba, reply } => {
-            // TODO: bind to real host.update_dynamic_texture(...) [fn update_dynamic_texture( &mut self, id: &Identifier, width: u32, height: u32, rgba: &[u8], ) -> Result<(), DynamicTextureError>;]
-            let _ = reply.send(Default::default());
+            let _ = reply.send(match host.update_dynamic_texture(&mod_api::Identifier::parse(&id).expect("invalid Identifier"), width, height, rgba.as_bytes()) { Ok(()) => "ok".to_string(), Err(e) => format!("err:{e:?}") });
         }
         HostCommand::ClientRenderClientHostUpdateDynamicTextureRegion { id, mip_level, origin, size, rgba, reply } => {
-            // TODO: bind to real host.update_dynamic_texture_region(...) [fn update_dynamic_texture_region( &mut self, id: &Identifier, mip_level: u32, origin: [u32; 2], size: [u32; 2], rgba: &[u8], ) -> Result<(), DynamicTextureError>;]
-            let _ = reply.send(Default::default());
+            let _ = reply.send(match host.update_dynamic_texture_region(&mod_api::Identifier::parse(&id).expect("invalid Identifier"), mip_level, crate::handles::parse_arr::<u32, 2>(&origin).expect("invalid array"), crate::handles::parse_arr::<u32, 2>(&size).expect("invalid array"), rgba.as_bytes()) { Ok(()) => "ok".to_string(), Err(e) => format!("err:{e:?}") });
         }
         HostCommand::ClientRenderClientHostReleaseDynamicTexture { id, reply } => {
             let _ = reply.send(match host.release_dynamic_texture(&mod_api::Identifier::parse(&id).expect("invalid Identifier")) { Ok(()) => "ok".to_string(), Err(e) => format!("err:{e:?}") });
@@ -15620,8 +17695,7 @@ pub fn dispatch_client(cmd: HostCommand, host: &mut dyn mod_api::ClientHost) {
             let _ = reply.send(Default::default());
         }
         HostCommand::ClientRenderClientHostBlockTintColor { state, tint_index, pos, reply } => {
-            // TODO: bind to real host.block_tint_color(...) [fn block_tint_color(&self, state: BlockState, tint_index: i32, pos: [i32; 3]) -> Option<u32>;]
-            let _ = reply.send(Default::default());
+            let _ = reply.send(crate::handles::format_opt(host.block_tint_color(crate::handles::parse_ref::<mod_api::BlockState>(&state).expect("unknown handle"), tint_index, crate::handles::parse_arr::<i32, 3>(&pos).expect("invalid array"))));
         }
         HostCommand::ClientRenderClientHostSetBlockExtraModels { pos, models, reply } => {
             // TODO: bind to real host.set_block_extra_models(...) [fn set_block_extra_models( &mut self, pos: [i32; 3], models: &[ModelRef], ) -> Result<(), BlockExtraModelsError>;]
@@ -15646,8 +17720,7 @@ pub fn dispatch_client(cmd: HostCommand, host: &mut dyn mod_api::ClientHost) {
             let _ = reply.send(Default::default());
         }
         HostCommand::ClientRenderClientHostCreateUniformBuffer { bytes, reply } => {
-            // TODO: bind to real host.create_uniform_buffer(...) [fn create_uniform_buffer(&self, bytes: &[u8]) -> Result<UniformBufferRef, BufferError>;]
-            let _ = reply.send(Default::default());
+            let _ = reply.send(crate::handles::format_handle_result(host.create_uniform_buffer(bytes.as_bytes())));
         }
         HostCommand::ClientRenderClientHostCreateStorageBuffer { desc, reply } => {
             // TODO: bind to real host.create_storage_buffer(...) [fn create_storage_buffer( &self, desc: &StorageBufferDescriptor, ) -> Result<StorageBufferRef, BufferError>;]
@@ -15734,17 +17807,16 @@ pub fn dispatch_client(cmd: HostCommand, host: &mut dyn mod_api::ClientHost) {
             let _ = reply.send(host.turn_player(dx, dy));
         }
         HostCommand::ClientViewClientHostCameraEntity { reply } => {
-            let _ = reply.send(crate::handles::format_debug_opt(host.camera_entity()));
+            let _ = reply.send(crate::handles::format_handle_opt(host.camera_entity()));
         }
         HostCommand::ClientViewClientHostSetCameraEntity { entity, reply } => {
-            // TODO: bind to real host.set_camera_entity(...) [fn set_camera_entity(&mut self, entity: EntityRef) -> bool;]
-            let _ = reply.send(Default::default());
+            let _ = reply.send(host.set_camera_entity(crate::handles::parse_ref::<mod_api::EntityRef>(&entity).expect("unknown handle")));
         }
         HostCommand::ClientViewClientHostCrosshairTarget { reply } => {
             let _ = reply.send(crate::handles::format_debug_opt(host.crosshair_target()));
         }
         HostCommand::ClientViewClientHostJumpableVehicle { reply } => {
-            let _ = reply.send(crate::handles::format_debug_opt(host.jumpable_vehicle()));
+            let _ = reply.send(crate::handles::format_handle_opt(host.jumpable_vehicle()));
         }
         HostCommand::ClientViewClientHostJumpRidingScale { reply } => {
             let _ = reply.send(host.jump_riding_scale());
@@ -15814,141 +17886,217 @@ pub fn dispatch_client(cmd: HostCommand, host: &mut dyn mod_api::ClientHost) {
             let _ = reply.send(host.audio_device().to_string());
         }
         HostCommand::EffectsClientBackendSoundState { sound, reply } => {
-            // TODO: bind to real host.sound_state(...) [fn sound_state(&self, sound: SoundRef) -> Option<SoundState>;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_of(&*host) {
+                let _ = reply.send(crate::handles::format_debug_opt(__b.sound_state(crate::handles::parse_ref::<mod_api::SoundRef>(&sound).expect("unknown handle"))));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::EffectsClientBackendSoundStop { sound, reply } => {
-            // TODO: bind to real host.sound_stop(...) [fn sound_stop(&self, sound: SoundRef) -> bool;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_of(&*host) {
+                let _ = reply.send(__b.sound_stop(crate::handles::parse_ref::<mod_api::SoundRef>(&sound).expect("unknown handle")));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::EffectsClientBackendSoundFade { sound, volume, ticks, reply } => {
-            // TODO: bind to real host.sound_fade(...) [fn sound_fade(&self, sound: SoundRef, volume: f32, ticks: u32) -> bool;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_of(&*host) {
+                let _ = reply.send(__b.sound_fade(crate::handles::parse_ref::<mod_api::SoundRef>(&sound).expect("unknown handle"), volume, ticks));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::EffectsClientBackendSoundMoveTo { sound, position, reply } => {
-            // TODO: bind to real host.sound_move_to(...) [fn sound_move_to(&self, sound: SoundRef, position: [f64; 3]) -> bool;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_of(&*host) {
+                let _ = reply.send(__b.sound_move_to(crate::handles::parse_ref::<mod_api::SoundRef>(&sound).expect("unknown handle"), crate::handles::parse_arr::<f64, 3>(&position).expect("invalid array")));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::EffectsClientBackendSoundSetPitch { sound, pitch, reply } => {
-            // TODO: bind to real host.sound_set_pitch(...) [fn sound_set_pitch(&self, sound: SoundRef, pitch: f32) -> bool;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_of(&*host) {
+                let _ = reply.send(__b.sound_set_pitch(crate::handles::parse_ref::<mod_api::SoundRef>(&sound).expect("unknown handle"), pitch));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::EntitiesClientBackendMutEntitySprintParticles { entity, reply } => {
-            // TODO: bind to real host.entity_sprint_particles(...) [fn entity_sprint_particles(&mut self, entity: EntityRef) -> bool;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::client_backend_mut_of(host) {
+                let _ = reply.send(__b.entity_sprint_particles(crate::handles::parse_ref::<mod_api::EntityRef>(&entity).expect("unknown handle")));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::EntityDataClientBackendEntityClientNbt { entity, reply } => {
-            // TODO: bind to real host.entity_client_nbt(...) [fn entity_client_nbt(&self, entity: EntityRef) -> Option<Compound>;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_of(&*host) {
+                let _ = reply.send(crate::handles::format_debug_opt(__b.entity_client_nbt(crate::handles::parse_ref::<mod_api::EntityRef>(&entity).expect("unknown handle"))));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::EntityFireFrostClientBackendMutEntitySetClientFireImmunity { entity, immune, reply } => {
-            // TODO: bind to real host.entity_set_client_fire_immunity(...) [fn entity_set_client_fire_immunity(&mut self, entity: EntityRef, immune: bool) -> bool;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::client_backend_mut_of(host) {
+                let _ = reply.send(__b.entity_set_client_fire_immunity(crate::handles::parse_ref::<mod_api::EntityRef>(&entity).expect("unknown handle"), immune));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::EntityPhysicsClientBackendMutEntityResetFallDistance { entity, reply } => {
-            // TODO: bind to real host.entity_reset_fall_distance(...) [fn entity_reset_fall_distance(&mut self, entity: EntityRef) -> Result<(), MoveWriteError>;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::client_backend_mut_of(host) {
+                let _ = reply.send(match __b.entity_reset_fall_distance(crate::handles::parse_ref::<mod_api::EntityRef>(&entity).expect("unknown handle")) { Ok(()) => "ok".to_string(), Err(e) => format!("err:{e:?}") });
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::EntityPhysicsClientBackendMutEntitySetDeltaMovement { entity, velocity, reply } => {
-            // TODO: bind to real host.entity_set_delta_movement(...) [fn entity_set_delta_movement( &mut self, entity: EntityRef, velocity: [f64; 3], ) -> Result<(), MoveWriteError>;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::client_backend_mut_of(host) {
+                let _ = reply.send(match __b.entity_set_delta_movement(crate::handles::parse_ref::<mod_api::EntityRef>(&entity).expect("unknown handle"), crate::handles::parse_arr::<f64, 3>(&velocity).expect("invalid array")) { Ok(()) => "ok".to_string(), Err(e) => format!("err:{e:?}") });
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::EntityPhysicsClientBackendMutEntityPush { entity, delta, reply } => {
-            // TODO: bind to real host.entity_push(...) [fn entity_push(&mut self, entity: EntityRef, delta: [f64; 3]) -> Result<(), MoveWriteError>;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::client_backend_mut_of(host) {
+                let _ = reply.send(match __b.entity_push(crate::handles::parse_ref::<mod_api::EntityRef>(&entity).expect("unknown handle"), crate::handles::parse_arr::<f64, 3>(&delta).expect("invalid array")) { Ok(()) => "ok".to_string(), Err(e) => format!("err:{e:?}") });
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::EntityPositionClientBackendMutEntitySetPos { entity, pos, reply } => {
-            // TODO: bind to real host.entity_set_pos(...) [fn entity_set_pos(&mut self, entity: EntityRef, pos: [f64; 3]) -> Result<(), MoveWriteError>;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::client_backend_mut_of(host) {
+                let _ = reply.send(match __b.entity_set_pos(crate::handles::parse_ref::<mod_api::EntityRef>(&entity).expect("unknown handle"), crate::handles::parse_arr::<f64, 3>(&pos).expect("invalid array")) { Ok(()) => "ok".to_string(), Err(e) => format!("err:{e:?}") });
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::EntityPositionClientBackendMutEntitySetOnGround { entity, on_ground, reply } => {
-            // TODO: bind to real host.entity_set_on_ground(...) [fn entity_set_on_ground( &mut self, entity: EntityRef, on_ground: bool, ) -> Result<(), MoveWriteError>;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::client_backend_mut_of(host) {
+                let _ = reply.send(match __b.entity_set_on_ground(crate::handles::parse_ref::<mod_api::EntityRef>(&entity).expect("unknown handle"), on_ground) { Ok(()) => "ok".to_string(), Err(e) => format!("err:{e:?}") });
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::EntityPositionClientBackendMutEntityMoveBy { entity, delta, cause, arg3, arg4, arg5, reply } => {
             // TODO: bind to real host.entity_move_by(...) [fn entity_move_by( &mut self, entity: EntityRef, delta: [f64; 3], cause: MoveCause, ) -> Result<[f64; 3], MoveWriteError>; /// Side: client. /// Moves or interpolates an observed remote entity to `position` (and /// optional `[yaw, pitch]` rotation in degrees), as vanilla's /// `Entity.moveOrInterpolateTo` does: routes to the entity family's own /// interpolation handler (its own step count), and falls back to setting /// the position and rotation directly for families without a handler (as /// vanilla's `InterpolationHandler.NO_OP` does). /// /// This updates client display state for bodies the server owns; the next /// server update wins. Returns `false` and changes nothing for a body the /// client simulates (the local player, a vehicle the local player is /// driving, or a `SERVER_AND_CLIENT` body such as an item, primed TNT, /// falling block, projectile, experience orb or dying dragon), for any /// non-finite coordinate or angle, for a stale or untracked handle, or /// outside a client world. fn entity_interpolate_to( &mut self, entity: EntityRef, position: [f64; 3], rotation: Option<[f32; 2]>, ) -> bool;]
             let _ = reply.send(Default::default());
         }
         HostCommand::ItemParticlesClientHostItemParticleOptions { stack, reply } => {
-            // TODO: bind to real host.item_particle_options(...) [fn item_particle_options(&self, stack: &ItemStack) -> Option<ParticleOptions>;]
-            let _ = reply.send(Default::default());
+            let __p_stack = crate::handles::parse_ref::<mod_api::ItemStack>(&stack).expect("unknown handle");
+            let _ = reply.send(crate::handles::format_debug_opt(host.item_particle_options(&__p_stack)));
         }
         HostCommand::ItemsClientHostCreativeSearchItems { reply } => {
-            let _ = reply.send(crate::handles::format_debug_vec(host.creative_search_items()));
+            let _ = reply.send(crate::handles::format_handle_vec(host.creative_search_items()));
         }
         HostCommand::ItemsClientHostPotions { reply } => {
             let _ = reply.send(crate::handles::format_debug_vec(host.potions()));
         }
         HostCommand::ItemsBackendItemResourceTooltip { stack, advanced, creative, reply } => {
-            // TODO: bind to real host.item_resource_tooltip(...) [fn item_resource_tooltip( &self, stack: &ItemStack, advanced: bool, creative: bool, ) -> Option<Vec<TooltipElement>>;]
-            let _ = reply.send(Default::default());
+            let __p_stack = crate::handles::parse_ref::<mod_api::ItemStack>(&stack).expect("unknown handle");
+            if let Some(__b) = mod_api::backend_of(&*host) {
+                let _ = reply.send(crate::handles::format_debug_opt(__b.item_resource_tooltip(&__p_stack, advanced, creative)));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::LevelEffectsClientBackendMutLevelAddBreakingParticles { level, pos, state, face, reply } => {
             // TODO: bind to real host.level_add_breaking_particles(...) [fn level_add_breaking_particles( &mut self, level: LevelRef, pos: [i32; 3], state: BlockState, face: Direction, ) -> Result<bool, LevelWriteError>;]
             let _ = reply.send(Default::default());
         }
         HostCommand::LevelEffectsClientBackendMutLevelAddTerrainParticle { level, state, source_pos, at, velocity, reply } => {
-            // TODO: bind to real host.level_add_terrain_particle(...) [fn level_add_terrain_particle( &mut self, level: LevelRef, state: BlockState, source_pos: [i32; 3], at: [f64; 3], velocity: [f64; 3], ) -> Result<bool, LevelWriteError>;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::client_backend_mut_of(host) {
+                let _ = reply.send(crate::handles::format_result(__b.level_add_terrain_particle(crate::handles::parse_ref::<mod_api::LevelRef>(&level).expect("unknown handle"), crate::handles::parse_ref::<mod_api::BlockState>(&state).expect("unknown handle"), crate::handles::parse_arr::<i32, 3>(&source_pos).expect("invalid array"), crate::handles::parse_arr::<f64, 3>(&at).expect("invalid array"), crate::handles::parse_arr::<f64, 3>(&velocity).expect("invalid array"))));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::LevelLightClientBackendMutLevelCheckLight { level, pos, reply } => {
-            // TODO: bind to real host.level_check_light(...) [fn level_check_light(&mut self, level: LevelRef, pos: [i32; 3]) -> bool;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::client_backend_mut_of(host) {
+                let _ = reply.send(__b.level_check_light(crate::handles::parse_ref::<mod_api::LevelRef>(&level).expect("unknown handle"), crate::handles::parse_arr::<i32, 3>(&pos).expect("invalid array")));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::LevelTickingClientBackendMutWithLevelRandom { level, draw } => {
             // TODO: bind to real host.with_level_random(...) [fn with_level_random(&mut self, level: LevelRef, draw: RandomDraw<'_>);]
             
         }
         HostCommand::LevelTimeBackendLevelTickRate { level, reply } => {
-            // TODO: bind to real host.level_tick_rate(...) [fn level_tick_rate(&self, level: LevelRef) -> Result<Option<f32>, LevelReadError>;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_of(&*host) {
+                let _ = reply.send(crate::handles::format_debug_result(__b.level_tick_rate(crate::handles::parse_ref::<mod_api::LevelRef>(&level).expect("unknown handle"))));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::LevelWorldgenBackendLevelClientBiome { level, pos, reply } => {
-            // TODO: bind to real host.level_client_biome(...) [fn level_client_biome(&self, level: LevelRef, pos: [i32; 3]) -> Option<String>;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_of(&*host) {
+                let _ = reply.send(crate::handles::format_opt(__b.level_client_biome(crate::handles::parse_ref::<mod_api::LevelRef>(&level).expect("unknown handle"), crate::handles::parse_arr::<i32, 3>(&pos).expect("invalid array"))));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::LevelsClientBackendMutLevelSetClientBreakProgress { level, breaker, pos, progress, reply } => {
-            // TODO: bind to real host.level_set_client_break_progress(...) [fn level_set_client_break_progress( &mut self, level: LevelRef, breaker: i32, pos: [i32; 3], progress: i32, ) -> bool;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::client_backend_mut_of(host) {
+                let _ = reply.send(__b.level_set_client_break_progress(crate::handles::parse_ref::<mod_api::LevelRef>(&level).expect("unknown handle"), breaker, crate::handles::parse_arr::<i32, 3>(&pos).expect("invalid array"), progress));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::LivingClientBackendLivingEffectBlendFactor { living, effect, partial, reply } => {
             // TODO: bind to real host.living_effect_blend_factor(...) [fn living_effect_blend_factor( &self, living: LivingRef, effect: EffectKey, partial: f32, ) -> Option<f32>;]
             let _ = reply.send(Default::default());
         }
         HostCommand::MenusClientHostLocalPlayer { reply } => {
-            let _ = reply.send(crate::handles::format_debug_opt(host.local_player()));
+            let _ = reply.send(crate::handles::format_handle_opt(host.local_player()));
         }
         HostCommand::MenusClientBackendMenuSlotBoxes { menu, which_______MenuRef, arg2, not_tab_wrappers, reply } => {
             // TODO: bind to real host.menu_slot_boxes(...) [fn menu_slot_boxes(&self, menu: MenuRef) -> Option<Vec<Option<[f32; 4]>>>; /// Side: client. /// The creative item or search tab's catalog cells (`ItemPickerMenu`'s 45 /// `CustomCreativeSlot`s, 9 by 5, left to right then top to bottom), which /// [`MenuRef::slot_boxes`] leaves out because they are not `InventoryMenu`'s slots. /// Each cell is its box (`[x, y, width, height]` in GUI pixels, as `slot_boxes` gives: /// `leftPos`/`topPos` plus `9 + column * 18`, `18 + row * 18`, 16x16) and the stack it /// shows from the tab's list scrolled to its first visible row (`scrollTo`: list index /// `first_row * 9 + cell`), components included; `None` for a cell past the list's end. /// `Some` of an empty list on the creative inventory tab, which shows no catalog. /// Returns `None` for a stale menu, another screen, or no window. /// Built per call; read it in the frame that draws over it. fn menu_creative_catalog(&self, menu: MenuRef) -> Option<Vec<([f32; 4], Option<ItemStack>)>>; /// Side: client. /// Slot roles from the client layout and content menu declaration, in menu order. /// The length equals `slot_count`. Machine inputs (including fuel and brewing /// bottle slots) are `Input`; unknown roles are `Other`. Roles describe neither /// server backing nor rules for accepting items. Returns `None` outside /// a world, without an open menu, for stale/foreign menus or missing content types. /// Game types with no known slot count return `None`; workstations without /// classified layouts give all `Other` when their count is known. Creative returns the underlying inventory menu, not tab wrappers: /// read the screen type to distinguish them. Stable until the menu changes. /// Built per call with one Vec allocation and a table lookup; cache for the menu. fn menu_slot_kinds(&self, menu: MenuRef) -> Option<Vec<MenuSlotKind>>;]
             let _ = reply.send(Default::default());
         }
         HostCommand::MenusClientBackendMenuMerchantOffers { menu, reply } => {
-            // TODO: bind to real host.menu_merchant_offers(...) [fn menu_merchant_offers( &self, menu: MenuRef, ) -> Result<Option<Vec<MerchantOffer>>, LevelReadError>;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_of(&*host) {
+                let _ = reply.send(crate::handles::format_debug_result(__b.menu_merchant_offers(crate::handles::parse_ref::<mod_api::MenuRef>(&menu).expect("unknown handle"))));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::MenusClientBackendMenuQuickCraftSlotCount { menu, reply } => {
-            // TODO: bind to real host.menu_quick_craft_slot_count(...) [fn menu_quick_craft_slot_count(&self, menu: MenuRef) -> Option<usize>;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_of(&*host) {
+                let _ = reply.send(crate::handles::format_opt(__b.menu_quick_craft_slot_count(crate::handles::parse_ref::<mod_api::MenuRef>(&menu).expect("unknown handle"))));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::MenusClientBackendMutMenuClick { menu, clicks, reply } => {
             // TODO: bind to real host.menu_click(...) [fn menu_click(&mut self, menu: MenuRef, clicks: &[MenuClick]) -> bool;]
             let _ = reply.send(Default::default());
         }
         HostCommand::MenusClientBackendMutMenuDestroyCarried { menu, reply } => {
-            // TODO: bind to real host.menu_destroy_carried(...) [fn menu_destroy_carried(&mut self, menu: MenuRef) -> Result<bool, CarriedDestroyError>;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::client_backend_mut_of(host) {
+                let _ = reply.send(crate::handles::format_result(__b.menu_destroy_carried(crate::handles::parse_ref::<mod_api::MenuRef>(&menu).expect("unknown handle"))));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::MenusClientBackendMutMenuClose { menu, reply } => {
-            // TODO: bind to real host.menu_close(...) [fn menu_close(&mut self, menu: MenuRef) -> bool;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::client_backend_mut_of(host) {
+                let _ = reply.send(__b.menu_close(crate::handles::parse_ref::<mod_api::MenuRef>(&menu).expect("unknown handle")));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::MenusClientBackendMutMenuClickButton { menu, button, reply } => {
-            // TODO: bind to real host.menu_click_button(...) [fn menu_click_button(&mut self, menu: MenuRef, button: i32) -> bool;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::client_backend_mut_of(host) {
+                let _ = reply.send(__b.menu_click_button(crate::handles::parse_ref::<mod_api::MenuRef>(&menu).expect("unknown handle"), button));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::MenusClientBackendMutMenuCancelQuickCraft { menu, reply } => {
-            // TODO: bind to real host.menu_cancel_quick_craft(...) [fn menu_cancel_quick_craft(&mut self, menu: MenuRef) -> bool;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::client_backend_mut_of(host) {
+                let _ = reply.send(__b.menu_cancel_quick_craft(crate::handles::parse_ref::<mod_api::MenuRef>(&menu).expect("unknown handle")));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::NetworkClientHostOpenChat { text, reply } => {
             let _ = reply.send(match host.open_chat(&text) { Ok(()) => "ok".to_string(), Err(e) => format!("err:{e:?}") });
@@ -16016,8 +18164,11 @@ pub fn dispatch_client(cmd: HostCommand, host: &mut dyn mod_api::ClientHost) {
             let _ = reply.send(Default::default());
         }
         HostCommand::PlayerWorldClientBackendMutPlayerSetBodyYaw { player, yaw, reply } => {
-            // TODO: bind to real host.player_set_body_yaw(...) [fn player_set_body_yaw(&mut self, player: PlayerRef, yaw: f32) -> Result<bool, LevelWriteError>; }]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::client_backend_mut_of(host) {
+                let _ = reply.send(format!("{:?}", __b.player_set_body_yaw(crate::handles::parse_ref::<mod_api::PlayerRef>(&player).expect("unknown handle"), yaw)));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::PlayersClientHostStartLocalPlayerGliding { reply } => {
             let _ = reply.send(host.start_local_player_gliding());
@@ -16041,20 +18192,30 @@ pub fn dispatch_client(cmd: HostCommand, host: &mut dyn mod_api::ClientHost) {
             let _ = reply.send(Default::default());
         }
         HostCommand::PlayersClientBackendPlayerBlockBreaking { player, reply } => {
-            // TODO: bind to real host.player_block_breaking(...) [fn player_block_breaking(&self, player: PlayerRef) -> Option<BlockBreakingState>;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_of(&*host) {
+                let _ = reply.send(crate::handles::format_debug_opt(__b.player_block_breaking(crate::handles::parse_ref::<mod_api::PlayerRef>(&player).expect("unknown handle"))));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::PlayersClientBackendPlayerAmbientMood { player, reply } => {
-            // TODO: bind to real host.player_ambient_mood(...) [fn player_ambient_mood(&self, player: PlayerRef) -> Option<f32>;]
-            let _ = reply.send(Default::default());
+            if let Some(__b) = mod_api::backend_of(&*host) {
+                let _ = reply.send(crate::handles::format_opt(__b.player_ambient_mood(crate::handles::parse_ref::<mod_api::PlayerRef>(&player).expect("unknown handle"))));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::PlayersClientBackendMutPlayerRequestRecipeBookSettings { player, book, settings, reply } => {
             // TODO: bind to real host.player_request_recipe_book_settings(...) [fn player_request_recipe_book_settings( &mut self, player: PlayerRef, book: &RecipeBookTypeKey, settings: RecipeBookSettings, ) -> bool;]
             let _ = reply.send(Default::default());
         }
         HostCommand::PlayersClientBackendMutPlayerGiveCreative { player, stack, reply } => {
-            // TODO: bind to real host.player_give_creative(...) [fn player_give_creative( &mut self, player: PlayerRef, stack: &ItemStack, ) -> Result<Option<ItemStack>, CreativeGiveError>;]
-            let _ = reply.send(Default::default());
+            let __p_stack = crate::handles::parse_ref::<mod_api::ItemStack>(&stack).expect("unknown handle");
+            if let Some(__b) = mod_api::client_backend_mut_of(host) {
+                let _ = reply.send(crate::handles::format_handle_result_opt(__b.player_give_creative(crate::handles::parse_ref::<mod_api::PlayerRef>(&player).expect("unknown handle"), &__p_stack)));
+            } else {
+                let _ = reply.send(Default::default());
+            }
         }
         HostCommand::RecipesClientHostPanelItems { mod_id, items } => {
             // TODO: bind to real host.panel_items(...) [fn panel_items(&mut self, mod_id: &str, items: Vec<Stack>);]
@@ -16188,8 +18349,7 @@ pub fn dispatch_client(cmd: HostCommand, host: &mut dyn mod_api::ClientHost) {
             let _ = reply.send(host.reload_overlay_visible());
         }
         HostCommand::ScreensClientHostSetDebugFpsText { text, reply } => {
-            // TODO: bind to real host.set_debug_fps_text(...) [fn set_debug_fps_text(&self, text: Option<&str>) -> bool;]
-            let _ = reply.send(Default::default());
+            let _ = reply.send(host.set_debug_fps_text((if text.is_empty() { None } else { Some(text.as_str()) })));
         }
         HostCommand::ScreensClientHostIsKeyDown { key, reply } => {
             let _ = reply.send(host.is_key_down(&key));
@@ -16254,59 +18414,53 @@ pub fn dispatch_client(cmd: HostCommand, host: &mut dyn mod_api::ClientHost) {
             let _ = reply.send(crate::handles::format_debug_result(host.client_session().client_boss_bars()));
         }
         HostCommand::RenderAssetsModel { id, reply } => {
-            let _ = reply.send(crate::handles::format_debug_result(host.render_assets().model(&mod_api::Identifier::parse(&id).expect("invalid Identifier"))));
+            let _ = reply.send(crate::handles::format_handle_result(host.render_assets().model(&mod_api::Identifier::parse(&id).expect("invalid Identifier"))));
         }
         HostCommand::RenderAssetsRenderPipeline { id, reply } => {
-            let _ = reply.send(crate::handles::format_debug_result(host.render_assets().render_pipeline(&mod_api::Identifier::parse(&id).expect("invalid Identifier"))));
+            let _ = reply.send(crate::handles::format_handle_result(host.render_assets().render_pipeline(&mod_api::Identifier::parse(&id).expect("invalid Identifier"))));
         }
         HostCommand::RenderAssetsRenderType { id, reply } => {
-            let _ = reply.send(crate::handles::format_debug_result(host.render_assets().render_type(&mod_api::Identifier::parse(&id).expect("invalid Identifier"))));
+            let _ = reply.send(crate::handles::format_handle_result(host.render_assets().render_type(&mod_api::Identifier::parse(&id).expect("invalid Identifier"))));
         }
         HostCommand::RenderAssetsEntitySolid { texture, reply } => {
-            let _ = reply.send(crate::handles::format_debug_result(host.render_assets().entity_solid(&mod_api::Identifier::parse(&texture).expect("invalid Identifier"))));
+            let _ = reply.send(crate::handles::format_handle_result(host.render_assets().entity_solid(&mod_api::Identifier::parse(&texture).expect("invalid Identifier"))));
         }
         HostCommand::RenderAssetsEntityCutout { texture, reply } => {
-            let _ = reply.send(crate::handles::format_debug_result(host.render_assets().entity_cutout(&mod_api::Identifier::parse(&texture).expect("invalid Identifier"))));
+            let _ = reply.send(crate::handles::format_handle_result(host.render_assets().entity_cutout(&mod_api::Identifier::parse(&texture).expect("invalid Identifier"))));
         }
         HostCommand::RenderAssetsEntityTranslucent { texture, reply } => {
-            let _ = reply.send(crate::handles::format_debug_result(host.render_assets().entity_translucent(&mod_api::Identifier::parse(&texture).expect("invalid Identifier"))));
+            let _ = reply.send(crate::handles::format_handle_result(host.render_assets().entity_translucent(&mod_api::Identifier::parse(&texture).expect("invalid Identifier"))));
         }
         HostCommand::RenderAssetsComputePipeline { id, reply } => {
-            let _ = reply.send(crate::handles::format_debug_result(host.render_assets().compute_pipeline(&mod_api::Identifier::parse(&id).expect("invalid Identifier"))));
+            let _ = reply.send(crate::handles::format_handle_result(host.render_assets().compute_pipeline(&mod_api::Identifier::parse(&id).expect("invalid Identifier"))));
         }
         HostCommand::RenderAssetsPipelineModifier { id, reply } => {
-            let _ = reply.send(crate::handles::format_debug_result(host.render_assets().pipeline_modifier(&mod_api::Identifier::parse(&id).expect("invalid Identifier"))));
+            let _ = reply.send(crate::handles::format_handle_result(host.render_assets().pipeline_modifier(&mod_api::Identifier::parse(&id).expect("invalid Identifier"))));
         }
         HostCommand::RenderAssetsAnimation { id, reply } => {
             let _ = reply.send(crate::handles::format_debug_opt(host.render_assets().animation(&mod_api::Identifier::parse(&id).expect("invalid Identifier"))));
         }
         HostCommand::RenderAssetsBlockStateModel { state, reply } => {
-            // TODO: bind to real host.block_state_model(...) [fn block_state_model(&self, state: BlockState) -> Result<ModelRef, ModelError>;]
-            let _ = reply.send(Default::default());
+            let _ = reply.send(crate::handles::format_handle_result(host.render_assets().block_state_model(crate::handles::parse_ref::<mod_api::BlockState>(&state).expect("unknown handle"))));
         }
         HostCommand::RenderAssetsBlockStateModels { state, reply } => {
-            // TODO: bind to real host.block_state_models(...) [fn block_state_models(&self, state: BlockState) -> Result<BakedModelKeys<'_>, ModelError>;]
-            let _ = reply.send(Default::default());
+            let _ = reply.send(crate::handles::format_debug_result(host.render_assets().block_state_models(crate::handles::parse_ref::<mod_api::BlockState>(&state).expect("unknown handle"))));
         }
         HostCommand::RenderAssetsBakedModel { key, reply } => {
             // TODO: bind to real host.baked_model(...) [fn baked_model(&self, key: BakedModelKey) -> Result<BakedModelView<'_>, ModelError>;]
             let _ = reply.send(Default::default());
         }
         HostCommand::RenderAssetsAtlasSpritePixels { sprite, reply } => {
-            // TODO: bind to real host.atlas_sprite_pixels(...) [fn atlas_sprite_pixels( &self, sprite: SpriteRef, ) -> Result<AtlasSpritePixels, AtlasSpriteError>;]
-            let _ = reply.send(Default::default());
+            let _ = reply.send(crate::handles::format_debug_result(host.render_assets().atlas_sprite_pixels(crate::handles::parse_ref::<mod_api::SpriteRef>(&sprite).expect("unknown handle"))));
         }
         HostCommand::RenderAssetsShaderPackBlockId { state, reply } => {
-            // TODO: bind to real host.shader_pack_block_id(...) [fn shader_pack_block_id(&self, state: BlockState) -> Option<i32>;]
-            let _ = reply.send(Default::default());
+            let _ = reply.send(crate::handles::format_opt(host.render_assets().shader_pack_block_id(crate::handles::parse_ref::<mod_api::BlockState>(&state).expect("unknown handle"))));
         }
         HostCommand::RenderAssetsPipelinePackBound { pipeline, reply } => {
-            // TODO: bind to real host.pipeline_pack_bound(...) [fn pipeline_pack_bound(&self, pipeline: RenderPipelineRef) -> bool;]
-            let _ = reply.send(Default::default());
+            let _ = reply.send(host.render_assets().pipeline_pack_bound(crate::handles::parse_ref::<mod_api::RenderPipelineRef>(&pipeline).expect("unknown handle")));
         }
         HostCommand::InstanceGroupsCreateGroup { model, capacity, reply } => {
-            // TODO: bind to real host.create_group(...) [fn create_group(&self, model: ModelRef, capacity: u32) -> Result<InstanceGroupRef, GroupError>;]
-            let _ = reply.send(Default::default());
+            let _ = reply.send(crate::handles::format_handle_result(host.instance_groups().create_group(crate::handles::parse_ref::<mod_api::ModelRef>(&model).expect("unknown handle"), capacity)));
         }
         _ => {}
     }
