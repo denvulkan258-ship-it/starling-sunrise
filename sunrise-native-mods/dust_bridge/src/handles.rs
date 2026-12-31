@@ -223,4 +223,3 @@ pub fn format_handle_result_opt<T: Any + Send, E: std::fmt::Debug>(
         Err(e) => format!("err:{e:?}"),
     }
 }
-}
