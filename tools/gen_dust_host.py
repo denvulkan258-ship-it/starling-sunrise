@@ -130,6 +130,9 @@ HANDLE_RET = frozenset({"ClientExecutor"})
 # Inner shapes no string rule exists for (trait objects, closures, channels):
 # those arms stay TODO rather than emit code that cannot compile.
 UNSAFE_INNER = ("dyn", "FnMut", "FnOnce", "Fn(", "Sender", "&mut", "for<")
+# Return types that don't implement Debug: `format!("{:?}", ...)` fails for them.
+# These arms stay TODO until a proper string rule is defined.
+NO_DEBUG_RET = frozenset({"LoadedMods", "AttachmentReadScope"})
 # Service traits reached through a getter on one host instead of `host` itself.
 SUBTRAIT_GETTERS = {
     "Commands": ("ServerHost", "host.commands()"),
@@ -142,6 +145,50 @@ SUBTRAIT_GETTERS = {
     "ClientSession": ("ClientHost", "host.client_session()"),
     "RenderAssets": ("ClientHost", "host.render_assets()"),
 }
+
+
+def load_valid_methods(traits_path: str | None) -> set[tuple[str, str]]:
+    """Lê mod_api_generated_host.rs e mod_api_host_areas.rs e retorna o
+    conjunto de (trait, method) que realmente existem, para não gerar arms
+    que não compilam (E0599)."""
+    if traits_path is None:
+        return set()
+    import glob, os
+    directory = os.path.dirname(os.path.abspath(traits_path))
+    paths = glob.glob(os.path.join(directory, "mod_api*.rs")) + glob.glob(
+        os.path.join(directory, "mod_api_host_areas.rs")
+    )
+    valid = set()
+    for path in paths:
+        try:
+            s = open(path, encoding="utf-8").read()
+        except OSError:
+            continue
+        i = 0
+        n = len(s)
+        while True:
+            m = re.search(r"pub trait (\w+):", s[i:])
+            if not m:
+                break
+            trait = m.group(1)
+            start = i + m.end()
+            brace = s.find("{", start)
+            if brace < 0:
+                i = start
+                continue
+            depth = 1
+            j = brace + 1
+            while j < n and depth > 0:
+                if s[j] == "{":
+                    depth += 1
+                elif s[j] == "}":
+                    depth -= 1
+                j += 1
+            body = s[brace + 1 : j - 1]
+            for mm in re.finditer(r"\bfn (\w+)\s*\(", body):
+                valid.add((trait, mm.group(1)))
+            i = j
+    return valid
 
 
 def norm_sig(sig: str) -> str:
@@ -244,6 +291,16 @@ def ret_stmts(ret: str, call: str):
     """Statements (indentation added by the caller) that send `call`'s value on
     the reply channel, or None when the return shape has no string rule."""
     t = ret.strip()
+    # Return types that don't implement Debug: format!("{:?}", ...) fails.
+    # Extract the innermost type from Option<>/Result<>/Vec<> wrappers.
+    base = t
+    for wrapper in ("Option<", "Result<", "Vec<"):
+        if base.startswith(wrapper) and base.endswith(">"):
+            parts = split_top_level(base[len(wrapper):-1])
+            base = parts[0] if parts else base
+            break
+    if base in NO_DEBUG_RET:
+        return None
     if t == "()":
         return [f"{call};"]
     if t in PRIMS:
@@ -294,7 +351,10 @@ def main():
     ap.add_argument("--map", required=True, help="Path to sunrise-*.map.jsonl")
     ap.add_argument("--out", required=True, help="Output directory for generated files")
     ap.add_argument("--java-pkg", default="io/stainedust/api/HostGenerated", help="JNI class path")
+    ap.add_argument("--traits-file", default=None, help="Path to mod_api_generated_host.rs to validate method existence")
     args = ap.parse_args()
+
+    valid_methods = load_valid_methods(args.traits_file)
 
     os.makedirs(args.out, exist_ok=True)
 
@@ -442,7 +502,12 @@ def main():
         if recv_kind == "client_mut" and not route_client:
             route_ok = False
 
-        can_wire = recv_kind is not None and params_ok and ret_ok and route_ok
+        can_wire = (
+            recv_kind is not None
+            and params_ok
+            and ret_ok
+            and route_ok
+        )
         if can_wire:
             call_recv = recv_expr if recv_kind == "direct" else "__b"
             call = f"{call_recv}.{method}({', '.join(call_args)})"

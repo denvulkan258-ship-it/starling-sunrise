@@ -189,7 +189,7 @@ pub fn format_opt_arr<T: std::fmt::Display, const N: usize>(opt: Option<[T; N]>)
 #[allow(dead_code)]
 pub fn parse_ref<T: Any + Send + Clone>(s: &str) -> Option<T> {
     let id = parse_id(s)?;
-    with(id, |v| v.clone())
+    with(id, |v: &T| v.clone())
 }
 
 /// `None` for the empty string, so `Option<ref>` params round-trip with

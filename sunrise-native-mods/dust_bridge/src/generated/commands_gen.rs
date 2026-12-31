@@ -11167,7 +11167,8 @@ pub fn dispatch_server(cmd: HostCommand, host: &mut dyn mod_api::ServerHost) {
             let _ = reply.send(Default::default());
         }
         HostCommand::ConfigHostMods { reply } => {
-            let _ = reply.send(format!("{:?}", host.mods()));
+            // TODO: bind to real host.mods(...) [fn mods(&self) -> LoadedMods;]
+            let _ = reply.send(Default::default());
         }
         HostCommand::ConfigServerHostSetSetting { key, value, reply } => {
             // TODO: bind to real host.set_setting(...) [fn set_setting( &mut self, key: SettingKey, value: SettingValue, ) -> Result<bool, SettingAccessError>;]
