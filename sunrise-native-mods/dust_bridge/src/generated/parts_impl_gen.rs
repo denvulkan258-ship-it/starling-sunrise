@@ -3,9 +3,6 @@
 pub struct DustFluidPart { pub id: String }
 #[mod_api::sunrise_part]
 impl FluidPart for DustFluidPart {
-    fn fluid_subscribed(&self) -> &'static [Option<mod_api::HookId>] {
-        &[]
-    }
     fn fluid_rules(&self, _level: &dyn LevelHost, _event: &mut FluidRulesEvent<'_>) {
         let payload = format!(r#"{{"part":"{}"}}"#, self.id);
         let _ = crate::jni::dispatch_hook_json("fluid_rules", &payload);
@@ -15,9 +12,6 @@ impl FluidPart for DustFluidPart {
 pub struct DustMobEffectPart { pub id: String }
 #[mod_api::sunrise_part]
 impl MobEffectPart for DustMobEffectPart {
-    fn effect_subscribed(&self) -> &'static [Option<mod_api::HookId>] {
-        &[]
-    }
     fn apply_effect_tick(&self, _host: &dyn Host, _event: &mut ApplyEffectTickEvent<'_>) {
         let payload = format!(r#"{{"part":"{}"}}"#, self.id);
         let _ = crate::jni::dispatch_hook_json("apply_effect_tick", &payload);
@@ -35,9 +29,6 @@ impl MobEffectPart for DustMobEffectPart {
 pub struct DustEntityPart { pub id: String }
 #[mod_api::sunrise_part]
 impl EntityPart for DustEntityPart {
-    fn entity_subscribed(&self) -> &'static [Option<mod_api::HookId>] {
-        &[]
-    }
     fn can_rider_interact(&self, _event: &mut CanRiderInteractEvent<'_>) {
         let payload = format!(r#"{{"part":"{}"}}"#, self.id);
         let _ = crate::jni::dispatch_hook_json("can_rider_interact", &payload);
@@ -83,9 +74,6 @@ impl EntityPart for DustEntityPart {
 pub struct DustMenuPart { pub id: String }
 #[mod_api::sunrise_part]
 impl MenuPart for DustMenuPart {
-    fn menu_subscribed(&self) -> &'static [Option<mod_api::HookId>] {
-        &[]
-    }
     fn menu_button(&self, _event: &mut MenuButtonEvent<'_>) {
         let payload = format!(r#"{{"part":"{}"}}"#, self.id);
         let _ = crate::jni::dispatch_hook_json("menu_button", &payload);
@@ -143,9 +131,6 @@ impl MenuPart for DustMenuPart {
 pub struct DustBlockEntityPart { pub id: String }
 #[mod_api::sunrise_part]
 impl BlockEntityPart for DustBlockEntityPart {
-    fn block_entity_subscribed(&self) -> &'static [Option<mod_api::HookId>] {
-        &[]
-    }
     fn block_entity_client_tick(&self, _event: &mut BlockEntityClientTickEvent<'_>) {
         let payload = format!(r#"{{"part":"{}"}}"#, self.id);
         let _ = crate::jni::dispatch_hook_json("block_entity_client_tick", &payload);
@@ -236,9 +221,6 @@ impl BlockPart for DustBlockEntityPart {
 pub struct DustItemPart { pub id: String }
 #[mod_api::sunrise_part]
 impl ItemPart for DustItemPart {
-    fn item_subscribed(&self) -> &'static [Option<mod_api::HookId>] {
-        &[]
-    }
     fn apply_enchantments(&self, _host: &dyn Host, _event: &mut ApplyEnchantmentsEvent<'_>) {
         let payload = format!(r#"{{"part":"{}"}}"#, self.id);
         let _ = crate::jni::dispatch_hook_json("apply_enchantments", &payload);
@@ -464,9 +446,6 @@ impl ItemPart for DustItemPart {
 pub struct DustBlockPart { pub id: String }
 #[mod_api::sunrise_part]
 impl BlockPart for DustBlockPart {
-    fn block_subscribed(&self) -> &'static [Option<mod_api::HookId>] {
-        &[]
-    }
     fn add_destroy_effects(&self, _host: &mut dyn ClientHost, _event: &mut AddDestroyEffectsEvent<'_>) -> Flow {
         let payload = format!(r#"{{"part":"{}"}}"#, self.id);
         let (cont, _reply) = crate::jni::dispatch_hook_json("add_destroy_effects", &payload);
