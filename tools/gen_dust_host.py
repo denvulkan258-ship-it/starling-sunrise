@@ -276,7 +276,10 @@ def main():
             if opt_inner is not None:
                 body = f"            let _ = reply.send(crate::handles::format_opt({call_expr}));"
             elif opt_any:
-                body = f"            let _ = reply.send(crate::handles::format_debug_opt({call_expr}));"
+                # ClientExecutor has no Debug impl: hand Java the opaque handle
+                # (it is Any + Send, so handles::insert keeps the real value).
+                fmt = "format_handle_opt" if inner == "ClientExecutor" else "format_debug_opt"
+                body = f"            let _ = reply.send(crate::handles::{fmt}({call_expr}));"
             elif res_inner == "()":
                 body = f"            let _ = reply.send(match {call_expr} {{ Ok(()) => \"ok\".to_string(), Err(e) => format!(\"err:{{e:?}}\") }});"
             elif res_inner is not None:
@@ -306,7 +309,19 @@ def main():
                 f"            {reply_stmt}\n"
                 f"        }}"
             )
-        if public == "ClientHost" or side == "client":
+        # Route by the receiver the arm actually needs: a sub-trait getter lives on
+        # one host only (e.g. ClientSession is reached through ClientHost), so that
+        # host decides which dispatcher runs the arm; direct methods fall back to
+        # the record's public trait and side.
+        if sub_receiver is not None:
+            route_client = sub_receiver[0] == "ClientHost"
+        elif public == "ClientHost":
+            route_client = True
+        elif public == "ServerHost":
+            route_client = False
+        else:
+            route_client = side == "client"
+        if route_client:
             client_arms.append(arm)
         else:
             server_arms.append(arm)
@@ -351,7 +366,7 @@ def main():
             f"#[unsafe(no_mangle)]\n"
             f"pub extern \"system\" fn {jni_name}({', '.join(jni_params)}){jni_ret_type} {{\n"
             f"{tx_rx}"
-            f"    crate::commands::enqueue(crate::generated::commands_gen::HostCommand::{variant} {struct_init});\n"
+            f"    crate::commands::{'enqueue_client' if route_client else 'enqueue_server'}(crate::generated::commands_gen::HostCommand::{variant} {struct_init});\n"
             f"{send_block}"
             f"}}"
         )

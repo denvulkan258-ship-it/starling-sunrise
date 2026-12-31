@@ -15280,9 +15280,6 @@ pub fn dispatch_server(cmd: HostCommand, host: &mut dyn mod_api::ServerHost) {
             // TODO: bind to real host.runtime_levels(...) [fn runtime_levels(&mut self) -> &mut dyn RuntimeLevels;]
             let _ = reply.send(Default::default());
         }
-        HostCommand::ClientSessionClientFishingHook { reply } => {
-            let _ = reply.send(crate::handles::format_debug_opt(host.client_session().client_fishing_hook()));
-        }
         HostCommand::CommandsRefreshCommands => {
             host.commands().refresh_commands();
         }
@@ -15354,10 +15351,6 @@ pub fn dispatch_server(cmd: HostCommand, host: &mut dyn mod_api::ServerHost) {
         }
         HostCommand::RuntimeLevelsIsOpen { id, reply } => {
             let _ = reply.send(host.runtime_levels().is_open(&id));
-        }
-        HostCommand::InstanceGroupsCreateGroup { model, capacity, reply } => {
-            // TODO: bind to real host.create_group(...) [fn create_group(&self, model: ModelRef, capacity: u32) -> Result<InstanceGroupRef, GroupError>;]
-            let _ = reply.send(Default::default());
         }
         HostCommand::TagsHostTags { reply } => {
             // TODO: bind to real host.tags(...) [fn tags(&self) -> &dyn Tags;]
@@ -16212,7 +16205,7 @@ pub fn dispatch_client(cmd: HostCommand, host: &mut dyn mod_api::ClientHost) {
             let _ = reply.send(format!("{:?}", host.screen_targets()));
         }
         HostCommand::ServicesClientHostClientExecutor { reply } => {
-            let _ = reply.send(crate::handles::format_debug_opt(host.client_executor()));
+            let _ = reply.send(crate::handles::format_handle_opt(host.client_executor()));
         }
         HostCommand::ServicesClientHostRequestClientQuit { reply } => {
             let _ = reply.send(host.request_client_quit());
@@ -16247,6 +16240,9 @@ pub fn dispatch_client(cmd: HostCommand, host: &mut dyn mod_api::ClientHost) {
         }
         HostCommand::ClientSessionClientPlayerSkins { reply } => {
             let _ = reply.send(crate::handles::format_debug_opt(host.client_session().client_player_skins()));
+        }
+        HostCommand::ClientSessionClientFishingHook { reply } => {
+            let _ = reply.send(crate::handles::format_debug_opt(host.client_session().client_fishing_hook()));
         }
         HostCommand::ClientSessionClientFrameStats { reply } => {
             let _ = reply.send(crate::handles::format_debug_opt(host.client_session().client_frame_stats()));
@@ -16306,6 +16302,10 @@ pub fn dispatch_client(cmd: HostCommand, host: &mut dyn mod_api::ClientHost) {
         }
         HostCommand::RenderAssetsPipelinePackBound { pipeline, reply } => {
             // TODO: bind to real host.pipeline_pack_bound(...) [fn pipeline_pack_bound(&self, pipeline: RenderPipelineRef) -> bool;]
+            let _ = reply.send(Default::default());
+        }
+        HostCommand::InstanceGroupsCreateGroup { model, capacity, reply } => {
+            // TODO: bind to real host.create_group(...) [fn create_group(&self, model: ModelRef, capacity: u32) -> Result<InstanceGroupRef, GroupError>;]
             let _ = reply.send(Default::default());
         }
         _ => {}

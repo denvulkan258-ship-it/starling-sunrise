@@ -1,6 +1,7 @@
 // Auto-generated Java-backed Part trait bridges for dust_bridge (Phase 3 real bodies)
 
 pub struct DustFluidPart { pub id: String }
+#[mod_api::sunrise_part]
 impl FluidPart for DustFluidPart {
     fn fluid_rules(&self, _level: &dyn LevelHost, _event: &mut FluidRulesEvent<'_>) {
         let payload = format!(r#"{{"part":"{}"}}"#, self.id);
@@ -9,6 +10,7 @@ impl FluidPart for DustFluidPart {
 }
 
 pub struct DustMobEffectPart { pub id: String }
+#[mod_api::sunrise_part]
 impl MobEffectPart for DustMobEffectPart {
     fn apply_effect_tick(&self, _host: &dyn Host, _event: &mut ApplyEffectTickEvent<'_>) {
         let payload = format!(r#"{{"part":"{}"}}"#, self.id);
@@ -25,6 +27,7 @@ impl MobEffectPart for DustMobEffectPart {
 }
 
 pub struct DustEntityPart { pub id: String }
+#[mod_api::sunrise_part]
 impl EntityPart for DustEntityPart {
     fn can_rider_interact(&self, _event: &mut CanRiderInteractEvent<'_>) {
         let payload = format!(r#"{{"part":"{}"}}"#, self.id);
@@ -57,6 +60,7 @@ impl EntityPart for DustEntityPart {
 }
 
 pub struct DustMenuPart { pub id: String }
+#[mod_api::sunrise_part]
 impl MenuPart for DustMenuPart {
     fn menu_button(&self, _event: &mut MenuButtonEvent<'_>) {
         let payload = format!(r#"{{"part":"{}"}}"#, self.id);
@@ -107,6 +111,7 @@ impl MenuPart for DustMenuPart {
 }
 
 pub struct DustBlockEntityPart { pub id: String }
+#[mod_api::sunrise_part]
 impl BlockEntityPart for DustBlockEntityPart {
     fn block_entity_client_tick(&self, _event: &mut BlockEntityClientTickEvent<'_>) {
         let payload = format!(r#"{{"part":"{}"}}"#, self.id);
@@ -163,7 +168,16 @@ impl BlockEntityPart for DustBlockEntityPart {
     }
 }
 
+// Block hooks are served by DustBlockPart; this part answers block-entity hooks only,
+// so it subscribes to no block hook (supertrait satisfied for BlockEntityPart).
+impl BlockPart for DustBlockEntityPart {
+    fn block_subscribed(&self) -> &'static [Option<mod_api::HookId>] {
+        &[]
+    }
+}
+
 pub struct DustItemPart { pub id: String }
+#[mod_api::sunrise_part]
 impl ItemPart for DustItemPart {
     fn apply_enchantments(&self, _host: &dyn Host, _event: &mut ApplyEnchantmentsEvent<'_>) {
         let payload = format!(r#"{{"part":"{}"}}"#, self.id);
@@ -322,6 +336,7 @@ impl ItemPart for DustItemPart {
 }
 
 pub struct DustBlockPart { pub id: String }
+#[mod_api::sunrise_part]
 impl BlockPart for DustBlockPart {
     fn add_destroy_effects(&self, _host: &mut dyn ClientHost, _event: &mut AddDestroyEffectsEvent<'_>) -> Flow {
         let payload = format!(r#"{{"part":"{}"}}"#, self.id);
