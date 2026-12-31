@@ -5060,4 +5060,76 @@ impl Hooks for DustBridge {
         let _ = fire_hook_json("section_visibility", "{}");
         None
     }
+
+    fn can_continue_sleeping(&self, _host: &mut dyn mod_api::ServerHost, _event: &mut mod_api::CanContinueSleepingEvent<'_>) -> Option<bool> {
+        let _ = fire_hook_json("can_continue_sleeping", "{}");
+        None
+    }
+
+    fn can_eat(&self, _host: &dyn mod_api::Host, _event: &mut mod_api::CanEatEvent<'_>) -> Option<bool> {
+        let _ = fire_hook_json("can_eat", "{}");
+        None
+    }
+
+    fn can_start_swimming(&self, _host: &dyn mod_api::Host, _event: &mut mod_api::CanStartSwimmingEvent) -> Option<bool> {
+        let _ = fire_hook_json("can_start_swimming", "{}");
+        None
+    }
+
+    fn client_identity(&self, _context: &dyn mod_api::ClientIdentityHost, _event: &mut mod_api::ClientIdentityEvent) -> Option<mod_api::ClientIdentity> {
+        let _ = fire_hook_json("client_identity", "{}");
+        None
+    }
+
+    fn dragon_fight_won(&self, _host: &dyn mod_api::Host, _event: &mut mod_api::DragonFightWonEvent) -> Option<bool> {
+        let _ = fire_hook_json("dragon_fight_won", "{}");
+        None
+    }
+
+    fn entity_interact(&self, _host: mod_api::HostSide, _event: &mut mod_api::EntityInteractEvent<'_>) -> Option<mod_api::InteractionResult> {
+        let _ = fire_hook_json("entity_interact", "{}");
+        None
+    }
+
+    fn fishing_medium(&self, _host: mod_api::HostSide, _event: &mut mod_api::FishingMediumEvent) -> Option<mod_api::FishingMedium> {
+        let _ = fire_hook_json("fishing_medium", "{}");
+        None
+    }
+
+    fn get_arm_pose(&self, _host: &dyn mod_api::ClientHost, _event: &mut mod_api::GetArmPoseEvent<'_>) -> Option<mod_api::ArmPose> {
+        let _ = fire_hook_json("get_arm_pose", "{}");
+        None
+    }
+
+    fn item_stacked_on_other(&self, _host: mod_api::HostSide, _event: &mut mod_api::ItemStackedOnOtherEvent<'_, '_>) -> Flow {
+        if ensure_runtime().is_err() {
+            return Flow::Continue;
+        }
+        if fire_hook_json("item_stacked_on_other", "{}") { Flow::Continue } else { Flow::Cancel }
+    }
+
+    fn menu_extra_data(&self, _host: &mut dyn mod_api::ServerHost, _event: &mut mod_api::MenuExtraDataEvent<'_>) -> Option<Vec<u8>> {
+        let _ = fire_hook_json("menu_extra_data", "{}");
+        None
+    }
+
+    fn mob_effect_applicable(&self, _host: &mut dyn mod_api::ServerHost, _event: &mut mod_api::MobEffectApplicableEvent) -> Option<mod_api::EffectApplicable> {
+        let _ = fire_hook_json("mob_effect_applicable", "{}");
+        None
+    }
+
+    fn player_spawn_phantoms(&self, _host: &mut dyn mod_api::ServerHost, _event: &mut mod_api::PlayerSpawnPhantomsEvent<'_>) -> Option<mod_api::PhantomSpawnResult> {
+        let _ = fire_hook_json("player_spawn_phantoms", "{}");
+        None
+    }
+
+    fn prepare_item_craft(&self, _host: &mut dyn mod_api::ServerHost, _event: &mut mod_api::PrepareItemCraftEvent<'_>) -> Option<mod_api::ItemStack> {
+        let _ = fire_hook_json("prepare_item_craft", "{}");
+        None
+    }
+
+    fn prepare_smithing(&self, _host: &mut dyn mod_api::ServerHost, _event: &mut mod_api::PrepareSmithingEvent<'_>) -> Option<mod_api::ItemStack> {
+        let _ = fire_hook_json("prepare_smithing", "{}");
+        None
+    }
 }

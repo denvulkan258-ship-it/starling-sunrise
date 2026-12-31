@@ -57,6 +57,18 @@ impl EntityPart for DustEntityPart {
         let payload = format!(r#"{{"part":"{}"}}"#, self.id);
         let _ = crate::jni::dispatch_hook_json("spawn_cluster_size", &payload);
     }
+
+    fn is_shearable(&self, _host: mod_api::HostSide, _event: &mut mod_api::IsShearableEvent<'_>) -> Option<bool> {
+        let payload = format!(r#"{{"part":"{}"}}"#, self.id);
+        let _ = crate::jni::dispatch_hook_json("is_shearable", &payload);
+        None
+    }
+
+    fn rider_position(&self, _host: &dyn mod_api::Host, _event: &mut mod_api::RiderPositionEvent) -> Option<[f64; 3]> {
+        let payload = format!(r#"{{"part":"{}"}}"#, self.id);
+        let _ = crate::jni::dispatch_hook_json("rider_position", &payload);
+        None
+    }
 }
 
 pub struct DustMenuPart { pub id: String }
@@ -107,6 +119,12 @@ impl MenuPart for DustMenuPart {
     fn recipe_book_place(&self, _host: &mut dyn ServerHost, _event: &mut RecipeBookPlaceEvent<'_>) {
         let payload = format!(r#"{{"part":"{}"}}"#, self.id);
         let _ = crate::jni::dispatch_hook_json("recipe_book_place", &payload);
+    }
+
+    fn menu_transfer(&self, _host: &mut dyn mod_api::ServerHost, _event: &mut mod_api::MenuTransferEvent<'_>) -> Option<mod_api::RecipeTransferResult> {
+        let payload = format!(r#"{{"part":"{}"}}"#, self.id);
+        let _ = crate::jni::dispatch_hook_json("menu_transfer", &payload);
+        None
     }
 }
 
@@ -165,6 +183,30 @@ impl BlockEntityPart for DustBlockEntityPart {
     fn stateful_block_entity(&self, _host: &dyn Host, _event: &mut StatefulBlockEntityEvent<'_>) {
         let payload = format!(r#"{{"part":"{}"}}"#, self.id);
         let _ = crate::jni::dispatch_hook_json("stateful_block_entity", &payload);
+    }
+
+    fn block_entity(&self, _level: mod_api::LevelSide, _event: &mut mod_api::BlockEntityEvent<'_>) -> Option<mod_api::Compound> {
+        let payload = format!(r#"{{"part":"{}"}}"#, self.id);
+        let _ = crate::jni::dispatch_hook_json("block_entity", &payload);
+        None
+    }
+
+    fn block_entity_update_tag(&self, _event: &mut mod_api::BlockEntityUpdateTagEvent<'_>) -> Option<mod_api::Compound> {
+        let payload = format!(r#"{{"part":"{}"}}"#, self.id);
+        let _ = crate::jni::dispatch_hook_json("block_entity_update_tag", &payload);
+        None
+    }
+
+    fn can_place_item(&self, _event: &mut mod_api::CanPlaceItemEvent<'_>) -> Option<bool> {
+        let payload = format!(r#"{{"part":"{}"}}"#, self.id);
+        let _ = crate::jni::dispatch_hook_json("can_place_item", &payload);
+        None
+    }
+
+    fn can_take_item_through_face(&self, _host: &dyn mod_api::Host, _event: &mut mod_api::CanTakeItemThroughFaceEvent<'_>) -> Option<bool> {
+        let payload = format!(r#"{{"part":"{}"}}"#, self.id);
+        let _ = crate::jni::dispatch_hook_json("can_take_item_through_face", &payload);
+        None
     }
 }
 
@@ -332,6 +374,72 @@ impl ItemPart for DustItemPart {
     fn xp_repair_ratio(&self, _host: &dyn Host, _event: &mut XpRepairRatioEvent<'_>) {
         let payload = format!(r#"{{"part":"{}"}}"#, self.id);
         let _ = crate::jni::dispatch_hook_json("xp_repair_ratio", &payload);
+    }
+
+    fn dispense_item(&self, _host: &mut dyn mod_api::ServerHost, _event: &mut mod_api::DispenseItemEvent<'_>) -> Option<mod_api::Dispensed> {
+        let payload = format!(r#"{{"part":"{}"}}"#, self.id);
+        let _ = crate::jni::dispatch_hook_json("dispense_item", &payload);
+        None
+    }
+
+    fn empty_contents(&self, _host: &mut dyn mod_api::ServerHost, _event: &mut mod_api::EmptyContentsEvent<'_>) -> Option<bool> {
+        let payload = format!(r#"{{"part":"{}"}}"#, self.id);
+        let _ = crate::jni::dispatch_hook_json("empty_contents", &payload);
+        None
+    }
+
+    fn held_item_tint(&self, _host: &dyn mod_api::ClientHost, _event: &mut mod_api::HeldItemTintEvent<'_>) -> Option<u32> {
+        let payload = format!(r#"{{"part":"{}"}}"#, self.id);
+        let _ = crate::jni::dispatch_hook_json("held_item_tint", &payload);
+        None
+    }
+
+    fn item_interact_mob(&self, _host: mod_api::HostSide, _event: &mut mod_api::ItemInteractMobEvent<'_>) -> Option<mod_api::InteractionResult> {
+        let payload = format!(r#"{{"part":"{}"}}"#, self.id);
+        let _ = crate::jni::dispatch_hook_json("item_interact_mob", &payload);
+        None
+    }
+
+    fn must_survive(&self, _level: mod_api::LevelSide, _event: &mut mod_api::MustSurviveEvent<'_>) -> Option<bool> {
+        let payload = format!(r#"{{"part":"{}"}}"#, self.id);
+        let _ = crate::jni::dispatch_hook_json("must_survive", &payload);
+        None
+    }
+
+    fn on_item_use_first(&self, _host: mod_api::HostSide, _event: &mut mod_api::OnItemUseFirstEvent<'_>) -> Option<mod_api::InteractionResult> {
+        let payload = format!(r#"{{"part":"{}"}}"#, self.id);
+        let _ = crate::jni::dispatch_hook_json("on_item_use_first", &payload);
+        None
+    }
+
+    fn placement_context(&self, _level: mod_api::LevelSide, _event: &mut mod_api::PlacementContextEvent<'_>) -> Option<Option<mod_api::PlacementContext>> {
+        let payload = format!(r#"{{"part":"{}"}}"#, self.id);
+        let _ = crate::jni::dispatch_hook_json("placement_context", &payload);
+        None
+    }
+
+    fn supports_enchantment(&self, _host: &dyn mod_api::Host, _event: &mut mod_api::SupportsEnchantmentEvent<'_>) -> Option<bool> {
+        let payload = format!(r#"{{"part":"{}"}}"#, self.id);
+        let _ = crate::jni::dispatch_hook_json("supports_enchantment", &payload);
+        None
+    }
+
+    fn tooltip_image(&self, _host: &dyn mod_api::ClientHost, _event: &mut mod_api::TooltipImageEvent<'_>) -> Option<mod_api::TooltipComponent> {
+        let payload = format!(r#"{{"part":"{}"}}"#, self.id);
+        let _ = crate::jni::dispatch_hook_json("tooltip_image", &payload);
+        None
+    }
+
+    fn use_item(&self, _host: mod_api::HostSide, _event: &mut mod_api::UseItemEvent<'_>) -> Option<mod_api::InteractionResult> {
+        let payload = format!(r#"{{"part":"{}"}}"#, self.id);
+        let _ = crate::jni::dispatch_hook_json("use_item", &payload);
+        None
+    }
+
+    fn use_on(&self, _host: mod_api::HostSide, _event: &mut mod_api::UseOnEvent<'_>) -> Option<mod_api::InteractionResult> {
+        let payload = format!(r#"{{"part":"{}"}}"#, self.id);
+        let _ = crate::jni::dispatch_hook_json("use_on", &payload);
+        None
     }
 }
 
@@ -605,5 +713,203 @@ impl BlockPart for DustBlockPart {
     fn weak_changes(&self, _level: &dyn LevelHost, _event: &mut WeakChangesEvent) {
         let payload = format!(r#"{{"part":"{}"}}"#, self.id);
         let _ = crate::jni::dispatch_hook_json("weak_changes", &payload);
+    }
+
+    fn adjacent_block_path_type(&self, _host: &dyn mod_api::Host, _event: &mut mod_api::AdjacentBlockPathTypeEvent) -> Option<mod_api::PathType> {
+        let payload = format!(r#"{{"part":"{}"}}"#, self.id);
+        let _ = crate::jni::dispatch_hook_json("adjacent_block_path_type", &payload);
+        None
+    }
+
+    fn block_path_type(&self, _level: &dyn mod_api::LevelHost, _event: &mut mod_api::BlockPathTypeEvent) -> Option<mod_api::PathType> {
+        let payload = format!(r#"{{"part":"{}"}}"#, self.id);
+        let _ = crate::jni::dispatch_hook_json("block_path_type", &payload);
+        None
+    }
+
+    fn can_be_connected_to(&self, _level: &dyn mod_api::LevelHost, _event: &mut mod_api::CanBeConnectedToEvent) -> Option<bool> {
+        let payload = format!(r#"{{"part":"{}"}}"#, self.id);
+        let _ = crate::jni::dispatch_hook_json("can_be_connected_to", &payload);
+        None
+    }
+
+    fn can_be_hydrated(&self, _level: &dyn mod_api::LevelHost, _event: &mut mod_api::CanBeHydratedEvent) -> Option<bool> {
+        let payload = format!(r#"{{"part":"{}"}}"#, self.id);
+        let _ = crate::jni::dispatch_hook_json("can_be_hydrated", &payload);
+        None
+    }
+
+    fn can_drop_from_explosion(&self, _level: &dyn mod_api::LevelHost, _event: &mut mod_api::CanDropFromExplosionEvent<'_>) -> Option<bool> {
+        let payload = format!(r#"{{"part":"{}"}}"#, self.id);
+        let _ = crate::jni::dispatch_hook_json("can_drop_from_explosion", &payload);
+        None
+    }
+
+    fn can_entity_destroy(&self, _host: &dyn mod_api::Host, _event: &mut mod_api::CanEntityDestroyEvent) -> Option<bool> {
+        let payload = format!(r#"{{"part":"{}"}}"#, self.id);
+        let _ = crate::jni::dispatch_hook_json("can_entity_destroy", &payload);
+        None
+    }
+
+    fn can_place_liquid(&self, _level: mod_api::LevelSide, _event: &mut mod_api::CanPlaceLiquidEvent) -> Option<bool> {
+        let payload = format!(r#"{{"part":"{}"}}"#, self.id);
+        let _ = crate::jni::dispatch_hook_json("can_place_liquid", &payload);
+        None
+    }
+
+    fn can_survive(&self, _level: mod_api::LevelSide, _event: &mut mod_api::CanSurviveEvent) -> Option<bool> {
+        let payload = format!(r#"{{"part":"{}"}}"#, self.id);
+        let _ = crate::jni::dispatch_hook_json("can_survive", &payload);
+        None
+    }
+
+    fn can_sustain_plant(&self, _level: mod_api::LevelSide, _event: &mut mod_api::CanSustainPlantEvent) -> Option<bool> {
+        let payload = format!(r#"{{"part":"{}"}}"#, self.id);
+        let _ = crate::jni::dispatch_hook_json("can_sustain_plant", &payload);
+        None
+    }
+
+    fn clone_item_stack(&self, _host: &dyn mod_api::Host, _event: &mut mod_api::CloneItemStackEvent<'_>) -> Option<mod_api::ItemStack> {
+        let payload = format!(r#"{{"part":"{}"}}"#, self.id);
+        let _ = crate::jni::dispatch_hook_json("clone_item_stack", &payload);
+        None
+    }
+
+    fn destroy_progress(&self, _host: mod_api::HostSide, _event: &mut mod_api::DestroyProgressEvent) -> Option<f32> {
+        let payload = format!(r#"{{"part":"{}"}}"#, self.id);
+        let _ = crate::jni::dispatch_hook_json("destroy_progress", &payload);
+        None
+    }
+
+    fn dispense_method(&self, _host: &mut dyn mod_api::ServerHost, _event: &mut mod_api::DispenseMethodEvent<'_>) -> Option<mod_api::Dispensed> {
+        let payload = format!(r#"{{"part":"{}"}}"#, self.id);
+        let _ = crate::jni::dispatch_hook_json("dispense_method", &payload);
+        None
+    }
+
+    fn exp_drop(&self, _level: &dyn mod_api::LevelHost, _event: &mut mod_api::ExpDropEvent<'_>) -> Option<i32> {
+        let payload = format!(r#"{{"part":"{}"}}"#, self.id);
+        let _ = crate::jni::dispatch_hook_json("exp_drop", &payload);
+        None
+    }
+
+    fn explosion_resistance(&self, _level: &dyn mod_api::LevelHost, _event: &mut mod_api::ExplosionResistanceEvent<'_>) -> Option<f32> {
+        let payload = format!(r#"{{"part":"{}"}}"#, self.id);
+        let _ = crate::jni::dispatch_hook_json("explosion_resistance", &payload);
+        None
+    }
+
+    fn fence_gate_in_wall(&self, _level: mod_api::LevelSide, _event: &mut mod_api::FenceGateInWallEvent) -> Option<bool> {
+        let payload = format!(r#"{{"part":"{}"}}"#, self.id);
+        let _ = crate::jni::dispatch_hook_json("fence_gate_in_wall", &payload);
+        None
+    }
+
+    fn fire_odds(&self, _level: mod_api::LevelSide, _event: &mut mod_api::FireOddsEvent) -> Option<(i32, i32)> {
+        let payload = format!(r#"{{"part":"{}"}}"#, self.id);
+        let _ = crate::jni::dispatch_hook_json("fire_odds", &payload);
+        None
+    }
+
+    fn ignited_by_lava(&self, _level: &dyn mod_api::LevelHost, _event: &mut mod_api::IgnitedByLavaEvent) -> Option<bool> {
+        let payload = format!(r#"{{"part":"{}"}}"#, self.id);
+        let _ = crate::jni::dispatch_hook_json("ignited_by_lava", &payload);
+        None
+    }
+
+    fn is_fire_source(&self, _level: &dyn mod_api::LevelHost, _event: &mut mod_api::IsFireSourceEvent) -> Option<bool> {
+        let payload = format!(r#"{{"part":"{}"}}"#, self.id);
+        let _ = crate::jni::dispatch_hook_json("is_fire_source", &payload);
+        None
+    }
+
+    fn is_possible_to_respawn_in(&self, _host: &dyn mod_api::Host, _event: &mut mod_api::IsPossibleToRespawnInEvent) -> Option<bool> {
+        let payload = format!(r#"{{"part":"{}"}}"#, self.id);
+        let _ = crate::jni::dispatch_hook_json("is_possible_to_respawn_in", &payload);
+        None
+    }
+
+    fn is_valid_bonemeal_target(&self, _level: mod_api::LevelSide, _event: &mut mod_api::IsValidBonemealTargetEvent) -> Option<bool> {
+        let payload = format!(r#"{{"part":"{}"}}"#, self.id);
+        let _ = crate::jni::dispatch_hook_json("is_valid_bonemeal_target", &payload);
+        None
+    }
+
+    fn light_emission(&self, _host: &dyn mod_api::Host, _event: &mut mod_api::LightEmissionEvent) -> Option<u8> {
+        let payload = format!(r#"{{"part":"{}"}}"#, self.id);
+        let _ = crate::jni::dispatch_hook_json("light_emission", &payload);
+        None
+    }
+
+    fn may_place_on(&self, _level: mod_api::LevelSide, _event: &mut mod_api::MayPlaceOnEvent) -> Option<bool> {
+        let payload = format!(r#"{{"part":"{}"}}"#, self.id);
+        let _ = crate::jni::dispatch_hook_json("may_place_on", &payload);
+        None
+    }
+
+    fn on_destroyed_by_player(&self, _host: &mut dyn mod_api::ServerHost, _event: &mut mod_api::OnDestroyedByPlayerEvent<'_>) -> Option<bool> {
+        let payload = format!(r#"{{"part":"{}"}}"#, self.id);
+        let _ = crate::jni::dispatch_hook_json("on_destroyed_by_player", &payload);
+        None
+    }
+
+    fn on_tree_grow(&self, _context: &dyn mod_api::WorldgenHost, _event: &mut mod_api::OnTreeGrowEvent<'_>) -> Option<Option<mod_api::BlockState>> {
+        let payload = format!(r#"{{"part":"{}"}}"#, self.id);
+        let _ = crate::jni::dispatch_hook_json("on_tree_grow", &payload);
+        None
+    }
+
+    fn piston_carries_block_entity(&self, _level: mod_api::LevelSide, _event: &mut mod_api::PistonCarriesBlockEntityEvent) -> Option<bool> {
+        let payload = format!(r#"{{"part":"{}"}}"#, self.id);
+        let _ = crate::jni::dispatch_hook_json("piston_carries_block_entity", &payload);
+        None
+    }
+
+    fn piston_push_reaction(&self, _event: &mut mod_api::PistonPushReactionEvent) -> Option<mod_api::PushReaction> {
+        let payload = format!(r#"{{"part":"{}"}}"#, self.id);
+        let _ = crate::jni::dispatch_hook_json("piston_push_reaction", &payload);
+        None
+    }
+
+    fn place_liquid(&self, _level: &mut dyn mod_api::LevelWriteHost, _event: &mut mod_api::PlaceLiquidEvent) -> Option<bool> {
+        let payload = format!(r#"{{"part":"{}"}}"#, self.id);
+        let _ = crate::jni::dispatch_hook_json("place_liquid", &payload);
+        None
+    }
+
+    fn remove_block(&self, _level: &dyn mod_api::LevelHost, _event: &mut mod_api::RemoveBlockEvent) -> Option<mod_api::BlockState> {
+        let payload = format!(r#"{{"part":"{}"}}"#, self.id);
+        let _ = crate::jni::dispatch_hook_json("remove_block", &payload);
+        None
+    }
+
+    fn smoke_source(&self, _level: mod_api::LevelSide, _event: &mut mod_api::SmokeSourceEvent) -> Option<bool> {
+        let payload = format!(r#"{{"part":"{}"}}"#, self.id);
+        let _ = crate::jni::dispatch_hook_json("smoke_source", &payload);
+        None
+    }
+
+    fn state_for_placement(&self, _level: mod_api::LevelSide, _event: &mut mod_api::StateForPlacementEvent<'_>) -> Option<Option<mod_api::BlockState>> {
+        let payload = format!(r#"{{"part":"{}"}}"#, self.id);
+        let _ = crate::jni::dispatch_hook_json("state_for_placement", &payload);
+        None
+    }
+
+    fn update_shape(&self, _level: &mut dyn mod_api::LevelTicksHost, _event: &mut mod_api::UpdateShapeEvent) -> Option<mod_api::BlockState> {
+        let payload = format!(r#"{{"part":"{}"}}"#, self.id);
+        let _ = crate::jni::dispatch_hook_json("update_shape", &payload);
+        None
+    }
+
+    fn use_item_on(&self, _host: mod_api::HostSide, _event: &mut mod_api::UseItemOnEvent<'_>) -> Option<mod_api::InteractionResult> {
+        let payload = format!(r#"{{"part":"{}"}}"#, self.id);
+        let _ = crate::jni::dispatch_hook_json("use_item_on", &payload);
+        None
+    }
+
+    fn use_without_item(&self, _host: mod_api::HostSide, _event: &mut mod_api::UseWithoutItemEvent<'_>) -> Option<mod_api::InteractionResult> {
+        let payload = format!(r#"{{"part":"{}"}}"#, self.id);
+        let _ = crate::jni::dispatch_hook_json("use_without_item", &payload);
+        None
     }
 }
