@@ -395,8 +395,18 @@ def callback_param_conv(ptype: str, sn: str, handle_var: str = "callback_handle"
     ]
     pre.extend(f"        {l}" for l in serialise_lines)
     pre.append(f"        let _json = {json_expr};")
-    pre.append(f"        crate::jni::invoke_callback({handle_var}, &_json)")
-    pre.append("    };")
+    pre.append(f"        let _cont = crate::jni::invoke_callback({handle_var}, &_json);")
+    if ret_ty == "()":
+        pre.append("    };")
+    elif ret_ty == "core::ops::ControlFlow<()>":
+        pre.append("        if _cont { core::ops::ControlFlow::Continue() } else { core::ops::ControlFlow::Break() }")
+        pre.append("    };")
+    elif ret_ty == "bool":
+        pre.append("        _cont")
+        pre.append("    };")
+    else:
+        # Qualquer outro tipo: não pode converter bool, retornar default
+        pre.append("    };")
     return pre, f"&mut {cb_name}"
 
 
