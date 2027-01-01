@@ -399,7 +399,7 @@ def callback_param_conv(ptype: str, sn: str, handle_var: str = "callback_handle"
     if ret_ty == "()":
         pre.append("    };")
     elif ret_ty == "core::ops::ControlFlow<()>":
-        pre.append("        if _cont { core::ops::ControlFlow::Continue() } else { core::ops::ControlFlow::Break() }")
+        pre.append("        if _cont { core::ops::ControlFlow::Continue(()) } else { core::ops::ControlFlow::Break(()) }")
         pre.append("    };")
     elif ret_ty == "bool":
         pre.append("        _cont")

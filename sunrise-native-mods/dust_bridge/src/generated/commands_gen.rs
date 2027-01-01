@@ -11191,7 +11191,7 @@ pub fn dispatch_server(cmd: HostCommand, host: &mut dyn mod_api::ServerHost) {
             let __cb_visit = |_| -> core::ops::ControlFlow<()> {
                     let _json = "".to_string();
                     let _cont = crate::jni::invoke_callback(visit, &_json);
-                    if _cont { core::ops::ControlFlow::Continue() } else { core::ops::ControlFlow::Break() }
+                    if _cont { core::ops::ControlFlow::Continue(()) } else { core::ops::ControlFlow::Break(()) }
                 };
             let _ = reply.send(crate::handles::format_debug_result(host.visit_tick_times(&mut __cb_visit)));
         }
@@ -11223,7 +11223,7 @@ pub fn dispatch_server(cmd: HostCommand, host: &mut dyn mod_api::ServerHost) {
             let __cb_visit = |_, _| -> core::ops::ControlFlow<()> {
                     let _json = "".to_string();
                     let _cont = crate::jni::invoke_callback(visit, &_json);
-                    if _cont { core::ops::ControlFlow::Continue() } else { core::ops::ControlFlow::Break() }
+                    if _cont { core::ops::ControlFlow::Continue(()) } else { core::ops::ControlFlow::Break(()) }
                 };
             let _ = reply.send(crate::handles::format_debug_result(host.visit_game_rules(&mut __cb_visit)));
         }
@@ -12066,7 +12066,7 @@ pub fn dispatch_server(cmd: HostCommand, host: &mut dyn mod_api::ServerHost) {
             let __cb_visit = |_, _| -> core::ops::ControlFlow<()> {
                     let _json = "".to_string();
                     let _cont = crate::jni::invoke_callback(visit, &_json);
-                    if _cont { core::ops::ControlFlow::Continue() } else { core::ops::ControlFlow::Break() }
+                    if _cont { core::ops::ControlFlow::Continue(()) } else { core::ops::ControlFlow::Break(()) }
                 };
             if let Some(__b) = mod_api::backend_of(&*host) {
                 let _ = reply.send(crate::handles::format_debug_result(__b.entity_visit_fluid_heights(crate::handles::parse_ref::<mod_api::EntityRef>(&entity).expect("unknown handle"), &mut __cb_visit)));
@@ -12380,7 +12380,7 @@ pub fn dispatch_server(cmd: HostCommand, host: &mut dyn mod_api::ServerHost) {
             let __cb_visit = |_| -> core::ops::ControlFlow<()> {
                     let _json = "".to_string();
                     let _cont = crate::jni::invoke_callback(visit, &_json);
-                    if _cont { core::ops::ControlFlow::Continue() } else { core::ops::ControlFlow::Break() }
+                    if _cont { core::ops::ControlFlow::Continue(()) } else { core::ops::ControlFlow::Break(()) }
                 };
             if let Some(__b) = mod_api::backend_of(&*host) {
                 let _ = reply.send(crate::handles::format_debug_result(__b.entity_visit_trackers(crate::handles::parse_ref::<mod_api::EntityRef>(&entity).expect("unknown handle"), &mut __cb_visit)));
@@ -12427,7 +12427,7 @@ pub fn dispatch_server(cmd: HostCommand, host: &mut dyn mod_api::ServerHost) {
             let __cb_visit = |_| -> core::ops::ControlFlow<()> {
                     let _json = "".to_string();
                     let _cont = crate::jni::invoke_callback(visit, &_json);
-                    if _cont { core::ops::ControlFlow::Continue() } else { core::ops::ControlFlow::Break() }
+                    if _cont { core::ops::ControlFlow::Continue(()) } else { core::ops::ControlFlow::Break(()) }
                 };
             if let Some(__b) = mod_api::backend_of(&*host) {
                 let _ = reply.send(crate::handles::format_debug_result(__b.entity_visit_parts(crate::handles::parse_ref::<mod_api::EntityRef>(&entity).expect("unknown handle"), &mut __cb_visit)));
@@ -12740,7 +12740,7 @@ pub fn dispatch_server(cmd: HostCommand, host: &mut dyn mod_api::ServerHost) {
             let __cb_visit = |_| -> core::ops::ControlFlow<()> {
                     let _json = "".to_string();
                     let _cont = crate::jni::invoke_callback(visit, &_json);
-                    if _cont { core::ops::ControlFlow::Continue() } else { core::ops::ControlFlow::Break() }
+                    if _cont { core::ops::ControlFlow::Continue(()) } else { core::ops::ControlFlow::Break(()) }
                 };
             if let Some(__b) = mod_api::backend_of(&*host) {
                 let _ = reply.send(crate::handles::format_debug_result(__b.entity_visit_passengers(crate::handles::parse_ref::<mod_api::EntityRef>(&entity).expect("unknown handle"), &mut __cb_visit)));
@@ -12766,7 +12766,7 @@ pub fn dispatch_server(cmd: HostCommand, host: &mut dyn mod_api::ServerHost) {
             let __cb_visit = |_| -> core::ops::ControlFlow<()> {
                     let _json = "".to_string();
                     let _cont = crate::jni::invoke_callback(visit, &_json);
-                    if _cont { core::ops::ControlFlow::Continue() } else { core::ops::ControlFlow::Break() }
+                    if _cont { core::ops::ControlFlow::Continue(()) } else { core::ops::ControlFlow::Break(()) }
                 };
             if let Some(__b) = mod_api::backend_of(&*host) {
                 let _ = reply.send(crate::handles::format_debug_result(__b.entity_visit_indirect_passengers(crate::handles::parse_ref::<mod_api::EntityRef>(&entity).expect("unknown handle"), &mut __cb_visit)));
@@ -13438,7 +13438,7 @@ pub fn dispatch_server(cmd: HostCommand, host: &mut dyn mod_api::ServerHost) {
             let __cb_visit = |_| -> core::ops::ControlFlow<()> {
                     let _json = "".to_string();
                     let _cont = crate::jni::invoke_callback(visit, &_json);
-                    if _cont { core::ops::ControlFlow::Continue() } else { core::ops::ControlFlow::Break() }
+                    if _cont { core::ops::ControlFlow::Continue(()) } else { core::ops::ControlFlow::Break(()) }
                 };
             let _ = reply.send(crate::handles::format_debug_result(host.visit_registry_entries(&registry, &mut __cb_visit)));
         }
@@ -13771,7 +13771,7 @@ pub fn dispatch_server(cmd: HostCommand, host: &mut dyn mod_api::ServerHost) {
             let __cb_visit = |_| -> core::ops::ControlFlow<()> {
                     let _json = "".to_string();
                     let _cont = crate::jni::invoke_callback(visit, &_json);
-                    if _cont { core::ops::ControlFlow::Continue() } else { core::ops::ControlFlow::Break() }
+                    if _cont { core::ops::ControlFlow::Continue(()) } else { core::ops::ControlFlow::Break(()) }
                 };
             if let Some(__b) = mod_api::backend_of(&*host) {
                 let _ = reply.send(crate::handles::format_debug_result(__b.chunk_visit_watchers(crate::handles::parse_ref::<mod_api::ChunkRef>(&chunk).expect("unknown handle"), &mut __cb_visit)));
@@ -13790,7 +13790,7 @@ pub fn dispatch_server(cmd: HostCommand, host: &mut dyn mod_api::ServerHost) {
             let __cb_visit = |_| -> core::ops::ControlFlow<()> {
                     let _json = "".to_string();
                     let _cont = crate::jni::invoke_callback(visit, &_json);
-                    if _cont { core::ops::ControlFlow::Continue() } else { core::ops::ControlFlow::Break() }
+                    if _cont { core::ops::ControlFlow::Continue(()) } else { core::ops::ControlFlow::Break(()) }
                 };
             if let Some(__b) = mod_api::backend_of(&*host) {
                 let _ = reply.send(crate::handles::format_debug_result(__b.level_visit_loaded_chunks(crate::handles::parse_ref::<mod_api::LevelRef>(&level).expect("unknown handle"), &mut __cb_visit)));
@@ -13856,7 +13856,7 @@ pub fn dispatch_server(cmd: HostCommand, host: &mut dyn mod_api::ServerHost) {
             let __cb_visit = |_| -> core::ops::ControlFlow<()> {
                     let _json = "".to_string();
                     let _cont = crate::jni::invoke_callback(visit, &_json);
-                    if _cont { core::ops::ControlFlow::Continue() } else { core::ops::ControlFlow::Break() }
+                    if _cont { core::ops::ControlFlow::Continue(()) } else { core::ops::ControlFlow::Break(()) }
                 };
             if let Some(__b) = mod_api::backend_of(&*host) {
                 let _ = reply.send(crate::handles::format_debug_result(__b.level_visit_block_collision(crate::handles::parse_ref::<mod_api::LevelRef>(&level).expect("unknown handle"), crate::handles::parse_arr::<i32, 3>(&pos).expect("invalid array"), &mut __cb_visit)));
@@ -13926,7 +13926,7 @@ pub fn dispatch_server(cmd: HostCommand, host: &mut dyn mod_api::ServerHost) {
             let __cb_visit = |_| -> core::ops::ControlFlow<()> {
                     let _json = "".to_string();
                     let _cont = crate::jni::invoke_callback(visit, &_json);
-                    if _cont { core::ops::ControlFlow::Continue() } else { core::ops::ControlFlow::Break() }
+                    if _cont { core::ops::ControlFlow::Continue(()) } else { core::ops::ControlFlow::Break(()) }
                 };
             if let Some(__b) = mod_api::backend_of(&*host) {
                 let _ = reply.send(crate::handles::format_debug_result(__b.level_visit_datapack_entries(crate::handles::parse_ref::<mod_api::LevelRef>(&level).expect("unknown handle"), &registry, &mut __cb_visit)));
@@ -14148,7 +14148,7 @@ pub fn dispatch_server(cmd: HostCommand, host: &mut dyn mod_api::ServerHost) {
             let __cb_visit = |_| -> core::ops::ControlFlow<()> {
                     let _json = "".to_string();
                     let _cont = crate::jni::invoke_callback(visit, &_json);
-                    if _cont { core::ops::ControlFlow::Continue() } else { core::ops::ControlFlow::Break() }
+                    if _cont { core::ops::ControlFlow::Continue(()) } else { core::ops::ControlFlow::Break(()) }
                 };
             if let Some(__b) = mod_api::backend_of(&*host) {
                 let _ = reply.send(crate::handles::format_debug_result(__b.level_visit_all_entities(crate::handles::parse_ref::<mod_api::LevelRef>(&level).expect("unknown handle"), &mut __cb_visit)));
@@ -14160,7 +14160,7 @@ pub fn dispatch_server(cmd: HostCommand, host: &mut dyn mod_api::ServerHost) {
             let __cb_visit = |_| -> core::ops::ControlFlow<()> {
                     let _json = "".to_string();
                     let _cont = crate::jni::invoke_callback(visit, &_json);
-                    if _cont { core::ops::ControlFlow::Continue() } else { core::ops::ControlFlow::Break() }
+                    if _cont { core::ops::ControlFlow::Continue(()) } else { core::ops::ControlFlow::Break(()) }
                 };
             if let Some(__b) = mod_api::backend_of(&*host) {
                 let _ = reply.send(crate::handles::format_debug_result(__b.level_visit_entities_in(crate::handles::parse_ref::<mod_api::LevelRef>(&level).expect("unknown handle"), crate::handles::parse_arr::<f64, 3>(&min).expect("invalid array"), crate::handles::parse_arr::<f64, 3>(&max).expect("invalid array"), &mut __cb_visit)));
@@ -14172,7 +14172,7 @@ pub fn dispatch_server(cmd: HostCommand, host: &mut dyn mod_api::ServerHost) {
             let __cb_visit = |_| -> core::ops::ControlFlow<()> {
                     let _json = "".to_string();
                     let _cont = crate::jni::invoke_callback(visit, &_json);
-                    if _cont { core::ops::ControlFlow::Continue() } else { core::ops::ControlFlow::Break() }
+                    if _cont { core::ops::ControlFlow::Continue(()) } else { core::ops::ControlFlow::Break(()) }
                 };
             if let Some(__b) = mod_api::backend_of(&*host) {
                 let _ = reply.send(crate::handles::format_debug_result(__b.level_visit_online_players(crate::handles::parse_ref::<mod_api::LevelRef>(&level).expect("unknown handle"), &mut __cb_visit)));
@@ -14184,7 +14184,7 @@ pub fn dispatch_server(cmd: HostCommand, host: &mut dyn mod_api::ServerHost) {
             let __cb_visit = |_| -> core::ops::ControlFlow<()> {
                     let _json = "".to_string();
                     let _cont = crate::jni::invoke_callback(visit, &_json);
-                    if _cont { core::ops::ControlFlow::Continue() } else { core::ops::ControlFlow::Break() }
+                    if _cont { core::ops::ControlFlow::Continue(()) } else { core::ops::ControlFlow::Break(()) }
                 };
             if let Some(__b) = mod_api::backend_of(&*host) {
                 let _ = reply.send(crate::handles::format_debug_result(__b.level_visit_experience_orbs(crate::handles::parse_ref::<mod_api::LevelRef>(&level).expect("unknown handle"), crate::handles::parse_arr::<f64, 3>(&min).expect("invalid array"), crate::handles::parse_arr::<f64, 3>(&max).expect("invalid array"), &mut __cb_visit)));
@@ -14243,7 +14243,7 @@ pub fn dispatch_server(cmd: HostCommand, host: &mut dyn mod_api::ServerHost) {
             let __cb_visit = |_, _| -> core::ops::ControlFlow<()> {
                     let _json = "".to_string();
                     let _cont = crate::jni::invoke_callback(visit, &_json);
-                    if _cont { core::ops::ControlFlow::Continue() } else { core::ops::ControlFlow::Break() }
+                    if _cont { core::ops::ControlFlow::Continue(()) } else { core::ops::ControlFlow::Break(()) }
                 };
             if let Some(__b) = mod_api::backend_mut_of(host) {
                 let _ = reply.send(crate::handles::format_debug_result(__b.level_visit_entities_in_parked(crate::handles::parse_ref::<mod_api::LevelRef>(&level).expect("unknown handle"), crate::handles::parse_arr::<f64, 3>(&min).expect("invalid array"), crate::handles::parse_arr::<f64, 3>(&max).expect("invalid array"), &mut __cb_visit)));
@@ -14370,7 +14370,7 @@ pub fn dispatch_server(cmd: HostCommand, host: &mut dyn mod_api::ServerHost) {
             let __cb_visit = |_, _| -> core::ops::ControlFlow<()> {
                     let _json = "".to_string();
                     let _cont = crate::jni::invoke_callback(visit, &_json);
-                    if _cont { core::ops::ControlFlow::Continue() } else { core::ops::ControlFlow::Break() }
+                    if _cont { core::ops::ControlFlow::Continue(()) } else { core::ops::ControlFlow::Break(()) }
                 };
             if let Some(__b) = mod_api::backend_of(&*host) {
                 let _ = reply.send(crate::handles::format_debug_result(__b.level_visit_game_rules(crate::handles::parse_ref::<mod_api::LevelRef>(&level).expect("unknown handle"), &mut __cb_visit)));
@@ -14407,7 +14407,7 @@ pub fn dispatch_server(cmd: HostCommand, host: &mut dyn mod_api::ServerHost) {
             let __cb_visit = |_| -> core::ops::ControlFlow<()> {
                     let _json = "".to_string();
                     let _cont = crate::jni::invoke_callback(visit, &_json);
-                    if _cont { core::ops::ControlFlow::Continue() } else { core::ops::ControlFlow::Break() }
+                    if _cont { core::ops::ControlFlow::Continue(()) } else { core::ops::ControlFlow::Break(()) }
                 };
             if let Some(__b) = mod_api::backend_of(&*host) {
                 let _ = reply.send(crate::handles::format_debug_result(__b.level_visit_raids(crate::handles::parse_ref::<mod_api::LevelRef>(&level).expect("unknown handle"), &mut __cb_visit)));
@@ -14557,7 +14557,7 @@ pub fn dispatch_server(cmd: HostCommand, host: &mut dyn mod_api::ServerHost) {
             let __cb_visit = |_| -> core::ops::ControlFlow<()> {
                     let _json = "".to_string();
                     let _cont = crate::jni::invoke_callback(visit, &_json);
-                    if _cont { core::ops::ControlFlow::Continue() } else { core::ops::ControlFlow::Break() }
+                    if _cont { core::ops::ControlFlow::Continue(()) } else { core::ops::ControlFlow::Break(()) }
                 };
             if let Some(__b) = mod_api::backend_of(&*host) {
                 let _ = reply.send(crate::handles::format_debug_result(__b.level_visit_forced_chunks(crate::handles::parse_ref::<mod_api::LevelRef>(&level).expect("unknown handle"), &mut __cb_visit)));
@@ -14881,7 +14881,7 @@ pub fn dispatch_server(cmd: HostCommand, host: &mut dyn mod_api::ServerHost) {
             let __cb_visit = |_| -> core::ops::ControlFlow<()> {
                     let _json = "".to_string();
                     let _cont = crate::jni::invoke_callback(visit, &_json);
-                    if _cont { core::ops::ControlFlow::Continue() } else { core::ops::ControlFlow::Break() }
+                    if _cont { core::ops::ControlFlow::Continue(()) } else { core::ops::ControlFlow::Break(()) }
                 };
             if let Some(__b) = mod_api::backend_of(&*host) {
                 let _ = reply.send(crate::handles::format_debug_result(__b.living_visit_effects(crate::handles::parse_ref::<mod_api::LivingRef>(&living).expect("unknown handle"), &mut __cb_visit)));
@@ -15013,7 +15013,7 @@ pub fn dispatch_server(cmd: HostCommand, host: &mut dyn mod_api::ServerHost) {
             let __cb_visit = |_| -> core::ops::ControlFlow<()> {
                     let _json = "".to_string();
                     let _cont = crate::jni::invoke_callback(visit, &_json);
-                    if _cont { core::ops::ControlFlow::Continue() } else { core::ops::ControlFlow::Break() }
+                    if _cont { core::ops::ControlFlow::Continue(()) } else { core::ops::ControlFlow::Break(()) }
                 };
             if let Some(__b) = mod_api::backend_of(&*host) {
                 let _ = reply.send(crate::handles::format_debug_result(__b.living_visit_attributes(crate::handles::parse_ref::<mod_api::LivingRef>(&living).expect("unknown handle"), &mut __cb_visit)));
@@ -15025,7 +15025,7 @@ pub fn dispatch_server(cmd: HostCommand, host: &mut dyn mod_api::ServerHost) {
             let __cb_visit = |_| -> core::ops::ControlFlow<()> {
                     let _json = "".to_string();
                     let _cont = crate::jni::invoke_callback(visit, &_json);
-                    if _cont { core::ops::ControlFlow::Continue() } else { core::ops::ControlFlow::Break() }
+                    if _cont { core::ops::ControlFlow::Continue(()) } else { core::ops::ControlFlow::Break(()) }
                 };
             if let Some(__b) = mod_api::backend_of(&*host) {
                 let _ = reply.send(crate::handles::format_debug_result(__b.living_visit_attribute_modifiers(crate::handles::parse_ref::<mod_api::LivingRef>(&living).expect("unknown handle"), &id, &mut __cb_visit)));
@@ -16783,7 +16783,7 @@ pub fn dispatch_server(cmd: HostCommand, host: &mut dyn mod_api::ServerHost) {
             let __cb_visit = |_| -> core::ops::ControlFlow<()> {
                     let _json = "".to_string();
                     let _cont = crate::jni::invoke_callback(visit, &_json);
-                    if _cont { core::ops::ControlFlow::Continue() } else { core::ops::ControlFlow::Break() }
+                    if _cont { core::ops::ControlFlow::Continue(()) } else { core::ops::ControlFlow::Break(()) }
                 };
             if let Some(__b) = mod_api::backend_of(&*host) {
                 let _ = reply.send(crate::handles::format_debug_result(__b.player_visit_discovered_recipes(crate::handles::parse_ref::<mod_api::PlayerRef>(&player).expect("unknown handle"), &mut __cb_visit)));
@@ -17241,7 +17241,7 @@ pub fn dispatch_server(cmd: HostCommand, host: &mut dyn mod_api::ServerHost) {
             let __cb_visit = |_| -> core::ops::ControlFlow<()> {
                     let _json = "".to_string();
                     let _cont = crate::jni::invoke_callback(visit, &_json);
-                    if _cont { core::ops::ControlFlow::Continue() } else { core::ops::ControlFlow::Break() }
+                    if _cont { core::ops::ControlFlow::Continue(()) } else { core::ops::ControlFlow::Break(()) }
                 };
             if let Some(__b) = mod_api::backend_of(&*host) {
                 let _ = reply.send(crate::handles::format_debug_result(__b.raid_visit_raiders(crate::handles::parse_ref::<mod_api::RaidRef>(&raid).expect("unknown handle"), &mut __cb_visit)));
@@ -17253,7 +17253,7 @@ pub fn dispatch_server(cmd: HostCommand, host: &mut dyn mod_api::ServerHost) {
             let __cb_visit = |_| -> core::ops::ControlFlow<()> {
                     let _json = "".to_string();
                     let _cont = crate::jni::invoke_callback(visit, &_json);
-                    if _cont { core::ops::ControlFlow::Continue() } else { core::ops::ControlFlow::Break() }
+                    if _cont { core::ops::ControlFlow::Continue(()) } else { core::ops::ControlFlow::Break(()) }
                 };
             if let Some(__b) = mod_api::backend_of(&*host) {
                 let _ = reply.send(crate::handles::format_debug_result(__b.raid_visit_wave_raiders(crate::handles::parse_ref::<mod_api::RaidRef>(&raid).expect("unknown handle"), wave, &mut __cb_visit)));
@@ -17265,7 +17265,7 @@ pub fn dispatch_server(cmd: HostCommand, host: &mut dyn mod_api::ServerHost) {
             let __cb_visit = |_| -> core::ops::ControlFlow<()> {
                     let _json = "".to_string();
                     let _cont = crate::jni::invoke_callback(visit, &_json);
-                    if _cont { core::ops::ControlFlow::Continue() } else { core::ops::ControlFlow::Break() }
+                    if _cont { core::ops::ControlFlow::Continue(()) } else { core::ops::ControlFlow::Break(()) }
                 };
             if let Some(__b) = mod_api::backend_of(&*host) {
                 let _ = reply.send(crate::handles::format_debug_result(__b.raid_visit_heroes(crate::handles::parse_ref::<mod_api::RaidRef>(&raid).expect("unknown handle"), &mut __cb_visit)));
@@ -17333,7 +17333,7 @@ pub fn dispatch_server(cmd: HostCommand, host: &mut dyn mod_api::ServerHost) {
             let __cb_visit = |_| -> core::ops::ControlFlow<()> {
                     let _json = "".to_string();
                     let _cont = crate::jni::invoke_callback(visit, &_json);
-                    if _cont { core::ops::ControlFlow::Continue() } else { core::ops::ControlFlow::Break() }
+                    if _cont { core::ops::ControlFlow::Continue(()) } else { core::ops::ControlFlow::Break(()) }
                 };
             let _ = reply.send(crate::handles::format_debug_result(host.visit_objectives(&mut __cb_visit)));
         }
@@ -17356,7 +17356,7 @@ pub fn dispatch_server(cmd: HostCommand, host: &mut dyn mod_api::ServerHost) {
             let __cb_visit = |_| -> core::ops::ControlFlow<()> {
                     let _json = "".to_string();
                     let _cont = crate::jni::invoke_callback(visit, &_json);
-                    if _cont { core::ops::ControlFlow::Continue() } else { core::ops::ControlFlow::Break() }
+                    if _cont { core::ops::ControlFlow::Continue(()) } else { core::ops::ControlFlow::Break(()) }
                 };
             let _ = reply.send(crate::handles::format_debug_result(host.visit_teams(&mut __cb_visit)));
         }
@@ -17413,7 +17413,7 @@ pub fn dispatch_server(cmd: HostCommand, host: &mut dyn mod_api::ServerHost) {
             let __cb_visit = |_| -> core::ops::ControlFlow<()> {
                     let _json = "".to_string();
                     let _cont = crate::jni::invoke_callback(visit, &_json);
-                    if _cont { core::ops::ControlFlow::Continue() } else { core::ops::ControlFlow::Break() }
+                    if _cont { core::ops::ControlFlow::Continue(()) } else { core::ops::ControlFlow::Break(()) }
                 };
             if let Some(__b) = mod_api::backend_of(&*host) {
                 let _ = reply.send(crate::handles::format_debug_result(__b.objective_visit_slots(crate::handles::parse_ref::<mod_api::ObjectiveRef>(&objective).expect("unknown handle"), &mut __cb_visit)));
@@ -17429,7 +17429,7 @@ pub fn dispatch_server(cmd: HostCommand, host: &mut dyn mod_api::ServerHost) {
             let __cb_visit = |_| -> core::ops::ControlFlow<()> {
                     let _json = "".to_string();
                     let _cont = crate::jni::invoke_callback(visit, &_json);
-                    if _cont { core::ops::ControlFlow::Continue() } else { core::ops::ControlFlow::Break() }
+                    if _cont { core::ops::ControlFlow::Continue(()) } else { core::ops::ControlFlow::Break(()) }
                 };
             if let Some(__b) = mod_api::backend_of(&*host) {
                 let _ = reply.send(crate::handles::format_debug_result(__b.objective_visit_scores(crate::handles::parse_ref::<mod_api::ObjectiveRef>(&objective).expect("unknown handle"), &mut __cb_visit)));
@@ -17515,7 +17515,7 @@ pub fn dispatch_server(cmd: HostCommand, host: &mut dyn mod_api::ServerHost) {
             let __cb_visit = |_| -> core::ops::ControlFlow<()> {
                     let _json = "".to_string();
                     let _cont = crate::jni::invoke_callback(visit, &_json);
-                    if _cont { core::ops::ControlFlow::Continue() } else { core::ops::ControlFlow::Break() }
+                    if _cont { core::ops::ControlFlow::Continue(()) } else { core::ops::ControlFlow::Break(()) }
                 };
             if let Some(__b) = mod_api::backend_of(&*host) {
                 let _ = reply.send(crate::handles::format_debug_result(__b.team_visit_members(crate::handles::parse_ref::<mod_api::TeamRef>(&team).expect("unknown handle"), &mut __cb_visit)));
@@ -17671,7 +17671,7 @@ pub fn dispatch_server(cmd: HostCommand, host: &mut dyn mod_api::ServerHost) {
             let __cb_visit = |_| -> core::ops::ControlFlow<()> {
                     let _json = "".to_string();
                     let _cont = crate::jni::invoke_callback(visit, &_json);
-                    if _cont { core::ops::ControlFlow::Continue() } else { core::ops::ControlFlow::Break() }
+                    if _cont { core::ops::ControlFlow::Continue(()) } else { core::ops::ControlFlow::Break(()) }
                 };
             let _ = reply.send(crate::handles::format_debug_result(host.levels().visit_levels(&mut __cb_visit)));
         }
@@ -17991,7 +17991,7 @@ pub fn dispatch_client(cmd: HostCommand, host: &mut dyn mod_api::ClientHost) {
             let __cb_visit = |_| -> core::ops::ControlFlow<()> {
                     let _json = "".to_string();
                     let _cont = crate::jni::invoke_callback(visit, &_json);
-                    if _cont { core::ops::ControlFlow::Continue() } else { core::ops::ControlFlow::Break() }
+                    if _cont { core::ops::ControlFlow::Continue(()) } else { core::ops::ControlFlow::Break(()) }
                 };
             let _ = reply.send(format!("{:?}", host.visit_rendered_chunk_columns(&mut __cb_visit)));
         }
