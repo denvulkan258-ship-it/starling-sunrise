@@ -125,6 +125,10 @@ PRIMS = frozenset(
 )
 REF_RE = re.compile(r"^[A-Z][A-Za-z0-9]*Ref$")
 ARR_RE = re.compile(r"^\[([A-Za-z0-9_]+);\s*(\d+)\]$")
+# Detecta &mut dyn FnMut(...) e extrai os tipos de argumento.
+CB_FNMUT_RE = re.compile(
+    r"&mut\s+dyn\s+(?:for<'[^']*>\s*)?FnMut\(([^)]*)\)"
+)
 # Handle-backed return types with no Debug impl of their own.
 HANDLE_RET = frozenset({"ClientExecutor"})
 # Inner shapes no string rule exists for (trait objects, closures, channels):
@@ -295,6 +299,123 @@ def param_conv(ptype: str, sn: str):
     return None
 
 
+# ---------------------------------------------------------------------------
+# Callback (FnMut) support: Java passes a u64 handle; Rust builds a closure
+# that serialises arguments to JSON and invokes the Java listener via
+# crate::jni::invoke_callback(handle, json).
+# ---------------------------------------------------------------------------
+
+def is_callback_type(t: str) -> bool:
+    return bool(CB_FNMUT_RE.search(t))
+
+
+def callback_arg_types(t: str) -> list[str]:
+    """Extrai os tipos de argumento de &mut dyn FnMut(A, B) -> R."""
+    m = CB_FNMUT_RE.search(t)
+    if not m:
+        return []
+    args_str = m.group(1)
+    parts = split_top_level(args_str)
+    result = []
+    for p in parts:
+        p = p.strip()
+        p = p.replace("&mut ", "").replace("& ", "").replace("mut ", "")
+        p = re.sub(r"&'[a-z]+\s*", "", p)
+        p = p.strip()
+        if p:
+            result.append(p)
+    return result
+
+
+def callback_ret_type(t: str) -> str:
+    """Extrai o tipo de retorno do FnMut, ou '()' se não houver."""
+    m = re.search(r"->\s*([^;)]+)", t)
+    if m:
+        return m.group(1).strip()
+    return "()"
+
+
+def callback_param_conv(ptype: str, sn: str, handle_var: str = "callback_handle"):
+    """Para um parâmetro FnMut, retorna (pre_lines, call_arg).
+
+    pre_lines cria um closure Rust que serializa os argumentos em JSON e
+    chama invoke_callback. call_arg é `&mut __cb_{sn}` para passar ao host.
+    """
+    arg_types = callback_arg_types(ptype)
+    ret_ty = callback_ret_type(ptype)
+    cb_name = f"__cb_{sn}"
+
+    # Declaração dos argumentos do closure com tipos qualificados.
+    arg_decls = []
+    for i, at in enumerate(arg_types):
+        q = at
+        if at in PRIMS:
+            q = at
+        elif is_handle_type(at):
+            q = f"mod_api::{at}"
+        else:
+            q = f"mod_api::{at}"
+        arg_decls.append(f"arg{i}: {q}")
+    arg_decl_str = ", ".join(arg_decls)
+
+    # Serialização de cada argumento para JSON.
+    serialise_lines = []
+    for i, at in enumerate(arg_types):
+        var = f"arg{i}"
+        if is_handle_type(at):
+            # Handle: guarda o id decimal (já vem como String do Java).
+            serialise_lines.append(
+                f'let s{i} = format!("{{\\\"{at.lower()}\\\":\\\"{var}\\\"}}");'
+            )
+        elif at in PRIMS:
+            serialise_lines.append(
+                f'let s{i} = format!("{{\\\"{at}\\\":{{}}}}", {var});'
+            )
+        elif at == "&str":
+            serialise_lines.append(
+                f'let s{i} = format!("{{\\\"str\\\":\\\"{var}\\\"}}");'
+            )
+        elif at == "String":
+            serialise_lines.append(
+                f'let s{i} = format!("{{\\\"str\\\":\\\"{var}\\\"}}");'
+            )
+        elif at == "[i32; 3]" or at == "[f64; 3]":
+            serialise_lines.append(
+                f'let s{i} = format!("{{\\\"pos\\\":[{var}[0],{var}[1],{var}[2]]}}");'
+            )
+        elif at == "[i32; 2]" or at == "[f64; 2]":
+            serialise_lines.append(
+                f'let s{i} = format!("{{\\\"pos\\\":[{var}[0],{var}[1]]}}");'
+            )
+        elif at == "bool":
+            serialise_lines.append(
+                f'let s{i} = format!("{{\\\"bool\\\":{var}}}");'
+            )
+        else:
+            serialise_lines.append(
+                'let s' + str(i) + ' = format!("{\\\"' + at.lower() + '\\\":{' + var + ':?}}");'
+            )
+
+    json_parts = ", ".join(f's{i}' for i in range(len(arg_types)))
+    if not json_parts:
+        json_expr = '"{}"'
+    else:
+        json_expr = f'format!("{{{{{json_parts}}}}}")'
+
+    # O closure captura `handle_var` (u64) do escopo externo.
+    pre = [
+        f"let {cb_name} = |{arg_decl_str}| -> {ret_ty} {{",
+    ]
+    pre.extend(f"        {l}" for l in serialise_lines)
+    pre.append(f"        let _json = {json_expr};")
+    pre.append(f"        crate::jni::invoke_callback({handle_var}, &_json)")
+    if ret_ty == "core::ops::ControlFlow<()>":
+        pre.append("    }")
+    else:
+        pre.append("    };")
+    return pre, f"&mut {cb_name}"
+
+
 def ret_stmts(ret: str, call: str):
     """Statements (indentation added by the caller) that send `call`'s value on
     the reply channel, or None when the return shape has no string rule."""
@@ -424,6 +545,12 @@ def main():
                 safe_name = f"{safe_name}_{idx}"
             used_names.add(safe_name)
             p_owned, p_jni, p_cat = map_type(ptype)
+            if is_callback_type(ptype):
+                # Callback: Java passa u64 handle; Rust constrói closure que
+                # invoca via JNI reverso.
+                p_owned = "u64"
+                p_jni = "jlong"
+                p_cat = "callback"
             if p_cat == "opaque":
                 all_direct = False
             mapped_params.append((safe_name, ptype, p_owned, p_jni, p_cat))
@@ -477,8 +604,11 @@ def main():
         call_args = []
         params_ok = single_fn
         if params_ok:
-            for sn, ptype, _, _, _ in mapped_params:
-                conv = param_conv(ptype, sn)
+            for sn, ptype, _, _, pcat in mapped_params:
+                if pcat == "callback":
+                    conv = callback_param_conv(ptype, sn, handle_var=sn)
+                else:
+                    conv = param_conv(ptype, sn)
                 if conv is None:
                     params_ok = False
                     break
@@ -567,6 +697,9 @@ def main():
                     init_fields.append(f"{sn}: {sn} != 0")
                 else:
                     init_fields.append(f"{sn}: {sn} as {po}")
+            elif pcat == "callback":
+                jni_params.append(f"{sn}: jlong")
+                init_fields.append(f"{sn}: {sn} as u64")
             else:
                 jni_params.append(f"{sn}: *mut std::ffi::c_void")
                 init_fields.append(f"{sn}: crate::jni::jstring_to_string(_env, {sn})")

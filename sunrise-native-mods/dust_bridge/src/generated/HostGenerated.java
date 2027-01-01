@@ -144,7 +144,7 @@ public final class HostGenerated {
     public static native String blockStatesBackendBlockMetadataProperty(String state, String name);
 
     /** `BlockStatesBackend::block_metadata_visit_properties` (both) */
-    public static native String blockStatesBackendBlockMetadataVisitProperties(String state, String visit);
+    public static native String blockStatesBackendBlockMetadataVisitProperties(String state, long visit);
 
     /** `BlockStatesBackend::block_metadata_with` (both) */
     public static native String blockStatesBackendBlockMetadataWith(String state, String name, String value);
@@ -531,7 +531,7 @@ public final class HostGenerated {
     public static native void clientRenderClientHostSetBlocksDirty(String min, String max);
 
     /** `ClientRenderClientHost::visit_rendered_chunk_columns` (client) */
-    public static native String clientRenderClientHostVisitRenderedChunkColumns(String visit);
+    public static native String clientRenderClientHostVisitRenderedChunkColumns(long visit);
 
     /** `ClientRenderClientHost::refresh_biome_colors` (client) */
     public static native void clientRenderClientHostRefreshBiomeColors();
@@ -645,10 +645,10 @@ public final class HostGenerated {
     public static native String clientRenderClientBackendRenderTargetSize(String target);
 
     /** `ClientTextClientHost::visit_text_visual_order` (client) */
-    public static native boolean clientTextClientHostVisitTextVisualOrder(String text, String visit);
+    public static native boolean clientTextClientHostVisitTextVisualOrder(String text, long visit);
 
     /** `ClientTextClientHost::visit_text_lines` (server) */
-    public static native String clientTextClientHostVisitTextLines(String text, String spec, String visit);
+    public static native String clientTextClientHostVisitTextLines(String text, String spec, long visit);
 
     /** `ClientTextClientHost::text_width` (client) */
     public static native int clientTextClientHostTextWidth(String text);
@@ -783,7 +783,7 @@ public final class HostGenerated {
     public static native void configServerHostTickStats();
 
     /** `ConfigServerHost::visit_tick_times` (server) */
-    public static native String configServerHostVisitTickTimes(String visit);
+    public static native String configServerHostVisitTickTimes(long visit);
 
     /** `ConfigServerHost::server_view_distance` (server) */
     public static native String configServerHostServerViewDistance();
@@ -810,7 +810,7 @@ public final class HostGenerated {
     public static native String configServerHostWorldDir();
 
     /** `ConfigServerHost::visit_game_rules` (server) */
-    public static native String configServerHostVisitGameRules(String visit);
+    public static native String configServerHostVisitGameRules(long visit);
 
     /** `ConfigServerHost::game_rule` (server) */
     public static native String configServerHostGameRule(String id);
@@ -915,7 +915,7 @@ public final class HostGenerated {
     public static native String displaysBackendDisplayBlockState(String display);
 
     /** `DisplaysBackend::display_item_stack` (server) */
-    public static native String displaysBackendDisplayItemStack(String display, String read);
+    public static native String displaysBackendDisplayItemStack(String display, long read);
 
     /** `DisplaysBackend::display_item_context` (server) */
     public static native String displaysBackendDisplayItemContext(String display);
@@ -1017,7 +1017,7 @@ public final class HostGenerated {
     public static native String drawContextTextWithFont(String font, String text, String at, int argb, boolean shadow);
 
     /** `DrawContext::with_tooltip_font_raw` (server) */
-    public static native void drawContextWithTooltipFontRaw(String font, String f);
+    public static native void drawContextWithTooltipFontRaw(String font, long f);
 
     /** `DrawContext::text_scaled` (server) */
     public static native void drawContextTextScaled(String text, String at, float scale, int argb, boolean shadow);
@@ -1026,7 +1026,7 @@ public final class HostGenerated {
     public static native boolean drawContextItemStack(String stack, String at, float size);
 
     /** `DrawContext::draw_gui` (server) */
-    public static native String drawContextDrawGui(String draw);
+    public static native String drawContextDrawGui(long draw);
 
     /** `DrawContext::gui_nine_slice` (server) */
     public static native void drawContextGuiNineSlice(String sprite, String rect, int color);
@@ -1044,7 +1044,7 @@ public final class HostGenerated {
     public static native String drawContextDrawScene(String rect, String scene, String view);
 
     /** `DrawContext::with_scissor` (server) */
-    public static native String drawContextWithScissor(String rect, String draw);
+    public static native String drawContextWithScissor(String rect, long draw);
 
     /** `DrawContext::entity` (server) */
     public static native String drawContextEntity(String entity, String view);
@@ -1227,7 +1227,7 @@ public final class HostGenerated {
     public static native String worldDrawContextDrawModelInstances(String model, String instances);
 
     /** `WorldDrawContext::with_pipeline_modifier` (server) */
-    public static native void worldDrawContextWithPipelineModifier(String modifier, String draw);
+    public static native void worldDrawContextWithPipelineModifier(String modifier, long draw);
 
     /** `WorldDrawContext::set_pack_uniform` (server) */
     public static native boolean worldDrawContextSetPackUniform(String name, String value);
@@ -1290,10 +1290,10 @@ public final class HostGenerated {
     public static native String frameGraphContextCreateTransient(String desc);
 
     /** `FrameGraphContext::add_pass` (server) */
-    public static native String frameGraphContextAddPass(String desc, String record);
+    public static native String frameGraphContextAddPass(String desc, long record);
 
     /** `FrameGraphContext::add_compute_pass` (server) */
-    public static native String frameGraphContextAddComputePass(String desc, String record);
+    public static native String frameGraphContextAddComputePass(String desc, long record);
 
     /** `EffectsClientHost::muffle_sounds` (server) */
     public static native boolean effectsClientHostMuffleSounds(float amount, float lowpass, int ticks, String exempt);
@@ -1398,7 +1398,7 @@ public final class HostGenerated {
     public static native boolean entityActionsBackendMutEntityPlaySeededBoundSound(String entity, String sound, String source, float volume, float pitch, String except, long seed);
 
     /** `EntityAirFluidsBackend::entity_visit_fluid_heights` (both) */
-    public static native String entityAirFluidsBackendEntityVisitFluidHeights(String entity, String visit);
+    public static native String entityAirFluidsBackendEntityVisitFluidHeights(String entity, long visit);
 
     /** `EntityAirFluidsBackend::entity_eye_fluid` (both) */
     public static native String entityAirFluidsBackendEntityEyeFluid(String entity);
@@ -1539,7 +1539,7 @@ public final class HostGenerated {
     public static native String entityIdentityBackendEntityClassification(String entity);
 
     /** `EntityIdentityBackend::entity_visit_trackers` (server) */
-    public static native String entityIdentityBackendEntityVisitTrackers(String entity, String visit);
+    public static native String entityIdentityBackendEntityVisitTrackers(String entity, long visit);
 
     /** `EntityIdentityBackend::entity_kind` (both) */
     public static native String entityIdentityBackendEntityKind(String entity);
@@ -1557,7 +1557,7 @@ public final class HostGenerated {
     public static native String entityIdentityBackendEntityPickResult(String entity);
 
     /** `EntityIdentityBackend::entity_visit_parts` (both) */
-    public static native String entityIdentityBackendEntityVisitParts(String entity, String visit);
+    public static native String entityIdentityBackendEntityVisitParts(String entity, long visit);
 
     /** `EntityIdentityBackend::entity_sound_source` (server) */
     public static native String entityIdentityBackendEntitySoundSource(String entity);
@@ -1725,7 +1725,7 @@ public final class HostGenerated {
     public static native String entityRidingBackendEntityRootVehicle(String entity);
 
     /** `EntityRidingBackend::entity_visit_passengers` (both) */
-    public static native String entityRidingBackendEntityVisitPassengers(String entity, String visit);
+    public static native String entityRidingBackendEntityVisitPassengers(String entity, long visit);
 
     /** `EntityRidingBackend::entity_is_vehicle` (both) */
     public static native String entityRidingBackendEntityIsVehicle(String entity);
@@ -1734,7 +1734,7 @@ public final class HostGenerated {
     public static native String entityRidingBackendEntityShowsVehicleHealth(String entity);
 
     /** `EntityRidingBackend::entity_visit_indirect_passengers` (server) */
-    public static native String entityRidingBackendEntityVisitIndirectPassengers(String entity, String visit);
+    public static native String entityRidingBackendEntityVisitIndirectPassengers(String entity, long visit);
 
     /** `EntityRidingBackend::entity_controlling_passenger` (server) */
     public static native String entityRidingBackendEntityControllingPassenger(String entity);
@@ -1845,7 +1845,7 @@ public final class HostGenerated {
     public static native String itemEntitiesHostItemEntity(String entity);
 
     /** `ItemEntitiesBackend::item_entity_stack` (server) */
-    public static native String itemEntitiesBackendItemEntityStack(String item, String read);
+    public static native String itemEntitiesBackendItemEntityStack(String item, long read);
 
     /** `ItemEntitiesBackend::item_entity_pickup_delay` (server) */
     public static native String itemEntitiesBackendItemEntityPickupDelay(String item);
@@ -1998,7 +1998,7 @@ public final class HostGenerated {
     public static native String itemsBackendContainerSize(String at);
 
     /** `ItemsBackend::lend_container_stack` (server) */
-    public static native void itemsBackendLendContainerStack(String at, long slot, String read);
+    public static native void itemsBackendLendContainerStack(String at, long slot, long read);
 
     /** `ItemsBackend::container_slot_backing` (server) */
     public static native String itemsBackendContainerSlotBacking(String at, long slot);
@@ -2013,7 +2013,7 @@ public final class HostGenerated {
     public static native String itemsBackendContainerKindSpace(String at, String resource);
 
     /** `ItemsBackend::container_visit_entries` (server) */
-    public static native String itemsBackendContainerVisitEntries(String at, String visitor);
+    public static native String itemsBackendContainerVisitEntries(String at, long visitor);
 
     /** `ItemsBackend::item_has_enchantment_effect` (both) */
     public static native boolean itemsBackendItemHasEnchantmentEffect(String stack, String effect);
@@ -2082,10 +2082,10 @@ public final class HostGenerated {
     public static native long itemsBackendMutContainerExtractKind(String at, String resource, long amount, String tx);
 
     /** `ItemsBackendMut::game_stack` (server) */
-    public static native String itemsBackendMutGameStack(String place, String read);
+    public static native String itemsBackendMutGameStack(String place, long read);
 
     /** `ItemsBackendMut::game_edit_stack` (server) */
-    public static native String itemsBackendMutGameEditStack(String place, String tx, String edit);
+    public static native String itemsBackendMutGameEditStack(String place, String tx, long edit);
 
     /** `ItemsBackendMut::game_on_crafted_by` (server) */
     public static native String itemsBackendMutGameOnCraftedBy(String place, String tx, int amount);
@@ -2118,7 +2118,7 @@ public final class HostGenerated {
     public static native String keysHostRegistryEntry(String registry, String id);
 
     /** `KeysHost::visit_registry_entries` (both) */
-    public static native String keysHostVisitRegistryEntries(String registry, String visit);
+    public static native String keysHostVisitRegistryEntries(String registry, long visit);
 
     /** `KeysHost::registry_entry_in_tag` (both) */
     public static native String keysHostRegistryEntryInTag(String entry, String tag);
@@ -2211,7 +2211,7 @@ public final class HostGenerated {
     public static native String levelBlockUpdatesBackendMutLevelNeighborChanged(String level, String pos, String source);
 
     /** `LevelBlocksBackend::level_with_capability_site` (server) */
-    public static native String levelBlocksBackendLevelWithCapabilitySite(String at, String visit);
+    public static native String levelBlocksBackendLevelWithCapabilitySite(String at, long visit);
 
     /** `LevelBlocksBackend::level_can_survive` (both) */
     public static native String levelBlocksBackendLevelCanSurvive(String level, String pos, String state);
@@ -2307,19 +2307,19 @@ public final class HostGenerated {
     public static native String levelChunksBackendChunkSectionsWithBlock(String chunk, String block);
 
     /** `LevelChunksBackend::chunk_visit_watchers` (server) */
-    public static native String levelChunksBackendChunkVisitWatchers(String chunk, String visit);
+    public static native String levelChunksBackendChunkVisitWatchers(String chunk, long visit);
 
     /** `LevelChunksBackend::level_is_loaded` (both) */
     public static native boolean levelChunksBackendLevelIsLoaded(String level, String pos);
 
     /** `LevelChunksBackend::level_visit_loaded_chunks` (server) */
-    public static native String levelChunksBackendLevelVisitLoadedChunks(String level, String visit);
+    public static native String levelChunksBackendLevelVisitLoadedChunks(String level, long visit);
 
     /** `LevelChunksBackend::level_visit_surface_heights` (both) */
-    public static native String levelChunksBackendLevelVisitSurfaceHeights(String level, String columns, String heightmap, String visit);
+    public static native String levelChunksBackendLevelVisitSurfaceHeights(String level, String columns, String heightmap, long visit);
 
     /** `LevelChunksBackend::level_visit_columns` (server) */
-    public static native String levelChunksBackendLevelVisitColumns(String level, String columns, String heightmap, String range, String visit);
+    public static native String levelChunksBackendLevelVisitColumns(String level, String columns, String heightmap, String range, long visit);
 
     /** `LevelChunksBackend::chunk_snapshot` (both) */
     public static native String levelChunksBackendChunkSnapshot(String chunk);
@@ -2343,13 +2343,13 @@ public final class HostGenerated {
     public static native boolean levelChunksBackendMutLevelDrainChunkRequests(String level);
 
     /** `LevelCollisionBackend::level_visit_block_collision` (both) */
-    public static native String levelCollisionBackendLevelVisitBlockCollision(String level, String pos, String visit);
+    public static native String levelCollisionBackendLevelVisitBlockCollision(String level, String pos, long visit);
 
     /** `LevelCollisionBackend::level_block_floor_height` (both) */
     public static native String levelCollisionBackendLevelBlockFloorHeight(String level, String pos);
 
     /** `LevelCollisionBackend::level_visit_block_shape` (both) */
-    public static native String levelCollisionBackendLevelVisitBlockShape(String level, String state, String pos, String kind, String visit);
+    public static native String levelCollisionBackendLevelVisitBlockShape(String level, String state, String pos, String kind, long visit);
 
     /** `LevelCollisionBackend::level_state_is_suffocating` (both) */
     public static native String levelCollisionBackendLevelStateIsSuffocating(String level, String state, String pos);
@@ -2361,7 +2361,7 @@ public final class HostGenerated {
     public static native String levelCollisionBackendLevelBlockFaceSturdy(String level, String pos, String face, String support);
 
     /** `LevelCollisionBackend::level_visit_block_collisions` (both) */
-    public static native String levelCollisionBackendLevelVisitBlockCollisions(String level, String aabb, String visit);
+    public static native String levelCollisionBackendLevelVisitBlockCollisions(String level, String aabb, long visit);
 
     /** `LevelCollisionBackend::level_line_of_sight` (server) */
     public static native String levelCollisionBackendLevelLineOfSight(String level, String from, String to);
@@ -2373,10 +2373,10 @@ public final class HostGenerated {
     public static native String levelCollisionBackendLevelIsUnobstructed(String level, String pos, String state);
 
     /** `LevelDatapacksBackend::level_visit_datapack_entries` (both) */
-    public static native String levelDatapacksBackendLevelVisitDatapackEntries(String level, String registry, String visit);
+    public static native String levelDatapacksBackendLevelVisitDatapackEntries(String level, String registry, long visit);
 
     /** `LevelDatapacksBackend::level_datapack_read` (both) */
-    public static native String levelDatapacksBackendLevelDatapackRead(String level, String registry, String entry, String visit);
+    public static native String levelDatapacksBackendLevelDatapackRead(String level, String registry, String entry, long visit);
 
     /** `LevelDatapacksBackend::datapack_int_provider_sample` (both) */
     public static native String levelDatapacksBackendDatapackIntProviderSample(String value, String random);
@@ -2493,22 +2493,22 @@ public final class HostGenerated {
     public static native String levelEntitiesBackendLevelEntityByUuid(String level, String uuid);
 
     /** `LevelEntitiesBackend::level_visit_all_entities` (server) */
-    public static native String levelEntitiesBackendLevelVisitAllEntities(String level, String visit);
+    public static native String levelEntitiesBackendLevelVisitAllEntities(String level, long visit);
 
     /** `LevelEntitiesBackend::level_visit_entities_in` (both) */
-    public static native String levelEntitiesBackendLevelVisitEntitiesIn(String level, String min, String max, String visit);
+    public static native String levelEntitiesBackendLevelVisitEntitiesIn(String level, String min, String max, long visit);
 
     /** `LevelEntitiesBackend::level_visit_online_players` (server) */
-    public static native String levelEntitiesBackendLevelVisitOnlinePlayers(String level, String visit);
+    public static native String levelEntitiesBackendLevelVisitOnlinePlayers(String level, long visit);
 
     /** `LevelEntitiesBackend::level_visit_experience_orbs` (server) */
-    public static native String levelEntitiesBackendLevelVisitExperienceOrbs(String level, String min, String max, String visit);
+    public static native String levelEntitiesBackendLevelVisitExperienceOrbs(String level, String min, String max, long visit);
 
     /** `LevelEntitiesBackend::level_ray_trace_entities` (server) */
     public static native String levelEntitiesBackendLevelRayTraceEntities(String level, String from, String to, double margin, String exclude);
 
     /** `LevelEntitiesBackend::level_ray_trace_nearest_entity` (both) */
-    public static native String levelEntitiesBackendLevelRayTraceNearestEntity(String level, String from, String to, double margin, String exclude, String accept);
+    public static native String levelEntitiesBackendLevelRayTraceNearestEntity(String level, String from, String to, double margin, String exclude, long accept);
 
     /** `LevelEntitiesBackendMut::level_pop_resource` (server) */
     public static native String levelEntitiesBackendMutLevelPopResource(String level, String pos, String stack);
@@ -2523,7 +2523,7 @@ public final class HostGenerated {
     public static native boolean levelEntitiesBackendMutLevelAwardExperience(String level, double x, double y, double z, int amount);
 
     /** `LevelEntitiesBackendMut::level_visit_entities_in_parked` (server) */
-    public static native String levelEntitiesBackendMutLevelVisitEntitiesInParked(String level, String min, String max, String visit);
+    public static native String levelEntitiesBackendMutLevelVisitEntitiesInParked(String level, String min, String max, long visit);
 
     /** `LevelFluidsBackend::level_fluid_flow` (both) */
     public static native String levelFluidsBackendLevelFluidFlow(String level, String pos);
@@ -2586,7 +2586,7 @@ public final class HostGenerated {
     public static native String levelRulesBackendLevelGameRule(String level, String rule);
 
     /** `LevelRulesBackend::level_visit_game_rules` (server) */
-    public static native String levelRulesBackendLevelVisitGameRules(String level, String visit);
+    public static native String levelRulesBackendLevelVisitGameRules(String level, long visit);
 
     /** `LevelRulesBackend::level_enabled_features` (server) */
     public static native String levelRulesBackendLevelEnabledFeatures(String level);
@@ -2601,13 +2601,13 @@ public final class HostGenerated {
     public static native String levelSavedDataBackendLevelRaidAt(String level, String pos);
 
     /** `LevelSavedDataBackend::level_visit_raids` (server) */
-    public static native String levelSavedDataBackendLevelVisitRaids(String level, String visit);
+    public static native String levelSavedDataBackendLevelVisitRaids(String level, long visit);
 
     /** `LevelSavedDataBackend::level_respawn_data` (server) */
     public static native String levelSavedDataBackendLevelRespawnData(String level);
 
     /** `LevelSavedDataBackend::level_visit_map_data` (server) */
-    public static native String levelSavedDataBackendLevelVisitMapData(String level, int id, String visit);
+    public static native String levelSavedDataBackendLevelVisitMapData(String level, int id, long visit);
 
     /** `LevelSavedDataBackendMut::level_set_respawn_data` (server) */
     public static native boolean levelSavedDataBackendMutLevelSetRespawnData(String level, String pos, float yaw, float pitch);
@@ -2673,10 +2673,10 @@ public final class HostGenerated {
     public static native String levelTicketsBackendChunkForced(String chunk);
 
     /** `LevelTicketsBackend::level_visit_forced_chunks` (server) */
-    public static native String levelTicketsBackendLevelVisitForcedChunks(String level, String visit);
+    public static native String levelTicketsBackendLevelVisitForcedChunks(String level, long visit);
 
     /** `LevelTicketsBackend::level_visit_mod_forced_chunks` (server) */
-    public static native String levelTicketsBackendLevelVisitModForcedChunks(String level, String controller, String visit);
+    public static native String levelTicketsBackendLevelVisitModForcedChunks(String level, String controller, long visit);
 
     /** `LevelTicketsBackendMut::level_add_water_ticket` (server) */
     public static native String levelTicketsBackendMutLevelAddWaterTicket(String level, String min, String max);
@@ -2841,7 +2841,7 @@ public final class HostGenerated {
     public static native String livingBackendLivingEffect(String living, String effect);
 
     /** `LivingBackend::living_visit_effects` (both) */
-    public static native String livingBackendLivingVisitEffects(String living, String visit);
+    public static native String livingBackendLivingVisitEffects(String living, long visit);
 
     /** `LivingBackend::living_potion_affected` (both) */
     public static native boolean livingBackendLivingPotionAffected(String living, String effect);
@@ -2898,19 +2898,19 @@ public final class HostGenerated {
     public static native String livingBackendLivingAttributeBase(String living, String id);
 
     /** `LivingBackend::living_visit_attributes` (both) */
-    public static native String livingBackendLivingVisitAttributes(String living, String visit);
+    public static native String livingBackendLivingVisitAttributes(String living, long visit);
 
     /** `LivingBackend::living_visit_attribute_modifiers` (both) */
-    public static native String livingBackendLivingVisitAttributeModifiers(String living, String id, String visit);
+    public static native String livingBackendLivingVisitAttributeModifiers(String living, String id, long visit);
 
     /** `LivingBackend::living_equipment` (both) */
-    public static native String livingBackendLivingEquipment(String living, String slot, String read);
+    public static native String livingBackendLivingEquipment(String living, String slot, long read);
 
     /** `LivingBackend::living_hand_item` (both) */
-    public static native String livingBackendLivingHandItem(String living, String hand, String read);
+    public static native String livingBackendLivingHandItem(String living, String hand, long read);
 
     /** `LivingBackend::living_weapon_item` (server) */
-    public static native String livingBackendLivingWeaponItem(String living, String read);
+    public static native String livingBackendLivingWeaponItem(String living, long read);
 
     /** `LivingBackend::living_equipment_drop_chance` (server) */
     public static native String livingBackendLivingEquipmentDropChance(String living, String slot);
@@ -3672,10 +3672,10 @@ public final class HostGenerated {
     public static native String playerInventoryBackendPlayerSelectedSlot(String player);
 
     /** `PlayerInventoryBackend::player_inventory_slots` (both) */
-    public static native String playerInventoryBackendPlayerInventorySlots(String player, String read);
+    public static native String playerInventoryBackendPlayerInventorySlots(String player, long read);
 
     /** `PlayerInventoryBackend::player_ender_chest` (server) */
-    public static native String playerInventoryBackendPlayerEnderChest(String player, String read);
+    public static native String playerInventoryBackendPlayerEnderChest(String player, long read);
 
     /** `PlayerInventoryBackendMut::player_set_selected_slot` (server) */
     public static native boolean playerInventoryBackendMutPlayerSetSelectedSlot(String player, long slot);
@@ -3819,7 +3819,7 @@ public final class HostGenerated {
     public static native String playerRecipesBackendPlayerHasDiscoveredRecipe(String player, String recipe);
 
     /** `PlayerRecipesBackend::player_visit_discovered_recipes` (server) */
-    public static native String playerRecipesBackendPlayerVisitDiscoveredRecipes(String player, String visit);
+    public static native String playerRecipesBackendPlayerVisitDiscoveredRecipes(String player, long visit);
 
     /** `PlayerRecipesBackendMut::player_set_recipe_book_settings` (server) */
     public static native boolean playerRecipesBackendMutPlayerSetRecipeBookSettings(String player, String book, String settings);
@@ -4077,13 +4077,13 @@ public final class HostGenerated {
     public static native String raidsBackendRaidBarProgress(String raid);
 
     /** `RaidsBackend::raid_visit_raiders` (server) */
-    public static native String raidsBackendRaidVisitRaiders(String raid, String visit);
+    public static native String raidsBackendRaidVisitRaiders(String raid, long visit);
 
     /** `RaidsBackend::raid_visit_wave_raiders` (server) */
-    public static native String raidsBackendRaidVisitWaveRaiders(String raid, int wave, String visit);
+    public static native String raidsBackendRaidVisitWaveRaiders(String raid, int wave, long visit);
 
     /** `RaidsBackend::raid_visit_heroes` (server) */
-    public static native String raidsBackendRaidVisitHeroes(String raid, String visit);
+    public static native String raidsBackendRaidVisitHeroes(String raid, long visit);
 
     /** `RaidsBackendMut::raid_set_omen_level` (server) */
     public static native boolean raidsBackendMutRaidSetOmenLevel(String raid, int level);
@@ -4158,7 +4158,7 @@ public final class HostGenerated {
     public static native String scoreboardServerHostObjective(String name);
 
     /** `ScoreboardServerHost::visit_objectives` (server) */
-    public static native String scoreboardServerHostVisitObjectives(String visit);
+    public static native String scoreboardServerHostVisitObjectives(long visit);
 
     /** `ScoreboardServerHost::add_objective` (server) */
     public static native String scoreboardServerHostAddObjective(String name, String criteria, String display_name, String render_type);
@@ -4173,7 +4173,7 @@ public final class HostGenerated {
     public static native String scoreboardServerHostTeam(String name);
 
     /** `ScoreboardServerHost::visit_teams` (server) */
-    public static native String scoreboardServerHostVisitTeams(String visit);
+    public static native String scoreboardServerHostVisitTeams(long visit);
 
     /** `ScoreboardServerHost::add_team` (server) */
     public static native String scoreboardServerHostAddTeam(String name);
@@ -4200,13 +4200,13 @@ public final class HostGenerated {
     public static native String scoreboardBackendObjectiveDisplayAutoUpdate(String objective);
 
     /** `ScoreboardBackend::objective_visit_slots` (server) */
-    public static native String scoreboardBackendObjectiveVisitSlots(String objective, String visit);
+    public static native String scoreboardBackendObjectiveVisitSlots(String objective, long visit);
 
     /** `ScoreboardBackend::objective_score` (server) */
     public static native String scoreboardBackendObjectiveScore(String objective, String holder);
 
     /** `ScoreboardBackend::objective_visit_scores` (server) */
-    public static native String scoreboardBackendObjectiveVisitScores(String objective, String visit);
+    public static native String scoreboardBackendObjectiveVisitScores(String objective, long visit);
 
     /** `ScoreboardBackend::objective_score_locked` (server) */
     public static native String scoreboardBackendObjectiveScoreLocked(String objective, String holder);
@@ -4242,7 +4242,7 @@ public final class HostGenerated {
     public static native String scoreboardBackendTeamCollisionRule(String team);
 
     /** `ScoreboardBackend::team_visit_members` (server) */
-    public static native String scoreboardBackendTeamVisitMembers(String team, String visit);
+    public static native String scoreboardBackendTeamVisitMembers(String team, long visit);
 
     /** `ScoreboardBackendMut::objective_set_display_name` (server) */
     public static native String scoreboardBackendMutObjectiveSetDisplayName(String objective, String name);
@@ -4494,7 +4494,7 @@ public final class HostGenerated {
     public static native boolean commandsRunCommandWithFeedback(String line, String output);
 
     /** `Levels::visit_levels` (server) */
-    public static native String levelsVisitLevels(String visit);
+    public static native String levelsVisitLevels(long visit);
 
     /** `Messages::broadcast` (server) */
     public static native String messagesBroadcast(String line);
@@ -4608,5 +4608,5 @@ public final class HostGenerated {
     public static native String worldEditBackendMutLevelEditBlocks(String level, String edit);
 
     /** `WorldEditBackendMut::level_visit_structure_template` (server) */
-    public static native String worldEditBackendMutLevelVisitStructureTemplate(String level, String id, String at, String rotation, String mirror, String visit, String arg6, String arg7, String arg8);
+    public static native String worldEditBackendMutLevelVisitStructureTemplate(String level, String id, String at, String rotation, String mirror, long visit, String arg6, String arg7, String arg8);
 }

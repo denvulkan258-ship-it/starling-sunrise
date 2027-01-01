@@ -409,6 +409,16 @@ unsafe extern "C" fn host_get_player_name(env: *mut c_void, _class: *mut c_void)
     new_string_utf(env, &cname)
 }
 
+unsafe extern "C" fn host_register_callback(_env: *mut c_void, _cls: *mut c_void, _type: *mut c_void) -> c_longlong {
+    let id = crate::handles::insert(());
+    crate::handles::callback_register(id);
+    id as c_longlong
+}
+
+unsafe extern "C" fn host_remove_callback(_env: *mut c_void, _cls: *mut c_void, handle: c_longlong) -> c_int {
+    if crate::handles::callback_remove(handle as u64) { 1 } else { 0 }
+}
+
 // ============================================================================
 // JVM lifecycle
 // ============================================================================
@@ -425,6 +435,9 @@ struct JvmHandle {
     hook_json_mid: *mut c_void,
     /// `StardustLoader.getLoadedMods()Ljava/lang/String;`.
     mods_mid: *mut c_void,
+    /// `io.stainedust.api.HostGenerated.invokeCallback(JLjava/lang/String;)Z`.
+    callback_cls: *mut c_void,
+    callback_mid: *mut c_void,
     loaded: i32,
 }
 
@@ -647,6 +660,16 @@ unsafe fn start_jvm(classpath: &str, mods_dir: &str) -> Result<JvmHandle, String
             signature: c"()Ljava/lang/String;".as_ptr(),
             fn_ptr: host_get_player_name as *const () as *mut c_void,
         },
+        JniNativeMethod {
+            name: c"registerCallback".as_ptr(),
+            signature: c"(Ljava/lang/String;)J".as_ptr(),
+            fn_ptr: host_register_callback as *const () as *mut c_void,
+        },
+        JniNativeMethod {
+            name: c"removeCallback".as_ptr(),
+            signature: c"(J)Z".as_ptr(),
+            fn_ptr: host_remove_callback as *const () as *mut c_void,
+        },
     ];
     let rc = register_natives(env, host_cls, methods.as_ptr(), methods.len() as c_int);
     delete_local_ref(env, host_cls);
@@ -700,6 +723,27 @@ unsafe fn start_jvm(classpath: &str, mods_dir: &str) -> Result<JvmHandle, String
         return Err("StardustLoader.getLoadedMods()Ljava/lang/String; não encontrado".to_string());
     }
 
+    // Resolve io.stainedust.api.HostGenerated.invokeCallback(JLjava/lang/String;)Z.
+    let callback_cls = find_class(env, c"io/stainedust/api/HostGenerated");
+    if callback_cls.is_null() {
+        exception_describe(env);
+        exception_clear(env);
+        return Err("Classe io.stainedust.api.HostGenerated não encontrada no classpath".to_string());
+    }
+    let callback_cls_global = new_global_ref(env, callback_cls);
+    delete_local_ref(env, callback_cls);
+    let callback_mid = get_static_method_id(
+        env,
+        callback_cls_global,
+        c"invokeCallback",
+        c"(JLjava/lang/String;)Z",
+    );
+    if callback_mid.is_null() {
+        exception_describe(env);
+        exception_clear(env);
+        return Err("HostGenerated.invokeCallback(JLjava/lang/String;)Z não encontrado".to_string());
+    }
+
     // Call StardustLoader.init(mods_dir) to scan and register Java mods.
     let c_mods = CString::new(mods_dir).map_err(|e| e.to_string())?;
     let jmods = new_string_utf(env, &c_mods);
@@ -720,6 +764,8 @@ unsafe fn start_jvm(classpath: &str, mods_dir: &str) -> Result<JvmHandle, String
         hook_mid,
         hook_json_mid,
         mods_mid,
+        callback_cls: callback_cls_global,
+        callback_mid,
         loaded,
     })
 }
@@ -891,11 +937,51 @@ pub fn dispatch_hook_json(name: &str, payload_json: &str) -> (bool, Option<Strin
     (cont, reply)
 }
 
+/// Invoke a Java callback previously registered via `HostGenerated.registerCallback`.
+///
+/// `handle` é o u64 devolvido por `registerCallback`. `json` é a serialização
+/// dos argumentos do visitor. Retorna `true` quando o Java devolve `true`
+/// (continue/ControlFlow::Continue) e `false` em caso de cancelamento/exceção.
+pub fn invoke_callback(handle: u64, json: &str) -> bool {
+    let Some(Ok(handle)) = JVM.get() else {
+        return false;
+    };
+    unsafe {
+        let Some(env) = env_for(handle.jvm) else {
+            return false;
+        };
+        if handle.callback_cls.is_null() || handle.callback_mid.is_null() {
+            return false;
+        }
+        let jhandle = handle as c_longlong;
+        let cjson = match CString::new(json) {
+            Ok(s) => s,
+            Err(_) => return false,
+        };
+        let jjson = new_string_utf(env, &cjson);
+        if jjson.is_null() {
+            return false;
+        }
+        let args = [JValue { j: jhandle }, JValue { l: jjson }];
+        let result = call_static_boolean_method_a(
+            env,
+            handle.callback_cls,
+            handle.callback_mid,
+            args.as_ptr(),
+        );
+        delete_local_ref(env, jjson);
+        if exception_check(env) {
+            exception_describe(env);
+            exception_clear(env);
+            return false;
+        }
+        // Java `true` (continue) → aqui `true`; Java `false` (cancel) → `false`.
+        result != 0
+    }
+}
+
 /// Return the mods loaded by Java, one per line.
 pub fn loaded_mods() -> Vec<String> {
-    let Some(Ok(handle)) = JVM.get() else {
-        return Vec::new();
-    };
     unsafe {
         let Some(env) = env_for(handle.jvm) else {
             return Vec::new();

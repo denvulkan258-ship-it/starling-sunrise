@@ -417,9 +417,9 @@ pub extern "system" fn Java_io_stainedust_api_HostGenerated_blockStatesBackendBl
 
 /// `BlockStatesBackend::block_metadata_visit_properties` (both)
 #[unsafe(no_mangle)]
-pub extern "system" fn Java_io_stainedust_api_HostGenerated_blockStatesBackendBlockMetadataVisitProperties(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, state: *mut std::ffi::c_void, visit: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
+pub extern "system" fn Java_io_stainedust_api_HostGenerated_blockStatesBackendBlockMetadataVisitProperties(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, state: *mut std::ffi::c_void, visit: jlong) -> *mut std::ffi::c_void {
     let (__dust_tx, __dust_rx) = std::sync::mpsc::channel();
-    crate::commands::enqueue_server(crate::generated::commands_gen::HostCommand::BlockStatesBackendBlockMetadataVisitProperties { state: crate::jni::jstring_to_string(_env, state), visit: crate::jni::jstring_to_string(_env, visit), reply: __dust_tx });
+    crate::commands::enqueue_server(crate::generated::commands_gen::HostCommand::BlockStatesBackendBlockMetadataVisitProperties { state: crate::jni::jstring_to_string(_env, state), visit: visit as u64, reply: __dust_tx });
     let res = __dust_rx.recv().unwrap_or_default();
     crate::jni::string_to_jstring(_env, &res)
 }
@@ -1554,9 +1554,9 @@ pub extern "system" fn Java_io_stainedust_api_HostGenerated_clientRenderClientHo
 
 /// `ClientRenderClientHost::visit_rendered_chunk_columns` (client)
 #[unsafe(no_mangle)]
-pub extern "system" fn Java_io_stainedust_api_HostGenerated_clientRenderClientHostVisitRenderedChunkColumns(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, visit: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
+pub extern "system" fn Java_io_stainedust_api_HostGenerated_clientRenderClientHostVisitRenderedChunkColumns(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, visit: jlong) -> *mut std::ffi::c_void {
     let (__dust_tx, __dust_rx) = std::sync::mpsc::channel();
-    crate::commands::enqueue_client(crate::generated::commands_gen::HostCommand::ClientRenderClientHostVisitRenderedChunkColumns { visit: crate::jni::jstring_to_string(_env, visit), reply: __dust_tx });
+    crate::commands::enqueue_client(crate::generated::commands_gen::HostCommand::ClientRenderClientHostVisitRenderedChunkColumns { visit: visit as u64, reply: __dust_tx });
     let res = __dust_rx.recv().unwrap_or_default();
     crate::jni::string_to_jstring(_env, &res)
 }
@@ -1893,18 +1893,18 @@ pub extern "system" fn Java_io_stainedust_api_HostGenerated_clientRenderClientBa
 
 /// `ClientTextClientHost::visit_text_visual_order` (client)
 #[unsafe(no_mangle)]
-pub extern "system" fn Java_io_stainedust_api_HostGenerated_clientTextClientHostVisitTextVisualOrder(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, text: *mut std::ffi::c_void, visit: *mut std::ffi::c_void) -> jboolean {
+pub extern "system" fn Java_io_stainedust_api_HostGenerated_clientTextClientHostVisitTextVisualOrder(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, text: *mut std::ffi::c_void, visit: jlong) -> jboolean {
     let (__dust_tx, __dust_rx) = std::sync::mpsc::channel();
-    crate::commands::enqueue_client(crate::generated::commands_gen::HostCommand::ClientTextClientHostVisitTextVisualOrder { text: crate::jni::jstring_to_string(_env, text), visit: crate::jni::jstring_to_string(_env, visit), reply: __dust_tx });
+    crate::commands::enqueue_client(crate::generated::commands_gen::HostCommand::ClientTextClientHostVisitTextVisualOrder { text: crate::jni::jstring_to_string(_env, text), visit: visit as u64, reply: __dust_tx });
     let res = __dust_rx.recv().unwrap_or_default();
     if res { 1 } else { 0 }
 }
 
 /// `ClientTextClientHost::visit_text_lines` (server)
 #[unsafe(no_mangle)]
-pub extern "system" fn Java_io_stainedust_api_HostGenerated_clientTextClientHostVisitTextLines(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, text: *mut std::ffi::c_void, spec: *mut std::ffi::c_void, visit: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
+pub extern "system" fn Java_io_stainedust_api_HostGenerated_clientTextClientHostVisitTextLines(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, text: *mut std::ffi::c_void, spec: *mut std::ffi::c_void, visit: jlong) -> *mut std::ffi::c_void {
     let (__dust_tx, __dust_rx) = std::sync::mpsc::channel();
-    crate::commands::enqueue_client(crate::generated::commands_gen::HostCommand::ClientTextClientHostVisitTextLines { text: crate::jni::jstring_to_string(_env, text), spec: crate::jni::jstring_to_string(_env, spec), visit: crate::jni::jstring_to_string(_env, visit), reply: __dust_tx });
+    crate::commands::enqueue_client(crate::generated::commands_gen::HostCommand::ClientTextClientHostVisitTextLines { text: crate::jni::jstring_to_string(_env, text), spec: crate::jni::jstring_to_string(_env, spec), visit: visit as u64, reply: __dust_tx });
     let res = __dust_rx.recv().unwrap_or_default();
     crate::jni::string_to_jstring(_env, &res)
 }
@@ -2298,9 +2298,9 @@ pub extern "system" fn Java_io_stainedust_api_HostGenerated_configServerHostTick
 
 /// `ConfigServerHost::visit_tick_times` (server)
 #[unsafe(no_mangle)]
-pub extern "system" fn Java_io_stainedust_api_HostGenerated_configServerHostVisitTickTimes(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, visit: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
+pub extern "system" fn Java_io_stainedust_api_HostGenerated_configServerHostVisitTickTimes(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, visit: jlong) -> *mut std::ffi::c_void {
     let (__dust_tx, __dust_rx) = std::sync::mpsc::channel();
-    crate::commands::enqueue_server(crate::generated::commands_gen::HostCommand::ConfigServerHostVisitTickTimes { visit: crate::jni::jstring_to_string(_env, visit), reply: __dust_tx });
+    crate::commands::enqueue_server(crate::generated::commands_gen::HostCommand::ConfigServerHostVisitTickTimes { visit: visit as u64, reply: __dust_tx });
     let res = __dust_rx.recv().unwrap_or_default();
     crate::jni::string_to_jstring(_env, &res)
 }
@@ -2379,9 +2379,9 @@ pub extern "system" fn Java_io_stainedust_api_HostGenerated_configServerHostWorl
 
 /// `ConfigServerHost::visit_game_rules` (server)
 #[unsafe(no_mangle)]
-pub extern "system" fn Java_io_stainedust_api_HostGenerated_configServerHostVisitGameRules(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, visit: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
+pub extern "system" fn Java_io_stainedust_api_HostGenerated_configServerHostVisitGameRules(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, visit: jlong) -> *mut std::ffi::c_void {
     let (__dust_tx, __dust_rx) = std::sync::mpsc::channel();
-    crate::commands::enqueue_server(crate::generated::commands_gen::HostCommand::ConfigServerHostVisitGameRules { visit: crate::jni::jstring_to_string(_env, visit), reply: __dust_tx });
+    crate::commands::enqueue_server(crate::generated::commands_gen::HostCommand::ConfigServerHostVisitGameRules { visit: visit as u64, reply: __dust_tx });
     let res = __dust_rx.recv().unwrap_or_default();
     crate::jni::string_to_jstring(_env, &res)
 }
@@ -2691,9 +2691,9 @@ pub extern "system" fn Java_io_stainedust_api_HostGenerated_displaysBackendDispl
 
 /// `DisplaysBackend::display_item_stack` (server)
 #[unsafe(no_mangle)]
-pub extern "system" fn Java_io_stainedust_api_HostGenerated_displaysBackendDisplayItemStack(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, display: *mut std::ffi::c_void, read: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
+pub extern "system" fn Java_io_stainedust_api_HostGenerated_displaysBackendDisplayItemStack(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, display: *mut std::ffi::c_void, read: jlong) -> *mut std::ffi::c_void {
     let (__dust_tx, __dust_rx) = std::sync::mpsc::channel();
-    crate::commands::enqueue_server(crate::generated::commands_gen::HostCommand::DisplaysBackendDisplayItemStack { display: crate::jni::jstring_to_string(_env, display), read: crate::jni::jstring_to_string(_env, read), reply: __dust_tx });
+    crate::commands::enqueue_server(crate::generated::commands_gen::HostCommand::DisplaysBackendDisplayItemStack { display: crate::jni::jstring_to_string(_env, display), read: read as u64, reply: __dust_tx });
     let res = __dust_rx.recv().unwrap_or_default();
     crate::jni::string_to_jstring(_env, &res)
 }
@@ -2985,8 +2985,8 @@ pub extern "system" fn Java_io_stainedust_api_HostGenerated_drawContextTextWithF
 
 /// `DrawContext::with_tooltip_font_raw` (server)
 #[unsafe(no_mangle)]
-pub extern "system" fn Java_io_stainedust_api_HostGenerated_drawContextWithTooltipFontRaw(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, font: *mut std::ffi::c_void, f: *mut std::ffi::c_void) {
-    crate::commands::enqueue_server(crate::generated::commands_gen::HostCommand::DrawContextWithTooltipFontRaw { font: crate::jni::jstring_to_string(_env, font), f: crate::jni::jstring_to_string(_env, f) });
+pub extern "system" fn Java_io_stainedust_api_HostGenerated_drawContextWithTooltipFontRaw(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, font: *mut std::ffi::c_void, f: jlong) {
+    crate::commands::enqueue_server(crate::generated::commands_gen::HostCommand::DrawContextWithTooltipFontRaw { font: crate::jni::jstring_to_string(_env, font), f: f as u64 });
 }
 
 /// `DrawContext::text_scaled` (server)
@@ -3006,9 +3006,9 @@ pub extern "system" fn Java_io_stainedust_api_HostGenerated_drawContextItemStack
 
 /// `DrawContext::draw_gui` (server)
 #[unsafe(no_mangle)]
-pub extern "system" fn Java_io_stainedust_api_HostGenerated_drawContextDrawGui(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, draw: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
+pub extern "system" fn Java_io_stainedust_api_HostGenerated_drawContextDrawGui(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, draw: jlong) -> *mut std::ffi::c_void {
     let (__dust_tx, __dust_rx) = std::sync::mpsc::channel();
-    crate::commands::enqueue_server(crate::generated::commands_gen::HostCommand::DrawContextDrawGui { draw: crate::jni::jstring_to_string(_env, draw), reply: __dust_tx });
+    crate::commands::enqueue_server(crate::generated::commands_gen::HostCommand::DrawContextDrawGui { draw: draw as u64, reply: __dust_tx });
     let res = __dust_rx.recv().unwrap_or_default();
     crate::jni::string_to_jstring(_env, &res)
 }
@@ -3054,9 +3054,9 @@ pub extern "system" fn Java_io_stainedust_api_HostGenerated_drawContextDrawScene
 
 /// `DrawContext::with_scissor` (server)
 #[unsafe(no_mangle)]
-pub extern "system" fn Java_io_stainedust_api_HostGenerated_drawContextWithScissor(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, rect: *mut std::ffi::c_void, draw: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
+pub extern "system" fn Java_io_stainedust_api_HostGenerated_drawContextWithScissor(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, rect: *mut std::ffi::c_void, draw: jlong) -> *mut std::ffi::c_void {
     let (__dust_tx, __dust_rx) = std::sync::mpsc::channel();
-    crate::commands::enqueue_server(crate::generated::commands_gen::HostCommand::DrawContextWithScissor { rect: crate::jni::jstring_to_string(_env, rect), draw: crate::jni::jstring_to_string(_env, draw), reply: __dust_tx });
+    crate::commands::enqueue_server(crate::generated::commands_gen::HostCommand::DrawContextWithScissor { rect: crate::jni::jstring_to_string(_env, rect), draw: draw as u64, reply: __dust_tx });
     let res = __dust_rx.recv().unwrap_or_default();
     crate::jni::string_to_jstring(_env, &res)
 }
@@ -3555,8 +3555,8 @@ pub extern "system" fn Java_io_stainedust_api_HostGenerated_worldDrawContextDraw
 
 /// `WorldDrawContext::with_pipeline_modifier` (server)
 #[unsafe(no_mangle)]
-pub extern "system" fn Java_io_stainedust_api_HostGenerated_worldDrawContextWithPipelineModifier(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, modifier: *mut std::ffi::c_void, draw: *mut std::ffi::c_void) {
-    crate::commands::enqueue_server(crate::generated::commands_gen::HostCommand::WorldDrawContextWithPipelineModifier { modifier: crate::jni::jstring_to_string(_env, modifier), draw: crate::jni::jstring_to_string(_env, draw) });
+pub extern "system" fn Java_io_stainedust_api_HostGenerated_worldDrawContextWithPipelineModifier(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, modifier: *mut std::ffi::c_void, draw: jlong) {
+    crate::commands::enqueue_server(crate::generated::commands_gen::HostCommand::WorldDrawContextWithPipelineModifier { modifier: crate::jni::jstring_to_string(_env, modifier), draw: draw as u64 });
 }
 
 /// `WorldDrawContext::set_pack_uniform` (server)
@@ -3741,18 +3741,18 @@ pub extern "system" fn Java_io_stainedust_api_HostGenerated_frameGraphContextCre
 
 /// `FrameGraphContext::add_pass` (server)
 #[unsafe(no_mangle)]
-pub extern "system" fn Java_io_stainedust_api_HostGenerated_frameGraphContextAddPass(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, desc: *mut std::ffi::c_void, record: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
+pub extern "system" fn Java_io_stainedust_api_HostGenerated_frameGraphContextAddPass(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, desc: *mut std::ffi::c_void, record: jlong) -> *mut std::ffi::c_void {
     let (__dust_tx, __dust_rx) = std::sync::mpsc::channel();
-    crate::commands::enqueue_server(crate::generated::commands_gen::HostCommand::FrameGraphContextAddPass { desc: crate::jni::jstring_to_string(_env, desc), record: crate::jni::jstring_to_string(_env, record), reply: __dust_tx });
+    crate::commands::enqueue_server(crate::generated::commands_gen::HostCommand::FrameGraphContextAddPass { desc: crate::jni::jstring_to_string(_env, desc), record: record as u64, reply: __dust_tx });
     let res = __dust_rx.recv().unwrap_or_default();
     crate::jni::string_to_jstring(_env, &res)
 }
 
 /// `FrameGraphContext::add_compute_pass` (server)
 #[unsafe(no_mangle)]
-pub extern "system" fn Java_io_stainedust_api_HostGenerated_frameGraphContextAddComputePass(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, desc: *mut std::ffi::c_void, record: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
+pub extern "system" fn Java_io_stainedust_api_HostGenerated_frameGraphContextAddComputePass(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, desc: *mut std::ffi::c_void, record: jlong) -> *mut std::ffi::c_void {
     let (__dust_tx, __dust_rx) = std::sync::mpsc::channel();
-    crate::commands::enqueue_server(crate::generated::commands_gen::HostCommand::FrameGraphContextAddComputePass { desc: crate::jni::jstring_to_string(_env, desc), record: crate::jni::jstring_to_string(_env, record), reply: __dust_tx });
+    crate::commands::enqueue_server(crate::generated::commands_gen::HostCommand::FrameGraphContextAddComputePass { desc: crate::jni::jstring_to_string(_env, desc), record: record as u64, reply: __dust_tx });
     let res = __dust_rx.recv().unwrap_or_default();
     crate::jni::string_to_jstring(_env, &res)
 }
@@ -4059,9 +4059,9 @@ pub extern "system" fn Java_io_stainedust_api_HostGenerated_entityActionsBackend
 
 /// `EntityAirFluidsBackend::entity_visit_fluid_heights` (both)
 #[unsafe(no_mangle)]
-pub extern "system" fn Java_io_stainedust_api_HostGenerated_entityAirFluidsBackendEntityVisitFluidHeights(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, entity: *mut std::ffi::c_void, visit: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
+pub extern "system" fn Java_io_stainedust_api_HostGenerated_entityAirFluidsBackendEntityVisitFluidHeights(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, entity: *mut std::ffi::c_void, visit: jlong) -> *mut std::ffi::c_void {
     let (__dust_tx, __dust_rx) = std::sync::mpsc::channel();
-    crate::commands::enqueue_server(crate::generated::commands_gen::HostCommand::EntityAirFluidsBackendEntityVisitFluidHeights { entity: crate::jni::jstring_to_string(_env, entity), visit: crate::jni::jstring_to_string(_env, visit), reply: __dust_tx });
+    crate::commands::enqueue_server(crate::generated::commands_gen::HostCommand::EntityAirFluidsBackendEntityVisitFluidHeights { entity: crate::jni::jstring_to_string(_env, entity), visit: visit as u64, reply: __dust_tx });
     let res = __dust_rx.recv().unwrap_or_default();
     crate::jni::string_to_jstring(_env, &res)
 }
@@ -4482,9 +4482,9 @@ pub extern "system" fn Java_io_stainedust_api_HostGenerated_entityIdentityBacken
 
 /// `EntityIdentityBackend::entity_visit_trackers` (server)
 #[unsafe(no_mangle)]
-pub extern "system" fn Java_io_stainedust_api_HostGenerated_entityIdentityBackendEntityVisitTrackers(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, entity: *mut std::ffi::c_void, visit: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
+pub extern "system" fn Java_io_stainedust_api_HostGenerated_entityIdentityBackendEntityVisitTrackers(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, entity: *mut std::ffi::c_void, visit: jlong) -> *mut std::ffi::c_void {
     let (__dust_tx, __dust_rx) = std::sync::mpsc::channel();
-    crate::commands::enqueue_server(crate::generated::commands_gen::HostCommand::EntityIdentityBackendEntityVisitTrackers { entity: crate::jni::jstring_to_string(_env, entity), visit: crate::jni::jstring_to_string(_env, visit), reply: __dust_tx });
+    crate::commands::enqueue_server(crate::generated::commands_gen::HostCommand::EntityIdentityBackendEntityVisitTrackers { entity: crate::jni::jstring_to_string(_env, entity), visit: visit as u64, reply: __dust_tx });
     let res = __dust_rx.recv().unwrap_or_default();
     crate::jni::string_to_jstring(_env, &res)
 }
@@ -4536,9 +4536,9 @@ pub extern "system" fn Java_io_stainedust_api_HostGenerated_entityIdentityBacken
 
 /// `EntityIdentityBackend::entity_visit_parts` (both)
 #[unsafe(no_mangle)]
-pub extern "system" fn Java_io_stainedust_api_HostGenerated_entityIdentityBackendEntityVisitParts(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, entity: *mut std::ffi::c_void, visit: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
+pub extern "system" fn Java_io_stainedust_api_HostGenerated_entityIdentityBackendEntityVisitParts(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, entity: *mut std::ffi::c_void, visit: jlong) -> *mut std::ffi::c_void {
     let (__dust_tx, __dust_rx) = std::sync::mpsc::channel();
-    crate::commands::enqueue_server(crate::generated::commands_gen::HostCommand::EntityIdentityBackendEntityVisitParts { entity: crate::jni::jstring_to_string(_env, entity), visit: crate::jni::jstring_to_string(_env, visit), reply: __dust_tx });
+    crate::commands::enqueue_server(crate::generated::commands_gen::HostCommand::EntityIdentityBackendEntityVisitParts { entity: crate::jni::jstring_to_string(_env, entity), visit: visit as u64, reply: __dust_tx });
     let res = __dust_rx.recv().unwrap_or_default();
     crate::jni::string_to_jstring(_env, &res)
 }
@@ -5037,9 +5037,9 @@ pub extern "system" fn Java_io_stainedust_api_HostGenerated_entityRidingBackendE
 
 /// `EntityRidingBackend::entity_visit_passengers` (both)
 #[unsafe(no_mangle)]
-pub extern "system" fn Java_io_stainedust_api_HostGenerated_entityRidingBackendEntityVisitPassengers(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, entity: *mut std::ffi::c_void, visit: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
+pub extern "system" fn Java_io_stainedust_api_HostGenerated_entityRidingBackendEntityVisitPassengers(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, entity: *mut std::ffi::c_void, visit: jlong) -> *mut std::ffi::c_void {
     let (__dust_tx, __dust_rx) = std::sync::mpsc::channel();
-    crate::commands::enqueue_server(crate::generated::commands_gen::HostCommand::EntityRidingBackendEntityVisitPassengers { entity: crate::jni::jstring_to_string(_env, entity), visit: crate::jni::jstring_to_string(_env, visit), reply: __dust_tx });
+    crate::commands::enqueue_server(crate::generated::commands_gen::HostCommand::EntityRidingBackendEntityVisitPassengers { entity: crate::jni::jstring_to_string(_env, entity), visit: visit as u64, reply: __dust_tx });
     let res = __dust_rx.recv().unwrap_or_default();
     crate::jni::string_to_jstring(_env, &res)
 }
@@ -5064,9 +5064,9 @@ pub extern "system" fn Java_io_stainedust_api_HostGenerated_entityRidingBackendE
 
 /// `EntityRidingBackend::entity_visit_indirect_passengers` (server)
 #[unsafe(no_mangle)]
-pub extern "system" fn Java_io_stainedust_api_HostGenerated_entityRidingBackendEntityVisitIndirectPassengers(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, entity: *mut std::ffi::c_void, visit: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
+pub extern "system" fn Java_io_stainedust_api_HostGenerated_entityRidingBackendEntityVisitIndirectPassengers(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, entity: *mut std::ffi::c_void, visit: jlong) -> *mut std::ffi::c_void {
     let (__dust_tx, __dust_rx) = std::sync::mpsc::channel();
-    crate::commands::enqueue_server(crate::generated::commands_gen::HostCommand::EntityRidingBackendEntityVisitIndirectPassengers { entity: crate::jni::jstring_to_string(_env, entity), visit: crate::jni::jstring_to_string(_env, visit), reply: __dust_tx });
+    crate::commands::enqueue_server(crate::generated::commands_gen::HostCommand::EntityRidingBackendEntityVisitIndirectPassengers { entity: crate::jni::jstring_to_string(_env, entity), visit: visit as u64, reply: __dust_tx });
     let res = __dust_rx.recv().unwrap_or_default();
     crate::jni::string_to_jstring(_env, &res)
 }
@@ -5397,9 +5397,9 @@ pub extern "system" fn Java_io_stainedust_api_HostGenerated_itemEntitiesHostItem
 
 /// `ItemEntitiesBackend::item_entity_stack` (server)
 #[unsafe(no_mangle)]
-pub extern "system" fn Java_io_stainedust_api_HostGenerated_itemEntitiesBackendItemEntityStack(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, item: *mut std::ffi::c_void, read: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
+pub extern "system" fn Java_io_stainedust_api_HostGenerated_itemEntitiesBackendItemEntityStack(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, item: *mut std::ffi::c_void, read: jlong) -> *mut std::ffi::c_void {
     let (__dust_tx, __dust_rx) = std::sync::mpsc::channel();
-    crate::commands::enqueue_server(crate::generated::commands_gen::HostCommand::ItemEntitiesBackendItemEntityStack { item: crate::jni::jstring_to_string(_env, item), read: crate::jni::jstring_to_string(_env, read), reply: __dust_tx });
+    crate::commands::enqueue_server(crate::generated::commands_gen::HostCommand::ItemEntitiesBackendItemEntityStack { item: crate::jni::jstring_to_string(_env, item), read: read as u64, reply: __dust_tx });
     let res = __dust_rx.recv().unwrap_or_default();
     crate::jni::string_to_jstring(_env, &res)
 }
@@ -5856,8 +5856,8 @@ pub extern "system" fn Java_io_stainedust_api_HostGenerated_itemsBackendContaine
 
 /// `ItemsBackend::lend_container_stack` (server)
 #[unsafe(no_mangle)]
-pub extern "system" fn Java_io_stainedust_api_HostGenerated_itemsBackendLendContainerStack(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, at: *mut std::ffi::c_void, slot: jlong, read: *mut std::ffi::c_void) {
-    crate::commands::enqueue_server(crate::generated::commands_gen::HostCommand::ItemsBackendLendContainerStack { at: crate::jni::jstring_to_string(_env, at), slot: slot as usize, read: crate::jni::jstring_to_string(_env, read) });
+pub extern "system" fn Java_io_stainedust_api_HostGenerated_itemsBackendLendContainerStack(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, at: *mut std::ffi::c_void, slot: jlong, read: jlong) {
+    crate::commands::enqueue_server(crate::generated::commands_gen::HostCommand::ItemsBackendLendContainerStack { at: crate::jni::jstring_to_string(_env, at), slot: slot as usize, read: read as u64 });
 }
 
 /// `ItemsBackend::container_slot_backing` (server)
@@ -5898,9 +5898,9 @@ pub extern "system" fn Java_io_stainedust_api_HostGenerated_itemsBackendContaine
 
 /// `ItemsBackend::container_visit_entries` (server)
 #[unsafe(no_mangle)]
-pub extern "system" fn Java_io_stainedust_api_HostGenerated_itemsBackendContainerVisitEntries(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, at: *mut std::ffi::c_void, visitor: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
+pub extern "system" fn Java_io_stainedust_api_HostGenerated_itemsBackendContainerVisitEntries(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, at: *mut std::ffi::c_void, visitor: jlong) -> *mut std::ffi::c_void {
     let (__dust_tx, __dust_rx) = std::sync::mpsc::channel();
-    crate::commands::enqueue_server(crate::generated::commands_gen::HostCommand::ItemsBackendContainerVisitEntries { at: crate::jni::jstring_to_string(_env, at), visitor: crate::jni::jstring_to_string(_env, visitor), reply: __dust_tx });
+    crate::commands::enqueue_server(crate::generated::commands_gen::HostCommand::ItemsBackendContainerVisitEntries { at: crate::jni::jstring_to_string(_env, at), visitor: visitor as u64, reply: __dust_tx });
     let res = __dust_rx.recv().unwrap_or_default();
     crate::jni::string_to_jstring(_env, &res)
 }
@@ -6105,18 +6105,18 @@ pub extern "system" fn Java_io_stainedust_api_HostGenerated_itemsBackendMutConta
 
 /// `ItemsBackendMut::game_stack` (server)
 #[unsafe(no_mangle)]
-pub extern "system" fn Java_io_stainedust_api_HostGenerated_itemsBackendMutGameStack(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, place: *mut std::ffi::c_void, read: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
+pub extern "system" fn Java_io_stainedust_api_HostGenerated_itemsBackendMutGameStack(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, place: *mut std::ffi::c_void, read: jlong) -> *mut std::ffi::c_void {
     let (__dust_tx, __dust_rx) = std::sync::mpsc::channel();
-    crate::commands::enqueue_server(crate::generated::commands_gen::HostCommand::ItemsBackendMutGameStack { place: crate::jni::jstring_to_string(_env, place), read: crate::jni::jstring_to_string(_env, read), reply: __dust_tx });
+    crate::commands::enqueue_server(crate::generated::commands_gen::HostCommand::ItemsBackendMutGameStack { place: crate::jni::jstring_to_string(_env, place), read: read as u64, reply: __dust_tx });
     let res = __dust_rx.recv().unwrap_or_default();
     crate::jni::string_to_jstring(_env, &res)
 }
 
 /// `ItemsBackendMut::game_edit_stack` (server)
 #[unsafe(no_mangle)]
-pub extern "system" fn Java_io_stainedust_api_HostGenerated_itemsBackendMutGameEditStack(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, place: *mut std::ffi::c_void, tx: *mut std::ffi::c_void, edit: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
+pub extern "system" fn Java_io_stainedust_api_HostGenerated_itemsBackendMutGameEditStack(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, place: *mut std::ffi::c_void, tx: *mut std::ffi::c_void, edit: jlong) -> *mut std::ffi::c_void {
     let (__dust_tx, __dust_rx) = std::sync::mpsc::channel();
-    crate::commands::enqueue_server(crate::generated::commands_gen::HostCommand::ItemsBackendMutGameEditStack { place: crate::jni::jstring_to_string(_env, place), tx: crate::jni::jstring_to_string(_env, tx), edit: crate::jni::jstring_to_string(_env, edit), reply: __dust_tx });
+    crate::commands::enqueue_server(crate::generated::commands_gen::HostCommand::ItemsBackendMutGameEditStack { place: crate::jni::jstring_to_string(_env, place), tx: crate::jni::jstring_to_string(_env, tx), edit: edit as u64, reply: __dust_tx });
     let res = __dust_rx.recv().unwrap_or_default();
     crate::jni::string_to_jstring(_env, &res)
 }
@@ -6213,9 +6213,9 @@ pub extern "system" fn Java_io_stainedust_api_HostGenerated_keysHostRegistryEntr
 
 /// `KeysHost::visit_registry_entries` (both)
 #[unsafe(no_mangle)]
-pub extern "system" fn Java_io_stainedust_api_HostGenerated_keysHostVisitRegistryEntries(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, registry: *mut std::ffi::c_void, visit: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
+pub extern "system" fn Java_io_stainedust_api_HostGenerated_keysHostVisitRegistryEntries(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, registry: *mut std::ffi::c_void, visit: jlong) -> *mut std::ffi::c_void {
     let (__dust_tx, __dust_rx) = std::sync::mpsc::channel();
-    crate::commands::enqueue_server(crate::generated::commands_gen::HostCommand::KeysHostVisitRegistryEntries { registry: crate::jni::jstring_to_string(_env, registry), visit: crate::jni::jstring_to_string(_env, visit), reply: __dust_tx });
+    crate::commands::enqueue_server(crate::generated::commands_gen::HostCommand::KeysHostVisitRegistryEntries { registry: crate::jni::jstring_to_string(_env, registry), visit: visit as u64, reply: __dust_tx });
     let res = __dust_rx.recv().unwrap_or_default();
     crate::jni::string_to_jstring(_env, &res)
 }
@@ -6492,9 +6492,9 @@ pub extern "system" fn Java_io_stainedust_api_HostGenerated_levelBlockUpdatesBac
 
 /// `LevelBlocksBackend::level_with_capability_site` (server)
 #[unsafe(no_mangle)]
-pub extern "system" fn Java_io_stainedust_api_HostGenerated_levelBlocksBackendLevelWithCapabilitySite(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, at: *mut std::ffi::c_void, visit: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
+pub extern "system" fn Java_io_stainedust_api_HostGenerated_levelBlocksBackendLevelWithCapabilitySite(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, at: *mut std::ffi::c_void, visit: jlong) -> *mut std::ffi::c_void {
     let (__dust_tx, __dust_rx) = std::sync::mpsc::channel();
-    crate::commands::enqueue_server(crate::generated::commands_gen::HostCommand::LevelBlocksBackendLevelWithCapabilitySite { at: crate::jni::jstring_to_string(_env, at), visit: crate::jni::jstring_to_string(_env, visit), reply: __dust_tx });
+    crate::commands::enqueue_server(crate::generated::commands_gen::HostCommand::LevelBlocksBackendLevelWithCapabilitySite { at: crate::jni::jstring_to_string(_env, at), visit: visit as u64, reply: __dust_tx });
     let res = __dust_rx.recv().unwrap_or_default();
     crate::jni::string_to_jstring(_env, &res)
 }
@@ -6780,9 +6780,9 @@ pub extern "system" fn Java_io_stainedust_api_HostGenerated_levelChunksBackendCh
 
 /// `LevelChunksBackend::chunk_visit_watchers` (server)
 #[unsafe(no_mangle)]
-pub extern "system" fn Java_io_stainedust_api_HostGenerated_levelChunksBackendChunkVisitWatchers(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, chunk: *mut std::ffi::c_void, visit: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
+pub extern "system" fn Java_io_stainedust_api_HostGenerated_levelChunksBackendChunkVisitWatchers(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, chunk: *mut std::ffi::c_void, visit: jlong) -> *mut std::ffi::c_void {
     let (__dust_tx, __dust_rx) = std::sync::mpsc::channel();
-    crate::commands::enqueue_server(crate::generated::commands_gen::HostCommand::LevelChunksBackendChunkVisitWatchers { chunk: crate::jni::jstring_to_string(_env, chunk), visit: crate::jni::jstring_to_string(_env, visit), reply: __dust_tx });
+    crate::commands::enqueue_server(crate::generated::commands_gen::HostCommand::LevelChunksBackendChunkVisitWatchers { chunk: crate::jni::jstring_to_string(_env, chunk), visit: visit as u64, reply: __dust_tx });
     let res = __dust_rx.recv().unwrap_or_default();
     crate::jni::string_to_jstring(_env, &res)
 }
@@ -6798,27 +6798,27 @@ pub extern "system" fn Java_io_stainedust_api_HostGenerated_levelChunksBackendLe
 
 /// `LevelChunksBackend::level_visit_loaded_chunks` (server)
 #[unsafe(no_mangle)]
-pub extern "system" fn Java_io_stainedust_api_HostGenerated_levelChunksBackendLevelVisitLoadedChunks(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, level: *mut std::ffi::c_void, visit: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
+pub extern "system" fn Java_io_stainedust_api_HostGenerated_levelChunksBackendLevelVisitLoadedChunks(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, level: *mut std::ffi::c_void, visit: jlong) -> *mut std::ffi::c_void {
     let (__dust_tx, __dust_rx) = std::sync::mpsc::channel();
-    crate::commands::enqueue_server(crate::generated::commands_gen::HostCommand::LevelChunksBackendLevelVisitLoadedChunks { level: crate::jni::jstring_to_string(_env, level), visit: crate::jni::jstring_to_string(_env, visit), reply: __dust_tx });
+    crate::commands::enqueue_server(crate::generated::commands_gen::HostCommand::LevelChunksBackendLevelVisitLoadedChunks { level: crate::jni::jstring_to_string(_env, level), visit: visit as u64, reply: __dust_tx });
     let res = __dust_rx.recv().unwrap_or_default();
     crate::jni::string_to_jstring(_env, &res)
 }
 
 /// `LevelChunksBackend::level_visit_surface_heights` (both)
 #[unsafe(no_mangle)]
-pub extern "system" fn Java_io_stainedust_api_HostGenerated_levelChunksBackendLevelVisitSurfaceHeights(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, level: *mut std::ffi::c_void, columns: *mut std::ffi::c_void, heightmap: *mut std::ffi::c_void, visit: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
+pub extern "system" fn Java_io_stainedust_api_HostGenerated_levelChunksBackendLevelVisitSurfaceHeights(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, level: *mut std::ffi::c_void, columns: *mut std::ffi::c_void, heightmap: *mut std::ffi::c_void, visit: jlong) -> *mut std::ffi::c_void {
     let (__dust_tx, __dust_rx) = std::sync::mpsc::channel();
-    crate::commands::enqueue_server(crate::generated::commands_gen::HostCommand::LevelChunksBackendLevelVisitSurfaceHeights { level: crate::jni::jstring_to_string(_env, level), columns: crate::jni::jstring_to_string(_env, columns), heightmap: crate::jni::jstring_to_string(_env, heightmap), visit: crate::jni::jstring_to_string(_env, visit), reply: __dust_tx });
+    crate::commands::enqueue_server(crate::generated::commands_gen::HostCommand::LevelChunksBackendLevelVisitSurfaceHeights { level: crate::jni::jstring_to_string(_env, level), columns: crate::jni::jstring_to_string(_env, columns), heightmap: crate::jni::jstring_to_string(_env, heightmap), visit: visit as u64, reply: __dust_tx });
     let res = __dust_rx.recv().unwrap_or_default();
     crate::jni::string_to_jstring(_env, &res)
 }
 
 /// `LevelChunksBackend::level_visit_columns` (server)
 #[unsafe(no_mangle)]
-pub extern "system" fn Java_io_stainedust_api_HostGenerated_levelChunksBackendLevelVisitColumns(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, level: *mut std::ffi::c_void, columns: *mut std::ffi::c_void, heightmap: *mut std::ffi::c_void, range: *mut std::ffi::c_void, visit: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
+pub extern "system" fn Java_io_stainedust_api_HostGenerated_levelChunksBackendLevelVisitColumns(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, level: *mut std::ffi::c_void, columns: *mut std::ffi::c_void, heightmap: *mut std::ffi::c_void, range: *mut std::ffi::c_void, visit: jlong) -> *mut std::ffi::c_void {
     let (__dust_tx, __dust_rx) = std::sync::mpsc::channel();
-    crate::commands::enqueue_server(crate::generated::commands_gen::HostCommand::LevelChunksBackendLevelVisitColumns { level: crate::jni::jstring_to_string(_env, level), columns: crate::jni::jstring_to_string(_env, columns), heightmap: crate::jni::jstring_to_string(_env, heightmap), range: crate::jni::jstring_to_string(_env, range), visit: crate::jni::jstring_to_string(_env, visit), reply: __dust_tx });
+    crate::commands::enqueue_server(crate::generated::commands_gen::HostCommand::LevelChunksBackendLevelVisitColumns { level: crate::jni::jstring_to_string(_env, level), columns: crate::jni::jstring_to_string(_env, columns), heightmap: crate::jni::jstring_to_string(_env, heightmap), range: crate::jni::jstring_to_string(_env, range), visit: visit as u64, reply: __dust_tx });
     let res = __dust_rx.recv().unwrap_or_default();
     crate::jni::string_to_jstring(_env, &res)
 }
@@ -6888,9 +6888,9 @@ pub extern "system" fn Java_io_stainedust_api_HostGenerated_levelChunksBackendMu
 
 /// `LevelCollisionBackend::level_visit_block_collision` (both)
 #[unsafe(no_mangle)]
-pub extern "system" fn Java_io_stainedust_api_HostGenerated_levelCollisionBackendLevelVisitBlockCollision(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, level: *mut std::ffi::c_void, pos: *mut std::ffi::c_void, visit: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
+pub extern "system" fn Java_io_stainedust_api_HostGenerated_levelCollisionBackendLevelVisitBlockCollision(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, level: *mut std::ffi::c_void, pos: *mut std::ffi::c_void, visit: jlong) -> *mut std::ffi::c_void {
     let (__dust_tx, __dust_rx) = std::sync::mpsc::channel();
-    crate::commands::enqueue_server(crate::generated::commands_gen::HostCommand::LevelCollisionBackendLevelVisitBlockCollision { level: crate::jni::jstring_to_string(_env, level), pos: crate::jni::jstring_to_string(_env, pos), visit: crate::jni::jstring_to_string(_env, visit), reply: __dust_tx });
+    crate::commands::enqueue_server(crate::generated::commands_gen::HostCommand::LevelCollisionBackendLevelVisitBlockCollision { level: crate::jni::jstring_to_string(_env, level), pos: crate::jni::jstring_to_string(_env, pos), visit: visit as u64, reply: __dust_tx });
     let res = __dust_rx.recv().unwrap_or_default();
     crate::jni::string_to_jstring(_env, &res)
 }
@@ -6906,9 +6906,9 @@ pub extern "system" fn Java_io_stainedust_api_HostGenerated_levelCollisionBacken
 
 /// `LevelCollisionBackend::level_visit_block_shape` (both)
 #[unsafe(no_mangle)]
-pub extern "system" fn Java_io_stainedust_api_HostGenerated_levelCollisionBackendLevelVisitBlockShape(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, level: *mut std::ffi::c_void, state: *mut std::ffi::c_void, pos: *mut std::ffi::c_void, kind: *mut std::ffi::c_void, visit: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
+pub extern "system" fn Java_io_stainedust_api_HostGenerated_levelCollisionBackendLevelVisitBlockShape(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, level: *mut std::ffi::c_void, state: *mut std::ffi::c_void, pos: *mut std::ffi::c_void, kind: *mut std::ffi::c_void, visit: jlong) -> *mut std::ffi::c_void {
     let (__dust_tx, __dust_rx) = std::sync::mpsc::channel();
-    crate::commands::enqueue_server(crate::generated::commands_gen::HostCommand::LevelCollisionBackendLevelVisitBlockShape { level: crate::jni::jstring_to_string(_env, level), state: crate::jni::jstring_to_string(_env, state), pos: crate::jni::jstring_to_string(_env, pos), kind: crate::jni::jstring_to_string(_env, kind), visit: crate::jni::jstring_to_string(_env, visit), reply: __dust_tx });
+    crate::commands::enqueue_server(crate::generated::commands_gen::HostCommand::LevelCollisionBackendLevelVisitBlockShape { level: crate::jni::jstring_to_string(_env, level), state: crate::jni::jstring_to_string(_env, state), pos: crate::jni::jstring_to_string(_env, pos), kind: crate::jni::jstring_to_string(_env, kind), visit: visit as u64, reply: __dust_tx });
     let res = __dust_rx.recv().unwrap_or_default();
     crate::jni::string_to_jstring(_env, &res)
 }
@@ -6942,9 +6942,9 @@ pub extern "system" fn Java_io_stainedust_api_HostGenerated_levelCollisionBacken
 
 /// `LevelCollisionBackend::level_visit_block_collisions` (both)
 #[unsafe(no_mangle)]
-pub extern "system" fn Java_io_stainedust_api_HostGenerated_levelCollisionBackendLevelVisitBlockCollisions(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, level: *mut std::ffi::c_void, aabb: *mut std::ffi::c_void, visit: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
+pub extern "system" fn Java_io_stainedust_api_HostGenerated_levelCollisionBackendLevelVisitBlockCollisions(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, level: *mut std::ffi::c_void, aabb: *mut std::ffi::c_void, visit: jlong) -> *mut std::ffi::c_void {
     let (__dust_tx, __dust_rx) = std::sync::mpsc::channel();
-    crate::commands::enqueue_server(crate::generated::commands_gen::HostCommand::LevelCollisionBackendLevelVisitBlockCollisions { level: crate::jni::jstring_to_string(_env, level), aabb: crate::jni::jstring_to_string(_env, aabb), visit: crate::jni::jstring_to_string(_env, visit), reply: __dust_tx });
+    crate::commands::enqueue_server(crate::generated::commands_gen::HostCommand::LevelCollisionBackendLevelVisitBlockCollisions { level: crate::jni::jstring_to_string(_env, level), aabb: crate::jni::jstring_to_string(_env, aabb), visit: visit as u64, reply: __dust_tx });
     let res = __dust_rx.recv().unwrap_or_default();
     crate::jni::string_to_jstring(_env, &res)
 }
@@ -6978,18 +6978,18 @@ pub extern "system" fn Java_io_stainedust_api_HostGenerated_levelCollisionBacken
 
 /// `LevelDatapacksBackend::level_visit_datapack_entries` (both)
 #[unsafe(no_mangle)]
-pub extern "system" fn Java_io_stainedust_api_HostGenerated_levelDatapacksBackendLevelVisitDatapackEntries(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, level: *mut std::ffi::c_void, registry: *mut std::ffi::c_void, visit: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
+pub extern "system" fn Java_io_stainedust_api_HostGenerated_levelDatapacksBackendLevelVisitDatapackEntries(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, level: *mut std::ffi::c_void, registry: *mut std::ffi::c_void, visit: jlong) -> *mut std::ffi::c_void {
     let (__dust_tx, __dust_rx) = std::sync::mpsc::channel();
-    crate::commands::enqueue_server(crate::generated::commands_gen::HostCommand::LevelDatapacksBackendLevelVisitDatapackEntries { level: crate::jni::jstring_to_string(_env, level), registry: crate::jni::jstring_to_string(_env, registry), visit: crate::jni::jstring_to_string(_env, visit), reply: __dust_tx });
+    crate::commands::enqueue_server(crate::generated::commands_gen::HostCommand::LevelDatapacksBackendLevelVisitDatapackEntries { level: crate::jni::jstring_to_string(_env, level), registry: crate::jni::jstring_to_string(_env, registry), visit: visit as u64, reply: __dust_tx });
     let res = __dust_rx.recv().unwrap_or_default();
     crate::jni::string_to_jstring(_env, &res)
 }
 
 /// `LevelDatapacksBackend::level_datapack_read` (both)
 #[unsafe(no_mangle)]
-pub extern "system" fn Java_io_stainedust_api_HostGenerated_levelDatapacksBackendLevelDatapackRead(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, level: *mut std::ffi::c_void, registry: *mut std::ffi::c_void, entry: *mut std::ffi::c_void, visit: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
+pub extern "system" fn Java_io_stainedust_api_HostGenerated_levelDatapacksBackendLevelDatapackRead(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, level: *mut std::ffi::c_void, registry: *mut std::ffi::c_void, entry: *mut std::ffi::c_void, visit: jlong) -> *mut std::ffi::c_void {
     let (__dust_tx, __dust_rx) = std::sync::mpsc::channel();
-    crate::commands::enqueue_server(crate::generated::commands_gen::HostCommand::LevelDatapacksBackendLevelDatapackRead { level: crate::jni::jstring_to_string(_env, level), registry: crate::jni::jstring_to_string(_env, registry), entry: crate::jni::jstring_to_string(_env, entry), visit: crate::jni::jstring_to_string(_env, visit), reply: __dust_tx });
+    crate::commands::enqueue_server(crate::generated::commands_gen::HostCommand::LevelDatapacksBackendLevelDatapackRead { level: crate::jni::jstring_to_string(_env, level), registry: crate::jni::jstring_to_string(_env, registry), entry: crate::jni::jstring_to_string(_env, entry), visit: visit as u64, reply: __dust_tx });
     let res = __dust_rx.recv().unwrap_or_default();
     crate::jni::string_to_jstring(_env, &res)
 }
@@ -7338,36 +7338,36 @@ pub extern "system" fn Java_io_stainedust_api_HostGenerated_levelEntitiesBackend
 
 /// `LevelEntitiesBackend::level_visit_all_entities` (server)
 #[unsafe(no_mangle)]
-pub extern "system" fn Java_io_stainedust_api_HostGenerated_levelEntitiesBackendLevelVisitAllEntities(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, level: *mut std::ffi::c_void, visit: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
+pub extern "system" fn Java_io_stainedust_api_HostGenerated_levelEntitiesBackendLevelVisitAllEntities(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, level: *mut std::ffi::c_void, visit: jlong) -> *mut std::ffi::c_void {
     let (__dust_tx, __dust_rx) = std::sync::mpsc::channel();
-    crate::commands::enqueue_server(crate::generated::commands_gen::HostCommand::LevelEntitiesBackendLevelVisitAllEntities { level: crate::jni::jstring_to_string(_env, level), visit: crate::jni::jstring_to_string(_env, visit), reply: __dust_tx });
+    crate::commands::enqueue_server(crate::generated::commands_gen::HostCommand::LevelEntitiesBackendLevelVisitAllEntities { level: crate::jni::jstring_to_string(_env, level), visit: visit as u64, reply: __dust_tx });
     let res = __dust_rx.recv().unwrap_or_default();
     crate::jni::string_to_jstring(_env, &res)
 }
 
 /// `LevelEntitiesBackend::level_visit_entities_in` (both)
 #[unsafe(no_mangle)]
-pub extern "system" fn Java_io_stainedust_api_HostGenerated_levelEntitiesBackendLevelVisitEntitiesIn(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, level: *mut std::ffi::c_void, min: *mut std::ffi::c_void, max: *mut std::ffi::c_void, visit: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
+pub extern "system" fn Java_io_stainedust_api_HostGenerated_levelEntitiesBackendLevelVisitEntitiesIn(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, level: *mut std::ffi::c_void, min: *mut std::ffi::c_void, max: *mut std::ffi::c_void, visit: jlong) -> *mut std::ffi::c_void {
     let (__dust_tx, __dust_rx) = std::sync::mpsc::channel();
-    crate::commands::enqueue_server(crate::generated::commands_gen::HostCommand::LevelEntitiesBackendLevelVisitEntitiesIn { level: crate::jni::jstring_to_string(_env, level), min: crate::jni::jstring_to_string(_env, min), max: crate::jni::jstring_to_string(_env, max), visit: crate::jni::jstring_to_string(_env, visit), reply: __dust_tx });
+    crate::commands::enqueue_server(crate::generated::commands_gen::HostCommand::LevelEntitiesBackendLevelVisitEntitiesIn { level: crate::jni::jstring_to_string(_env, level), min: crate::jni::jstring_to_string(_env, min), max: crate::jni::jstring_to_string(_env, max), visit: visit as u64, reply: __dust_tx });
     let res = __dust_rx.recv().unwrap_or_default();
     crate::jni::string_to_jstring(_env, &res)
 }
 
 /// `LevelEntitiesBackend::level_visit_online_players` (server)
 #[unsafe(no_mangle)]
-pub extern "system" fn Java_io_stainedust_api_HostGenerated_levelEntitiesBackendLevelVisitOnlinePlayers(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, level: *mut std::ffi::c_void, visit: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
+pub extern "system" fn Java_io_stainedust_api_HostGenerated_levelEntitiesBackendLevelVisitOnlinePlayers(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, level: *mut std::ffi::c_void, visit: jlong) -> *mut std::ffi::c_void {
     let (__dust_tx, __dust_rx) = std::sync::mpsc::channel();
-    crate::commands::enqueue_server(crate::generated::commands_gen::HostCommand::LevelEntitiesBackendLevelVisitOnlinePlayers { level: crate::jni::jstring_to_string(_env, level), visit: crate::jni::jstring_to_string(_env, visit), reply: __dust_tx });
+    crate::commands::enqueue_server(crate::generated::commands_gen::HostCommand::LevelEntitiesBackendLevelVisitOnlinePlayers { level: crate::jni::jstring_to_string(_env, level), visit: visit as u64, reply: __dust_tx });
     let res = __dust_rx.recv().unwrap_or_default();
     crate::jni::string_to_jstring(_env, &res)
 }
 
 /// `LevelEntitiesBackend::level_visit_experience_orbs` (server)
 #[unsafe(no_mangle)]
-pub extern "system" fn Java_io_stainedust_api_HostGenerated_levelEntitiesBackendLevelVisitExperienceOrbs(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, level: *mut std::ffi::c_void, min: *mut std::ffi::c_void, max: *mut std::ffi::c_void, visit: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
+pub extern "system" fn Java_io_stainedust_api_HostGenerated_levelEntitiesBackendLevelVisitExperienceOrbs(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, level: *mut std::ffi::c_void, min: *mut std::ffi::c_void, max: *mut std::ffi::c_void, visit: jlong) -> *mut std::ffi::c_void {
     let (__dust_tx, __dust_rx) = std::sync::mpsc::channel();
-    crate::commands::enqueue_server(crate::generated::commands_gen::HostCommand::LevelEntitiesBackendLevelVisitExperienceOrbs { level: crate::jni::jstring_to_string(_env, level), min: crate::jni::jstring_to_string(_env, min), max: crate::jni::jstring_to_string(_env, max), visit: crate::jni::jstring_to_string(_env, visit), reply: __dust_tx });
+    crate::commands::enqueue_server(crate::generated::commands_gen::HostCommand::LevelEntitiesBackendLevelVisitExperienceOrbs { level: crate::jni::jstring_to_string(_env, level), min: crate::jni::jstring_to_string(_env, min), max: crate::jni::jstring_to_string(_env, max), visit: visit as u64, reply: __dust_tx });
     let res = __dust_rx.recv().unwrap_or_default();
     crate::jni::string_to_jstring(_env, &res)
 }
@@ -7383,9 +7383,9 @@ pub extern "system" fn Java_io_stainedust_api_HostGenerated_levelEntitiesBackend
 
 /// `LevelEntitiesBackend::level_ray_trace_nearest_entity` (both)
 #[unsafe(no_mangle)]
-pub extern "system" fn Java_io_stainedust_api_HostGenerated_levelEntitiesBackendLevelRayTraceNearestEntity(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, level: *mut std::ffi::c_void, from: *mut std::ffi::c_void, to: *mut std::ffi::c_void, margin: jdouble, exclude: *mut std::ffi::c_void, accept: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
+pub extern "system" fn Java_io_stainedust_api_HostGenerated_levelEntitiesBackendLevelRayTraceNearestEntity(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, level: *mut std::ffi::c_void, from: *mut std::ffi::c_void, to: *mut std::ffi::c_void, margin: jdouble, exclude: *mut std::ffi::c_void, accept: jlong) -> *mut std::ffi::c_void {
     let (__dust_tx, __dust_rx) = std::sync::mpsc::channel();
-    crate::commands::enqueue_server(crate::generated::commands_gen::HostCommand::LevelEntitiesBackendLevelRayTraceNearestEntity { level: crate::jni::jstring_to_string(_env, level), from: crate::jni::jstring_to_string(_env, from), to: crate::jni::jstring_to_string(_env, to), margin: margin as f64, exclude: crate::jni::jstring_to_string(_env, exclude), accept: crate::jni::jstring_to_string(_env, accept), reply: __dust_tx });
+    crate::commands::enqueue_server(crate::generated::commands_gen::HostCommand::LevelEntitiesBackendLevelRayTraceNearestEntity { level: crate::jni::jstring_to_string(_env, level), from: crate::jni::jstring_to_string(_env, from), to: crate::jni::jstring_to_string(_env, to), margin: margin as f64, exclude: crate::jni::jstring_to_string(_env, exclude), accept: accept as u64, reply: __dust_tx });
     let res = __dust_rx.recv().unwrap_or_default();
     crate::jni::string_to_jstring(_env, &res)
 }
@@ -7428,9 +7428,9 @@ pub extern "system" fn Java_io_stainedust_api_HostGenerated_levelEntitiesBackend
 
 /// `LevelEntitiesBackendMut::level_visit_entities_in_parked` (server)
 #[unsafe(no_mangle)]
-pub extern "system" fn Java_io_stainedust_api_HostGenerated_levelEntitiesBackendMutLevelVisitEntitiesInParked(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, level: *mut std::ffi::c_void, min: *mut std::ffi::c_void, max: *mut std::ffi::c_void, visit: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
+pub extern "system" fn Java_io_stainedust_api_HostGenerated_levelEntitiesBackendMutLevelVisitEntitiesInParked(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, level: *mut std::ffi::c_void, min: *mut std::ffi::c_void, max: *mut std::ffi::c_void, visit: jlong) -> *mut std::ffi::c_void {
     let (__dust_tx, __dust_rx) = std::sync::mpsc::channel();
-    crate::commands::enqueue_server(crate::generated::commands_gen::HostCommand::LevelEntitiesBackendMutLevelVisitEntitiesInParked { level: crate::jni::jstring_to_string(_env, level), min: crate::jni::jstring_to_string(_env, min), max: crate::jni::jstring_to_string(_env, max), visit: crate::jni::jstring_to_string(_env, visit), reply: __dust_tx });
+    crate::commands::enqueue_server(crate::generated::commands_gen::HostCommand::LevelEntitiesBackendMutLevelVisitEntitiesInParked { level: crate::jni::jstring_to_string(_env, level), min: crate::jni::jstring_to_string(_env, min), max: crate::jni::jstring_to_string(_env, max), visit: visit as u64, reply: __dust_tx });
     let res = __dust_rx.recv().unwrap_or_default();
     crate::jni::string_to_jstring(_env, &res)
 }
@@ -7617,9 +7617,9 @@ pub extern "system" fn Java_io_stainedust_api_HostGenerated_levelRulesBackendLev
 
 /// `LevelRulesBackend::level_visit_game_rules` (server)
 #[unsafe(no_mangle)]
-pub extern "system" fn Java_io_stainedust_api_HostGenerated_levelRulesBackendLevelVisitGameRules(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, level: *mut std::ffi::c_void, visit: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
+pub extern "system" fn Java_io_stainedust_api_HostGenerated_levelRulesBackendLevelVisitGameRules(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, level: *mut std::ffi::c_void, visit: jlong) -> *mut std::ffi::c_void {
     let (__dust_tx, __dust_rx) = std::sync::mpsc::channel();
-    crate::commands::enqueue_server(crate::generated::commands_gen::HostCommand::LevelRulesBackendLevelVisitGameRules { level: crate::jni::jstring_to_string(_env, level), visit: crate::jni::jstring_to_string(_env, visit), reply: __dust_tx });
+    crate::commands::enqueue_server(crate::generated::commands_gen::HostCommand::LevelRulesBackendLevelVisitGameRules { level: crate::jni::jstring_to_string(_env, level), visit: visit as u64, reply: __dust_tx });
     let res = __dust_rx.recv().unwrap_or_default();
     crate::jni::string_to_jstring(_env, &res)
 }
@@ -7662,9 +7662,9 @@ pub extern "system" fn Java_io_stainedust_api_HostGenerated_levelSavedDataBacken
 
 /// `LevelSavedDataBackend::level_visit_raids` (server)
 #[unsafe(no_mangle)]
-pub extern "system" fn Java_io_stainedust_api_HostGenerated_levelSavedDataBackendLevelVisitRaids(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, level: *mut std::ffi::c_void, visit: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
+pub extern "system" fn Java_io_stainedust_api_HostGenerated_levelSavedDataBackendLevelVisitRaids(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, level: *mut std::ffi::c_void, visit: jlong) -> *mut std::ffi::c_void {
     let (__dust_tx, __dust_rx) = std::sync::mpsc::channel();
-    crate::commands::enqueue_server(crate::generated::commands_gen::HostCommand::LevelSavedDataBackendLevelVisitRaids { level: crate::jni::jstring_to_string(_env, level), visit: crate::jni::jstring_to_string(_env, visit), reply: __dust_tx });
+    crate::commands::enqueue_server(crate::generated::commands_gen::HostCommand::LevelSavedDataBackendLevelVisitRaids { level: crate::jni::jstring_to_string(_env, level), visit: visit as u64, reply: __dust_tx });
     let res = __dust_rx.recv().unwrap_or_default();
     crate::jni::string_to_jstring(_env, &res)
 }
@@ -7680,9 +7680,9 @@ pub extern "system" fn Java_io_stainedust_api_HostGenerated_levelSavedDataBacken
 
 /// `LevelSavedDataBackend::level_visit_map_data` (server)
 #[unsafe(no_mangle)]
-pub extern "system" fn Java_io_stainedust_api_HostGenerated_levelSavedDataBackendLevelVisitMapData(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, level: *mut std::ffi::c_void, id: jint, visit: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
+pub extern "system" fn Java_io_stainedust_api_HostGenerated_levelSavedDataBackendLevelVisitMapData(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, level: *mut std::ffi::c_void, id: jint, visit: jlong) -> *mut std::ffi::c_void {
     let (__dust_tx, __dust_rx) = std::sync::mpsc::channel();
-    crate::commands::enqueue_server(crate::generated::commands_gen::HostCommand::LevelSavedDataBackendLevelVisitMapData { level: crate::jni::jstring_to_string(_env, level), id: id as i32, visit: crate::jni::jstring_to_string(_env, visit), reply: __dust_tx });
+    crate::commands::enqueue_server(crate::generated::commands_gen::HostCommand::LevelSavedDataBackendLevelVisitMapData { level: crate::jni::jstring_to_string(_env, level), id: id as i32, visit: visit as u64, reply: __dust_tx });
     let res = __dust_rx.recv().unwrap_or_default();
     crate::jni::string_to_jstring(_env, &res)
 }
@@ -7878,18 +7878,18 @@ pub extern "system" fn Java_io_stainedust_api_HostGenerated_levelTicketsBackendC
 
 /// `LevelTicketsBackend::level_visit_forced_chunks` (server)
 #[unsafe(no_mangle)]
-pub extern "system" fn Java_io_stainedust_api_HostGenerated_levelTicketsBackendLevelVisitForcedChunks(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, level: *mut std::ffi::c_void, visit: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
+pub extern "system" fn Java_io_stainedust_api_HostGenerated_levelTicketsBackendLevelVisitForcedChunks(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, level: *mut std::ffi::c_void, visit: jlong) -> *mut std::ffi::c_void {
     let (__dust_tx, __dust_rx) = std::sync::mpsc::channel();
-    crate::commands::enqueue_server(crate::generated::commands_gen::HostCommand::LevelTicketsBackendLevelVisitForcedChunks { level: crate::jni::jstring_to_string(_env, level), visit: crate::jni::jstring_to_string(_env, visit), reply: __dust_tx });
+    crate::commands::enqueue_server(crate::generated::commands_gen::HostCommand::LevelTicketsBackendLevelVisitForcedChunks { level: crate::jni::jstring_to_string(_env, level), visit: visit as u64, reply: __dust_tx });
     let res = __dust_rx.recv().unwrap_or_default();
     crate::jni::string_to_jstring(_env, &res)
 }
 
 /// `LevelTicketsBackend::level_visit_mod_forced_chunks` (server)
 #[unsafe(no_mangle)]
-pub extern "system" fn Java_io_stainedust_api_HostGenerated_levelTicketsBackendLevelVisitModForcedChunks(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, level: *mut std::ffi::c_void, controller: *mut std::ffi::c_void, visit: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
+pub extern "system" fn Java_io_stainedust_api_HostGenerated_levelTicketsBackendLevelVisitModForcedChunks(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, level: *mut std::ffi::c_void, controller: *mut std::ffi::c_void, visit: jlong) -> *mut std::ffi::c_void {
     let (__dust_tx, __dust_rx) = std::sync::mpsc::channel();
-    crate::commands::enqueue_server(crate::generated::commands_gen::HostCommand::LevelTicketsBackendLevelVisitModForcedChunks { level: crate::jni::jstring_to_string(_env, level), controller: crate::jni::jstring_to_string(_env, controller), visit: crate::jni::jstring_to_string(_env, visit), reply: __dust_tx });
+    crate::commands::enqueue_server(crate::generated::commands_gen::HostCommand::LevelTicketsBackendLevelVisitModForcedChunks { level: crate::jni::jstring_to_string(_env, level), controller: crate::jni::jstring_to_string(_env, controller), visit: visit as u64, reply: __dust_tx });
     let res = __dust_rx.recv().unwrap_or_default();
     crate::jni::string_to_jstring(_env, &res)
 }
@@ -8376,9 +8376,9 @@ pub extern "system" fn Java_io_stainedust_api_HostGenerated_livingBackendLivingE
 
 /// `LivingBackend::living_visit_effects` (both)
 #[unsafe(no_mangle)]
-pub extern "system" fn Java_io_stainedust_api_HostGenerated_livingBackendLivingVisitEffects(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, living: *mut std::ffi::c_void, visit: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
+pub extern "system" fn Java_io_stainedust_api_HostGenerated_livingBackendLivingVisitEffects(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, living: *mut std::ffi::c_void, visit: jlong) -> *mut std::ffi::c_void {
     let (__dust_tx, __dust_rx) = std::sync::mpsc::channel();
-    crate::commands::enqueue_server(crate::generated::commands_gen::HostCommand::LivingBackendLivingVisitEffects { living: crate::jni::jstring_to_string(_env, living), visit: crate::jni::jstring_to_string(_env, visit), reply: __dust_tx });
+    crate::commands::enqueue_server(crate::generated::commands_gen::HostCommand::LivingBackendLivingVisitEffects { living: crate::jni::jstring_to_string(_env, living), visit: visit as u64, reply: __dust_tx });
     let res = __dust_rx.recv().unwrap_or_default();
     crate::jni::string_to_jstring(_env, &res)
 }
@@ -8547,45 +8547,45 @@ pub extern "system" fn Java_io_stainedust_api_HostGenerated_livingBackendLivingA
 
 /// `LivingBackend::living_visit_attributes` (both)
 #[unsafe(no_mangle)]
-pub extern "system" fn Java_io_stainedust_api_HostGenerated_livingBackendLivingVisitAttributes(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, living: *mut std::ffi::c_void, visit: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
+pub extern "system" fn Java_io_stainedust_api_HostGenerated_livingBackendLivingVisitAttributes(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, living: *mut std::ffi::c_void, visit: jlong) -> *mut std::ffi::c_void {
     let (__dust_tx, __dust_rx) = std::sync::mpsc::channel();
-    crate::commands::enqueue_server(crate::generated::commands_gen::HostCommand::LivingBackendLivingVisitAttributes { living: crate::jni::jstring_to_string(_env, living), visit: crate::jni::jstring_to_string(_env, visit), reply: __dust_tx });
+    crate::commands::enqueue_server(crate::generated::commands_gen::HostCommand::LivingBackendLivingVisitAttributes { living: crate::jni::jstring_to_string(_env, living), visit: visit as u64, reply: __dust_tx });
     let res = __dust_rx.recv().unwrap_or_default();
     crate::jni::string_to_jstring(_env, &res)
 }
 
 /// `LivingBackend::living_visit_attribute_modifiers` (both)
 #[unsafe(no_mangle)]
-pub extern "system" fn Java_io_stainedust_api_HostGenerated_livingBackendLivingVisitAttributeModifiers(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, living: *mut std::ffi::c_void, id: *mut std::ffi::c_void, visit: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
+pub extern "system" fn Java_io_stainedust_api_HostGenerated_livingBackendLivingVisitAttributeModifiers(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, living: *mut std::ffi::c_void, id: *mut std::ffi::c_void, visit: jlong) -> *mut std::ffi::c_void {
     let (__dust_tx, __dust_rx) = std::sync::mpsc::channel();
-    crate::commands::enqueue_server(crate::generated::commands_gen::HostCommand::LivingBackendLivingVisitAttributeModifiers { living: crate::jni::jstring_to_string(_env, living), id: crate::jni::jstring_to_string(_env, id), visit: crate::jni::jstring_to_string(_env, visit), reply: __dust_tx });
+    crate::commands::enqueue_server(crate::generated::commands_gen::HostCommand::LivingBackendLivingVisitAttributeModifiers { living: crate::jni::jstring_to_string(_env, living), id: crate::jni::jstring_to_string(_env, id), visit: visit as u64, reply: __dust_tx });
     let res = __dust_rx.recv().unwrap_or_default();
     crate::jni::string_to_jstring(_env, &res)
 }
 
 /// `LivingBackend::living_equipment` (both)
 #[unsafe(no_mangle)]
-pub extern "system" fn Java_io_stainedust_api_HostGenerated_livingBackendLivingEquipment(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, living: *mut std::ffi::c_void, slot: *mut std::ffi::c_void, read: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
+pub extern "system" fn Java_io_stainedust_api_HostGenerated_livingBackendLivingEquipment(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, living: *mut std::ffi::c_void, slot: *mut std::ffi::c_void, read: jlong) -> *mut std::ffi::c_void {
     let (__dust_tx, __dust_rx) = std::sync::mpsc::channel();
-    crate::commands::enqueue_server(crate::generated::commands_gen::HostCommand::LivingBackendLivingEquipment { living: crate::jni::jstring_to_string(_env, living), slot: crate::jni::jstring_to_string(_env, slot), read: crate::jni::jstring_to_string(_env, read), reply: __dust_tx });
+    crate::commands::enqueue_server(crate::generated::commands_gen::HostCommand::LivingBackendLivingEquipment { living: crate::jni::jstring_to_string(_env, living), slot: crate::jni::jstring_to_string(_env, slot), read: read as u64, reply: __dust_tx });
     let res = __dust_rx.recv().unwrap_or_default();
     crate::jni::string_to_jstring(_env, &res)
 }
 
 /// `LivingBackend::living_hand_item` (both)
 #[unsafe(no_mangle)]
-pub extern "system" fn Java_io_stainedust_api_HostGenerated_livingBackendLivingHandItem(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, living: *mut std::ffi::c_void, hand: *mut std::ffi::c_void, read: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
+pub extern "system" fn Java_io_stainedust_api_HostGenerated_livingBackendLivingHandItem(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, living: *mut std::ffi::c_void, hand: *mut std::ffi::c_void, read: jlong) -> *mut std::ffi::c_void {
     let (__dust_tx, __dust_rx) = std::sync::mpsc::channel();
-    crate::commands::enqueue_server(crate::generated::commands_gen::HostCommand::LivingBackendLivingHandItem { living: crate::jni::jstring_to_string(_env, living), hand: crate::jni::jstring_to_string(_env, hand), read: crate::jni::jstring_to_string(_env, read), reply: __dust_tx });
+    crate::commands::enqueue_server(crate::generated::commands_gen::HostCommand::LivingBackendLivingHandItem { living: crate::jni::jstring_to_string(_env, living), hand: crate::jni::jstring_to_string(_env, hand), read: read as u64, reply: __dust_tx });
     let res = __dust_rx.recv().unwrap_or_default();
     crate::jni::string_to_jstring(_env, &res)
 }
 
 /// `LivingBackend::living_weapon_item` (server)
 #[unsafe(no_mangle)]
-pub extern "system" fn Java_io_stainedust_api_HostGenerated_livingBackendLivingWeaponItem(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, living: *mut std::ffi::c_void, read: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
+pub extern "system" fn Java_io_stainedust_api_HostGenerated_livingBackendLivingWeaponItem(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, living: *mut std::ffi::c_void, read: jlong) -> *mut std::ffi::c_void {
     let (__dust_tx, __dust_rx) = std::sync::mpsc::channel();
-    crate::commands::enqueue_server(crate::generated::commands_gen::HostCommand::LivingBackendLivingWeaponItem { living: crate::jni::jstring_to_string(_env, living), read: crate::jni::jstring_to_string(_env, read), reply: __dust_tx });
+    crate::commands::enqueue_server(crate::generated::commands_gen::HostCommand::LivingBackendLivingWeaponItem { living: crate::jni::jstring_to_string(_env, living), read: read as u64, reply: __dust_tx });
     let res = __dust_rx.recv().unwrap_or_default();
     crate::jni::string_to_jstring(_env, &res)
 }
@@ -10866,18 +10866,18 @@ pub extern "system" fn Java_io_stainedust_api_HostGenerated_playerInventoryBacke
 
 /// `PlayerInventoryBackend::player_inventory_slots` (both)
 #[unsafe(no_mangle)]
-pub extern "system" fn Java_io_stainedust_api_HostGenerated_playerInventoryBackendPlayerInventorySlots(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, player: *mut std::ffi::c_void, read: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
+pub extern "system" fn Java_io_stainedust_api_HostGenerated_playerInventoryBackendPlayerInventorySlots(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, player: *mut std::ffi::c_void, read: jlong) -> *mut std::ffi::c_void {
     let (__dust_tx, __dust_rx) = std::sync::mpsc::channel();
-    crate::commands::enqueue_server(crate::generated::commands_gen::HostCommand::PlayerInventoryBackendPlayerInventorySlots { player: crate::jni::jstring_to_string(_env, player), read: crate::jni::jstring_to_string(_env, read), reply: __dust_tx });
+    crate::commands::enqueue_server(crate::generated::commands_gen::HostCommand::PlayerInventoryBackendPlayerInventorySlots { player: crate::jni::jstring_to_string(_env, player), read: read as u64, reply: __dust_tx });
     let res = __dust_rx.recv().unwrap_or_default();
     crate::jni::string_to_jstring(_env, &res)
 }
 
 /// `PlayerInventoryBackend::player_ender_chest` (server)
 #[unsafe(no_mangle)]
-pub extern "system" fn Java_io_stainedust_api_HostGenerated_playerInventoryBackendPlayerEnderChest(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, player: *mut std::ffi::c_void, read: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
+pub extern "system" fn Java_io_stainedust_api_HostGenerated_playerInventoryBackendPlayerEnderChest(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, player: *mut std::ffi::c_void, read: jlong) -> *mut std::ffi::c_void {
     let (__dust_tx, __dust_rx) = std::sync::mpsc::channel();
-    crate::commands::enqueue_server(crate::generated::commands_gen::HostCommand::PlayerInventoryBackendPlayerEnderChest { player: crate::jni::jstring_to_string(_env, player), read: crate::jni::jstring_to_string(_env, read), reply: __dust_tx });
+    crate::commands::enqueue_server(crate::generated::commands_gen::HostCommand::PlayerInventoryBackendPlayerEnderChest { player: crate::jni::jstring_to_string(_env, player), read: read as u64, reply: __dust_tx });
     let res = __dust_rx.recv().unwrap_or_default();
     crate::jni::string_to_jstring(_env, &res)
 }
@@ -11307,9 +11307,9 @@ pub extern "system" fn Java_io_stainedust_api_HostGenerated_playerRecipesBackend
 
 /// `PlayerRecipesBackend::player_visit_discovered_recipes` (server)
 #[unsafe(no_mangle)]
-pub extern "system" fn Java_io_stainedust_api_HostGenerated_playerRecipesBackendPlayerVisitDiscoveredRecipes(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, player: *mut std::ffi::c_void, visit: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
+pub extern "system" fn Java_io_stainedust_api_HostGenerated_playerRecipesBackendPlayerVisitDiscoveredRecipes(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, player: *mut std::ffi::c_void, visit: jlong) -> *mut std::ffi::c_void {
     let (__dust_tx, __dust_rx) = std::sync::mpsc::channel();
-    crate::commands::enqueue_server(crate::generated::commands_gen::HostCommand::PlayerRecipesBackendPlayerVisitDiscoveredRecipes { player: crate::jni::jstring_to_string(_env, player), visit: crate::jni::jstring_to_string(_env, visit), reply: __dust_tx });
+    crate::commands::enqueue_server(crate::generated::commands_gen::HostCommand::PlayerRecipesBackendPlayerVisitDiscoveredRecipes { player: crate::jni::jstring_to_string(_env, player), visit: visit as u64, reply: __dust_tx });
     let res = __dust_rx.recv().unwrap_or_default();
     crate::jni::string_to_jstring(_env, &res)
 }
@@ -12081,27 +12081,27 @@ pub extern "system" fn Java_io_stainedust_api_HostGenerated_raidsBackendRaidBarP
 
 /// `RaidsBackend::raid_visit_raiders` (server)
 #[unsafe(no_mangle)]
-pub extern "system" fn Java_io_stainedust_api_HostGenerated_raidsBackendRaidVisitRaiders(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, raid: *mut std::ffi::c_void, visit: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
+pub extern "system" fn Java_io_stainedust_api_HostGenerated_raidsBackendRaidVisitRaiders(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, raid: *mut std::ffi::c_void, visit: jlong) -> *mut std::ffi::c_void {
     let (__dust_tx, __dust_rx) = std::sync::mpsc::channel();
-    crate::commands::enqueue_server(crate::generated::commands_gen::HostCommand::RaidsBackendRaidVisitRaiders { raid: crate::jni::jstring_to_string(_env, raid), visit: crate::jni::jstring_to_string(_env, visit), reply: __dust_tx });
+    crate::commands::enqueue_server(crate::generated::commands_gen::HostCommand::RaidsBackendRaidVisitRaiders { raid: crate::jni::jstring_to_string(_env, raid), visit: visit as u64, reply: __dust_tx });
     let res = __dust_rx.recv().unwrap_or_default();
     crate::jni::string_to_jstring(_env, &res)
 }
 
 /// `RaidsBackend::raid_visit_wave_raiders` (server)
 #[unsafe(no_mangle)]
-pub extern "system" fn Java_io_stainedust_api_HostGenerated_raidsBackendRaidVisitWaveRaiders(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, raid: *mut std::ffi::c_void, wave: jint, visit: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
+pub extern "system" fn Java_io_stainedust_api_HostGenerated_raidsBackendRaidVisitWaveRaiders(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, raid: *mut std::ffi::c_void, wave: jint, visit: jlong) -> *mut std::ffi::c_void {
     let (__dust_tx, __dust_rx) = std::sync::mpsc::channel();
-    crate::commands::enqueue_server(crate::generated::commands_gen::HostCommand::RaidsBackendRaidVisitWaveRaiders { raid: crate::jni::jstring_to_string(_env, raid), wave: wave as i32, visit: crate::jni::jstring_to_string(_env, visit), reply: __dust_tx });
+    crate::commands::enqueue_server(crate::generated::commands_gen::HostCommand::RaidsBackendRaidVisitWaveRaiders { raid: crate::jni::jstring_to_string(_env, raid), wave: wave as i32, visit: visit as u64, reply: __dust_tx });
     let res = __dust_rx.recv().unwrap_or_default();
     crate::jni::string_to_jstring(_env, &res)
 }
 
 /// `RaidsBackend::raid_visit_heroes` (server)
 #[unsafe(no_mangle)]
-pub extern "system" fn Java_io_stainedust_api_HostGenerated_raidsBackendRaidVisitHeroes(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, raid: *mut std::ffi::c_void, visit: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
+pub extern "system" fn Java_io_stainedust_api_HostGenerated_raidsBackendRaidVisitHeroes(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, raid: *mut std::ffi::c_void, visit: jlong) -> *mut std::ffi::c_void {
     let (__dust_tx, __dust_rx) = std::sync::mpsc::channel();
-    crate::commands::enqueue_server(crate::generated::commands_gen::HostCommand::RaidsBackendRaidVisitHeroes { raid: crate::jni::jstring_to_string(_env, raid), visit: crate::jni::jstring_to_string(_env, visit), reply: __dust_tx });
+    crate::commands::enqueue_server(crate::generated::commands_gen::HostCommand::RaidsBackendRaidVisitHeroes { raid: crate::jni::jstring_to_string(_env, raid), visit: visit as u64, reply: __dust_tx });
     let res = __dust_rx.recv().unwrap_or_default();
     crate::jni::string_to_jstring(_env, &res)
 }
@@ -12306,9 +12306,9 @@ pub extern "system" fn Java_io_stainedust_api_HostGenerated_scoreboardServerHost
 
 /// `ScoreboardServerHost::visit_objectives` (server)
 #[unsafe(no_mangle)]
-pub extern "system" fn Java_io_stainedust_api_HostGenerated_scoreboardServerHostVisitObjectives(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, visit: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
+pub extern "system" fn Java_io_stainedust_api_HostGenerated_scoreboardServerHostVisitObjectives(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, visit: jlong) -> *mut std::ffi::c_void {
     let (__dust_tx, __dust_rx) = std::sync::mpsc::channel();
-    crate::commands::enqueue_server(crate::generated::commands_gen::HostCommand::ScoreboardServerHostVisitObjectives { visit: crate::jni::jstring_to_string(_env, visit), reply: __dust_tx });
+    crate::commands::enqueue_server(crate::generated::commands_gen::HostCommand::ScoreboardServerHostVisitObjectives { visit: visit as u64, reply: __dust_tx });
     let res = __dust_rx.recv().unwrap_or_default();
     crate::jni::string_to_jstring(_env, &res)
 }
@@ -12351,9 +12351,9 @@ pub extern "system" fn Java_io_stainedust_api_HostGenerated_scoreboardServerHost
 
 /// `ScoreboardServerHost::visit_teams` (server)
 #[unsafe(no_mangle)]
-pub extern "system" fn Java_io_stainedust_api_HostGenerated_scoreboardServerHostVisitTeams(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, visit: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
+pub extern "system" fn Java_io_stainedust_api_HostGenerated_scoreboardServerHostVisitTeams(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, visit: jlong) -> *mut std::ffi::c_void {
     let (__dust_tx, __dust_rx) = std::sync::mpsc::channel();
-    crate::commands::enqueue_server(crate::generated::commands_gen::HostCommand::ScoreboardServerHostVisitTeams { visit: crate::jni::jstring_to_string(_env, visit), reply: __dust_tx });
+    crate::commands::enqueue_server(crate::generated::commands_gen::HostCommand::ScoreboardServerHostVisitTeams { visit: visit as u64, reply: __dust_tx });
     let res = __dust_rx.recv().unwrap_or_default();
     crate::jni::string_to_jstring(_env, &res)
 }
@@ -12432,9 +12432,9 @@ pub extern "system" fn Java_io_stainedust_api_HostGenerated_scoreboardBackendObj
 
 /// `ScoreboardBackend::objective_visit_slots` (server)
 #[unsafe(no_mangle)]
-pub extern "system" fn Java_io_stainedust_api_HostGenerated_scoreboardBackendObjectiveVisitSlots(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, objective: *mut std::ffi::c_void, visit: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
+pub extern "system" fn Java_io_stainedust_api_HostGenerated_scoreboardBackendObjectiveVisitSlots(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, objective: *mut std::ffi::c_void, visit: jlong) -> *mut std::ffi::c_void {
     let (__dust_tx, __dust_rx) = std::sync::mpsc::channel();
-    crate::commands::enqueue_server(crate::generated::commands_gen::HostCommand::ScoreboardBackendObjectiveVisitSlots { objective: crate::jni::jstring_to_string(_env, objective), visit: crate::jni::jstring_to_string(_env, visit), reply: __dust_tx });
+    crate::commands::enqueue_server(crate::generated::commands_gen::HostCommand::ScoreboardBackendObjectiveVisitSlots { objective: crate::jni::jstring_to_string(_env, objective), visit: visit as u64, reply: __dust_tx });
     let res = __dust_rx.recv().unwrap_or_default();
     crate::jni::string_to_jstring(_env, &res)
 }
@@ -12450,9 +12450,9 @@ pub extern "system" fn Java_io_stainedust_api_HostGenerated_scoreboardBackendObj
 
 /// `ScoreboardBackend::objective_visit_scores` (server)
 #[unsafe(no_mangle)]
-pub extern "system" fn Java_io_stainedust_api_HostGenerated_scoreboardBackendObjectiveVisitScores(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, objective: *mut std::ffi::c_void, visit: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
+pub extern "system" fn Java_io_stainedust_api_HostGenerated_scoreboardBackendObjectiveVisitScores(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, objective: *mut std::ffi::c_void, visit: jlong) -> *mut std::ffi::c_void {
     let (__dust_tx, __dust_rx) = std::sync::mpsc::channel();
-    crate::commands::enqueue_server(crate::generated::commands_gen::HostCommand::ScoreboardBackendObjectiveVisitScores { objective: crate::jni::jstring_to_string(_env, objective), visit: crate::jni::jstring_to_string(_env, visit), reply: __dust_tx });
+    crate::commands::enqueue_server(crate::generated::commands_gen::HostCommand::ScoreboardBackendObjectiveVisitScores { objective: crate::jni::jstring_to_string(_env, objective), visit: visit as u64, reply: __dust_tx });
     let res = __dust_rx.recv().unwrap_or_default();
     crate::jni::string_to_jstring(_env, &res)
 }
@@ -12558,9 +12558,9 @@ pub extern "system" fn Java_io_stainedust_api_HostGenerated_scoreboardBackendTea
 
 /// `ScoreboardBackend::team_visit_members` (server)
 #[unsafe(no_mangle)]
-pub extern "system" fn Java_io_stainedust_api_HostGenerated_scoreboardBackendTeamVisitMembers(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, team: *mut std::ffi::c_void, visit: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
+pub extern "system" fn Java_io_stainedust_api_HostGenerated_scoreboardBackendTeamVisitMembers(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, team: *mut std::ffi::c_void, visit: jlong) -> *mut std::ffi::c_void {
     let (__dust_tx, __dust_rx) = std::sync::mpsc::channel();
-    crate::commands::enqueue_server(crate::generated::commands_gen::HostCommand::ScoreboardBackendTeamVisitMembers { team: crate::jni::jstring_to_string(_env, team), visit: crate::jni::jstring_to_string(_env, visit), reply: __dust_tx });
+    crate::commands::enqueue_server(crate::generated::commands_gen::HostCommand::ScoreboardBackendTeamVisitMembers { team: crate::jni::jstring_to_string(_env, team), visit: visit as u64, reply: __dust_tx });
     let res = __dust_rx.recv().unwrap_or_default();
     crate::jni::string_to_jstring(_env, &res)
 }
@@ -13308,9 +13308,9 @@ pub extern "system" fn Java_io_stainedust_api_HostGenerated_commandsRunCommandWi
 
 /// `Levels::visit_levels` (server)
 #[unsafe(no_mangle)]
-pub extern "system" fn Java_io_stainedust_api_HostGenerated_levelsVisitLevels(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, visit: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
+pub extern "system" fn Java_io_stainedust_api_HostGenerated_levelsVisitLevels(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, visit: jlong) -> *mut std::ffi::c_void {
     let (__dust_tx, __dust_rx) = std::sync::mpsc::channel();
-    crate::commands::enqueue_server(crate::generated::commands_gen::HostCommand::LevelsVisitLevels { visit: crate::jni::jstring_to_string(_env, visit), reply: __dust_tx });
+    crate::commands::enqueue_server(crate::generated::commands_gen::HostCommand::LevelsVisitLevels { visit: visit as u64, reply: __dust_tx });
     let res = __dust_rx.recv().unwrap_or_default();
     crate::jni::string_to_jstring(_env, &res)
 }
@@ -13650,9 +13650,9 @@ pub extern "system" fn Java_io_stainedust_api_HostGenerated_worldEditBackendMutL
 
 /// `WorldEditBackendMut::level_visit_structure_template` (server)
 #[unsafe(no_mangle)]
-pub extern "system" fn Java_io_stainedust_api_HostGenerated_worldEditBackendMutLevelVisitStructureTemplate(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, level: *mut std::ffi::c_void, id: *mut std::ffi::c_void, at: *mut std::ffi::c_void, rotation: *mut std::ffi::c_void, mirror: *mut std::ffi::c_void, visit: *mut std::ffi::c_void, arg6: *mut std::ffi::c_void, arg7: *mut std::ffi::c_void, arg8: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
+pub extern "system" fn Java_io_stainedust_api_HostGenerated_worldEditBackendMutLevelVisitStructureTemplate(_env: *mut std::ffi::c_void, _cls: *mut std::ffi::c_void, level: *mut std::ffi::c_void, id: *mut std::ffi::c_void, at: *mut std::ffi::c_void, rotation: *mut std::ffi::c_void, mirror: *mut std::ffi::c_void, visit: jlong, arg6: *mut std::ffi::c_void, arg7: *mut std::ffi::c_void, arg8: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
     let (__dust_tx, __dust_rx) = std::sync::mpsc::channel();
-    crate::commands::enqueue_server(crate::generated::commands_gen::HostCommand::WorldEditBackendMutLevelVisitStructureTemplate { level: crate::jni::jstring_to_string(_env, level), id: crate::jni::jstring_to_string(_env, id), at: crate::jni::jstring_to_string(_env, at), rotation: crate::jni::jstring_to_string(_env, rotation), mirror: crate::jni::jstring_to_string(_env, mirror), visit: crate::jni::jstring_to_string(_env, visit), arg6: crate::jni::jstring_to_string(_env, arg6), arg7: crate::jni::jstring_to_string(_env, arg7), arg8: crate::jni::jstring_to_string(_env, arg8), reply: __dust_tx });
+    crate::commands::enqueue_server(crate::generated::commands_gen::HostCommand::WorldEditBackendMutLevelVisitStructureTemplate { level: crate::jni::jstring_to_string(_env, level), id: crate::jni::jstring_to_string(_env, id), at: crate::jni::jstring_to_string(_env, at), rotation: crate::jni::jstring_to_string(_env, rotation), mirror: crate::jni::jstring_to_string(_env, mirror), visit: visit as u64, arg6: crate::jni::jstring_to_string(_env, arg6), arg7: crate::jni::jstring_to_string(_env, arg7), arg8: crate::jni::jstring_to_string(_env, arg8), reply: __dust_tx });
     let res = __dust_rx.recv().unwrap_or_default();
     crate::jni::string_to_jstring(_env, &res)
 }

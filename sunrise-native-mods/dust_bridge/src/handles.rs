@@ -223,3 +223,52 @@ pub fn format_handle_result_opt<T: Any + Send, E: std::fmt::Debug>(
         Err(e) => format!("err:{e:?}"),
     }
 }
+
+// ============================================================================
+// Callback registry: Java registra um listener e recebe um u64 handle.
+// O Rust armazena apenas o controle de ciclo de vida; a invocação real
+// ocorre via JNI reverso em `crate::jni::invoke_callback`.
+// ============================================================================
+
+static CALLBACK_TABLE: OnceLock<Mutex<std::collections::HashSet<u64>>> =
+    OnceLock::new();
+
+fn callback_table() -> &'static Mutex<std::collections::HashSet<u64>> {
+    CALLBACK_TABLE.get_or_init(|| Mutex::new(std::collections::HashSet::new()))
+}
+
+/// Marca um handle de callback como ativo (chamado pelo Java via `registerCallback`).
+#[allow(dead_code)]
+pub fn callback_register(handle: u64) {
+    if let Ok(mut set) = callback_table().lock() {
+        set.insert(handle);
+    }
+}
+
+/// Remove um handle de callback (chamado pelo Java quando descarta o listener).
+#[allow(dead_code)]
+pub fn callback_remove(handle: u64) -> bool {
+    if let Ok(mut set) = callback_table().lock() {
+        set.remove(&handle)
+    } else {
+        false
+    }
+}
+
+/// Retorna `true` se o handle ainda está registrado.
+#[allow(dead_code)]
+pub fn callback_is_registered(handle: u64) -> bool {
+    if let Ok(set) = callback_table().lock() {
+        set.contains(&handle)
+    } else {
+        false
+    }
+}
+
+/// Remove todos os callbacks (ex.: no shutdown do servidor).
+#[allow(dead_code)]
+pub fn callback_clear() {
+    if let Ok(mut set) = callback_table().lock() {
+        set.clear();
+    }
+}
