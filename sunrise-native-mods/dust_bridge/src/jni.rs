@@ -965,8 +965,8 @@ pub fn invoke_callback(callback_handle: u64, json: &str) -> bool {
         let args = [JValue { j: jhandle }, JValue { l: jjson }];
         let result = call_static_boolean_method_a(
             env,
-            handle.callback_cls,
-            handle.callback_mid,
+            jvm_handle.callback_cls,
+            jvm_handle.callback_mid,
             args.as_ptr(),
         );
         delete_local_ref(env, jjson);
@@ -982,12 +982,15 @@ pub fn invoke_callback(callback_handle: u64, json: &str) -> bool {
 
 /// Return the mods loaded by Java, one per line.
 pub fn loaded_mods() -> Vec<String> {
+    let Some(Ok(jvm_handle)) = JVM.get() else {
+        return Vec::new();
+    };
     unsafe {
-        let Some(env) = env_for(handle.jvm) else {
+        let Some(env) = env_for(jvm_handle.jvm) else {
             return Vec::new();
         };
         let jstr =
-            call_static_object_method_a(env, handle.loader_cls, handle.mods_mid, std::ptr::null());
+            call_static_object_method_a(env, jvm_handle.loader_cls, jvm_handle.mods_mid, std::ptr::null());
         if jstr.is_null() || exception_check(env) {
             exception_clear(env);
             return Vec::new();
