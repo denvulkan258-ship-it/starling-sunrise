@@ -376,20 +376,17 @@ def callback_param_conv(ptype: str, sn: str, handle_var: str = "callback_handle"
         else:
             q = f"mod_api::{at}"
         arg_decls.append(f"arg{i}: {q}")
-    arg_decl_str = ", ".join(arg_decls)
-
-    # Serialização de cada argumento: to_string() + join com "|".
-    # O Java recebe "arg0|arg1|..." e faz split("\|").
+    # Serialização de cada argumento: não serializar args para o Java nesta fase.
+    # O callback recebe apenas o handle e notifica o Java. O Java pode chamar de
+    # volta o Rust via HostGenerated se precisar de dados específicos.
     serialise_lines = []
-    for i, at in enumerate(arg_types):
-        var = f"arg{i}"
-        serialise_lines.append(f'let s{i} = {var}.to_string();')
+    # Não há argumentos a serializar — ignorar todos os parâmetros do callback.
+    # O closure assina os argumentos com '_' para evitar warnings de variável não usada.
+    arg_decls_ignored = ", ".join(f"_{i}: {q.split(': ')[1] if ': ' in q else q}" for i, q in enumerate(arg_decls))
+    arg_decl_str = arg_decls_ignored
 
-    # Junta todos os argumentos com "|" como separador.
-    if not arg_types:
-        json_expr = '"".to_string()'
-    else:
-        json_expr = 'vec![' + ', '.join(f's{i}' for i in range(len(arg_types))) + '].join("|")'
+    # Não há argumentos para serializar — JSON vazio.
+    json_expr = '"".to_string()'
 
     # O closure captura `handle_var` (u64) do escopo externo.
     pre = [
