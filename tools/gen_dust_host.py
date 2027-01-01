@@ -310,7 +310,11 @@ def is_callback_type(t: str) -> bool:
 
 
 def callback_arg_types(t: str) -> list[str]:
-    """Extrai os tipos de argumento de &mut dyn FnMut(A, B) -> R."""
+    """Extrai os tipos de argumento de &mut dyn FnMut(A, B) -> R.
+
+    Remove lifetimes, referências e qualificadores de mutabilidade.
+    Tipos builtin (str, u128, etc.) não são qualificados com mod_api::.
+    """
     m = CB_FNMUT_RE.search(t)
     if not m:
         return []
@@ -319,8 +323,12 @@ def callback_arg_types(t: str) -> list[str]:
     result = []
     for p in parts:
         p = p.strip()
+        # Remove lifetime params: <'a>, <'loan>, etc.
+        p = re.sub(r"<[^>]*>", "", p)
+        # Remove &, &mut, mut, &'a
         p = p.replace("&mut ", "").replace("& ", "").replace("mut ", "")
         p = re.sub(r"&'[a-z]+\s*", "", p)
+        p = p.replace("&", "")
         p = p.strip()
         if p:
             result.append(p)
@@ -338,6 +346,13 @@ def callback_ret_type(t: str) -> str:
     return "()"
 
 
+# Types that are Rust builtins and must NOT be qualified with mod_api::.
+CALLBACK_BUILTIN = frozenset(
+    {"str", "String", "bool", "char", "u8", "u16", "u32", "u64", "u128",
+     "i8", "i16", "i32", "i64", "i128", "f32", "f64", "usize", "isize"}
+)
+
+
 def callback_param_conv(ptype: str, sn: str, handle_var: str = "callback_handle"):
     """Para um parâmetro FnMut, retorna (pre_lines, call_arg).
 
@@ -351,8 +366,7 @@ def callback_param_conv(ptype: str, sn: str, handle_var: str = "callback_handle"
     # Declaração dos argumentos do closure com tipos qualificados.
     arg_decls = []
     for i, at in enumerate(arg_types):
-        q = at
-        if at in PRIMS:
+        if at in CALLBACK_BUILTIN:
             q = at
         elif is_handle_type(at):
             q = f"mod_api::{at}"
@@ -381,6 +395,10 @@ def callback_param_conv(ptype: str, sn: str, handle_var: str = "callback_handle"
         elif at == "String":
             serialise_lines.append(
                 f'let s{i} = format!("{{\\\"str\\\":\\\"{var}\\\"}}");'
+            )
+        elif at == "str":
+            serialise_lines.append(
+                f'let s{i} = format!("{{\\\"str\\\":\\\"{{}}\\\"}}", {var});'
             )
         elif at == "[i32; 3]" or at == "[f64; 3]":
             serialise_lines.append(

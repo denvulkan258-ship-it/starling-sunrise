@@ -10546,9 +10546,9 @@ pub fn dispatch_server(cmd: HostCommand, host: &mut dyn mod_api::ServerHost) {
             }
         }
         HostCommand::BlockStatesBackendBlockMetadataVisitProperties { state, visit, reply } => {
-            let __cb_visit = |arg0: mod_api::&str, arg1: mod_api::&str| -> () {
-                    let s0 = format!("{\"str\":\"arg0\"}");
-                    let s1 = format!("{\"str\":\"arg1\"}");
+            let __cb_visit = |arg0: str, arg1: str| -> () {
+                    let s0 = format!("{\"str\":\"{}\"}", arg0);
+                    let s1 = format!("{\"str\":\"{}\"}", arg1);
                     let _json = format!("{{{}}}", s0, s1);
                     crate::jni::invoke_callback(visit, &_json)
                 };
@@ -11222,8 +11222,8 @@ pub fn dispatch_server(cmd: HostCommand, host: &mut dyn mod_api::ServerHost) {
             let _ = reply.send(crate::handles::format_debug_opt(host.world_dir()));
         }
         HostCommand::ConfigServerHostVisitGameRules { visit, reply } => {
-            let __cb_visit = |arg0: mod_api::&str, arg1: mod_api::GameRuleValue| -> core::ops::ControlFlow<()> {
-                    let s0 = format!("{\"str\":\"arg0\"}");
+            let __cb_visit = |arg0: str, arg1: mod_api::GameRuleValue| -> core::ops::ControlFlow<()> {
+                    let s0 = format!("{\"str\":\"{}\"}", arg0);
                     let s1 = format!("{\"gamerulevalue\":{arg1:?}}");
                     let _json = format!("{{{}}}", s0, s1);
                     crate::jni::invoke_callback(visit, &_json)
@@ -11421,8 +11421,8 @@ pub fn dispatch_server(cmd: HostCommand, host: &mut dyn mod_api::ServerHost) {
             }
         }
         HostCommand::DisplaysBackendDisplayItemStack { display, read, reply } => {
-            let __cb_read = |arg0: mod_api::ItemStackView<'a>| -> () {
-                    let s0 = format!("{\"itemstackview<'a>\":{arg0:?}}");
+            let __cb_read = |arg0: mod_api::ItemStackView| -> () {
+                    let s0 = format!("{\"itemstackview\":{arg0:?}}");
                     let _json = format!("{{{}}}", s0);
                     crate::jni::invoke_callback(read, &_json)
                 };
@@ -12067,8 +12067,8 @@ pub fn dispatch_server(cmd: HostCommand, host: &mut dyn mod_api::ServerHost) {
             let _ = reply.send(Default::default());
         }
         HostCommand::EntityAirFluidsBackendEntityVisitFluidHeights { entity, visit, reply } => {
-            let __cb_visit = |arg0: mod_api::str, arg1: f64| -> core::ops::ControlFlow<()> {
-                    let s0 = format!("{\"str\":{arg0:?}}");
+            let __cb_visit = |arg0: str, arg1: f64| -> core::ops::ControlFlow<()> {
+                    let s0 = format!("{\"str\":\"{}\"}", arg0);
                     let s1 = format!("{\"f64\":{}}", arg1);
                     let _json = format!("{{{}}}", s0, s1);
                     crate::jni::invoke_callback(visit, &_json)
@@ -12973,8 +12973,8 @@ pub fn dispatch_server(cmd: HostCommand, host: &mut dyn mod_api::ServerHost) {
             let _ = reply.send(crate::handles::format_handle_opt(host.item_entity(crate::handles::parse_ref::<mod_api::EntityRef>(&entity).expect("unknown handle"))));
         }
         HostCommand::ItemEntitiesBackendItemEntityStack { item, read, reply } => {
-            let __cb_read = |arg0: mod_api::ItemStackView<'a>| -> () {
-                    let s0 = format!("{\"itemstackview<'a>\":{arg0:?}}");
+            let __cb_read = |arg0: mod_api::ItemStackView| -> () {
+                    let s0 = format!("{\"itemstackview\":{arg0:?}}");
                     let _json = format!("{{{}}}", s0);
                     crate::jni::invoke_callback(read, &_json)
                 };
@@ -13441,8 +13441,8 @@ pub fn dispatch_server(cmd: HostCommand, host: &mut dyn mod_api::ServerHost) {
             let _ = reply.send(crate::handles::format_debug_opt(host.registry_entry(&registry, &id)));
         }
         HostCommand::KeysHostVisitRegistryEntries { registry, visit, reply } => {
-            let __cb_visit = |arg0: mod_api::&str| -> core::ops::ControlFlow<()> {
-                    let s0 = format!("{\"str\":\"arg0\"}");
+            let __cb_visit = |arg0: str| -> core::ops::ControlFlow<()> {
+                    let s0 = format!("{\"str\":\"{}\"}", arg0);
                     let _json = format!("{{{}}}", s0);
                     crate::jni::invoke_callback(visit, &_json)
                 };
@@ -13897,8 +13897,8 @@ pub fn dispatch_server(cmd: HostCommand, host: &mut dyn mod_api::ServerHost) {
             let _ = reply.send(Default::default());
         }
         HostCommand::LevelCollisionBackendLevelVisitBlockCollisions { level, aabb, visit, reply } => {
-            let __cb_visit = |arg0: mod_api::&VoxelShape| -> std::ops::ControlFlow<()> {
-                    let s0 = format!("{\"&voxelshape\":{arg0:?}}");
+            let __cb_visit = |arg0: mod_api::VoxelShape| -> std::ops::ControlFlow<()> {
+                    let s0 = format!("{\"voxelshape\":{arg0:?}}");
                     let _json = format!("{{{}}}", s0);
                     crate::jni::invoke_callback(visit, &_json)
                 };
@@ -13930,8 +13930,8 @@ pub fn dispatch_server(cmd: HostCommand, host: &mut dyn mod_api::ServerHost) {
             }
         }
         HostCommand::LevelDatapacksBackendLevelVisitDatapackEntries { level, registry, visit, reply } => {
-            let __cb_visit = |arg0: mod_api::&str| -> core::ops::ControlFlow<()> {
-                    let s0 = format!("{\"str\":\"arg0\"}");
+            let __cb_visit = |arg0: str| -> core::ops::ControlFlow<()> {
+                    let s0 = format!("{\"str\":\"{}\"}", arg0);
                     let _json = format!("{{{}}}", s0);
                     crate::jni::invoke_callback(visit, &_json)
                 };
@@ -13942,8 +13942,8 @@ pub fn dispatch_server(cmd: HostCommand, host: &mut dyn mod_api::ServerHost) {
             }
         }
         HostCommand::LevelDatapacksBackendLevelDatapackRead { level, registry, entry, visit, reply } => {
-            let __cb_visit = |arg0: mod_api::&DatapackEntry| -> () {
-                    let s0 = format!("{\"&datapackentry\":{arg0:?}}");
+            let __cb_visit = |arg0: mod_api::DatapackEntry| -> () {
+                    let s0 = format!("{\"datapackentry\":{arg0:?}}");
                     let _json = format!("{{{}}}", s0);
                     crate::jni::invoke_callback(visit, &_json)
                 };
@@ -14376,8 +14376,8 @@ pub fn dispatch_server(cmd: HostCommand, host: &mut dyn mod_api::ServerHost) {
             }
         }
         HostCommand::LevelRulesBackendLevelVisitGameRules { level, visit, reply } => {
-            let __cb_visit = |arg0: mod_api::&str, arg1: mod_api::GameRuleValue| -> core::ops::ControlFlow<()> {
-                    let s0 = format!("{\"str\":\"arg0\"}");
+            let __cb_visit = |arg0: str, arg1: mod_api::GameRuleValue| -> core::ops::ControlFlow<()> {
+                    let s0 = format!("{\"str\":\"{}\"}", arg0);
                     let s1 = format!("{\"gamerulevalue\":{arg1:?}}");
                     let _json = format!("{{{}}}", s0, s1);
                     crate::jni::invoke_callback(visit, &_json)
@@ -14433,8 +14433,8 @@ pub fn dispatch_server(cmd: HostCommand, host: &mut dyn mod_api::ServerHost) {
             }
         }
         HostCommand::LevelSavedDataBackendLevelVisitMapData { level, id, visit, reply } => {
-            let __cb_visit = |arg0: mod_api::MapState<'_>| -> () {
-                    let s0 = format!("{\"mapstate<'_>\":{arg0:?}}");
+            let __cb_visit = |arg0: mod_api::MapState| -> () {
+                    let s0 = format!("{\"mapstate\":{arg0:?}}");
                     let _json = format!("{{{}}}", s0);
                     crate::jni::invoke_callback(visit, &_json)
                 };
@@ -15021,8 +15021,8 @@ pub fn dispatch_server(cmd: HostCommand, host: &mut dyn mod_api::ServerHost) {
             }
         }
         HostCommand::LivingBackendLivingVisitAttributes { living, visit, reply } => {
-            let __cb_visit = |arg0: mod_api::str| -> core::ops::ControlFlow<()> {
-                    let s0 = format!("{\"str\":{arg0:?}}");
+            let __cb_visit = |arg0: str| -> core::ops::ControlFlow<()> {
+                    let s0 = format!("{\"str\":\"{}\"}", arg0);
                     let _json = format!("{{{}}}", s0);
                     crate::jni::invoke_callback(visit, &_json)
                 };
@@ -15033,8 +15033,8 @@ pub fn dispatch_server(cmd: HostCommand, host: &mut dyn mod_api::ServerHost) {
             }
         }
         HostCommand::LivingBackendLivingVisitAttributeModifiers { living, id, visit, reply } => {
-            let __cb_visit = |arg0: mod_api::AttributeModifierView<'a>| -> core::ops::ControlFlow<()> {
-                    let s0 = format!("{\"attributemodifierview<'a>\":{arg0:?}}");
+            let __cb_visit = |arg0: mod_api::AttributeModifierView| -> core::ops::ControlFlow<()> {
+                    let s0 = format!("{\"attributemodifierview\":{arg0:?}}");
                     let _json = format!("{{{}}}", s0);
                     crate::jni::invoke_callback(visit, &_json)
                 };
@@ -15053,8 +15053,8 @@ pub fn dispatch_server(cmd: HostCommand, host: &mut dyn mod_api::ServerHost) {
             let _ = reply.send(Default::default());
         }
         HostCommand::LivingBackendLivingWeaponItem { living, read, reply } => {
-            let __cb_read = |arg0: mod_api::ItemStackView<'a>| -> () {
-                    let s0 = format!("{\"itemstackview<'a>\":{arg0:?}}");
+            let __cb_read = |arg0: mod_api::ItemStackView| -> () {
+                    let s0 = format!("{\"itemstackview\":{arg0:?}}");
                     let _json = format!("{{{}}}", s0);
                     crate::jni::invoke_callback(read, &_json)
                 };
@@ -16497,8 +16497,8 @@ pub fn dispatch_server(cmd: HostCommand, host: &mut dyn mod_api::ServerHost) {
             }
         }
         HostCommand::PlayerInventoryBackendPlayerInventorySlots { player, read, reply } => {
-            let __cb_read = |arg0: mod_api::InventoryView<'a>| -> () {
-                    let s0 = format!("{\"inventoryview<'a>\":{arg0:?}}");
+            let __cb_read = |arg0: mod_api::InventoryView| -> () {
+                    let s0 = format!("{\"inventoryview\":{arg0:?}}");
                     let _json = format!("{{{}}}", s0);
                     crate::jni::invoke_callback(read, &_json)
                 };
@@ -16509,8 +16509,8 @@ pub fn dispatch_server(cmd: HostCommand, host: &mut dyn mod_api::ServerHost) {
             }
         }
         HostCommand::PlayerInventoryBackendPlayerEnderChest { player, read, reply } => {
-            let __cb_read = |arg0: mod_api::InventoryView<'a>| -> () {
-                    let s0 = format!("{\"inventoryview<'a>\":{arg0:?}}");
+            let __cb_read = |arg0: mod_api::InventoryView| -> () {
+                    let s0 = format!("{\"inventoryview\":{arg0:?}}");
                     let _json = format!("{{{}}}", s0);
                     crate::jni::invoke_callback(read, &_json)
                 };
@@ -16794,8 +16794,8 @@ pub fn dispatch_server(cmd: HostCommand, host: &mut dyn mod_api::ServerHost) {
             }
         }
         HostCommand::PlayerRecipesBackendPlayerVisitDiscoveredRecipes { player, visit, reply } => {
-            let __cb_visit = |arg0: mod_api::&str| -> core::ops::ControlFlow<()> {
-                    let s0 = format!("{\"str\":\"arg0\"}");
+            let __cb_visit = |arg0: str| -> core::ops::ControlFlow<()> {
+                    let s0 = format!("{\"str\":\"{}\"}", arg0);
                     let _json = format!("{{{}}}", s0);
                     crate::jni::invoke_callback(visit, &_json)
                 };
@@ -17276,7 +17276,7 @@ pub fn dispatch_server(cmd: HostCommand, host: &mut dyn mod_api::ServerHost) {
             }
         }
         HostCommand::RaidsBackendRaidVisitHeroes { raid, visit, reply } => {
-            let __cb_visit = |arg0: mod_api::u128| -> core::ops::ControlFlow<()> {
+            let __cb_visit = |arg0: u128| -> core::ops::ControlFlow<()> {
                     let s0 = format!("{\"u128\":{arg0:?}}");
                     let _json = format!("{{{}}}", s0);
                     crate::jni::invoke_callback(visit, &_json)
@@ -17440,8 +17440,8 @@ pub fn dispatch_server(cmd: HostCommand, host: &mut dyn mod_api::ServerHost) {
             let _ = reply.send(Default::default());
         }
         HostCommand::ScoreboardBackendObjectiveVisitScores { objective, visit, reply } => {
-            let __cb_visit = |arg0: mod_api::ScoreEntry<'a>| -> core::ops::ControlFlow<()> {
-                    let s0 = format!("{\"scoreentry<'a>\":{arg0:?}}");
+            let __cb_visit = |arg0: mod_api::ScoreEntry| -> core::ops::ControlFlow<()> {
+                    let s0 = format!("{\"scoreentry\":{arg0:?}}");
                     let _json = format!("{{{}}}", s0);
                     crate::jni::invoke_callback(visit, &_json)
                 };
@@ -17526,8 +17526,8 @@ pub fn dispatch_server(cmd: HostCommand, host: &mut dyn mod_api::ServerHost) {
             }
         }
         HostCommand::ScoreboardBackendTeamVisitMembers { team, visit, reply } => {
-            let __cb_visit = |arg0: mod_api::&str| -> core::ops::ControlFlow<()> {
-                    let s0 = format!("{\"str\":\"arg0\"}");
+            let __cb_visit = |arg0: str| -> core::ops::ControlFlow<()> {
+                    let s0 = format!("{\"str\":\"{}\"}", arg0);
                     let _json = format!("{{{}}}", s0);
                     crate::jni::invoke_callback(visit, &_json)
                 };

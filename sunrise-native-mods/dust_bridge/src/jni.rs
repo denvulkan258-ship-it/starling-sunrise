@@ -942,18 +942,18 @@ pub fn dispatch_hook_json(name: &str, payload_json: &str) -> (bool, Option<Strin
 /// `handle` é o u64 devolvido por `registerCallback`. `json` é a serialização
 /// dos argumentos do visitor. Retorna `true` quando o Java devolve `true`
 /// (continue/ControlFlow::Continue) e `false` em caso de cancelamento/exceção.
-pub fn invoke_callback(handle: u64, json: &str) -> bool {
-    let Some(Ok(handle)) = JVM.get() else {
+pub fn invoke_callback(callback_handle: u64, json: &str) -> bool {
+    let Some(Ok(jvm_handle)) = JVM.get() else {
         return false;
     };
     unsafe {
-        let Some(env) = env_for(handle.jvm) else {
+        let Some(env) = env_for(jvm_handle.jvm) else {
             return false;
         };
-        if handle.callback_cls.is_null() || handle.callback_mid.is_null() {
+        if jvm_handle.callback_cls.is_null() || jvm_handle.callback_mid.is_null() {
             return false;
         }
-        let jhandle = handle as c_longlong;
+        let jhandle = callback_handle as c_longlong;
         let cjson = match CString::new(json) {
             Ok(s) => s,
             Err(_) => return false,
