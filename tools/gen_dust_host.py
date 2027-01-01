@@ -329,9 +329,12 @@ def callback_arg_types(t: str) -> list[str]:
 
 def callback_ret_type(t: str) -> str:
     """Extrai o tipo de retorno do FnMut, ou '()' se não houver."""
-    m = re.search(r"->\s*([^;)]+)", t)
+    m = re.search(r"->\s*(.+)", t)
     if m:
-        return m.group(1).strip()
+        ret = m.group(1).strip()
+        # Remover vírgula ou parêntese final sobrante da assinatura
+        ret = ret.rstrip(",)")
+        return ret
     return "()"
 
 
@@ -358,18 +361,18 @@ def callback_param_conv(ptype: str, sn: str, handle_var: str = "callback_handle"
         arg_decls.append(f"arg{i}: {q}")
     arg_decl_str = ", ".join(arg_decls)
 
-    # Serialização de cada argumento para JSON.
+    # Serialização de cada argumento para JSON: cada s{i} = "chave":valor.
     serialise_lines = []
     for i, at in enumerate(arg_types):
         var = f"arg{i}"
+        key = at.lower()
         if is_handle_type(at):
-            # Handle: guarda o id decimal (já vem como String do Java).
             serialise_lines.append(
-                f'let s{i} = format!("{{\\\"{at.lower()}\\\":\\\"{var}\\\"}}");'
+                f'let s{i} = format!("{{\\\"{key}\\\":\\\"{var}\\\"}}");'
             )
         elif at in PRIMS:
             serialise_lines.append(
-                f'let s{i} = format!("{{\\\"{at}\\\":{{}}}}", {var});'
+                f'let s{i} = format!("{{\\\"{key}\\\":{{}}}}", {var});'
             )
         elif at == "&str":
             serialise_lines.append(
@@ -393,14 +396,16 @@ def callback_param_conv(ptype: str, sn: str, handle_var: str = "callback_handle"
             )
         else:
             serialise_lines.append(
-                'let s' + str(i) + ' = format!("{\\\"' + at.lower() + '\\\":{' + var + ':?}}");'
+                'let s' + str(i) + ' = format!("{\\\"' + key + '\\\":{' + var + ':?}}");'
             )
 
+    # Junta todos os pares "chave":valor entre chaves.
     json_parts = ", ".join(f's{i}' for i in range(len(arg_types)))
     if not json_parts:
         json_expr = '"{}"'
     else:
-        json_expr = f'format!("{{{{{json_parts}}}}}")'
+        # Rust: format!("{{{}}}", s0) imprime { + s0 + }.
+        json_expr = 'format!("{{{}}}", ' + json_parts + ')'
 
     # O closure captura `handle_var` (u64) do escopo externo.
     pre = [
@@ -409,10 +414,7 @@ def callback_param_conv(ptype: str, sn: str, handle_var: str = "callback_handle"
     pre.extend(f"        {l}" for l in serialise_lines)
     pre.append(f"        let _json = {json_expr};")
     pre.append(f"        crate::jni::invoke_callback({handle_var}, &_json)")
-    if ret_ty == "core::ops::ControlFlow<()>":
-        pre.append("    }")
-    else:
-        pre.append("    };")
+    pre.append("    };")
     return pre, f"&mut {cb_name}"
 
 
