@@ -325,13 +325,18 @@ def callback_arg_types(t: str) -> list[str]:
         p = p.strip()
         # Remove lifetime params: <'a>, <'loan>, etc.
         p = re.sub(r"<[^>]*>", "", p)
-        # Remove &, &mut, mut, &'a
-        p = p.replace("&mut ", "").replace("& ", "").replace("mut ", "")
-        p = re.sub(r"&'[a-z]+\s*", "", p)
-        p = p.replace("&", "")
+        p = re.sub(r"&'([a-z]+)\s*", "&", p)
+        prefix = ""
+        if p.startswith("&mut "):
+            prefix = "&mut "
+            p = p[len("&mut "):].strip()
+        elif p.startswith("& "):
+            prefix = "&"
+            p = p[len("& "):].strip()
+        p = p.replace("mut ", "")
         p = p.strip()
         if p:
-            result.append(p)
+            result.append(prefix + p)
     return result
 
 
@@ -342,6 +347,8 @@ def callback_ret_type(t: str) -> str:
         ret = m.group(1).strip()
         # Remover vírgula ou parêntese final sobrante da assinatura
         ret = ret.rstrip(",)")
+        if ret in {"std::ops::ControlFlow<()>", "core::ops::ControlFlow<()>"}:
+            return "core::ops::ControlFlow<()>"
         return ret
     return "()"
 
@@ -366,15 +373,23 @@ def callback_param_conv(ptype: str, sn: str, handle_var: str = "callback_handle"
     # Declaração dos argumentos do closure com tipos qualificados.
     arg_decls = []
     for i, at in enumerate(arg_types):
-        if at in CALLBACK_BUILTIN:
-            q = at
-        elif ARR_RE.match(at):
+        prefix = ""
+        base = at
+        if at.startswith("&mut "):
+            prefix = "&mut "
+            base = at[len("&mut "):].strip()
+        elif at.startswith("&"):
+            prefix = "&"
+            base = at[1:].strip()
+        if base in CALLBACK_BUILTIN:
+            q = prefix + base
+        elif ARR_RE.match(base):
             # Array fixo: tipo builtin do Rust, não qualificar com mod_api::
-            q = at
-        elif is_handle_type(at):
-            q = f"mod_api::{at}"
+            q = prefix + base
+        elif is_handle_type(base):
+            q = f"{prefix}mod_api::{base}"
         else:
-            q = f"mod_api::{at}"
+            q = f"{prefix}mod_api::{base}"
         arg_decls.append(f"arg{i}: {q}")
     # Serialização de cada argumento: não serializar args para o Java nesta fase.
     # O callback recebe apenas o handle e notifica o Java. O Java pode chamar de
@@ -384,14 +399,14 @@ def callback_param_conv(ptype: str, sn: str, handle_var: str = "callback_handle"
     # O closure assina os argumentos com '_' para evitar warnings de variável não usada.
     # Não serializar argumentos — usar apenas '_' para cada parâmetro.
     # O Rust infere os tipos do contexto (FnMut trait object).
-    arg_decl_str = ", ".join("_" for _ in arg_decls)
+    arg_decl_str = ", ".join(f"_: {decl.split(': ', 1)[1]}" for decl in arg_decls)
 
     # Não há argumentos para serializar — JSON vazio.
     json_expr = '"".to_string()'
 
     # O closure captura `handle_var` (u64) do escopo externo.
     pre = [
-        f"let {cb_name} = |{arg_decl_str}| -> {ret_ty} {{",
+        f"let mut {cb_name} = |{arg_decl_str}| -> {ret_ty} {{",
     ]
     pre.extend(f"        {l}" for l in serialise_lines)
     pre.append(f"        let _json = {json_expr};")
