@@ -368,6 +368,9 @@ def callback_param_conv(ptype: str, sn: str, handle_var: str = "callback_handle"
     for i, at in enumerate(arg_types):
         if at in CALLBACK_BUILTIN:
             q = at
+        elif ARR_RE.match(at):
+            # Array fixo: tipo builtin do Rust, não qualificar com mod_api::
+            q = at
         elif is_handle_type(at):
             q = f"mod_api::{at}"
         else:
@@ -375,55 +378,18 @@ def callback_param_conv(ptype: str, sn: str, handle_var: str = "callback_handle"
         arg_decls.append(f"arg{i}: {q}")
     arg_decl_str = ", ".join(arg_decls)
 
-    # Serialização de cada argumento para JSON: cada s{i} = "chave":valor.
+    # Serialização de cada argumento: to_string() + join com "|".
+    # O Java recebe "arg0|arg1|..." e faz split("\|").
     serialise_lines = []
     for i, at in enumerate(arg_types):
         var = f"arg{i}"
-        key = at.lower()
-        if is_handle_type(at):
-            serialise_lines.append(
-                f'let s{i} = format!("{{\\\"{key}\\\":\\\"{var}\\\"}}");'
-            )
-        elif at in PRIMS:
-            serialise_lines.append(
-                f'let s{i} = format!("{{\\\"{key}\\\":{{}}}}", {var});'
-            )
-        elif at == "&str":
-            serialise_lines.append(
-                f'let s{i} = format!("{{\\\"str\\\":\\\"{var}\\\"}}");'
-            )
-        elif at == "String":
-            serialise_lines.append(
-                f'let s{i} = format!("{{\\\"str\\\":\\\"{var}\\\"}}");'
-            )
-        elif at == "str":
-            serialise_lines.append(
-                f'let s{i} = format!("{{\\\"str\\\":\\\"{{}}\\\"}}", {var});'
-            )
-        elif at == "[i32; 3]" or at == "[f64; 3]":
-            serialise_lines.append(
-                f'let s{i} = format!("{{\\\"pos\\\":[{var}[0],{var}[1],{var}[2]]}}");'
-            )
-        elif at == "[i32; 2]" or at == "[f64; 2]":
-            serialise_lines.append(
-                f'let s{i} = format!("{{\\\"pos\\\":[{var}[0],{var}[1]]}}");'
-            )
-        elif at == "bool":
-            serialise_lines.append(
-                f'let s{i} = format!("{{\\\"bool\\\":{var}}}");'
-            )
-        else:
-            serialise_lines.append(
-                'let s' + str(i) + ' = format!("{\\\"' + key + '\\\":{' + var + ':?}}");'
-            )
+        serialise_lines.append(f'let s{i} = {var}.to_string();')
 
-    # Junta todos os pares "chave":valor entre chaves.
-    json_parts = ", ".join(f's{i}' for i in range(len(arg_types)))
-    if not json_parts:
-        json_expr = '"{}"'
+    # Junta todos os argumentos com "|" como separador.
+    if not arg_types:
+        json_expr = '"".to_string()'
     else:
-        # Rust: format!("{{{}}}", s0) imprime { + s0 + }.
-        json_expr = 'format!("{{{}}}", ' + json_parts + ')'
+        json_expr = 'vec![' + ', '.join(f's{i}' for i in range(len(arg_types))) + '].join("|")'
 
     # O closure captura `handle_var` (u64) do escopo externo.
     pre = [
