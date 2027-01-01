@@ -382,8 +382,9 @@ def callback_param_conv(ptype: str, sn: str, handle_var: str = "callback_handle"
     serialise_lines = []
     # Não há argumentos a serializar — ignorar todos os parâmetros do callback.
     # O closure assina os argumentos com '_' para evitar warnings de variável não usada.
-    arg_decls_ignored = ", ".join(f"_{i}: {q.split(': ')[1] if ': ' in q else q}" for i, q in enumerate(arg_decls))
-    arg_decl_str = arg_decls_ignored
+    # Não serializar argumentos — usar apenas '_' para cada parâmetro.
+    # O Rust infere os tipos do contexto (FnMut trait object).
+    arg_decl_str = ", ".join("_" for _ in arg_decls)
 
     # Não há argumentos para serializar — JSON vazio.
     json_expr = '"".to_string()'
